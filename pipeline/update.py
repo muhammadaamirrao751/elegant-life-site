@@ -119,6 +119,25 @@ def same_picture(a_path, b_path):
     except Exception:
         return False
 
+def tidy(raw, fallback_title=""):
+    """Long Pinterest descriptions -> short card title + one highlighted line."""
+    raw = re.sub(r"\(AI[- ]generated[^)]*\)", "", raw, flags=re.I)
+    raw = re.sub(r"\s+", " ", raw).strip()
+    parts = [x.strip() for x in re.split(r"(?<=[.!?])\s+", raw) if x.strip()]
+    if not parts: return fallback_title, "Tap to open the full guide on Pinterest."
+    title = parts[0].rstrip(".")
+    if len(title) > 72: title = title[:70].rsplit(" ", 1)[0] + "…"
+    title = " ".join(w if (w.isupper() and len(w) > 1) or w.lower() in ("to", "a", "an", "the", "for", "of", "and", "your", "in", "on", "at", "vs", "with")
+                     and i else w[:1].upper() + w[1:] for i, w in enumerate(title.split()))
+    rule = next((x for x in parts if x.lower().startswith("the rule")), None)
+    if rule:
+        head, _, tail = rule.partition(":")
+        meta = f"{html.escape(head.strip())}: <b>{html.escape(tail.strip())}</b>" if tail else html.escape(rule)
+    else:
+        rest = [x for x in parts[1:] if not re.match(r"^\d+\s", x) and not x.lower().startswith("save this")]
+        meta = html.escape(rest[0]) if rest else "Tap to open the full guide on Pinterest."
+    return title, meta
+
 def meta_from(text, title):
     t = text.replace(title, "", 1).strip(" .-–—|")
     if not t: return "Tap to open the full guide on Pinterest."
@@ -147,7 +166,8 @@ def main():
     found.sort(key=lambda p: -p["when"])
     newest = found[:HOW_MANY]
     if all(p["id"] in known for p in newest) and [known[p["id"]]["id"] for p in newest] == [p["id"] for p in current]:
-        print("No new pins. Nothing to do."); return 0
+        if not any(p.get("source") == "auto" and "raw" not in p for p in current):
+            print("No new pins. Nothing to do."); return 0
 
     from process import process
     featured = []
@@ -179,8 +199,9 @@ def main():
             print(f"  ! skipped (could not process): {e}"); continue
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+        raw = text if len(text) > len(title) else title
         featured.append({"id": pin["id"], "cat": pin["cat"], "href": pin["href"], "image": r["image"],
-                         "alt": f"{title} — guide cover", "tag": "", "title": title,
+                         "alt": "", "tag": "", "title": title, "raw": raw,
                          "meta_html": meta_from(text, title), "plate": r["plate"],
                          "items": r["items"], "source": "auto"})
     if not featured:
@@ -197,6 +218,12 @@ def main():
             nums = [int(m.group(1)) for a in archive + featured if a.get("tag", "").startswith(label)
                     for m in [re.search(r"(\d+)\s*$", a["tag"])] if m]
             p["tag"] = f"{label} · {max(nums, default=0) + 1:03d}"
+    for p in featured:
+        if p.get("source") == "auto":
+            p.setdefault("raw", p["title"])
+            if len(p["raw"]) > 72 or "The rule" in p["raw"]:
+                p["title"], p["meta_html"] = tidy(p["raw"], p["title"])
+            p["alt"] = f"{p['title']} — guide cover"
     json.dump(archive, open(arch_path, "w"), indent=1)
     json.dump({"featured": featured}, open(data_path, "w"), indent=1)
     build()
