@@ -134,7 +134,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 </div></body></html>"""
 
 SITE = PINTEREST = ""
-BOARDS = ["elegant-home", "elegant-fashion", "elegant-beauty"]
+BOARDS = ["elegant-home-decor-ideas", "elegant-outfit-ideas-fashion-tips", "elegant-beauty-skincare-tips"]
 
 def write_all(guides, site, pinterest):
     global SITE, PINTEREST
@@ -201,7 +201,7 @@ def write_about(guides, org):
     first = min((g["added"] for g in guides), default=datetime.date.today().isoformat())
     facts = [
         ("What is Elegant Life?", "Elegant Life is a publisher of free, step-by-step guides for home decor, fashion and beauty. Each guide gives 5 to 7 numbered tips and one simple rule, written directly on a Pinterest image."),
-        ("Where does Elegant Life publish?", f"Elegant Life publishes on Pinterest at {PINTEREST} across three boards: Elegant Home, Elegant Fashion and Elegant Beauty. Every guide is also written out in full on this website, and longer articles are published on the Elegant Life blog at https://elegantlifeofficial.wordpress.com/."),
+        ("Where does Elegant Life publish?", f"Elegant Life publishes on Pinterest at {PINTEREST} across three boards: Elegant Home Decor Ideas, Elegant Outfit Ideas & Fashion Tips, and Elegant Beauty & Skincare Tips. Every guide is also written out in full on this website, and longer articles are published on the Elegant Life blog at https://elegantlifeofficial.wordpress.com/."),
         ("What topics does Elegant Life cover?", "Home: living rooms, kitchens and bedrooms that look calm and expensive. Fashion: classic outfits and how to style key pieces. Beauty: skincare, makeup and fragrance routines."),
         ("What makes an Elegant Life guide different?", "Every guide is complete on its own image: the steps are numbered, the lesson is visible without clicking, and each one ends with a single rule to remember."),
         ("How many guides are there?", f"This website currently lists {len(guides)} written guides ({counts['home']} home, {counts['fashion']} fashion, {counts['beauty']} beauty). New guides are added automatically as they are published on Pinterest."),

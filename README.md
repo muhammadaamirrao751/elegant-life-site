@@ -1,7 +1,7 @@
 # Elegant Life website
 
 This site updates itself. Every 6 hours a robot (GitHub Actions) checks the
-Pinterest boards **Elegant Home**, **Elegant Fashion** and **Elegant Beauty**.
+Pinterest boards **Elegant Home Decor Ideas**, **Elegant Outfit Ideas & Fashion Tips** and **Elegant Beauty & Skincare Tips**.
 When there are new pins, it:
 
 1. downloads each new pin image,

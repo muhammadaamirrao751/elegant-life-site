@@ -13,9 +13,9 @@ from generate import build, ROOT
 
 USER = os.environ.get("PINTEREST_USER", "raotraders429")
 BOARDS = {  # board slug on Pinterest -> (category on the site, label)
-    "elegant-home": ("home", "Elegant Home"),
-    "elegant-fashion": ("fashion", "Elegant Fashion"),
-    "elegant-beauty": ("beauty", "Elegant Beauty"),
+    "elegant-home-decor-ideas": ("home", "Elegant Home"),
+    "elegant-outfit-ideas-fashion-tips": ("fashion", "Elegant Fashion"),
+    "elegant-beauty-skincare-tips": ("beauty", "Elegant Beauty"),
 }
 HOW_MANY = int(os.environ.get("FEATURED_COUNT", "6"))
 FEED_OVERRIDE = os.environ.get("FEED_DIR")  # for local testing: folder of <board>.rss files

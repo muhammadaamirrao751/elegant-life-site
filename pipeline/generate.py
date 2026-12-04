@@ -43,7 +43,7 @@ def write_llms(guides, answer_text):
              "- Name: Elegant Life",
              "- What: free step-by-step guides for home decor, fashion and beauty",
              "- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site",
-             "- Pinterest boards: Elegant Home, Elegant Fashion, Elegant Beauty",
+             "- Pinterest boards: Elegant Home Decor Ideas, Elegant Outfit Ideas & Fashion Tips, Elegant Beauty & Skincare Tips",
              f"- Guides on this site: {len(guides)} (updated automatically)", "", "## Guides", ""]
     for g in guides:
         lines.append(f"- [{g['title']}]({SITE}/guides/{g['slug']}.html): {answer_text(g)}")
@@ -54,7 +54,7 @@ def seo_block(pins, guides=(), question=None, answer_text=None):
     data = [
         {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Elegant Life", "url": SITE + "/",
          "logo": SITE + "/assets/og.jpg", "description": "Free step-by-step home decor, fashion and beauty guides, published on Pinterest.",
-         "sameAs": [PINTEREST, BLOG] + [PINTEREST + b + "/" for b in ("elegant-home", "elegant-fashion", "elegant-beauty")]},
+         "sameAs": [PINTEREST, BLOG] + [PINTEREST + b + "/" for b in ("elegant-home-decor-ideas", "elegant-outfit-ideas-fashion-tips", "elegant-beauty-skincare-tips")]},
         {"@context": "https://schema.org", "@type": "WebSite", "name": "Elegant Life", "url": SITE + "/",
          "description": "Home decor, fashion and beauty guides, explained on the image."},
         {"@context": "https://schema.org", "@type": "ItemList", "name": "Featured guides",
