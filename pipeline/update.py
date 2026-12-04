@@ -26,14 +26,17 @@ def fetch(url):
 def read_board(slug):
     cat, label = BOARDS[slug]
     url = f"file://{FEED_OVERRIDE}/{slug}.rss" if FEED_OVERRIDE else f"https://www.pinterest.com/{USER}/{slug}.rss"
-    root = ET.fromstring(fetch(url))
+    raw = fetch(url)
+    try: root = ET.fromstring(raw)
+    except ET.ParseError:
+        print(f"  {slug}: not an RSS feed. Start of reply: {raw[:300]!r}"); return []
     pins = []
     for it in root.iter("item"):
         link = (it.findtext("link") or "").strip()
         m = re.search(r"/pin/(\d+)", link)
         if not m: continue
         desc_html = it.findtext("description") or ""
-        img = re.search(r'src="([^"]+)"', desc_html)
+        img = re.search(r'src=["\']([^"\']+)', desc_html)
         if not img: continue
         img_url = re.sub(r"/\d+x(\d+)?/", "/736x/", img.group(1))
         text = html.unescape(re.sub(r"<[^>]+>", " ", desc_html)).strip()
@@ -43,6 +46,8 @@ def read_board(slug):
         except Exception: when = 0
         pins.append({"id": m.group(1), "cat": cat, "board": label, "href": link, "img_url": img_url,
                      "title": title, "text": text, "when": when})
+    print(f"  {slug}: {len(list(root.iter('item')))} items in feed, {len(pins)} usable pins")
+    if not pins and len(raw) < 4000: print("  reply:", raw[:600])
     return pins
 
 def meta_from(text, title):
