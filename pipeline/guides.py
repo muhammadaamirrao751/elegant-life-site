@@ -1,0 +1,160 @@
+"""Turn every pin's text into a readable guide page (for Google and AI search engines).
+
+Each guide gets its own page with the full steps, the rule, the picture and a link to the pin,
+plus structured data (HowTo / ItemList / FAQ) so search and AI answers can quote it accurately.
+"""
+import os, re, json, html, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CAT_LABEL = {"home": "Home", "fashion": "Fashion", "beauty": "Beauty"}
+
+def slugify(s):
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return s[:70].rstrip("-") or "guide"
+
+def parse(raw):
+    raw = re.sub(r"\(AI[- ]generated[^)]*\)", "", raw or "", flags=re.I)
+    raw = re.sub(r"\s+", " ", raw).strip()
+    m = re.match(r"(.*?)[.!?]\s+(?=1\s)", raw)
+    if not m: return None
+    head = m.group(1).strip()
+    body = raw[m.end():]
+    steps = []
+    for n in range(1, 21):
+        mm = re.match(r"%d\s+(.+?)(?:\.\s+|\.$|$)(?=%d\s|The rule|Save this|$)" % (n, n + 1), body)
+        if not mm: break
+        steps.append(mm.group(1).strip().rstrip(".")); body = body[mm.end():].lstrip()
+    if len(steps) < 3: return None
+    rule = re.search(r"The rule:\s*([^.]+)\.?", body)
+    return {"head": head, "steps": steps, "rule": rule.group(1).strip() if rule else ""}
+
+def question(head):
+    h = head.rstrip("?.")
+    m = re.match(r"\d+\s+ways\s+to\s+(.+)", h, re.I)
+    if m: return f"How to {m.group(1)}?"
+    m = re.match(r"\d+\s+(.+)", h)
+    if m: return f"What are the best {m.group(1)}?"
+    return h + "?"
+
+def answer_text(g):
+    s = "; ".join(x[:1].lower() + x[1:] for x in g["steps"])
+    a = f"{s[:1].upper() + s[1:]}."
+    if g["rule"]: a += f" The rule: {g['rule']}."
+    return a
+
+def collect(featured, archive, store_path):
+    store = json.load(open(store_path)) if os.path.exists(store_path) else {}
+    today = datetime.date.today().isoformat()
+    for p in archive + featured:
+        raw = p.get("raw")
+        g = parse(raw) if raw else None
+        if not g: continue
+        key = p["id"]
+        old = store.get(key, {})
+        slug = old.get("slug") or slugify(p["title"])
+        taken = {v["slug"] for k, v in store.items() if k != key}
+        base, n = slug, 2
+        while slug in taken: slug = f"{base}-{n}"; n += 1
+        store[key] = {"slug": slug, "title": p["title"], "cat": p["cat"], "pin": p["href"], "image": p["image"],
+                      "head": g["head"], "steps": g["steps"], "rule": g["rule"],
+                      "added": old.get("added", today), "tag": p.get("tag", "")}
+    json.dump(store, open(store_path, "w"), indent=1, ensure_ascii=False)
+    return sorted(store.values(), key=lambda g: g["added"], reverse=True)
+
+CSS = """
+:root{--bg:#05070c;--panel:#0b0e15;--ink:#ede8dc;--muted:#a3aab6;--gold:#d4af37;--gold-hi:#f3dd8f;--line:rgba(212,175,55,.22)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#05070c,#131824);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold-hi)}.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:600 .8rem/1 Archivo,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.top a{color:var(--ink);text-decoration:none}.crumbs{margin:2.2rem 0 .6rem;font-size:.8rem;color:var(--muted)}.crumbs a{color:var(--muted)}
+.k{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem}
+h1{font:600 clamp(2rem,5vw,3.2rem)/1.1 "Cormorant Garamond",Georgia,serif;margin:.4rem 0 1rem;color:var(--gold-hi)}
+h2{font:600 1.7rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--gold-hi);margin:2.4rem 0 .8rem}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.2rem;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.pic img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}ol.steps li{counter-increment:s;position:relative;padding:.7rem 0 .7rem 3rem;border-bottom:1px solid var(--line)}
+ol.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.62rem;color:var(--gold);font:600 1.15rem "Cormorant Garamond",serif}
+.rule{margin:1.4rem 0;padding:1rem 1.2rem;border-left:3px solid var(--gold);background:rgba(212,175,55,.07);border-radius:0 10px 10px 0}
+.btn{display:inline-block;margin-top:.6rem;padding:.8rem 1.3rem;border-radius:999px;background:var(--gold);color:#141005;font-weight:600;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.1rem}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}.card div{padding:.8rem .9rem 1rem}.card b{display:block;font:600 1.15rem/1.25 "Cormorant Garamond",serif;color:var(--gold-hi)}
+.card span{font-size:.8rem;color:var(--muted)}.muted{color:var(--muted)}footer{margin-top:3.5rem;color:var(--muted);font-size:.85rem}
+"""
+
+def page(title, desc, canonical, body, ld, image=None, prefix=""):
+    og_img = image or f"{SITE}/assets/og.jpg"
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"/>
+<meta name="robots" content="index, follow, max-image-preview:large"/><link rel="canonical" href="{canonical}"/>
+<meta property="og:site_name" content="Elegant Life"/><meta property="og:type" content="article"/><meta property="og:title" content="{html.escape(title)}"/>
+<meta property="og:description" content="{html.escape(desc)}"/><meta property="og:url" content="{canonical}"/><meta property="og:image" content="{og_img}"/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="theme-color" content="#05070c"/>
+<link rel="icon" href="{prefix}assets/og.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"/>
+<style>{CSS}</style>
+{"".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in ld)}
+</head><body><div class="wrap">
+<div class="top"><a href="{prefix}./">Elegant Life</a><a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></div>
+{body}
+<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}./">Home</a></footer>
+</div></body></html>"""
+
+SITE = PINTEREST = ""
+
+def write_all(guides, site, pinterest):
+    global SITE, PINTEREST
+    SITE, PINTEREST = site, pinterest
+    out = os.path.join(ROOT, "guides"); os.makedirs(out, exist_ok=True)
+    keep = set()
+    org = {"@type": "Organization", "name": "Elegant Life", "url": SITE + "/", "sameAs": [PINTEREST]}
+    for i, g in enumerate(guides):
+        url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
+        q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
+        desc = (f"{g['title']}: " + answer_text(g))[:158]
+        related = [r for r in guides if r is not g and r["cat"] == g["cat"]][:4] or [r for r in guides if r is not g][:4]
+        ld = [
+            {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
+             "image": img, "url": url, "datePublished": g["added"], "author": org, "publisher": org,
+             "step": [{"@type": "HowToStep", "position": n + 1, "name": s, "text": s} for n, s in enumerate(g["steps"])]},
+            {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": answer_text(g)}}]},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
+                {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]},
+        ]
+        steps = "".join(f"<li>{html.escape(s)}</li>" for s in g["steps"])
+        rel = "".join(f'<a class="card" href="{r["slug"]}.html"><img src="../{r["image"]}" alt="{html.escape(r["title"])}" loading="lazy"/><div><b>{html.escape(r["title"])}</b><span>{CAT_LABEL.get(r["cat"], "")} guide</span></div></a>' for r in related)
+        body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {cat}</p>
+<p class="k">Elegant {cat} · Guide</p>
+<h1>{html.escape(g['title'])}</h1>
+<div class="grid"><div class="pic"><img src="../{g['image']}" width="760" height="1140" alt="{html.escape(g['title'])} — Elegant Life {cat.lower()} guide"/></div>
+<div><p><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
+<h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
+{f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
+<a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
+<p class="muted">Published {g['added']} by Elegant Life.</p></div></div>
+<h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
+        open(os.path.join(out, g["slug"] + ".html"), "w", encoding="utf-8").write(
+            page(f"{g['title']} · Elegant Life {cat} Guide", desc, url, body, ld, img, prefix="../"))
+        keep.add(g["slug"] + ".html")
+    # library page
+    sections = ""
+    for c, label in CAT_LABEL.items():
+        items = [g for g in guides if g["cat"] == c]
+        if not items: continue
+        sections += f"<h2>{label} guides</h2><div class='cards'>" + "".join(
+            f'<a class="card" href="{g["slug"]}.html"><img src="../{g["image"]}" alt="{html.escape(g["title"])}" loading="lazy"/><div><b>{html.escape(g["title"])}</b><span>{len(g["steps"])} steps · {g["added"]}</span></div></a>' for g in items) + "</div>"
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "All Elegant Life guides", "url": SITE + "/guides/",
+           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guides/{g['slug']}.html", "name": g["title"]} for i, g in enumerate(guides)]}}]
+    body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
+<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p>{sections}"""
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
+        page("All Guides · Elegant Life — Home Decor, Fashion & Beauty Tips", "Every Elegant Life guide with full steps: home decor, fashion styling and beauty routines, written out in simple numbered tips.", SITE + "/guides/", body, ld, prefix="../"))
+    keep.add("index.html")
+    for f in os.listdir(out):
+        if f.endswith(".html") and f not in keep: os.remove(os.path.join(out, f))
+    return guides

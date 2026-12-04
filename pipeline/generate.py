@@ -15,7 +15,34 @@ def guide_html(p):
             </div>
           </a>'''
 
-def seo_block(pins):
+def library_html(guides, question, answer_text):
+    if not guides: return ""
+    items = "".join(f'''
+          <details><summary>{html.escape(question(g["head"]))}</summary>
+            <p class="ans">{html.escape(answer_text(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>''' for g in guides[:10])
+    return f'''      <section id="answers">
+        <div class="sec-head fadein">
+          <h2>Quick Answers</h2>
+          <div class="rule"></div>
+        </div>
+        <div class="qa fadein">{items}
+        </div>
+        <p class="more"><a href="guides/">Browse all {len(guides)} guides</a></p>
+        <p class="upd">Updated <time datetime="{datetime.date.today().isoformat()}">{datetime.date.today().strftime("%-d %B %Y")}</time></p>
+      </section>
+'''
+
+def write_llms(guides, answer_text):
+    """llms.txt: a plain summary that AI assistants can read and quote."""
+    lines = ["# Elegant Life", "",
+             "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
+             "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
+             f"- Website: {SITE}/", f"- Pinterest: {PINTEREST}", f"- All guides: {SITE}/guides/", "", "## Guides", ""]
+    for g in guides:
+        lines.append(f"- [{g['title']}]({SITE}/guides/{g['slug']}.html): {answer_text(g)}")
+    open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+def seo_block(pins, guides=(), question=None, answer_text=None):
     """Structured data so Google understands the brand and the featured guides."""
     data = [
         {"@context": "https://schema.org", "@type": "Organization", "name": "Elegant Life", "url": SITE + "/",
@@ -28,16 +55,26 @@ def seo_block(pins):
              "image": SITE + "/" + p["image"], "genre": p["cat"].title(),
              "description": re.sub(r"<[^>]+>", "", html.unescape(p["meta_html"]))}} for i, p in enumerate(pins)]},
     ]
+    if guides:
+        data.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": question(g["head"]), "acceptedAnswer": {"@type": "Answer",
+             "text": answer_text(g) + f" Full guide: {SITE}/guides/{g['slug']}.html"}} for g in guides[:10]]})
     return "\n".join('    <script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in data) + "\n"
 
-def write_sitemap(pins):
+def write_sitemap(pins, guides=()):
     today = datetime.date.today().isoformat()
     imgs = "".join(f"\n    <image:image><image:loc>{SITE}/{p['image']}</image:loc><image:title>{html.escape(p['title'])}</image:title></image:image>" for p in pins)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
-        f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>daily</changefreq>{imgs}\n  </url>\n</urlset>\n")
-    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+        f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>daily</changefreq>{imgs}\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        + "".join(f"  <url>\n    <loc>{SITE}/guides/{g['slug']}.html</loc>\n    <lastmod>{g['added']}</lastmod>\n"
+                  f"    <image:image><image:loc>{SITE}/{g['image']}</image:loc><image:title>{html.escape(g['title'])}</image:title></image:image>\n  </url>\n" for g in guides)
+        + "</urlset>\n")
+    open(os.path.join(ROOT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n# AI search assistants are welcome to read and cite these guides\n"
+        + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
+        + f"Sitemap: {SITE}/sitemap.xml\n")
 
 def build():
     t = open(os.path.join(ROOT, "template/index.template.html"), encoding="utf-8").read()
@@ -52,9 +89,15 @@ def build():
     out = out.replace("__ITEMS__", json.dumps([p["items"] for p in pins]), 1)
     out = out.replace("__PLATES__", json.dumps([p["plate"] for p in pins]), 1)
     out = out.replace("__SITE__", SITE)
-    out = out.replace("<!--SEO-->", seo_block(pins), 1)
+    from guides import collect, write_all, question, answer_text
+    arch_path = os.path.join(ROOT, "data/archive.json")
+    archive = json.load(open(arch_path)) if os.path.exists(arch_path) else []
+    guides = write_all(collect(pins, archive, os.path.join(ROOT, "data/guides.json")), SITE, PINTEREST)
+    out = out.replace("<!--LIBRARY-->", library_html(guides, question, answer_text), 1)
+    out = out.replace("<!--SEO-->", seo_block(pins, guides, question, answer_text), 1)
+    write_llms(guides, answer_text)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
-    write_sitemap(pins)
+    write_sitemap(pins, guides)
     return out
 
 if __name__ == "__main__":

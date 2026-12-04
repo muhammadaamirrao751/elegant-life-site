@@ -476,6 +476,19 @@
       .board.asm .cover>img{opacity:0}
 
       .board .cover .fly-layer img,.fly-layer img{filter:none;clip-path:none;transition:none;object-fit:fill;max-width:none}
+      /* ---------- Guide answers (SEO / AI search) ---------- */
+      #answers .qa{max-width:900px;margin:0 auto;display:grid;gap:.7rem}
+      #answers details{background:rgba(11,14,21,.72);border:1px solid var(--line);border-radius:14px;padding:.2rem 1.1rem}
+      #answers summary{cursor:pointer;list-style:none;padding:.95rem 0;font-family:var(--serif);font-size:1.25rem;color:var(--gold-hi);display:flex;justify-content:space-between;gap:1rem;min-height:2.75rem}
+      #answers summary::-webkit-details-marker{display:none}
+      #answers summary:after{content:"+";color:var(--gold);transition:transform .3s}
+      #answers details[open] summary:after{transform:rotate(45deg)}
+      #answers .ans{color:var(--muted);padding:0 0 1rem;line-height:1.6}
+      #answers .ans b{color:var(--ink)}
+      #answers .ans a{color:var(--gold-hi)}
+      #answers .more{text-align:center;margin-top:1.4rem}
+      #answers .more a{color:var(--gold-hi);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
+      #answers .upd{text-align:center;color:var(--muted);font-size:.78rem;margin-top:.6rem}
     </style>
   </head>
   <body>
@@ -601,6 +614,7 @@
 <!--GUIDES-->
       </section>
 
+<!--LIBRARY-->
       <!-- ============ WHAT ELEGANT LIFE IS ============ -->
       <section id="about">
         <div class="sec-head fadein">
