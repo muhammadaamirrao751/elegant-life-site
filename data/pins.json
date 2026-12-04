@@ -1,6 +1,61 @@
 {
  "featured": [
   {
+   "id": "e1_AfqPShwxmgkxhFFH8LHuBhoJRpatVv6EbA2oP_F61UPSZwP5M4u9",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwxmgkxhFFH8LHuBhoJRpatVv6EbA2oP_F61UPSZwP5M4u9/",
+   "image": "assets/pins/00c42cbeb577/cover.webp",
+   "alt": "7 Ways to Make Your Hair Grow Faster \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 010",
+   "title": "7 Ways to Make Your Hair Grow Faster",
+   "raw": "7 ways to make your hair grow faster. 1 Massage your scalp daily. 2 Oil once a week. 3 Cut the heat. 4 Sleep on silk. 5 Trim split ends. 6 Eat more protein. 7 Brush gently. The rule: healthy roots grow long hair. Save this for your hair routine. (AI-generated images)",
+   "meta_html": "The rule: <b>healthy roots grow long hair.</b>",
+   "plate": "assets/pins/00c42cbeb577/plate.webp",
+   "items": [
+    {
+     "r": [
+      290,
+      64,
+      760,
+      862
+     ],
+     "src": "assets/pins/00c42cbeb577/cut0.webp",
+     "ox": 392,
+     "oy": -364,
+     "rot": -0.48,
+     "s": 1.39,
+     "delay": 0.0,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      0,
+      848,
+      78,
+      1140
+     ],
+     "src": "assets/pins/00c42cbeb577/cut1.webp",
+     "ox": -112,
+     "oy": 581,
+     "rot": -0.54,
+     "s": 1.29,
+     "delay": 0.16,
+     "k": 0.0171,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     33,
+     860,
+     575,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
    "id": "e1_AfqPShxbP9Ly70ShlbjMwOq3-Bq9Wup-AkUjLGNTov_ZP7RRQ-ml",
    "cat": "beauty",
    "href": "https://www.pinterest.com/pin/e1_AfqPShxbP9Ly70ShlbjMwOq3-Bq9Wup-AkUjLGNTov_ZP7RRQ-ml/",
@@ -395,61 +450,6 @@
    ],
    "source": "auto",
    "raw": "7 ways to get glowing skin without makeup. 1 Drink water first thing. 2 Sleep 7 to 8 hours. 3 Cleanse gently every night. 4 Exfoliate once a week. 5 Moisturise on damp skin. 6 Eat colour every day. 7 Wear SPF every morning. The rule: glow is a habit, not a product. Save this for your routine. (AI-generated images)"
-  },
-  {
-   "id": "e1_AfqPShyIRo4bFaPBAkcoZpcULNdQ7nvVcKCZrcVawh4ljx6M3RKP",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/961307482984569065/",
-   "image": "assets/pins/fc72177561d6/cover.webp",
-   "alt": "7 Ways to Style Wide Leg Trousers \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 013",
-   "title": "7 Ways to Style Wide Leg Trousers",
-   "meta_html": "The rule: <b>wide legs need a fitted top.</b>",
-   "plate": "assets/pins/fc72177561d6/plate.webp",
-   "items": [
-    {
-     "r": [
-      376,
-      569,
-      601,
-      719
-     ],
-     "src": "assets/pins/fc72177561d6/cut0.webp",
-     "ox": 415,
-     "oy": 686,
-     "rot": 0.32,
-     "s": 1.46,
-     "delay": 0.0,
-     "k": 0.0166,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      56,
-      22,
-      359,
-      859
-     ],
-     "src": "assets/pins/fc72177561d6/cut1.webp",
-     "ox": -553,
-     "oy": -266,
-     "rot": 0.09,
-     "s": 1.25,
-     "delay": 0.16,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    },
-    [
-     34,
-     855,
-     665,
-     1140
-    ]
-   ],
-   "source": "auto",
-   "raw": "7 ways to style wide leg trousers. 1 Tuck in a fitted top. 2 Add a thin belt. 3 Wear pointed heels. 4 Keep the hem skimming the floor. 5 Go monochrome. 6 Add a structured bag. 7 Dress it up for evening. The rule: wide legs need a fitted top. Save this for your wardrobe. (AI-generated images)"
   }
  ]
 }
