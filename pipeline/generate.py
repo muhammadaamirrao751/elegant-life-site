@@ -105,6 +105,10 @@ def build():
     out = out.replace("__ITEMS__", json.dumps([p["items"] for p in pins]), 1)
     out = out.replace("__PLATES__", json.dumps([p["plate"] for p in pins]), 1)
     out = out.replace("__SITE__", SITE)
+    st_path = os.path.join(ROOT, "data/stats.json")
+    st = json.load(open(st_path)) if os.path.exists(st_path) else {}
+    for k in ("total", "home", "fashion", "beauty"):
+        out = out.replace(f"__PINS_{k.upper()}__", str(st.get(k, "")))
     from guides import collect, write_all, question, answer_text
     arch_path = os.path.join(ROOT, "data/archive.json")
     archive = json.load(open(arch_path)) if os.path.exists(arch_path) else []

@@ -184,6 +184,26 @@ def sync_library(found):
     json.dump(sorted(seen), open(seen_path, "w"), indent=0)
     return changed, lib
 
+def refresh_stats():
+    """Live pin counts for the home page (board pages carry "pin_count"). Keeps the last good numbers on failure."""
+    path = os.path.join(ROOT, "data/stats.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    new = dict(old)
+    for slug, (cat, _) in BOARDS.items():
+        try:
+            page = fetch(f"https://www.pinterest.com/{USER}/{slug}/").decode("utf-8", "ignore")
+            m = re.search(r'"pin_count"\s*:\s*(\d+)', page)
+            if m: new[cat] = int(m.group(1))
+            else: print(f"  stats: no pin count on {slug}")
+        except Exception as e:
+            print(f"  stats: could not read {slug}: {e}")
+    if all(k in new for k in ("home", "fashion", "beauty")):
+        new["total"] = max(new["home"] + new["fashion"] + new["beauty"], old.get("total", 0))
+    print(f"  stats: {new}")
+    if new != old:
+        json.dump(new, open(path, "w"), indent=1); return True
+    return False
+
 def main():
     data_path = os.path.join(ROOT, "data/pins.json")
     current = json.load(open(data_path))["featured"]
@@ -204,6 +224,7 @@ def main():
         print("No pins could be read — leaving the website unchanged."); return 0
     found.sort(key=lambda p: -p["when"])
     lib_changed, lib = sync_library(found)
+    lib_changed = refresh_stats() or lib_changed
     by_slug = {re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"): x["href"] for x in lib}
     newest = found[:HOW_MANY]
     if all(p["id"] in known for p in newest) and [known[p["id"]]["id"] for p in newest] == [p["id"] for p in current]:
