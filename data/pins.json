@@ -1,756 +1,471 @@
 {
  "featured": [
   {
-   "id": "961307482984566080",
+   "id": "e1_AfqPShwpCgmXxrcrSs6RVmEyn-gLUB2Q5FmUyTzOHpa0dSoEHPEk",
    "cat": "beauty",
-   "href": "https://au.pinterest.com/pin/961307482984566080/",
-   "image": "assets/img/fb868dd688b1.webp",
-   "alt": "7 Ingredients for Glowing Skin \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 001",
-   "title": "7 Ingredients for Glowing Skin",
-   "meta_html": "The rule: <b>one new ingredient at a time, SPF every morning.</b>",
-   "plate": "assets/img/b7e7aa9819f6.webp",
-   "items": [
-    [
-     60,
-     42,
-     702,
-     108
-    ],
-    [
-     212,
-     106,
-     548,
-     142
-    ],
-    [
-     40,
-     171,
-     370,
-     392
-    ],
-    [
-     390,
-     171,
-     720,
-     392
-    ],
-    [
-     40,
-     405,
-     370,
-     617
-    ],
-    [
-     390,
-     405,
-     720,
-     617
-    ],
-    [
-     40,
-     631,
-     370,
-     842
-    ],
-    [
-     390,
-     631,
-     720,
-     842
-    ],
-    [
-     223,
-     851,
-     537,
-     1029
-    ],
-    [
-     103,
-     1046,
-     657,
-     1090
-    ],
-    [
-     283,
-     1093,
-     477,
-     1124
-    ]
-   ],
-   "source": "hand-tuned"
-  },
-  {
-   "id": "961307482984566256",
-   "cat": "beauty",
-   "href": "https://au.pinterest.com/pin/961307482984566256/",
-   "image": "assets/img/fa360181ee36.webp",
-   "alt": "5 Skincare Mistakes That Age Your Skin Faster \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 002",
-   "title": "5 Skincare Mistakes That Age Your Skin Faster",
-   "meta_html": "Each mistake shown <b>next to its fix</b>, slide by slide.",
-   "plate": "assets/img/776fa6e56b5b.webp",
-   "items": [
-    [
-     92,
-     46,
-     664,
-     112
-    ],
-    [
-     56,
-     112,
-     708,
-     174
-    ],
-    [
-     48,
-     210,
-     713,
-     352
-    ],
-    [
-     48,
-     359,
-     713,
-     500
-    ],
-    [
-     48,
-     507,
-     713,
-     647
-    ],
-    [
-     48,
-     655,
-     713,
-     796
-    ],
-    [
-     48,
-     803,
-     713,
-     944
-    ],
-    [
-     48,
-     986,
-     713,
-     1064
-    ],
-    [
-     248,
-     1078,
-     512,
-     1112
-    ]
-   ],
-   "source": "hand-tuned"
-  },
-  {
-   "id": "961307482984566406",
-   "cat": "beauty",
-   "href": "https://au.pinterest.com/pin/961307482984566406/",
-   "image": "assets/img/e9c0dd9b2bdc.webp",
-   "alt": "Vitamin C vs Retinol \u2014 comparison guide cover",
-   "tag": "Elegant Beauty \u00b7 003",
-   "title": "Vitamin C vs Retinol",
-   "meta_html": "A head-to-head comparison that <b>ends in a verdict</b>.",
-   "plate": "assets/img/cfc9df4d2ace.webp",
-   "items": [
-    [
-     76,
-     72,
-     680,
-     148
-    ],
-    [
-     286,
-     160,
-     474,
-     290
-    ],
-    [
-     126,
-     312,
-     384,
-     378
-    ],
-    [
-     436,
-     312,
-     624,
-     378
-    ],
-    [
-     114,
-     411,
-     646,
-     490
-    ],
-    [
-     114,
-     509,
-     646,
-     589
-    ],
-    [
-     114,
-     607,
-     646,
-     688
-    ],
-    [
-     114,
-     708,
-     646,
-     789
-    ],
-    [
-     114,
-     810,
-     646,
-     892
-    ],
-    [
-     72,
-     990,
-     702,
-     1050
-    ],
-    [
-     266,
-     1070,
-     494,
-     1100
-    ]
-   ],
-   "source": "hand-tuned"
-  },
-  {
-   "id": "961307482984566511",
-   "cat": "fashion",
-   "href": "https://au.pinterest.com/pin/961307482984566511/",
-   "image": "assets/img/19665715a8d7.webp",
-   "alt": "5 Fashion Myths That Make You Look Older \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 004",
-   "title": "5 Fashion Myths That Make You Look Older",
-   "meta_html": "Myth versus fact, with <b>the outfit to prove it</b>.",
-   "plate": "assets/img/61c84b61aecd.webp",
-   "items": [
-    [
-     102,
-     56,
-     658,
-     102
-    ],
-    [
-     103,
-     155,
-     657,
-     312
-    ],
-    [
-     103,
-     326,
-     657,
-     484
-    ],
-    [
-     103,
-     498,
-     657,
-     656
-    ],
-    [
-     103,
-     669,
-     657,
-     824
-    ],
-    [
-     103,
-     838,
-     657,
-     994
-    ],
-    [
-     103,
-     1018,
-     657,
-     1077
-    ],
-    [
-     253,
-     1088,
-     507,
-     1118
-    ]
-   ],
-   "source": "hand-tuned"
-  },
-  {
-   "id": "961307482984566672",
-   "cat": "fashion",
-   "href": "https://au.pinterest.com/pin/961307482984566672/",
-   "image": "assets/img/4f088994cc7c.webp",
-   "alt": "White Shirt vs Black Shirt \u2014 comparison guide cover",
-   "tag": "Elegant Fashion \u00b7 012",
-   "title": "White Shirt vs Black Shirt",
-   "meta_html": "Seven looks each \u2014 <b>the locked reference design</b> for every new carousel.",
-   "plate": "assets/img/b87945188db0.webp",
-   "items": [
-    [
-     166,
-     90,
-     594,
-     145
-    ],
-    [
-     74,
-     228,
-     381,
-     852
-    ],
-    [
-     379,
-     228,
-     686,
-     852
-    ],
-    [
-     46,
-     858,
-     334,
-     917
-    ],
-    [
-     391,
-     858,
-     684,
-     917
-    ],
-    [
-     46,
-     916,
-     354,
-     972
-    ],
-    [
-     391,
-     916,
-     684,
-     972
-    ],
-    [
-     56,
-     976,
-     574,
-     1010
-    ],
-    [
-     171,
-     1012,
-     589,
-     1048
-    ],
-    [
-     236,
-     1055,
-     524,
-     1091
-    ]
-   ],
-   "source": "hand-tuned"
-  },
-  {
-   "id": "961307482984566797",
-   "cat": "home",
-   "href": "https://au.pinterest.com/pin/961307482984566797/",
-   "image": "assets/img/313b2953333b.webp",
-   "alt": "7 Ways to Style a Cream Sofa \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 011",
-   "title": "7 Ways to Style a Cream Sofa",
-   "meta_html": "The first Home guide in the new pattern \u2014 <b>save this for your living room.</b>",
-   "plate": "assets/img/60428a446c22.webp",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwpCgmXxrcrSs6RVmEyn-gLUB2Q5FmUyTzOHpa0dSoEHPEk/",
+   "image": "assets/pins/2638f0ba8b09/cover.webp",
+   "alt": "7 ways to make your perfume last all day. 1 Moisturise first. 2 Spray pulse points. 3 Never rub wrists together. 4 Mist hair and clothes. 5 Layer matching lotion. 6 Carry a travel spray. 7 Store it cool and dark. The rule: perfume lasts on skin, not in the air. Save this for your routine. (AI-generated images) \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 004",
+   "title": "7 ways to make your perfume last all day. 1 Moisturise first. 2 Spray pulse points. 3 Never rub wrists together. 4 Mist hair and clothes. 5 Layer matching lotion. 6 Carry a travel spray. 7 Store it cool and dark. The rule: perfume lasts on skin, not in the air. Save this for your routine. (AI-generated images)",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/2638f0ba8b09/plate.webp",
    "items": [
     {
      "r": [
-      61,
-      570,
-      760,
-      857
+      390,
+      494,
+      555,
+      652
      ],
-     "src": "assets/img/fc9aae52ca0b.webp",
-     "ox": -900,
-     "oy": 260,
-     "rot": -0.25,
-     "s": 1,
+     "src": "assets/pins/2638f0ba8b09/cut0.webp",
+     "ox": 773,
+     "oy": 164,
+     "rot": 0.17,
+     "s": 1.54,
      "delay": 0.0,
-     "k": 0.01,
-     "c": 0.1,
-     "sway": 1
-    },
-    {
-     "r": [
-      347,
-      147,
-      464,
-      346
-     ],
-     "src": "assets/img/c1f49a265174.webp",
-     "ox": 0,
-     "oy": -700,
-     "rot": 0.4,
-     "s": 1,
-     "delay": 0.25,
-     "k": 0.016,
-     "c": 0.11,
+     "k": 0.0169,
+     "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      444,
-      149,
-      661,
-      522
+      555,
+      461,
+      751,
+      742
      ],
-     "src": "assets/img/592ee6dd685f.webp",
-     "ox": 120,
-     "oy": 700,
-     "rot": -0.2,
-     "s": 1,
-     "delay": 0.3,
-     "k": 0.013,
-     "c": 0.1,
+     "src": "assets/pins/2638f0ba8b09/cut1.webp",
+     "ox": 640,
+     "oy": -161,
+     "rot": -0.53,
+     "s": 1.28,
+     "delay": 0.16,
+     "k": 0.0157,
+     "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      643,
-      384,
-      760,
-      535
+      116,
+      192,
+      324,
+      751
      ],
-     "src": "assets/img/3105b89b726b.webp",
-     "ox": 700,
-     "oy": 60,
-     "rot": 0.3,
-     "s": 1,
-     "delay": 0.4,
+     "src": "assets/pins/2638f0ba8b09/cut2.webp",
+     "ox": -317,
+     "oy": -541,
+     "rot": 0.07,
+     "s": 1.59,
+     "delay": 0.32,
+     "k": 0.0132,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      0,
+      1003,
+      269,
+      1140
+     ],
+     "src": "assets/pins/2638f0ba8b09/cut3.webp",
+     "ox": -336,
+     "oy": 440,
+     "rot": -0.08,
+     "s": 1.41,
+     "delay": 0.48,
+     "k": 0.0165,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     348,
+     211,
+     420,
+     277
+    ],
+    [
+     33,
+     801,
+     605,
+     1101
+    ],
+    [
+     259,
+     1106,
+     501,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShyG2K4X-io0AOOEKwgH9dY-EHQSR8_IK7CmmawsFT80pDt5",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShyG2K4X-io0AOOEKwgH9dY-EHQSR8_IK7CmmawsFT80pDt5/",
+   "image": "assets/pins/551ca6c7ded9/cover.webp",
+   "alt": "7 ways to get glowing skin without makeup. 1 Drink water first thing. 2 Sleep 7 to 8 hours. 3 Cleanse gently every night. 4 Exfoliate once a week. 5 Moisturise on damp skin. 6 Eat colour every day. 7 Wear SPF every morning. The rule: glow is a habit, not a product. Save this for your routine. (AI-generated images) \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 005",
+   "title": "7 ways to get glowing skin without makeup. 1 Drink water first thing. 2 Sleep 7 to 8 hours. 3 Cleanse gently every night. 4 Exfoliate once a week. 5 Moisturise on damp skin. 6 Eat colour every day. 7 Wear SPF every morning. The rule: glow is a habit, not a product. Save this for your routine. (AI-generated images)",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/551ca6c7ded9/plate.webp",
+   "items": [
+    {
+     "r": [
+      191,
+      374,
+      397,
+      839
+     ],
+     "src": "assets/pins/551ca6c7ded9/cut0.webp",
+     "ox": -815,
+     "oy": 228,
+     "rot": -0.47,
+     "s": 1.54,
+     "delay": 0.0,
      "k": 0.014,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      0,
-      317,
-      522,
-      694
+      97,
+      693,
+      244,
+      843
      ],
-     "src": "assets/img/0d2540f13382.webp",
-     "ox": -950,
-     "oy": 40,
-     "rot": 0,
-     "s": 1,
-     "delay": 0.45,
-     "k": 0.008,
-     "c": 0.13,
-     "sway": 0
-    },
-    {
-     "r": [
-      285,
-      329,
-      454,
-      461
-     ],
-     "src": "assets/img/9f6ad509f878.webp",
-     "ox": 420,
-     "oy": -620,
-     "rot": 2.6,
-     "s": 1,
-     "delay": 1.05,
-     "k": 0.018,
-     "c": 0.09,
-     "sway": 0
-    },
-    {
-     "r": [
-      224,
-      360,
-      300,
-      493
-     ],
-     "src": "assets/img/a4b11f74d92d.webp",
-     "ox": -300,
-     "oy": -650,
-     "rot": -2.2,
-     "s": 1,
-     "delay": 1.15,
-     "k": 0.018,
-     "c": 0.09,
-     "sway": 0
-    },
-    {
-     "r": [
-      243,
-      340,
-      410,
-      481
-     ],
-     "src": "assets/img/6295287d3add.webp",
-     "ox": 520,
-     "oy": -500,
-     "rot": 3.0,
-     "s": 1,
-     "delay": 1.25,
-     "k": 0.018,
-     "c": 0.09,
-     "sway": 0
-    },
-    {
-     "r": [
-      55,
-      341,
-      226,
-      461
-     ],
-     "src": "assets/img/7dd54de584ea.webp",
-     "ox": -480,
-     "oy": -560,
-     "rot": -2.8,
-     "s": 1,
-     "delay": 1.35,
-     "k": 0.018,
-     "c": 0.09,
-     "sway": 0
-    },
-    {
-     "r": [
-      141,
-      360,
-      267,
-      503
-     ],
-     "src": "assets/img/f238a353ab17.webp",
-     "ox": 200,
-     "oy": -720,
-     "rot": 2.2,
-     "s": 1,
-     "delay": 1.45,
-     "k": 0.018,
-     "c": 0.09,
-     "sway": 0
-    },
-    {
-     "r": [
-      484,
-      505,
-      760,
-      760
-     ],
-     "src": "assets/img/68a7c2b565ba.webp",
-     "ox": 820,
-     "oy": 300,
-     "rot": -0.2,
-     "s": 1,
-     "delay": 0.6,
-     "k": 0.011,
+     "src": "assets/pins/551ca6c7ded9/cut1.webp",
+     "ox": -362,
+     "oy": 403,
+     "rot": -0.05,
+     "s": 1.39,
+     "delay": 0.16,
+     "k": 0.0171,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      596,
-      283,
-      760,
-      538
+      466,
+      579,
+      655,
+      857
      ],
-     "src": "assets/img/8b89e26a8c68.webp",
-     "ox": 0,
-     "oy": 0,
-     "rot": 0,
-     "s": 2.6,
-     "delay": 1.0,
-     "k": 0.016,
+     "src": "assets/pins/551ca6c7ded9/cut2.webp",
+     "ox": 189,
+     "oy": 621,
+     "rot": 0.31,
+     "s": 1.39,
+     "delay": 0.32,
+     "k": 0.0158,
      "c": 0.12,
      "sway": 0
     },
-    {
-     "r": [
-      0,
-      58,
-      136,
-      769
-     ],
-     "src": "assets/img/d36538a99cbf.webp",
-     "ox": -260,
-     "oy": -900,
-     "rot": -0.5,
-     "s": 1,
-     "delay": 0.15,
-     "k": 0.015,
-     "c": 0.1,
-     "sway": 1
-    },
-    {
-     "r": [
-      106,
-      855,
-      654,
-      905
-     ],
-     "ox": 0,
-     "oy": -260,
-     "rot": 0,
-     "s": 1.8,
-     "delay": 1.7,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 1
-    },
-    {
-     "r": [
-      36,
-      903,
-      436,
-      933
-     ],
-     "ox": 730,
-     "oy": 0,
-     "rot": 0,
-     "s": 1,
-     "delay": 1.78,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 0
-    },
-    {
-     "r": [
-      36,
-      933,
-      436,
-      963
-     ],
-     "ox": 760,
-     "oy": 0,
-     "rot": 0,
-     "s": 1,
-     "delay": 1.8599999999999999,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 0
-    },
-    {
-     "r": [
-      36,
-      963,
-      436,
-      993
-     ],
-     "ox": 790,
-     "oy": 0,
-     "rot": 0,
-     "s": 1,
-     "delay": 1.94,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 0
-    },
-    {
-     "r": [
-      36,
-      993,
-      436,
-      1023
-     ],
-     "ox": 820,
-     "oy": 0,
-     "rot": 0,
-     "s": 1,
-     "delay": 2.02,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 0
-    },
-    {
-     "r": [
-      36,
-      1023,
-      436,
-      1053
-     ],
-     "ox": 850,
-     "oy": 0,
-     "rot": 0,
-     "s": 1,
-     "delay": 2.1,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 0
-    },
-    {
-     "r": [
-      36,
-      1053,
-      436,
-      1083
-     ],
-     "ox": 880,
-     "oy": 0,
-     "rot": 0,
-     "s": 1,
-     "delay": 2.1799999999999997,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 0
-    },
-    {
-     "r": [
-      36,
-      1083,
-      436,
-      1106
-     ],
-     "ox": 910,
-     "oy": 0,
-     "rot": 0,
-     "s": 1,
-     "delay": 2.26,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 0
-    },
-    {
-     "r": [
-      241,
-      1106,
-      523,
-      1138
-     ],
-     "ox": 940,
-     "oy": 0,
-     "rot": 0,
-     "s": 1,
-     "delay": 2.34,
-     "k": 0.017,
-     "c": 0.11,
-     "sway": 0,
-     "fade": 0
-    }
+    [
+     33,
+     839,
+     589,
+     1102
+    ],
+    [
+     259,
+     1106,
+     501,
+     1140
+    ]
    ],
-   "source": "hand-tuned"
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShyIRo4bFaPBAkcoZpcULNdQ7nvVcKCZrcVawh4ljx6M3RKP",
+   "cat": "fashion",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShyIRo4bFaPBAkcoZpcULNdQ7nvVcKCZrcVawh4ljx6M3RKP/",
+   "image": "assets/pins/fc72177561d6/cover.webp",
+   "alt": "7 ways to style wide leg trousers. 1 Tuck in a fitted top. 2 Add a thin belt. 3 Wear pointed heels. 4 Keep the hem skimming the floor. 5 Go monochrome. 6 Add a structured bag. 7 Dress it up for evening. The rule: wide legs need a fitted top. Save this for your wardrobe. (AI-generated images) \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 013",
+   "title": "7 ways to style wide leg trousers. 1 Tuck in a fitted top. 2 Add a thin belt. 3 Wear pointed heels. 4 Keep the hem skimming the floor. 5 Go monochrome. 6 Add a structured bag. 7 Dress it up for evening. The rule: wide legs need a fitted top. Save this for your wardrobe. (AI-generated images)",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/fc72177561d6/plate.webp",
+   "items": [
+    {
+     "r": [
+      376,
+      569,
+      601,
+      719
+     ],
+     "src": "assets/pins/fc72177561d6/cut0.webp",
+     "ox": 415,
+     "oy": 686,
+     "rot": 0.32,
+     "s": 1.46,
+     "delay": 0.0,
+     "k": 0.0166,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      56,
+      22,
+      359,
+      859
+     ],
+     "src": "assets/pins/fc72177561d6/cut1.webp",
+     "ox": -553,
+     "oy": -266,
+     "rot": 0.09,
+     "s": 1.25,
+     "delay": 0.16,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     34,
+     855,
+     665,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShyNvx3rOcByVsgmMRitEyLT2ROxdwQQfG4H1q_ID2f4Qen3",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShyNvx3rOcByVsgmMRitEyLT2ROxdwQQfG4H1q_ID2f4Qen3/",
+   "image": "assets/pins/9e903491ff60/cover.webp",
+   "alt": "7 ways to make your kitchen look expensive. 1 Add brass handles and taps. 2 Keep the benches clear. 3 Layer warm light. 4 Mix wood and stone. 5 Hide the small appliances. 6 Add one dark anchor. 7 Style with something living. The rule: expensive kitchens are calm, not crowded. Save this for your kitchen. (AI-generated images) \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 012",
+   "title": "7 ways to make your kitchen look expensive. 1 Add brass handles and taps. 2 Keep the benches clear. 3 Layer warm light. 4 Mix wood and stone. 5 Hide the small appliances. 6 Add one dark anchor. 7 Style with something living. The rule: expensive kitchens are calm, not crowded. Save this for your kitchen. (AI-generated images)",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/9e903491ff60/plate.webp",
+   "items": [
+    {
+     "r": [
+      104,
+      499,
+      263,
+      622
+     ],
+     "src": "assets/pins/9e903491ff60/cut0.webp",
+     "ox": -552,
+     "oy": -153,
+     "rot": -0.07,
+     "s": 1.51,
+     "delay": 0.0,
+     "k": 0.0172,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     34,
+     853,
+     589,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShzNS84srR1J8vsKMPowODtnuH9zVDfZHcL4z8BAjMaqDnLa",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzNS84srR1J8vsKMPowODtnuH9zVDfZHcL4z8BAjMaqDnLa/",
+   "image": "assets/pins/85bd6dcc22ba/cover.webp",
+   "alt": "7 ways to make your makeup last all day. 1 Start with clean, moisturised skin. 2 Use a primer. 3 Apply foundation in thin layers. 4 Set with loose powder. 5 Use waterproof mascara and liner. 6 Finish with setting spray. 7 Blot, do not powder again. The rule: good makeup starts before the makeup. Save this for your routine. (AI-generated images) \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 006",
+   "title": "7 ways to make your makeup last all day. 1 Start with clean, moisturised skin. 2 Use a primer. 3 Apply foundation in thin layers. 4 Set with loose powder. 5 Use waterproof mascara and liner. 6 Finish with setting spray. 7 Blot, do not powder again. The rule: good makeup starts before the makeup. Save this for your routine. (AI-generated images)",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/85bd6dcc22ba/plate.webp",
+   "items": [
+    {
+     "r": [
+      66,
+      499,
+      288,
+      707
+     ],
+     "src": "assets/pins/85bd6dcc22ba/cut0.webp",
+     "ox": -673,
+     "oy": 290,
+     "rot": -0.55,
+     "s": 1.45,
+     "delay": 0.0,
+     "k": 0.0161,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      256,
+      423,
+      692,
+      734
+     ],
+     "src": "assets/pins/85bd6dcc22ba/cut1.webp",
+     "ox": 807,
+     "oy": 123,
+     "rot": 0.38,
+     "s": 1.35,
+     "delay": 0.16,
+     "k": 0.0124,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     34,
+     842,
+     600,
+     1101
+    ],
+    [
+     259,
+     1106,
+     497,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShwlhN8XStWkIH1AAZoRUato5_iBD2MUKTW5IODm1sGhZxkH",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwlhN8XStWkIH1AAZoRUato5_iBD2MUKTW5IODm1sGhZxkH/",
+   "image": "assets/pins/902ed8c6922e/cover.webp",
+   "alt": "7 lipstick shades for every skin tone. 1 Nude Pink, fair skin. 2 Coral, warm undertones. 3 Terracotta, olive skin. 4 Classic Red, fair to medium skin. 5 Berry, medium to deep skin. 6 Plum, deep skin. 7 Oxblood, deep skin. The rule: the right shade does the work. Save this for your makeup bag. (AI-generated images) \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 007",
+   "title": "7 lipstick shades for every skin tone. 1 Nude Pink, fair skin. 2 Coral, warm undertones. 3 Terracotta, olive skin. 4 Classic Red, fair to medium skin. 5 Berry, medium to deep skin. 6 Plum, deep skin. 7 Oxblood, deep skin. The rule: the right shade does the work. Save this for your makeup bag. (AI-generated images)",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/902ed8c6922e/plate.webp",
+   "items": [
+    {
+     "r": [
+      49,
+      0,
+      227,
+      399
+     ],
+     "src": "assets/pins/902ed8c6922e/cut0.webp",
+     "ox": -119,
+     "oy": -687,
+     "rot": -0.77,
+     "s": 1.38,
+     "delay": 0.0,
+     "k": 0.015,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      555,
+      0,
+      736,
+      400
+     ],
+     "src": "assets/pins/902ed8c6922e/cut1.webp",
+     "ox": 84,
+     "oy": -807,
+     "rot": -0.68,
+     "s": 1.55,
+     "delay": 0.16,
+     "k": 0.015,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      388,
+      0,
+      559,
+      404
+     ],
+     "src": "assets/pins/902ed8c6922e/cut2.webp",
+     "ox": 154,
+     "oy": -657,
+     "rot": 0.39,
+     "s": 1.32,
+     "delay": 0.32,
+     "k": 0.0151,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      160,
+      0,
+      395,
+      456
+     ],
+     "src": "assets/pins/902ed8c6922e/cut3.webp",
+     "ox": 11,
+     "oy": -642,
+     "rot": 0.65,
+     "s": 1.46,
+     "delay": 0.48,
+     "k": 0.0135,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      89,
+      510,
+      274,
+      839
+     ],
+     "src": "assets/pins/902ed8c6922e/cut4.webp",
+     "ox": -616,
+     "oy": 308,
+     "rot": 0.12,
+     "s": 1.27,
+     "delay": 0.64,
+     "k": 0.0155,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      293,
+      456,
+      487,
+      839
+     ],
+     "src": "assets/pins/902ed8c6922e/cut5.webp",
+     "ox": 418,
+     "oy": 590,
+     "rot": -0.71,
+     "s": 1.35,
+     "delay": 0.8,
+     "k": 0.0149,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      647,
+      849,
+      760,
+      1140
+     ],
+     "src": "assets/pins/902ed8c6922e/cut6.webp",
+     "ox": 508,
+     "oy": 553,
+     "rot": 0.33,
+     "s": 1.28,
+     "delay": 0.96,
+     "k": 0.0166,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     33,
+     835,
+     651,
+     1140
+    ]
+   ],
+   "source": "auto"
   }
  ]
 }
