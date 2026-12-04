@@ -156,6 +156,7 @@ ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps l
 """
 
 def page(title, desc, canonical, body, ld, image=None, prefix=""):
+    ld_html = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in ld)
     og_img = image or f"{SITE}/assets/og.jpg"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -167,7 +168,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <link rel="icon" href="{prefix}assets/og.jpg"/><link rel="alternate" type="text/plain" title="llms.txt" href="{prefix}llms.txt"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"/>
 <style>{CSS}</style>
-{"".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in ld)}
+{ld_html}
 </head><body><div class="wrap">
 <div class="top"><a href="{prefix}./">Elegant Life</a><span><a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></div>
 {body}
