@@ -4,7 +4,10 @@ Runs on a schedule (GitHub Actions). Safe by design: if anything goes wrong,
 the current website is left exactly as it is.
 """
 import os, re, sys, json, html, shutil, tempfile, urllib.request, email.utils
+import hashlib
 import xml.etree.ElementTree as ET
+import numpy as np
+from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate import build, ROOT
 
@@ -33,7 +36,7 @@ def read_board(slug):
     pins = []
     for it in root.iter("item"):
         link = (it.findtext("link") or "").strip()
-        m = re.search(r"/pin/(\d+)", link)
+        m = re.search(r"/pin/([\w-]+)", link)
         if not m: continue
         desc_html = it.findtext("description") or ""
         img = re.search(r'src=["\']([^"\']+)', desc_html)
@@ -52,6 +55,70 @@ def read_board(slug):
         print("  first item:", ET.tostring(first, encoding="unicode")[:900] if first is not None else raw[:600])
     return pins
 
+def page_info(url):
+    """Title + description from the pin's own page (the feed leaves them blank)."""
+    try:
+        page = fetch(url).decode("utf-8", "ignore")
+    except Exception:
+        return "", ""
+    def meta(name):
+        m = re.search(r'<meta[^>]+(?:property|name)="%s"[^>]+content="([^"]*)"' % name, page)
+        return html.unescape(m.group(1)).strip() if m else ""
+    t = meta("og:title") or meta("twitter:title")
+    d = meta("og:description") or meta("description")
+    if t.lower() in ("pinterest", "") or t.lower().startswith("pin on"): t = ""
+    return t, d
+
+def ocr_title(path):
+    """Fallback: the biggest headline written on the pin itself."""
+    try:
+        import pytesseract
+        from PIL import ImageOps
+        g = Image.open(path).convert("L")
+        g = g.resize((g.width * 1400 // max(g.height, 1), 1400))
+    except Exception:
+        return ""
+    cands = []
+    for img in (g, ImageOps.invert(g)):
+        d = pytesseract.image_to_data(img, config="--psm 3", output_type=pytesseract.Output.DICT)
+        lines = {}
+        for i, w in enumerate(d["text"]):
+            try: c = float(d["conf"][i])
+            except Exception: c = -1
+            if w.strip() and c > 45:
+                k = (d["block_num"][i], d["par_num"][i], d["line_num"][i])
+                lines.setdefault(k, []).append((d["left"][i], d["top"][i], d["height"][i], w.strip()))
+        L = []
+        for ws in lines.values():
+            alpha = sum(1 for x in ws if sum(ch.isalpha() for ch in x[3]) >= 2)
+            if alpha < 1: continue
+            L.append((float(np.median([x[2] for x in ws])), min(x[1] for x in ws), " ".join(x[3] for x in sorted(ws))))
+        if not L: continue
+        L.sort(key=lambda x: -x[0] * (1.35 if x[1] < img.height * .3 else 1))
+        h, top, text = L[0]
+        group = [(top, text)]
+        for hh, tt, tx in L[1:]:
+            if abs(hh - h) < h * .2 and min(abs(tt - t) for t, _ in group) < h * 2.6: group.append((tt, tx))
+        cands.append((h, " ".join(tx for _, tx in sorted(group))))
+    best = max(cands, default=(0, ""))
+    t = re.sub(r"[^\w\s&'’,:!?-]", "", best[1]).strip()
+    t = re.sub(r"^(?:[a-z]{1,2}\s+)+", "", t)          # stray specks read as letters
+    return t[:70]
+
+def dhash(path_or_img):
+    im = path_or_img if isinstance(path_or_img, Image.Image) else Image.open(path_or_img)
+    a = np.asarray(im.convert("L").resize((17, 16), Image.LANCZOS), dtype=np.int16)
+    return (a[:, 1:] > a[:, :-1]).flatten()
+
+def same_picture(a_path, b_path):
+    try:
+        from process import cover
+        ha = dhash(cover(Image.open(a_path).convert("RGB")))
+        hb = dhash(cover(Image.open(b_path).convert("RGB")))
+        return int((ha != hb).sum()) <= 40
+    except Exception:
+        return False
+
 def meta_from(text, title):
     t = text.replace(title, "", 1).strip(" .-–—|")
     if not t: return "Tap to open the full guide on Pinterest."
@@ -62,11 +129,14 @@ def meta_from(text, title):
 def main():
     data_path = os.path.join(ROOT, "data/pins.json")
     current = json.load(open(data_path))["featured"]
-    known = {p["id"]: p for p in current}
+    known = {}
+    for p in current:
+        for k in [p["id"]] + p.get("aliases", []): known[k] = p
     for f in ("data/archive.json",):
         fp = os.path.join(ROOT, f)
         if os.path.exists(fp):
-            for p in json.load(open(fp)): known.setdefault(p["id"], p)
+            for p in json.load(open(fp)):
+                for k in [p["id"]] + p.get("aliases", []): known.setdefault(k, p)
 
     found = []
     for slug in BOARDS:
@@ -76,28 +146,42 @@ def main():
         print("No pins could be read — leaving the website unchanged."); return 0
     found.sort(key=lambda p: -p["when"])
     newest = found[:HOW_MANY]
-    if [p["id"] for p in newest] == [p["id"] for p in current]:
+    if all(p["id"] in known for p in newest) and [known[p["id"]]["id"] for p in newest] == [p["id"] for p in current]:
         print("No new pins. Nothing to do."); return 0
 
     from process import process
     featured = []
-    for n, pin in enumerate(newest):
+    for pin in newest:
         if pin["id"] in known:
             featured.append(known[pin["id"]]); continue
-        print(f"+ new pin {pin['id']}: {pin['title']}")
+        tmp = tempfile.mkdtemp(); src = os.path.join(tmp, "pin.img")
         try:
-            tmp = tempfile.mkdtemp()
-            src = os.path.join(tmp, "pin.img")
             open(src, "wb").write(fetch(pin["img_url"]))
-            rel = f"assets/pins/{pin['id']}"
-            r = process(src, os.path.join(ROOT, rel), rel, seed=int(pin["id"][-6:]))
+        except Exception as e:
+            print(f"  ! could not download {pin['img_url']}: {e}"); continue
+        # is this one of the pins already on the site (e.g. the hand-tuned ones)?
+        match = next((p for p in known.values() if p.get("cat") == pin["cat"] and
+                      same_picture(src, os.path.join(ROOT, p["image"]))), None)
+        if match:
+            match = dict(match); match["aliases"] = sorted(set(match.get("aliases", []) + [pin["id"]]))
+            known[pin["id"]] = match; featured.append(match)
+            print(f"= already on site: {match['title']}"); continue
+        title, desc = page_info(pin["href"])
+        title = title or pin["title"].strip() or ocr_title(src) or pin["board"]
+        text = desc or pin["text"]
+        key = hashlib.sha1(pin["id"].encode()).hexdigest()[:12]
+        print(f"+ new pin: {title}")
+        try:
+            rel = f"assets/pins/{key}"
+            r = process(src, os.path.join(ROOT, rel), rel, seed=int(key[:8], 16))
             print("  found:", r["found"])
-            shutil.rmtree(tmp, ignore_errors=True)
         except Exception as e:
             print(f"  ! skipped (could not process): {e}"); continue
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
         featured.append({"id": pin["id"], "cat": pin["cat"], "href": pin["href"], "image": r["image"],
-                         "alt": f"{pin['title']} — guide cover", "tag": "", "title": pin["title"],
-                         "meta_html": meta_from(pin["text"], pin["title"]), "plate": r["plate"],
+                         "alt": f"{title} — guide cover", "tag": "", "title": title,
+                         "meta_html": meta_from(text, title), "plate": r["plate"],
                          "items": r["items"], "source": "auto"})
     if not featured:
         print("Nothing usable — leaving the website unchanged."); return 0
