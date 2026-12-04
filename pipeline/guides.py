@@ -118,10 +118,10 @@ def collect(featured, archive, store_path):
 CSS = """
 :root{--bg:#05070c;--panel:#0b0e15;--ink:#ede8dc;--muted:#a3aab6;--gold:#d4af37;--gold-hi:#f3dd8f;--line:rgba(212,175,55,.22)}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#05070c,#131824);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--gold-hi)}.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
+a{color:var(--gold-hi)}:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem;white-space:nowrap}.top span{display:flex;gap:.6rem}@media(max-width:560px){body .top{letter-spacing:.1em;font-size:.75rem;gap:.4rem}.top span{gap:0}.top a{padding:0 .2rem}.top{flex-wrap:wrap}}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:600 .8rem/1 Archivo,sans-serif;letter-spacing:.28em;text-transform:uppercase}
 .top a{color:var(--ink);text-decoration:none}.crumbs{margin:2.2rem 0 .6rem;font-size:.8rem;color:var(--muted)}.crumbs a{color:var(--muted)}
-.k{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem}
+.k{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.78rem}
 h1{font:600 clamp(2rem,5vw,3.2rem)/1.1 "Cormorant Garamond",Georgia,serif;margin:.4rem 0 1rem;color:var(--gold-hi)}
 h2{font:600 1.7rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--gold-hi);margin:2.4rem 0 .8rem}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.2rem;align-items:start}

@@ -6,9 +6,16 @@ PINTEREST = "https://www.pinterest.com/raotraders429/"
 BLOG = "https://elegantlifeofficial.wordpress.com/"
 CATS = [("beauty", "Beauty"), ("fashion", "Fashion"), ("home", "Home")]
 
+def _dims(rel):
+    try:
+        from PIL import Image
+        return Image.open(os.path.join(ROOT, rel)).size
+    except Exception:
+        return (736, 1104)
+
 def guide_html(p):
     return f'''          <a class="guide fadein" data-cat="{p["cat"]}" href="{html.escape(p["href"])}" target="_blank" rel="noopener">
-            <div class="gimg"><img src="{p["image"]}" alt="{html.escape(p["alt"])}" loading="lazy" /><span class="glare" aria-hidden="true"></span><span class="live">Live pin</span><span class="view" aria-hidden="true">View full size</span></div>
+            <div class="gimg"><img src="{p["image"]}" width="{_dims(p["image"])[0]}" height="{_dims(p["image"])[1]}" alt="{html.escape(p["alt"])}" loading="lazy" decoding="async" /><span class="glare" aria-hidden="true"></span><span class="live">Live pin</span><span class="view" aria-hidden="true">View full size</span></div>
             <div class="gbody">
               <span class="gtag">{html.escape(p["tag"])}</span>
               <h3>{html.escape(p["title"])}</h3>
