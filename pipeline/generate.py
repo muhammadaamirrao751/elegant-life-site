@@ -119,8 +119,11 @@ def build():
     out = out.replace("<!--SEO-->", seo_block(pins, guides, question, answer_text), 1)
     write_llms(guides, answer_text)
     from v2 import build_v2
-    build_v2(guides, SITE, PINTEREST, st)
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
+    head = re.search(r'<meta name="google-site-verification"[^>]*>', t)
+    extra = (head.group(0) if head else "") + "\n" + seo_block(pins, guides, question, answer_text)
+    build_v2(guides, SITE, PINTEREST, st, out_name="index.html", indexable=True, extra_head=extra, qa=(question, answer_text))
+    build_v2(guides, SITE, PINTEREST, st, out_name="v2.html", indexable=False)
+    open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1))
     write_sitemap(pins, guides)
     return out
 

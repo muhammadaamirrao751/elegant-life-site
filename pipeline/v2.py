@@ -24,7 +24,7 @@ def rule(g):
     return (r[:1].upper() + r[1:] + ".") if r else ""
 
 
-def build_v2(guides, site, pinterest, stats, out_name="v2.html", indexable=False):
+def build_v2(guides, site, pinterest, stats, out_name="v2.html", indexable=False, extra_head="", qa=None):
     by_slug = {g["slug"]: g for g in guides}
     heroes = [by_slug[s] for s in HERO_PICKS if s in by_slug] or guides[:5]
     heroes = heroes[:6]
@@ -50,6 +50,14 @@ def build_v2(guides, site, pinterest, stats, out_name="v2.html", indexable=False
     rules_html = "".join(f'<p class="rq{" on" if i == 0 else ""}">{E(r)}</p>' for i, r in enumerate(rules))
     marquee = "".join(f"<span>{w}</span><em>✦</em>" for w in ["Timeless style", "A beautiful home", "Simple beauty", "One rule to remember", "New guides daily"]) * 2
 
+    import datetime
+    answers = ""
+    if qa:
+        question, answer_text = qa
+        items = "".join(f'<details><summary>{E(question(g["head"]))}</summary><p>{E(answer_text(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
+        today = datetime.date.today()
+        answers = f'''<section class="answers" id="answers"><h2 class="big light"><span>Quick</span><span class="out">answers.</span></h2>
+<div class="qa">{items}</div><p class="upd">Updated <time datetime="{today.isoformat()}">{today.strftime("%-d %B %Y")}</time></p></section>'''
     robots = "index, follow, max-image-preview:large" if indexable else "noindex, follow"
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
@@ -59,6 +67,7 @@ def build_v2(guides, site, pinterest, stats, out_name="v2.html", indexable=False
 <meta name="p:domain_verify" content="6f856f8da50b688f5aa8cbb4a08f1652"/>
 <meta property="og:title" content="Elegant Life"/><meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step."/>
 <meta property="og:image" content="{site}/assets/og.jpg"/><meta property="og:url" content="{site}/"/><meta name="twitter:card" content="summary_large_image"/>
+{extra_head}
 <link rel="icon" href="assets/og.jpg"/><link rel="preload" as="image" href="{hero_img(heroes[0])}"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet"/>
@@ -100,6 +109,7 @@ def build_v2(guides, site, pinterest, stats, out_name="v2.html", indexable=False
   <p class="more"><a class="btn ghost" href="guides/">See every guide written out</a></p>
 </section>
 
+{answers}
 <section class="stats">
   <div><b data-n="{stats.get('total', '')}">{stats.get('total', '')}</b><span>Pins published</span></div>
   <div><b data-n="{len(guides)}">{len(guides)}</b><span>Written guides</span></div>
@@ -200,6 +210,13 @@ h1{margin:0;position:relative;line-height:.9}
 .lbody b{display:block;font:600 1.3rem/1.2 var(--serif)}.lbody q{display:block;margin-top:.6rem;color:var(--muted);font-size:.92rem;quotes:"“" "”"}
 .more{text-align:center;margin:2.6rem 0 0}
 @media(max-width:560px){.lgrid{grid-template-columns:1fr 1fr;gap:.8rem}.lbody{padding:.1rem .8rem 1rem}.lbody b{font-size:1.05rem}.lbody q{display:none}.limg{aspect-ratio:1/1.05}}
+/* quick answers */
+.answers{padding:clamp(3rem,7vw,6rem) clamp(1.1rem,5vw,4.5rem);max-width:1100px;margin:0 auto}
+.answers .big{margin-bottom:2rem}.qa details{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;padding:1.15rem 2.5rem 1.15rem 0;position:relative;font:600 clamp(1.15rem,2.2vw,1.45rem)/1.3 var(--serif)}
+.qa summary::-webkit-details-marker{display:none}.qa summary:after{content:"+";position:absolute;right:.3rem;top:1rem;color:var(--hi);font:400 1.6rem/1 var(--sans);transition:transform .3s}
+.qa details[open] summary:after{transform:rotate(45deg)}.qa details p{margin:0 0 1.3rem;color:#c9c3b5}.qa a{color:var(--hi)}
+.upd{color:#8a91a0;font-size:.82rem;margin-top:1.4rem}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
 .stats div{padding:2.2rem 1rem;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}
