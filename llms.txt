@@ -14,7 +14,7 @@
 - What: free step-by-step guides for home decor, fashion and beauty
 - Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site
 - Pinterest boards: Elegant Home Decor Ideas, Elegant Outfit Ideas & Fashion Tips, Elegant Beauty & Skincare Tips
-- Guides on this site: 19 (updated automatically)
+- Guides on this site: 20 (updated automatically)
 
 ## Guides
 
@@ -37,3 +37,4 @@
 - [7 Ingredients for Glowing Skin](https://muhammadaamirrao751.github.io/elegant-life-site/guides/7-ingredients-for-glowing-skin.html): Vitamin C brightens and fades dark spots; hyaluronic Acid draws in moisture and plumps skin; niacinamide strengthens the barrier and calms redness; retinol smooths wrinkles, PM only; squalane locks in hydration; azelaic Acid calms inflammation and fades pigmentation; sPF shields from UV damage. The rule: one new ingredient at a time, SPF every morning.
 - [7 Steps for the Perfect Night Skincare Routine](https://muhammadaamirrao751.github.io/elegant-life-site/guides/7-steps-for-the-perfect-night-skincare-routine.html): Remove makeup fully; cleanse gently; tone your skin; apply your serum; eye cream next; moisturise well; sleep on silk. The rule: night is when skin repairs itself.
 - [7 Ways to Make Your Hair Grow Faster](https://muhammadaamirrao751.github.io/elegant-life-site/guides/7-ways-to-make-your-hair-grow-faster.html): Massage your scalp daily; oil once a week; cut the heat; sleep on silk; trim split ends; eat more protein; brush gently. The rule: healthy roots grow long hair.
+- [7 Foods That Give You Clear Skin](https://muhammadaamirrao751.github.io/elegant-life-site/guides/7-foods-that-give-you-clear-skin.html): Salmon, omega 3 calms redness; blueberries, antioxidants fight dullness; avocado, healthy fats keep skin plump; walnuts, zinc helps heal breakouts; sweet potato, beta carotene adds glow; green tea, calms spots and redness; dark chocolate, flavanols keep skin smooth. The rule: clear skin starts on your plate.

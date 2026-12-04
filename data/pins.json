@@ -1,6 +1,73 @@
 {
  "featured": [
   {
+   "id": "e1_AfqPShxIujbQUlbXV2EosC2q_LrhcWRTOxyxk65yBTC-IHzWj5KO",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShxIujbQUlbXV2EosC2q_LrhcWRTOxyxk65yBTC-IHzWj5KO/",
+   "image": "assets/pins/542084d8af17/cover.webp",
+   "alt": "7 Foods That Give You Clear Skin \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 011",
+   "title": "7 Foods That Give You Clear Skin",
+   "raw": "7 foods that give you clear skin. 1 Salmon, omega 3 calms redness. 2 Blueberries, antioxidants fight dullness. 3 Avocado, healthy fats keep skin plump. 4 Walnuts, zinc helps heal breakouts. 5 Sweet potato, beta carotene adds glow. 6 Green tea, calms spots and redness. 7 Dark chocolate, flavanols keep skin smooth. The rule: clear skin starts on your plate. Save this for your kitchen. (AI-generated images)",
+   "meta_html": "The rule: <b>clear skin starts on your plate.</b>",
+   "plate": "assets/pins/542084d8af17/plate.webp",
+   "items": [
+    {
+     "r": [
+      0,
+      356,
+      760,
+      699
+     ],
+     "src": "assets/pins/542084d8af17/cut0.webp",
+     "ox": 361,
+     "oy": -601,
+     "rot": -0.26,
+     "s": 1.33,
+     "delay": 0.0,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      0,
+      848,
+      262,
+      1140
+     ],
+     "src": "assets/pins/542084d8af17/cut1.webp",
+     "ox": -589,
+     "oy": 470,
+     "rot": 0.34,
+     "s": 1.33,
+     "delay": 0.16,
+     "k": 0.0148,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     0,
+     482,
+     53,
+     523
+    ],
+    [
+     33,
+     860,
+     552,
+     1102
+    ],
+    [
+     258,
+     1106,
+     503,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
    "id": "e1_AfqPShwxmgkxhFFH8LHuBhoJRpatVv6EbA2oP_F61UPSZwP5M4u9",
    "cat": "beauty",
    "href": "https://www.pinterest.com/pin/e1_AfqPShwxmgkxhFFH8LHuBhoJRpatVv6EbA2oP_F61UPSZwP5M4u9/",
@@ -372,84 +439,6 @@
    ],
    "source": "auto",
    "raw": "7 ways to make your perfume last all day. 1 Moisturise first. 2 Spray pulse points. 3 Never rub wrists together. 4 Mist hair and clothes. 5 Layer matching lotion. 6 Carry a travel spray. 7 Store it cool and dark. The rule: perfume lasts on skin, not in the air. Save this for your routine. (AI-generated images)"
-  },
-  {
-   "id": "e1_AfqPShyG2K4X-io0AOOEKwgH9dY-EHQSR8_IK7CmmawsFT80pDt5",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/961307482984570542/",
-   "image": "assets/pins/551ca6c7ded9/cover.webp",
-   "alt": "7 Ways to Get Glowing Skin Without Makeup \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 005",
-   "title": "7 Ways to Get Glowing Skin Without Makeup",
-   "meta_html": "The rule: <b>glow is a habit, not a product.</b>",
-   "plate": "assets/pins/551ca6c7ded9/plate.webp",
-   "items": [
-    {
-     "r": [
-      191,
-      374,
-      397,
-      839
-     ],
-     "src": "assets/pins/551ca6c7ded9/cut0.webp",
-     "ox": -815,
-     "oy": 228,
-     "rot": -0.47,
-     "s": 1.54,
-     "delay": 0.0,
-     "k": 0.014,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      97,
-      693,
-      244,
-      843
-     ],
-     "src": "assets/pins/551ca6c7ded9/cut1.webp",
-     "ox": -362,
-     "oy": 403,
-     "rot": -0.05,
-     "s": 1.39,
-     "delay": 0.16,
-     "k": 0.0171,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      466,
-      579,
-      655,
-      857
-     ],
-     "src": "assets/pins/551ca6c7ded9/cut2.webp",
-     "ox": 189,
-     "oy": 621,
-     "rot": 0.31,
-     "s": 1.39,
-     "delay": 0.32,
-     "k": 0.0158,
-     "c": 0.12,
-     "sway": 0
-    },
-    [
-     33,
-     839,
-     589,
-     1102
-    ],
-    [
-     259,
-     1106,
-     501,
-     1140
-    ]
-   ],
-   "source": "auto",
-   "raw": "7 ways to get glowing skin without makeup. 1 Drink water first thing. 2 Sleep 7 to 8 hours. 3 Cleanse gently every night. 4 Exfoliate once a week. 5 Moisturise on damp skin. 6 Eat colour every day. 7 Wear SPF every morning. The rule: glow is a habit, not a product. Save this for your routine. (AI-generated images)"
   }
  ]
 }
