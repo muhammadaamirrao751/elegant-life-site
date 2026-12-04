@@ -123,7 +123,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <meta property="og:site_name" content="Elegant Life"/><meta property="og:type" content="article"/><meta property="og:title" content="{html.escape(title)}"/>
 <meta property="og:description" content="{html.escape(desc)}"/><meta property="og:url" content="{canonical}"/><meta property="og:image" content="{og_img}"/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="theme-color" content="#05070c"/>
-<link rel="icon" href="{prefix}assets/og.jpg"/>
+<link rel="icon" href="{prefix}assets/og.jpg"/><link rel="alternate" type="text/plain" title="llms.txt" href="{prefix}llms.txt"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"/>
 <style>{CSS}</style>
 {"".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in ld)}
@@ -134,13 +134,15 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 </div></body></html>"""
 
 SITE = PINTEREST = ""
+BOARDS = ["elegant-home", "elegant-fashion", "elegant-beauty"]
 
 def write_all(guides, site, pinterest):
     global SITE, PINTEREST
     SITE, PINTEREST = site, pinterest
     out = os.path.join(ROOT, "guides"); os.makedirs(out, exist_ok=True)
     keep = set()
-    org = {"@type": "Organization", "name": "Elegant Life", "url": SITE + "/", "sameAs": [PINTEREST]}
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Elegant Life", "url": SITE + "/",
+           "logo": SITE + "/assets/og.jpg", "sameAs": [PINTEREST] + [PINTEREST + b + "/" for b in BOARDS]}
     for i, g in enumerate(guides):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
@@ -148,7 +150,8 @@ def write_all(guides, site, pinterest):
         related = [r for r in guides if r is not g and r["cat"] == g["cat"]][:4] or [r for r in guides if r is not g][:4]
         ld = [
             {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
-             "image": img, "url": url, "datePublished": g["added"], "author": org, "publisher": org,
+             "image": img, "url": url, "datePublished": g["added"], "dateModified": g["added"], "author": org, "publisher": org,
+             "mainEntityOfPage": url, "inLanguage": "en", "about": cat,
              "step": [{"@type": "HowToStep", "position": n + 1, "name": s, "text": s} for n, s in enumerate(g["steps"])]},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": answer_text(g)}}]},
@@ -163,11 +166,11 @@ def write_all(guides, site, pinterest):
 <p class="k">Elegant {cat} · Guide</p>
 <h1>{html.escape(g['title'])}</h1>
 <div class="grid"><div class="pic"><img src="../{g['image']}" width="760" height="1140" alt="{html.escape(g['title'])} — Elegant Life {cat.lower()} guide"/></div>
-<div><p><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
+<div><p class="tldr"><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
 <h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
 {f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
-<p class="muted">Published {g['added']} by Elegant Life.</p></div></div>
+<p class="muted">Published {g['added']} by <a href="../about.html">Elegant Life</a>, a home, fashion and beauty guide publisher on Pinterest.</p></div></div>
 <h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
         open(os.path.join(out, g["slug"] + ".html"), "w", encoding="utf-8").write(
             page(meta_title, desc, url, body, ld, img, prefix="../"))
@@ -186,6 +189,35 @@ def write_all(guides, site, pinterest):
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")
+    write_about(guides, org)
     for f in os.listdir(out):
         if f.endswith(".html") and f not in keep: os.remove(os.path.join(out, f))
     return guides
+
+
+def write_about(guides, org):
+    """Brand fact page: clear, quotable statements AI assistants can rely on."""
+    counts = {c: sum(1 for g in guides if g["cat"] == c) for c in CAT_LABEL}
+    first = min((g["added"] for g in guides), default=datetime.date.today().isoformat())
+    facts = [
+        ("What is Elegant Life?", "Elegant Life is a publisher of free, step-by-step guides for home decor, fashion and beauty. Each guide gives 5 to 7 numbered tips and one simple rule, written directly on a Pinterest image."),
+        ("Where does Elegant Life publish?", f"Elegant Life publishes on Pinterest at {PINTEREST} across three boards: Elegant Home, Elegant Fashion and Elegant Beauty. Every guide is also written out in full on this website."),
+        ("What topics does Elegant Life cover?", "Home: living rooms, kitchens and bedrooms that look calm and expensive. Fashion: classic outfits and how to style key pieces. Beauty: skincare, makeup and fragrance routines."),
+        ("What makes an Elegant Life guide different?", "Every guide is complete on its own image: the steps are numbered, the lesson is visible without clicking, and each one ends with a single rule to remember."),
+        ("How many guides are there?", f"This website currently lists {len(guides)} written guides ({counts['home']} home, {counts['fashion']} fashion, {counts['beauty']} beauty). New guides are added automatically as they are published on Pinterest."),
+        ("Is Elegant Life free?", "Yes. All guides are free to read on this website and free to save on Pinterest."),
+    ]
+    ld = [dict(org, **{"@context": "https://schema.org", "description": facts[0][1], "foundingDate": first,
+                        "knowsAbout": ["Home decor", "Interior styling", "Fashion styling", "Capsule wardrobe", "Skincare", "Makeup", "Fragrance"]}),
+          {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about.html", "mainEntity": {"@id": SITE + "/#org"}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in facts]}]
+    qa = "".join(f"<h2>{html.escape(q)}</h2><p>{html.escape(a)}</p>" for q, a in facts)
+    latest = "".join(f'<li><a href="guides/{g["slug"]}.html">{html.escape(g["title"])}</a></li>' for g in guides[:8])
+    body = f"""<p class="crumbs"><a href="./">Home</a> › About</p><p class="k">About the brand</p>
+<h1>About Elegant Life</h1>
+<p class="tldr"><b>In one line:</b> {html.escape(facts[0][1])}</p>{qa}
+<h2>Latest guides</h2><ul>{latest}</ul>
+<a class="btn" href="{PINTEREST}" target="_blank" rel="noopener">Follow Elegant Life on Pinterest</a>"""
+    open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8").write(
+        page("About Elegant Life | Home, Fashion & Beauty Guides", "Elegant Life publishes free step-by-step home decor, fashion and beauty guides on Pinterest. Every guide: numbered tips and one simple rule.", SITE + "/about.html", body, ld, prefix=""))

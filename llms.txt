@@ -3,8 +3,17 @@
 > Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. Each guide gives 5-7 practical steps and one rule, written on the image itself.
 
 - Website: https://muhammadaamirrao751.github.io/elegant-life-site/
+- About: https://muhammadaamirrao751.github.io/elegant-life-site/about.html
 - Pinterest: https://www.pinterest.com/raotraders429/
 - All guides: https://muhammadaamirrao751.github.io/elegant-life-site/guides/
+
+## Brand facts
+
+- Name: Elegant Life
+- What: free step-by-step guides for home decor, fashion and beauty
+- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site
+- Pinterest boards: Elegant Home, Elegant Fashion, Elegant Beauty
+- Guides on this site: 6 (updated automatically)
 
 ## Guides
 

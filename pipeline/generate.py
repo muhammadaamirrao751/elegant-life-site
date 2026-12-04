@@ -37,7 +37,13 @@ def write_llms(guides, answer_text):
     lines = ["# Elegant Life", "",
              "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
              "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
-             f"- Website: {SITE}/", f"- Pinterest: {PINTEREST}", f"- All guides: {SITE}/guides/", "", "## Guides", ""]
+             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- All guides: {SITE}/guides/", "",
+             "## Brand facts", "",
+             "- Name: Elegant Life",
+             "- What: free step-by-step guides for home decor, fashion and beauty",
+             "- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site",
+             "- Pinterest boards: Elegant Home, Elegant Fashion, Elegant Beauty",
+             f"- Guides on this site: {len(guides)} (updated automatically)", "", "## Guides", ""]
     for g in guides:
         lines.append(f"- [{g['title']}]({SITE}/guides/{g['slug']}.html): {answer_text(g)}")
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
@@ -45,8 +51,9 @@ def write_llms(guides, answer_text):
 def seo_block(pins, guides=(), question=None, answer_text=None):
     """Structured data so Google understands the brand and the featured guides."""
     data = [
-        {"@context": "https://schema.org", "@type": "Organization", "name": "Elegant Life", "url": SITE + "/",
-         "logo": SITE + "/assets/og.jpg", "sameAs": [PINTEREST]},
+        {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Elegant Life", "url": SITE + "/",
+         "logo": SITE + "/assets/og.jpg", "description": "Free step-by-step home decor, fashion and beauty guides, published on Pinterest.",
+         "sameAs": [PINTEREST] + [PINTEREST + b + "/" for b in ("elegant-home", "elegant-fashion", "elegant-beauty")]},
         {"@context": "https://schema.org", "@type": "WebSite", "name": "Elegant Life", "url": SITE + "/",
          "description": "Home decor, fashion and beauty guides, explained on the image."},
         {"@context": "https://schema.org", "@type": "ItemList", "name": "Featured guides",
@@ -68,6 +75,7 @@ def write_sitemap(pins, guides=()):
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>daily</changefreq>{imgs}\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/about.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         + "".join(f"  <url>\n    <loc>{SITE}/guides/{g['slug']}.html</loc>\n    <lastmod>{g['added']}</lastmod>\n"
                   f"    <image:image><image:loc>{SITE}/{g['image']}</image:loc><image:title>{html.escape(g['title'])}</image:title></image:image>\n  </url>\n" for g in guides)
