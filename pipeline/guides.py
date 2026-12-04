@@ -112,6 +112,24 @@ ol.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;lef
 .card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}.card div{padding:.8rem .9rem 1rem}.card b{display:block;font:600 1.15rem/1.25 "Cormorant Garamond",serif;color:var(--gold-hi)}
 .card span{font-size:.8rem;color:var(--muted)}.muted{color:var(--muted)}footer{margin-top:3.5rem;color:var(--muted);font-size:.85rem}
+
+/* motion polish */
+.bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:50;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8a6d1f,var(--gold-hi),var(--gold));box-shadow:0 0 10px rgba(243,221,143,.6);pointer-events:none}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.75,.15,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js h1.rv{transform:translateY(28px);filter:blur(6px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.75,.15,1),filter .9s ease}
+.js h1.rv.in{filter:none}
+.pic{overflow:hidden;border-radius:14px}.js .pic img{transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.75,.15,1)}.js .pic.in img{transform:scale(1)}
+ol.steps li{transition:padding-left .35s cubic-bezier(.2,.7,.2,1),background .35s}
+ol.steps li:hover{padding-left:3.35rem;background:linear-gradient(90deg,rgba(212,175,55,.08),transparent 70%)}
+ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps li:hover:before{transform:translateX(4px)}
+.rule{position:relative;overflow:hidden}.rule:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(243,221,143,.16) 50%,transparent 65%);transform:translateX(-100%)}
+.js .rule.in:after{animation:sheen 1.6s .4s cubic-bezier(.2,.75,.15,1) forwards}@keyframes sheen{to{transform:translateX(100%)}}
+.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s}.btn:hover{background:var(--gold-hi);transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(212,175,55,.6)}
+.card{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .5s}.card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 26px 50px -24px rgba(0,0,0,.9),0 0 40px -14px rgba(212,175,55,.35)}.card:hover img{transform:scale(1.05)}
+.top a{transition:color .3s}.top a:hover{color:var(--gold-hi)}
+@media (prefers-reduced-motion: reduce){.bar{display:none}.js .rv,.js .pic img,.js h1.rv{opacity:1!important;transform:none!important;filter:none!important;transition:none}.rule:after{display:none}ol.steps li,.card,.card img,.btn{transition:none}}
 """
 
 def page(title, desc, canonical, body, ld, image=None, prefix=""):
@@ -131,7 +149,15 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <div class="top"><a href="{prefix}./">Elegant Life</a><span><a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></div>
 {body}
 <footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}./">Home</a></footer>
-</div></body></html>"""
+</div><script>(function(){{var d=document.documentElement;d.classList.add("js");var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function go(){{var sel="h1,.tldr,h2,ol.steps li,.rule,.pic,.card,.btn,.crumbs,.k,details";var els=[].slice.call(document.querySelectorAll(sel));
+var n={{}};els.forEach(function(e){{e.classList.add("rv");var p=e.parentNode;n[p]=(n[p]||0);if(e.matches("ol.steps li,.card")){{e.style.setProperty("--d",(Math.min(n[p]++,8)*0.07)+"s")}}}});
+if(rm||!("IntersectionObserver" in window)){{els.forEach(function(e){{e.classList.add("in")}});return}}
+var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add("in");io.unobserve(x.target)}}}})}},{{rootMargin:"0px 0px -8% 0px",threshold:.08}});
+els.forEach(function(e){{io.observe(e)}});
+var b=document.createElement("div");b.className="bar";document.body.appendChild(b);var t=0;
+addEventListener("scroll",function(){{if(t)return;t=requestAnimationFrame(function(){{t=0;var h=d.scrollHeight-innerHeight;b.style.transform="scaleX("+(h>0?scrollY/h:0)+")"}})}},{{passive:true}})}}
+if(document.readyState!="loading")go();else document.addEventListener("DOMContentLoaded",go)}})();</script></body></html>"""
 
 SITE = PINTEREST = ""
 BOARDS = ["elegant-home-decor-ideas", "elegant-outfit-ideas-fashion-tips", "elegant-beauty-skincare-tips"]
