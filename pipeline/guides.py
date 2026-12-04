@@ -36,6 +36,37 @@ def question(head):
     if m: return f"What are the best {m.group(1)}?"
     return h + "?"
 
+def meta_for(g):
+    """Search-result title (<=60 chars) and description (<=155 chars, whole sentences)."""
+    cat = CAT_LABEL.get(g["cat"], g["cat"].title())
+    t = g["title"]
+    for cand in (f"{t} | Elegant Life", f"{t} | {cat} Guide", t):
+        if len(cand) <= 60: title = cand; break
+    else:
+        title = t[:57].rsplit(" ", 1)[0] + "…"
+    n = len(g["steps"])
+    head = g["head"].rstrip(".")
+    rule = (g["rule"][:1].upper() + g["rule"][1:] + ".") if g["rule"] else ""
+    low = lambda x: x if (len(x) > 1 and x.split()[0][1:2].isupper()) or (len(x.split()) > 1 and x.split()[1][:1].isupper()) else x[:1].lower() + x[1:]
+    m = re.match(r"\d+\s+ways\s+to\s+(.+)", head, re.I)
+    options = []
+    if m:
+        what = m.group(1)
+        first = lambda k: ", ".join(low(x) for x in g["steps"][:k])
+        for k in (3, 2, 1):
+            options += [f"Learn how to {what} in {n} simple steps: {first(k)} and more. {rule}".strip(),
+                        f"How to {what}: {first(k)} and more. {rule}".strip(),
+                        f"Learn how to {what} in {n} simple steps: {first(k)} and more."]
+    else:
+        what = re.sub(r"^\d+\s+", "", head)
+        names = [x.split(",")[0].strip() for x in g["steps"]]
+        for k in (4, 3, 2):
+            options += [f"The {n} best {what}: {', '.join(names[:k])} and more, with who each suits. {rule}".strip(),
+                        f"The {n} best {what}: {', '.join(names[:k])} and more. {rule}".strip()]
+    options += [f"{head}: a free {n}-step {cat.lower()} guide with one simple rule. {rule}".strip(), f"{head}: a free {n}-step {cat.lower()} guide."]
+    desc = next((o for o in options if 110 <= len(o) <= 155), None) or next((o for o in options if len(o) <= 155), options[-1][:155])
+    return title, desc
+
 def answer_text(g):
     s = "; ".join(x[:1].lower() + x[1:] for x in g["steps"])
     a = f"{s[:1].upper() + s[1:]}."
@@ -113,7 +144,7 @@ def write_all(guides, site, pinterest):
     for i, g in enumerate(guides):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
-        desc = (f"{g['title']}: " + answer_text(g))[:158]
+        meta_title, desc = meta_for(g)
         related = [r for r in guides if r is not g and r["cat"] == g["cat"]][:4] or [r for r in guides if r is not g][:4]
         ld = [
             {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
@@ -139,7 +170,7 @@ def write_all(guides, site, pinterest):
 <p class="muted">Published {g['added']} by Elegant Life.</p></div></div>
 <h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
         open(os.path.join(out, g["slug"] + ".html"), "w", encoding="utf-8").write(
-            page(f"{g['title']} · Elegant Life {cat} Guide", desc, url, body, ld, img, prefix="../"))
+            page(meta_title, desc, url, body, ld, img, prefix="../"))
         keep.add(g["slug"] + ".html")
     # library page
     sections = ""
@@ -153,7 +184,7 @@ def write_all(guides, site, pinterest):
     body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
 <h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p>{sections}"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
-        page("All Guides · Elegant Life — Home Decor, Fashion & Beauty Tips", "Every Elegant Life guide with full steps: home decor, fashion styling and beauty routines, written out in simple numbered tips.", SITE + "/guides/", body, ld, prefix="../"))
+        page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")
     for f in os.listdir(out):
         if f.endswith(".html") and f not in keep: os.remove(os.path.join(out, f))
