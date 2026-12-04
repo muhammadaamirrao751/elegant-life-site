@@ -47,7 +47,9 @@ def read_board(slug):
         pins.append({"id": m.group(1), "cat": cat, "board": label, "href": link, "img_url": img_url,
                      "title": title, "text": text, "when": when})
     print(f"  {slug}: {len(list(root.iter('item')))} items in feed, {len(pins)} usable pins")
-    if not pins and len(raw) < 4000: print("  reply:", raw[:600])
+    if not pins:
+        first = next(root.iter("item"), None)
+        print("  first item:", ET.tostring(first, encoding="unicode")[:900] if first is not None else raw[:600])
     return pins
 
 def meta_from(text, title):
