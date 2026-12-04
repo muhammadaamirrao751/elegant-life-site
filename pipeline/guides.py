@@ -128,7 +128,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <style>{CSS}</style>
 {"".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in ld)}
 </head><body><div class="wrap">
-<div class="top"><a href="{prefix}./">Elegant Life</a><a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></div>
+<div class="top"><a href="{prefix}./">Elegant Life</a><span><a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></div>
 {body}
 <footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}./">Home</a></footer>
 </div></body></html>"""
@@ -142,7 +142,7 @@ def write_all(guides, site, pinterest):
     out = os.path.join(ROOT, "guides"); os.makedirs(out, exist_ok=True)
     keep = set()
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Elegant Life", "url": SITE + "/",
-           "logo": SITE + "/assets/og.jpg", "sameAs": [PINTEREST] + [PINTEREST + b + "/" for b in BOARDS]}
+           "logo": SITE + "/assets/og.jpg", "sameAs": [PINTEREST, "https://elegantlifeofficial.wordpress.com/"] + [PINTEREST + b + "/" for b in BOARDS]}
     for i, g in enumerate(guides):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
@@ -201,7 +201,7 @@ def write_about(guides, org):
     first = min((g["added"] for g in guides), default=datetime.date.today().isoformat())
     facts = [
         ("What is Elegant Life?", "Elegant Life is a publisher of free, step-by-step guides for home decor, fashion and beauty. Each guide gives 5 to 7 numbered tips and one simple rule, written directly on a Pinterest image."),
-        ("Where does Elegant Life publish?", f"Elegant Life publishes on Pinterest at {PINTEREST} across three boards: Elegant Home, Elegant Fashion and Elegant Beauty. Every guide is also written out in full on this website."),
+        ("Where does Elegant Life publish?", f"Elegant Life publishes on Pinterest at {PINTEREST} across three boards: Elegant Home, Elegant Fashion and Elegant Beauty. Every guide is also written out in full on this website, and longer articles are published on the Elegant Life blog at https://elegantlifeofficial.wordpress.com/."),
         ("What topics does Elegant Life cover?", "Home: living rooms, kitchens and bedrooms that look calm and expensive. Fashion: classic outfits and how to style key pieces. Beauty: skincare, makeup and fragrance routines."),
         ("What makes an Elegant Life guide different?", "Every guide is complete on its own image: the steps are numbered, the lesson is visible without clicking, and each one ends with a single rule to remember."),
         ("How many guides are there?", f"This website currently lists {len(guides)} written guides ({counts['home']} home, {counts['fashion']} fashion, {counts['beauty']} beauty). New guides are added automatically as they are published on Pinterest."),

@@ -3,6 +3,7 @@ import json, html, os, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get("SITE_URL", "https://muhammadaamirrao751.github.io/elegant-life-site")
 PINTEREST = "https://www.pinterest.com/raotraders429/"
+BLOG = "https://elegantlifeofficial.wordpress.com/"
 CATS = [("beauty", "Beauty"), ("fashion", "Fashion"), ("home", "Home")]
 
 def guide_html(p):
@@ -37,7 +38,7 @@ def write_llms(guides, answer_text):
     lines = ["# Elegant Life", "",
              "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
              "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
-             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- All guides: {SITE}/guides/", "",
+             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", "",
              "## Brand facts", "",
              "- Name: Elegant Life",
              "- What: free step-by-step guides for home decor, fashion and beauty",
@@ -53,7 +54,7 @@ def seo_block(pins, guides=(), question=None, answer_text=None):
     data = [
         {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Elegant Life", "url": SITE + "/",
          "logo": SITE + "/assets/og.jpg", "description": "Free step-by-step home decor, fashion and beauty guides, published on Pinterest.",
-         "sameAs": [PINTEREST] + [PINTEREST + b + "/" for b in ("elegant-home", "elegant-fashion", "elegant-beauty")]},
+         "sameAs": [PINTEREST, BLOG] + [PINTEREST + b + "/" for b in ("elegant-home", "elegant-fashion", "elegant-beauty")]},
         {"@context": "https://schema.org", "@type": "WebSite", "name": "Elegant Life", "url": SITE + "/",
          "description": "Home decor, fashion and beauty guides, explained on the image."},
         {"@context": "https://schema.org", "@type": "ItemList", "name": "Featured guides",
