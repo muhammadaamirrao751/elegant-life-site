@@ -127,7 +127,7 @@ def tidy(raw, fallback_title=""):
     if not parts: return fallback_title, "Tap to open the full guide on Pinterest."
     title = parts[0].rstrip(".")
     if len(title) > 72: title = title[:70].rsplit(" ", 1)[0] + "…"
-    title = " ".join(w if (w.isupper() and len(w) > 1) or w.lower() in ("to", "a", "an", "the", "for", "of", "and", "your", "in", "on", "at", "vs", "with")
+    title = " ".join(w if (w.isupper() and len(w) > 1) or w.lower() in ("to", "a", "an", "the", "for", "of", "and", "in", "on", "at", "vs", "with")
                      and i else w[:1].upper() + w[1:] for i, w in enumerate(title.split()))
     rule = next((x for x in parts if x.lower().startswith("the rule")), None)
     if rule:
