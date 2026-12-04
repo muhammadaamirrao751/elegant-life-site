@@ -204,6 +204,29 @@ def refresh_stats():
         json.dump(new, open(path, "w"), indent=1); return True
     return False
 
+def hero_photos(lib):
+    """Full-resolution, text-free crops of the home page hero photos (top 74% of the original pin)."""
+    from v2 import HERO_PICKS
+    import io
+    by_slug = {re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"): x for x in lib}
+    changed = False
+    for slug in HERO_PICKS:
+        x = by_slug.get(slug)
+        path = os.path.join(ROOT, f"assets/hero/{slug}.webp")
+        if not x or not x.get("img"): continue
+        if os.path.exists(path) and Image.open(path).width >= 1200: continue
+        try:
+            im = Image.open(io.BytesIO(fetch(re.sub(r"/\d+x/", "/originals/", x["img"])))).convert("RGB")
+            if im.width < 1200: continue
+            im = im.crop((0, 0, im.width, int(im.height * .74)))
+            if im.width > 1800: im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            im.save(path, "WEBP", quality=80); changed = True
+            print(f"  hero photo: {slug} {im.size}")
+        except Exception as e:
+            print(f"  ! hero photo {slug}: {e}")
+    return changed
+
 def main():
     data_path = os.path.join(ROOT, "data/pins.json")
     current = json.load(open(data_path))["featured"]
@@ -225,6 +248,7 @@ def main():
     found.sort(key=lambda p: -p["when"])
     lib_changed, lib = sync_library(found)
     lib_changed = refresh_stats() or lib_changed
+    lib_changed = hero_photos(lib) or lib_changed
     by_slug = {re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"): x["href"] for x in lib}
     newest = found[:HOW_MANY]
     if all(p["id"] in known for p in newest) and [known[p["id"]]["id"] for p in newest] == [p["id"] for p in current]:

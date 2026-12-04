@@ -118,6 +118,8 @@ def build():
     out = out.replace("<!--LIBRARY-->", library_html(guides, question, answer_text), 1)
     out = out.replace("<!--SEO-->", seo_block(pins, guides, question, answer_text), 1)
     write_llms(guides, answer_text)
+    from v2 import build_v2
+    build_v2(guides, SITE, PINTEREST, st)
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
     write_sitemap(pins, guides)
     return out
