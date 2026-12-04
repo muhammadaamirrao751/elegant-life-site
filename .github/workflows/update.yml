@@ -1,0 +1,46 @@
+name: Update site from Pinterest
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"     # every 6 hours
+  workflow_dispatch: {}          # "Run workflow" button for an instant update
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+          pip install -q -r pipeline/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: u2net-model-v1
+      - name: Check Pinterest and rebuild
+        run: python pipeline/update.py
+      - name: Publish changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "site-robot"
+            git config user.email "site-robot@users.noreply.github.com"
+            git add -A
+            git commit -m "New pins from Pinterest"
+            git push
+          else
+            echo "Website already up to date."
+          fi

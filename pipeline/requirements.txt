@@ -1,0 +1,5 @@
+numpy<2.3
+opencv-python-headless
+pillow
+pytesseract
+rembg[cpu]==2.0.*
