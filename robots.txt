@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muhammadaamirrao751.github.io/elegant-life-site/sitemap.xml
