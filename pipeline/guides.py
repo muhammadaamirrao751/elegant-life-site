@@ -12,11 +12,29 @@ def slugify(s):
     s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
     return s[:70].rstrip("-") or "guide"
 
+def parse_other(raw):
+    """Comparison pins ("A vs B — which one wins? X: a. Verdict: ...") and dash lists ("7 ways to X — a, b, c.")."""
+    raw = re.sub(r"\s*Save this[^.]*\.?\s*$", "", raw).strip()
+    m = re.match(r"(.+?\bvs\b.+?\?)\s+(.*)", raw, re.I)
+    if m:
+        head, body = m.group(1), m.group(2)
+        verdict = ""
+        v = re.search(r"Verdict:\s*(.+)$", body)
+        if v: verdict, body = v.group(1).strip().rstrip("."), body[:v.start()]
+        steps = [x.strip().rstrip(".") for x in re.split(r"(?<=\.)\s+", body) if ":" in x]
+        if len(steps) >= 3: return {"head": head.rstrip("?"), "steps": steps, "rule": verdict}
+    m = re.match(r"(\d+\s+[^—–]+?)\s+[—–]\s+(.+?)\.\s*(?:The rule:\s*(.+))?$", raw)
+    if m:
+        steps = [x.strip() for x in m.group(2).split(",") if x.strip()]
+        if len(steps) >= 3:
+            return {"head": m.group(1).strip(), "steps": [x[:1].upper() + x[1:] for x in steps], "rule": (m.group(3) or "").strip().rstrip(".")}
+    return None
+
 def parse(raw):
     raw = re.sub(r"\(AI[- ]generated[^)]*\)", "", raw or "", flags=re.I)
     raw = re.sub(r"\s+", " ", raw).strip()
     m = re.match(r"(.*?)[.!?]\s+(?=1\s)", raw)
-    if not m: return None
+    if not m: return parse_other(raw)
     head = m.group(1).strip()
     body = raw[m.end():]
     steps = []
@@ -81,6 +99,11 @@ def collect(featured, archive, store_path):
         g = parse(raw) if raw else None
         if not g: continue
         key = p["id"]
+        if key not in store:
+            twin = next((k for k, v in store.items() if v["slug"] == slugify(p["title"])), None)
+            if twin:   # same guide seen under another pin id: keep one page, prefer the real /pin/<number>/ link
+                if re.search(r"/pin/\d+/", p["href"]): store[twin]["pin"] = p["href"]
+                continue
         old = store.get(key, {})
         slug = old.get("slug") or slugify(p["title"])
         taken = {v["slug"] for k, v in store.items() if k != key}

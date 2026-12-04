@@ -101,7 +101,9 @@ def build():
     from guides import collect, write_all, question, answer_text
     arch_path = os.path.join(ROOT, "data/archive.json")
     archive = json.load(open(arch_path)) if os.path.exists(arch_path) else []
-    guides = write_all(collect(pins, archive, os.path.join(ROOT, "data/guides.json")), SITE, PINTEREST)
+    lib_path = os.path.join(ROOT, "data/library.json")
+    library = [p for p in (json.load(open(lib_path)) if os.path.exists(lib_path) else []) if p.get("image")]
+    guides = write_all(collect(pins, archive + library, os.path.join(ROOT, "data/guides.json")), SITE, PINTEREST)
     out = out.replace("<!--LIBRARY-->", library_html(guides, question, answer_text), 1)
     out = out.replace("<!--SEO-->", seo_block(pins, guides, question, answer_text), 1)
     write_llms(guides, answer_text)

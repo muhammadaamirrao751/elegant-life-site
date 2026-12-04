@@ -145,6 +145,45 @@ def meta_from(text, title):
     sentence = sentence[:1].upper() + sentence[1:]
     return html.escape(sentence)
 
+def sync_library(found):
+    """Every pin with a step-by-step text gets its own guide page, not just the newest few.
+    data/library.json keeps them; new pins from the boards are added here automatically."""
+    from guides import parse
+    path = os.path.join(ROOT, "data/library.json")
+    lib = json.load(open(path)) if os.path.exists(path) else []
+    have = {x["id"] for x in lib}
+    seen_path = os.path.join(ROOT, "data/seen.json")
+    seen = set(json.load(open(seen_path))) if os.path.exists(seen_path) else set()
+    changed = False
+    for pin in found:
+        if pin["id"] in have or pin["id"] in seen: continue
+        text = pin["text"] if len(pin["text"]) > 40 else (page_info(pin["href"])[1] or pin["title"])
+        seen.add(pin["id"])
+        if any(re.sub(r"\W+", "", text)[:80] == re.sub(r"\W+", "", x["raw"])[:80] for x in lib):
+            continue   # same pin reached through a different link
+        if parse(text):
+            lib.append({"id": pin["id"], "cat": pin["cat"], "raw": text, "img": pin["img_url"]}); have.add(pin["id"])
+            print(f"+ library: {text[:60]}")
+    for x in lib:
+        x.setdefault("href", f"https://www.pinterest.com/pin/{x['id']}/")
+        x.setdefault("title", tidy(x["raw"])[0])
+        x.setdefault("tag", "")
+        if x.get("image"): continue
+        key = hashlib.sha1(x["id"].encode()).hexdigest()[:12]
+        rel = f"assets/guides/{key}.webp"
+        try:
+            im = Image.open(__import__("io").BytesIO(fetch(x["img"]))).convert("RGB")
+            if im.width > 760: im = im.resize((760, round(im.height * 760 / im.width)), Image.LANCZOS)
+            os.makedirs(os.path.join(ROOT, "assets/guides"), exist_ok=True)
+            im.save(os.path.join(ROOT, rel), "WEBP", quality=82)
+            x["image"] = rel; changed = True
+            print(f"  saved picture for {x['title']}")
+        except Exception as e:
+            print(f"  ! picture failed for {x['id']}: {e}")
+    json.dump(lib, open(path, "w"), indent=1, ensure_ascii=False)
+    json.dump(sorted(seen), open(seen_path, "w"), indent=0)
+    return changed, lib
+
 def main():
     data_path = os.path.join(ROOT, "data/pins.json")
     current = json.load(open(data_path))["featured"]
@@ -164,9 +203,13 @@ def main():
     if not found:
         print("No pins could be read — leaving the website unchanged."); return 0
     found.sort(key=lambda p: -p["when"])
+    lib_changed, lib = sync_library(found)
+    by_slug = {re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"): x["href"] for x in lib}
     newest = found[:HOW_MANY]
     if all(p["id"] in known for p in newest) and [known[p["id"]]["id"] for p in newest] == [p["id"] for p in current]:
         if not any(p.get("source") == "auto" and "raw" not in p for p in current):
+            if lib_changed:
+                build(); print("Guide library updated."); return 0
             print("No new pins. Nothing to do."); return 0
 
     from process import process
@@ -224,6 +267,9 @@ def main():
             if len(p["raw"]) > 72 or "The rule" in p["raw"]:
                 p["title"], p["meta_html"] = tidy(p["raw"], p["title"])
             p["alt"] = f"{p['title']} — guide cover"
+    for p in featured:   # the board feed can give short-lived pin links; use the real /pin/<number>/ one when known
+        real = by_slug.get(re.sub(r"[^a-z0-9]+", "-", p["title"].lower()).strip("-"))
+        if real and "/pin/e1_" in p["href"]: p["href"] = real
     json.dump(archive, open(arch_path, "w"), indent=1)
     json.dump({"featured": featured}, open(data_path, "w"), indent=1)
     build()
