@@ -110,7 +110,9 @@ def collect(featured, archive, store_path):
         base, n = slug, 2
         while slug in taken: slug = f"{base}-{n}"; n += 1
         store[key] = {"slug": slug, "title": p["title"], "cat": p["cat"], "pin": p["href"], "image": p["image"],
-                      "head": g["head"], "steps": g["steps"], "rule": g["rule"],
+                      # keep hand-edited text once a guide exists (the parser can shorten rules)
+                      "head": old.get("head") or g["head"], "steps": old.get("steps") or g["steps"],
+                      "rule": old.get("rule") or g["rule"],
                       "added": old.get("added", today), "tag": p.get("tag", "")}
     json.dump(store, open(store_path, "w"), indent=1, ensure_ascii=False)
     return sorted(store.values(), key=lambda g: g["added"], reverse=True)
