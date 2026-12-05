@@ -186,6 +186,23 @@ if(document.readyState!="loading")go();else document.addEventListener("DOMConten
 SITE = PINTEREST = ""
 BOARDS = ["elegant-home-decor-ideas", "elegant-outfit-ideas-fashion-tips", "elegant-beauty-skincare-tips"]
 
+# Affiliate "shop the look" links (Sovrn Commerce), keyed by guide slug.
+SHOP = {
+    "7-ways-to-style-a-cream-sofa": [
+        ("Shop soft throw blankets", "https://sovrn.co/kq7pq9i"),
+    ],
+}
+
+
+def shop_html(slug):
+    items = SHOP.get(slug)
+    if not items:
+        return ""
+    links = " · ".join(f'<a href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)} →</a>' for t, u in items)
+    return (f'<p class="shop"><b>Shop the look:</b> {links}</p>'
+            '<p class="muted"><small>Affiliate note: Elegant Life may earn a small commission if you buy through these links, at no extra cost to you.</small></p>')
+
+
 def write_all(guides, site, pinterest):
     global SITE, PINTEREST
     SITE, PINTEREST = site, pinterest
@@ -219,6 +236,7 @@ def write_all(guides, site, pinterest):
 <div><p class="tldr"><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
 <h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
 {f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
+{shop_html(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
 <p class="muted">Published {g['added']} by <a href="../about.html">Elegant Life</a>, a home, fashion and beauty guide publisher on Pinterest.</p></div></div>
 <h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
