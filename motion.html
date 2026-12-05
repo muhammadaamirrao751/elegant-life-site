@@ -49,7 +49,7 @@ nav .links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.2em;text-trans
 nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
 </style>
-<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a href="#reel">Guides</a><a href="#boards">Boards</a><a class="pill mag" href="guides/">All guides</a></div></nav>
+<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a class="pill mag" href="guides/">All guides</a></div></nav>
 
 <main>
 <style>
@@ -151,6 +151,156 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 <div class="rm"><small>Home · 7 steps</small><b>7 Steps to Style a Duvet Cover Like a Luxury Hotel</b></div><i class="glare"></i></a><a class="rc tilt" href="guides/6-reasons-bamboo-sheets-feel-so-soft.html"><div class="ri"><img src="assets/pins/30242a5ab202/cover.webp" width="760" height="1140" alt="6 Reasons Bamboo Sheets Feel So Soft" loading="lazy" decoding="async"></div>
 <div class="rm"><small>Home · 6 steps</small><b>6 Reasons Bamboo Sheets Feel So Soft</b></div><i class="glare"></i></a></div>
 </section>
+
+<style>
+#studio{position:relative;padding:14vh 5vw 12vh}
+.rs-head{max-width:760px;margin-bottom:5vh}
+.rs-head h2{font-size:clamp(3rem,8vw,7rem);margin:10px 0 18px}
+.rs-head p{color:var(--mute);max-width:520px}
+.rs-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;align-items:start}
+@media (max-width:960px){.rs-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+.rs-rooms{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px}
+.rs-rooms::-webkit-scrollbar,.rs-scenes::-webkit-scrollbar{display:none}
+.rs-room{flex:0 0 auto;display:flex;align-items:center;gap:9px;min-height:48px;padding:4px 16px 4px 4px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 .85rem Inter,sans-serif;cursor:pointer}
+.rs-room img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.rs-room[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
+.rs-stage{position:relative;margin:0 auto;width:min(100%,calc(78svh * .9009));aspect-ratio:900/999;border-radius:22px;overflow:hidden;background:#141018;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 40px 110px rgba(0,0,0,.6);border:1px solid var(--line)}
+@media (max-width:960px){.rs-stage{width:min(100%,calc(60svh * .9009))}}
+.rs-stage.decor{touch-action:none}
+#rs-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rs-stage.painting{cursor:crosshair}
+.rs-spin{position:absolute;inset:0;display:none;place-items:center;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);background:#141018}
+.rs-stage.loading .rs-spin{display:grid}
+.rs-badge{position:absolute;right:14px;top:14px;z-index:5;font:600 .7rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:7px 14px;border-radius:30px;background:rgba(8,7,12,.62);border:1px solid var(--line);backdrop-filter:blur(8px);color:var(--ink);pointer-events:none}
+#studio.touring .rs-badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:8px;animation:rsb 1s ease-in-out infinite alternate}
+@keyframes rsb{to{opacity:.2}}
+.rs-hot{position:absolute;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;border:0;padding:0;background:none;cursor:pointer;display:none}
+.rs-stage.painting .rs-hot{display:block}
+.rs-hot::before,.rs-hot::after{content:"";position:absolute;border-radius:50%}
+.rs-hot::before{inset:11px;background:var(--gold2);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+.rs-hot::after{inset:4px;border:2px solid var(--gold2);animation:rsp 1.8s ease-out infinite}
+@keyframes rsp{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.rs-hot span{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);white-space:nowrap;font:600 .68rem Inter,sans-serif;color:var(--ink);background:rgba(8,7,12,.8);border:1px solid var(--line);padding:3px 9px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
+.rs-hot:hover span,.rs-hot:focus-visible span{opacity:1}
+.rs-stks{position:absolute;inset:0;z-index:4;pointer-events:none}
+.rs-stk{position:absolute;pointer-events:auto;cursor:grab;touch-action:none}
+.rs-stk.sel{outline:1.5px dashed var(--gold2);outline-offset:4px}
+.rs-stk button{position:absolute;width:32px;height:32px;border-radius:50%;display:none;place-items:center;border:2px solid var(--bg);background:var(--gold2);color:var(--bg);font-size:16px;line-height:1;padding:0;cursor:pointer}
+.rs-stk.sel button{display:grid}.rs-stk .x{right:-18px;top:-18px}.rs-stk .h{right:-18px;bottom:-18px;cursor:nwse-resize}
+.rs-split{position:absolute;top:0;bottom:0;left:0;z-index:6;width:44px;margin-left:-22px;display:none;cursor:ew-resize;touch-action:none}
+.rs-stage.comparing .rs-split{display:block}
+.rs-split::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:var(--gold2);box-shadow:0 0 12px rgba(0,0,0,.5)}
+.rs-split i{position:absolute;left:4px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:var(--gold2);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.rs-split i::after{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;color:var(--bg);font:600 14px Inter,sans-serif}
+.rs-split span{position:absolute;right:30px;top:14px;font:600 .65rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:rgba(8,7,12,.62);padding:6px 12px;border-radius:20px;color:var(--ink);white-space:nowrap}
+.rs-toast{position:absolute;left:50%;bottom:16px;z-index:7;transform:translate(-50%,16px);opacity:0;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(8,7,12,.88);border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:.85rem;color:var(--ink);transition:.3s;pointer-events:none}
+.rs-toast.on{opacity:1;transform:translate(-50%,0)}
+.rs-panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(14px);position:sticky;top:90px}
+@media (max-width:960px){.rs-panel{position:static;padding:14px}}
+.rs-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:40px;background:rgba(255,255,255,.05);margin-bottom:16px}
+.rs-tab{min-height:44px;border:0;border-radius:40px;background:none;color:var(--mute);font:600 .8rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.rs-tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.rs-scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:960px){.rs-scenes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 4px}.rs-scene{flex:0 0 31%;scroll-snap-align:start}}
+.rs-scene{min-height:74px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;font:400 .76rem/1.2 Inter,sans-serif;text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.rs-scene i{font-style:normal;font-size:1.25rem;line-height:1}
+.rs-scene[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent);transform:translateY(-2px)}
+.rs-desc{margin:14px 0;font-size:.88rem;color:var(--mute);min-height:3.2em}
+.rs-desc b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.rs-ctl{display:block;margin-top:12px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rs-ctl span{float:right;letter-spacing:0;text-transform:none;color:var(--ink)}
+.rs-ctl input{display:block;width:100%;margin-top:8px;accent-color:var(--gold);height:32px}
+#rs-k{-webkit-appearance:none;appearance:none;height:10px;border-radius:10px;margin:14px 0 10px;background:linear-gradient(90deg,#ff8a2a,#ffc77a 25%,#fff1dc 45%,#f4f6ff 65%,#b9d3ff)}
+#rs-k::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#rs-k::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+.rs-kwrap[hidden]{display:none}
+.rs-lab{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.rs-sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.rs-swatch{aspect-ratio:1;min-width:40px;border-radius:50%;border:2px solid rgba(255,255,255,.14);cursor:pointer;padding:0}
+.rs-swatch[aria-pressed=true]{border-color:var(--gold2);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.rs-cname{margin:12px 0;font-size:.95rem}
+.rs-custom{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--mute)}
+.rs-custom input{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+.rs-tip{font-size:.82rem;color:var(--mute);margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.rs-tray{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (max-width:960px){.rs-tray{grid-template-columns:repeat(5,1fr)}}
+.rs-item{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 6px 18px;position:relative;display:grid;place-items:center;cursor:pointer}
+.rs-item img{max-width:100%;max-height:100%}
+.rs-item span{position:absolute;left:0;right:0;bottom:3px;font-size:.6rem;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden}
+.rs-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.rs-act{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:40px;border:1px solid var(--line);background:none;color:var(--ink);font:400 .8rem Inter,sans-serif;cursor:pointer}
+.rs-act[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.rs-act:disabled{opacity:.35;cursor:default}
+.rs-act.go{flex-basis:100%;background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.rs-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px;background:rgba(4,3,6,.86);backdrop-filter:blur(6px)}
+.rs-modal[hidden]{display:none}
+.rs-mbox{width:min(520px,100%);max-height:94svh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center}
+.rs-mbox img{width:100%;border-radius:14px;display:block}
+.rs-mbox h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:2rem;margin:14px 0 4px}
+.rs-mbox p{color:var(--mute);font-size:.85rem;margin-bottom:14px}
+.rs-mrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rs-mrow a,.rs-mrow button{display:inline-flex;align-items:center;justify-content:center}
+.no-gl .rs-tab[data-mode=light]{opacity:.4}
+</style>
+<section id="studio" data-shape="1" data-base="assets/studio/">
+  <div class="rs-head"><div class="eb">New · Room Studio</div>
+    <h2 class="disp words">Play with the <span class="scr gold">light</span></h2>
+    <p class="fade">See one room in daylight, warm bulbs, candlelight or neon. Repaint the walls and bedding, add decor, then save your look.</p></div>
+  <div class="rs-grid">
+    <div>
+      <div class="rs-rooms" role="group" aria-label="Choose a room"></div>
+      <div class="rs-stage loading">
+        <canvas id="rs-gl" width="900" height="999" role="img" aria-label="Room photo in the chosen light"></canvas>
+        <div class="rs-hots"></div><div class="rs-stks"></div>
+        <div class="rs-split" role="slider" tabindex="0" aria-label="Drag to compare with the original photo" aria-valuemin="0" aria-valuemax="100"><span>Original</span><i></i></div>
+        <span class="rs-badge">As photographed</span>
+        <div class="rs-spin">Loading room…</div>
+        <div class="rs-toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="rs-panel">
+      <div class="rs-tabs" role="tablist" aria-label="Studio tools">
+        <button type="button" class="rs-tab" role="tab" data-mode="light" aria-selected="true">Light</button>
+        <button type="button" class="rs-tab" role="tab" data-mode="paint" aria-selected="false">Colour</button>
+        <button type="button" class="rs-tab" role="tab" data-mode="decor" aria-selected="false">Decor</button>
+      </div>
+      <div id="rs-p-light">
+        <div class="rs-scenes" role="group" aria-label="Lighting"></div>
+        <p class="rs-desc" aria-live="polite"></p>
+        <label class="rs-ctl rs-kwrap">Bulb colour <span class="rs-kval"></span><input type="range" id="rs-k" min="1800" max="9000" step="100" value="2700"></label>
+        <label class="rs-ctl">Brightness<input type="range" id="rs-b" min="50" max="160" value="100"></label>
+      </div>
+      <div id="rs-p-paint" hidden>
+        <p class="rs-lab">Pick a colour, then tap a dot or anywhere</p>
+        <div class="rs-sw"></div>
+        <p class="rs-cname">Sage</p>
+        <label class="rs-custom">Your own colour <input type="color" id="rs-custom" value="#8a9a7b"></label>
+        <label class="rs-ctl">Spread (for free taps)<input type="range" id="rs-tol" min="8" max="60" value="26"></label>
+        <p class="rs-tip">Tap a painted area again to change its colour. Then switch to Light to see your colours at night.</p>
+      </div>
+      <div id="rs-p-decor" hidden>
+        <p class="rs-lab">Tap to add · drag to move · corner to size</p>
+        <div class="rs-tray"></div>
+      </div>
+      <div class="rs-acts">
+        <button type="button" class="rs-act" id="rs-compare" aria-pressed="false">Before / after</button>
+        <button type="button" class="rs-act" id="rs-surprise">✦ Surprise me</button>
+        <button type="button" class="rs-act" id="rs-undo" disabled>Undo</button>
+        <button type="button" class="rs-act" id="rs-reset">Reset</button>
+        <button type="button" class="rs-act go" id="rs-save">Save my look</button>
+      </div>
+    </div>
+  </div>
+  <div class="rs-modal" hidden role="dialog" aria-modal="true" aria-label="Your saved look">
+    <div class="rs-mbox"><img id="rs-out" alt="Your room design">
+      <h3>Your look is ready</h3><p>Download it, share it, or pin it to find it later.</p>
+      <div class="rs-mrow"><a class="rs-act go" id="rs-dl" href="#" download style="flex-basis:auto">Download</a>
+        <button type="button" class="rs-act" id="rs-share" hidden>Share</button>
+        <a class="rs-act rs-guide" href="guides/">Read the guide</a>
+        <button type="button" class="rs-act" id="rs-close">Keep designing</button></div></div>
+  </div>
+</section>
+<script src="assets/studio/studio.js?v=2" defer></script>
 
 <style>
 #rule{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:18vh 5vw}
