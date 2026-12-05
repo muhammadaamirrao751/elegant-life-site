@@ -336,7 +336,7 @@
   "title": "7 Steps for the Perfect Night Skincare Routine",
   "cat": "beauty",
   "pin": "https://www.pinterest.com/pin/e1_AfqPShxbP9Ly70ShlbjMwOq3-Bq9Wup-AkUjLGNTov_ZP7RRQ-ml/",
-  "image": "assets/pins/d06e0b97a57a/cover.webp",
+  "image": "assets/guides/d06e0b97a57a.webp",
   "head": "7 steps for the perfect night skincare routine",
   "steps": [
    "Remove makeup fully",
@@ -349,14 +349,14 @@
   ],
   "rule": "night is when skin repairs itself",
   "added": "2026-12-04",
-  "tag": "Elegant Beauty · 008"
+  "tag": ""
  },
  "e1_AfqPShwxmgkxhFFH8LHuBhoJRpatVv6EbA2oP_F61UPSZwP5M4u9": {
   "slug": "7-ways-to-make-your-hair-grow-faster",
   "title": "7 Ways to Make Your Hair Grow Faster",
   "cat": "beauty",
   "pin": "https://www.pinterest.com/pin/e1_AfqPShwxmgkxhFFH8LHuBhoJRpatVv6EbA2oP_F61UPSZwP5M4u9/",
-  "image": "assets/pins/00c42cbeb577/cover.webp",
+  "image": "assets/guides/00c42cbeb577.webp",
   "head": "7 ways to make your hair grow faster",
   "steps": [
    "Massage your scalp daily",
@@ -369,14 +369,14 @@
   ],
   "rule": "healthy roots grow long hair",
   "added": "2026-12-04",
-  "tag": "Elegant Beauty · 010"
+  "tag": ""
  },
  "e1_AfqPShxIujbQUlbXV2EosC2q_LrhcWRTOxyxk65yBTC-IHzWj5KO": {
   "slug": "7-foods-that-give-you-clear-skin",
   "title": "7 Foods That Give You Clear Skin",
   "cat": "beauty",
   "pin": "https://www.pinterest.com/pin/e1_AfqPShxIujbQUlbXV2EosC2q_LrhcWRTOxyxk65yBTC-IHzWj5KO/",
-  "image": "assets/pins/542084d8af17/cover.webp",
+  "image": "assets/guides/542084d8af17.webp",
   "head": "7 foods that give you clear skin",
   "steps": [
    "Salmon, omega 3 calms redness",
@@ -389,6 +389,6 @@
   ],
   "rule": "clear skin starts on your plate",
   "added": "2026-12-04",
-  "tag": "Elegant Beauty · 011"
+  "tag": ""
  }
 }
