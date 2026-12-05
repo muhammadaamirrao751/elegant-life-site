@@ -1,7 +1,7 @@
 """Build index.html from template/index.template.html + data/pins.json."""
 import json, html, os, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.environ.get("SITE_URL", "https://muhammadaamirrao751.github.io/elegant-life-site")
+SITE = os.environ.get("SITE_URL", "https://elegantlifeguides.com")
 PINTEREST = "https://www.pinterest.com/raotraders429/"
 BLOG = "https://elegantlifeofficial.wordpress.com/"
 CATS = [("beauty", "Beauty"), ("fashion", "Fashion"), ("home", "Home")]

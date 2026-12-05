@@ -26,4 +26,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://muhammadaamirrao751.github.io/elegant-life-site/sitemap.xml
+Sitemap: https://elegantlifeguides.com/sitemap.xml
