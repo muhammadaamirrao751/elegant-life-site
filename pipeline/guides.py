@@ -197,10 +197,26 @@ SHOP = {
     "7-ways-to-make-your-bathroom-look-expensive": [
         ("Shop stylish bathroom remodel ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"),
     ],
+    # SimpleProject product links (bathroom board)
+    "7-ways-a-floating-vanity-makes-a-small-bathroom-feel-bigger": [("Shop floating vanities at SimpleProject", "https://tidd.ly/491fqNA")],
+    "7-farmhouse-and-rattan-vanity-ideas-for-a-warm-elegant-bathroom": [
+        ("Shop farmhouse vanities at SimpleProject", "https://tidd.ly/4tCOUUd"),
+        ("Shop rattan vanities at SimpleProject", "https://tidd.ly/3VwlaeP")],
+    "7-smart-ways-to-add-a-basement-bathroom-anywhere": [("Shop basement bathroom essentials at SimpleProject", "https://tidd.ly/4kPMq2n")],
+    "6-curbless-walk-in-shower-looks-with-frameless-glass": [("Shop shower doors and bathroom ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781")],
+    "7-lighted-mirror-cabinet-ideas-for-a-luxe-bathroom": [("Shop mirror cabinets and bathroom ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781")],
+    # Sleep Zone (bedding board)
+    "7-ways-to-sleep-cooler-on-hot-nights": [("Shop cooling bedding at Sleep Zone", "https://tidd.ly/49ytqyq")],
+    "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom": [("Shop linen bedding at Sleep Zone", "https://tidd.ly/4fzrxoP")],
+    "6-reasons-bamboo-sheets-feel-so-soft": [("Shop bamboo sheets at Sleep Zone", "https://tidd.ly/4B9ZODd")],
+    "7-steps-to-style-a-duvet-cover-like-a-luxury-hotel": [("Shop duvet covers at Sleep Zone", "https://tidd.ly/3XMOI8Q")],
+    "7-ways-to-layer-your-bedding": [("Shop comforter sets at Sleep Zone", "https://tidd.ly/3XfNZNn")],
     # Awin: Ecosusi Fashion (US) — bags and accessories for every fashion guide.
     **{s: [("Shop elegant bags and accessories at Ecosusi", "https://tidd.ly/493MW5H")] for s in (
         "7-ways-to-style-wide-leg-trousers", "7-ways-to-style-a-camel-coat",
-        "white-shirt-vs-black-shirt-which-one-wins", "5-fashion-myths-that-make-you-look-older-and-the-truth")},
+        "white-shirt-vs-black-shirt-which-one-wins", "5-fashion-myths-that-make-you-look-older-and-the-truth",
+        "6-bow-bag-outfits-for-cute-everyday-looks", "6-dark-academia-outfits-finished-with-the-right-bag",
+        "7-easy-straw-bag-looks-for-spring", "7-vintage-style-vegan-leather-bags-that-look-timeless")},
 }
 
 
