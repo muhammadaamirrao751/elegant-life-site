@@ -123,6 +123,8 @@ def build():
     extra = (head.group(0) if head else "") + "\n" + seo_block(pins, guides, question, answer_text)
     build_v2(guides, SITE, PINTEREST, st, out_name="index.html", indexable=True, extra_head=extra, qa=(question, answer_text))
     build_v2(guides, SITE, PINTEREST, st, out_name="v2.html", indexable=False)
+    from motion import build_motion
+    build_motion(guides, PINTEREST, st)
     open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1))
     write_sitemap(pins, guides)
     return out

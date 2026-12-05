@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://elegantlifeguides.com/">
+<title>Elegant Life · Motion preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<style>
+:root{--bg:#08070c;--ink:#f6eedd;--mute:#b4aa97;--gold:#d4af6a;--gold2:#f3dca6;--line:rgba(212,175,106,.24);--card:rgba(20,17,28,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+.scr{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;text-transform:none}
+.gold{background:linear-gradient(100deg,var(--gold),var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eb{font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#stage{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.5s}
+#stage.on{opacity:1}
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:60}
+#cur{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99;transition:width .3s,height .3s,background .3s;display:none}
+#cur.big{width:80px;height:80px;background:rgba(212,175,106,.12)}
+@media (hover:hover) and (pointer:fine){#cur{display:block}}
+main,footer{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas><div id="prog"></div><div id="cur"></div>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;transition:background .4s,backdrop-filter .4s}
+nav.solid{background:rgba(8,7,12,.8);backdrop-filter:blur(12px)}
+nav .br{font-family:Anton;letter-spacing:.2em;font-size:1.05rem}
+nav .links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:760px){nav .links a:not(.pill){display:none}}
+</style>
+<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a href="#reel">Guides</a><a href="#boards">Boards</a><a class="pill mag" href="guides/">All guides</a></div></nav>
+
+<main>
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;padding:0 5vw 13vh;perspective:900px}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.sl.on{opacity:1}
+.sl img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.04)}
+.sl.on img{animation:kb 9s ease-out forwards}
+@keyframes kb{to{transform:scale(1.16) translate(-1.5%,-1%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,12,.55),rgba(8,7,12,.1) 35%,rgba(8,7,12,.9));z-index:1}
+.hin{position:relative;z-index:3;max-width:1100px}
+.hero h1{font-size:clamp(4.2rem,14vw,13rem)}
+.hero h1 .r{display:block;overflow:hidden;padding-bottom:.02em}
+.hero h1 .scr{font-size:.62em;display:inline-block;transform:rotate(-6deg);margin-left:.2em}
+.ch{display:inline-block;transform-origin:50% 100%}
+.js .hero .ch,.js .fade0{opacity:0}.js.ready .hero .ch,.js.ready .fade0{opacity:1}
+.hero p{max-width:460px;color:#ddd3c0;margin:22px 0 30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.mag{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:50px;border:1px solid var(--gold);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;z-index:0}
+.mag::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.mag:hover{color:var(--bg)}.mag:hover::before{transform:none}
+.mag.solid{background:var(--gold);color:var(--bg)}
+.now{position:absolute;right:5vw;bottom:13vh;z-index:3;width:250px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(8,7,12,.55);backdrop-filter:blur(10px)}
+.now small{font-size:.7rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.now b{display:block;font-weight:400;margin-top:4px;line-height:1.35}
+.bars{position:absolute;left:5vw;right:5vw;bottom:5vh;z-index:3;display:flex;gap:8px}
+.bar{flex:1;height:44px;background:none;border:0;cursor:pointer;display:flex;align-items:center}
+.bar i{display:block;width:100%;height:2px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
+.bar.on i::after{animation:fill 6s linear forwards}.bar.done i::after{transform:none}
+@keyframes fill{to{transform:none}}
+@media (max-width:760px){.now{display:none}}
+</style>
+<section class="hero" data-shape="0">
+  <figure class="sl on"><img src="assets/hero/7-ways-to-style-a-cream-sofa.webp" alt="7 Ways to Style a Cream Sofa" fetchpriority=high decoding="async"></figure><figure class="sl"><img src="assets/hero/7-ways-to-style-a-camel-coat.webp" alt="7 Ways to Style a Camel Coat" loading=lazy decoding="async"></figure><figure class="sl"><img src="assets/hero/7-ways-to-style-a-bedroom-for-better-sleep.webp" alt="7 Ways to Style a Bedroom for Better Sleep" loading=lazy decoding="async"></figure><figure class="sl"><img src="assets/hero/7-ways-to-make-your-perfume-last-all-day.webp" alt="7 Ways to Make Your Perfume Last All Day" loading=lazy decoding="async"></figure><figure class="sl"><img src="assets/hero/7-ways-to-make-your-bathroom-look-expensive.webp" alt="7 Ways to Make Your Bathroom Look Expensive" loading=lazy decoding="async"></figure><figure class="sl"><img src="assets/hero/7-ways-to-make-your-hair-grow-faster.webp" alt="7 Ways to Make Your Hair Grow Faster" loading=lazy decoding="async"></figure><div class="shade"></div>
+  <div class="hin">
+    <div class="eb fade0">Home · Fashion · Beauty</div>
+    <h1 class="disp"><span class="r split">Live</span><span class="r"><span class="split gold">Elegantly</span><span class="scr gold split">daily</span></span></h1>
+    <p class="fade0">Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
+    <div class="btns fade0"><a class="mag solid" href="#reel">Explore guides</a><a class="mag" href="https://www.pinterest.com/raotraders429/">Follow on Pinterest</a></div>
+  </div>
+  <a class="now" id="now" href="#"><small>Now showing</small><b id="nowt"></b></a>
+  <div class="bars" id="bars"></div>
+</section>
+
+<style>
+.marq{background:var(--gold);color:var(--bg);overflow:hidden;padding:18px 0}
+.marq div{display:flex;gap:40px;white-space:nowrap;font-family:Anton;text-transform:uppercase;font-size:clamp(1.6rem,3.5vw,2.8rem);will-change:transform}
+.marq em{font-style:normal}
+</style>
+<div class="marq"><div id="mq"><span>Timeless style</span><em>✦</em><span>A beautiful home</span><em>✦</em><span>Simple beauty</span><em>✦</em><span>One rule to remember</span><em>✦</em><span>New guides daily</span><em>✦</em><span>Timeless style</span><em>✦</em><span>A beautiful home</span><em>✦</em><span>Simple beauty</span><em>✦</em><span>One rule to remember</span><em>✦</em><span>New guides daily</span><em>✦</em></div></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;padding:18vh 5vw}
+.st{border-left:1px solid var(--line);padding-left:24px}
+.st b{display:block;font-family:Anton;font-weight:400;font-size:clamp(3.4rem,8vw,7.5rem);line-height:1}
+.st small{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:700px){.stats{grid-template-columns:1fr;gap:44px}}
+</style>
+<section class="stats" data-shape="1">
+  <div class="st"><b class="gold"><span class="count" data-to="272">272</span></b><small>Pins saved</small></div>
+  <div class="st"><b class="gold"><span class="count" data-to="20">20</span></b><small>Step by step guides</small></div>
+  <div class="st"><b class="gold"><span class="count" data-to="3">3</span></b><small>Curated boards</small></div>
+</section>
+
+<style>
+#reel{position:relative;overflow:hidden}
+.rhead{padding:0 5vw 5vh}
+.rhead h2{font-size:clamp(3rem,8vw,7rem)}
+.rtrack{display:flex;gap:28px;padding:0 5vw 10vh;will-change:transform;perspective:1200px}
+.rc{flex:0 0 min(72vw,340px);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);position:relative;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s}
+.rc:hover{border-color:var(--gold)}
+.ri{aspect-ratio:2/3;overflow:hidden}
+.ri img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s}
+.rc:hover .ri img{transform:scale(1.06)}
+.rm{padding:18px 20px 22px}
+.rm small{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.rm b{display:block;font-weight:400;margin-top:6px;line-height:1.35}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(243,220,166,.28),transparent 50%);opacity:0;transition:opacity .3s}
+.tilt:hover .glare{opacity:1}
+.nojs-scroll{overflow-x:auto}
+</style>
+<section id="reel" data-shape="2">
+  <div class="rhead"><div class="eb">Latest from the boards</div><h2 class="disp words">Fresh <span class="scr gold">guides</span></h2></div>
+  <div class="rtrack" id="track"><a class="rc tilt" href="guides/7-ways-to-make-your-perfume-last-all-day.html"><div class="ri"><img src="assets/pins/2638f0ba8b09/cover.webp" width="760" height="1140" alt="7 Ways to Make Your Perfume Last All Day" loading="lazy" decoding="async"></div>
+<div class="rm"><small>Beauty · 7 steps</small><b>7 Ways to Make Your Perfume Last All Day</b></div><i class="glare"></i></a><a class="rc tilt" href="guides/7-ways-to-get-glowing-skin-without-makeup.html"><div class="ri"><img src="assets/pins/551ca6c7ded9/cover.webp" width="760" height="1140" alt="7 Ways to Get Glowing Skin Without Makeup" loading="lazy" decoding="async"></div>
+<div class="rm"><small>Beauty · 7 steps</small><b>7 Ways to Get Glowing Skin Without Makeup</b></div><i class="glare"></i></a><a class="rc tilt" href="guides/7-ways-to-style-wide-leg-trousers.html"><div class="ri"><img src="assets/pins/fc72177561d6/cover.webp" width="760" height="1140" alt="7 Ways to Style Wide Leg Trousers" loading="lazy" decoding="async"></div>
+<div class="rm"><small>Fashion · 7 steps</small><b>7 Ways to Style Wide Leg Trousers</b></div><i class="glare"></i></a><a class="rc tilt" href="guides/7-ways-to-make-your-kitchen-look-expensive.html"><div class="ri"><img src="assets/pins/9e903491ff60/cover.webp" width="760" height="1140" alt="7 Ways to Make Your Kitchen Look Expensive" loading="lazy" decoding="async"></div>
+<div class="rm"><small>Home · 7 steps</small><b>7 Ways to Make Your Kitchen Look Expensive</b></div><i class="glare"></i></a><a class="rc tilt" href="guides/7-ways-to-make-your-makeup-last-all-day.html"><div class="ri"><img src="assets/pins/85bd6dcc22ba/cover.webp" width="760" height="1140" alt="7 Ways to Make Your Makeup Last All Day" loading="lazy" decoding="async"></div>
+<div class="rm"><small>Beauty · 7 steps</small><b>7 Ways to Make Your Makeup Last All Day</b></div><i class="glare"></i></a><a class="rc tilt" href="guides/7-lipstick-shades-for-every-skin-tone.html"><div class="ri"><img src="assets/pins/902ed8c6922e/cover.webp" width="760" height="1140" alt="7 Lipstick Shades for Every Skin Tone" loading="lazy" decoding="async"></div>
+<div class="rm"><small>Beauty · 7 steps</small><b>7 Lipstick Shades for Every Skin Tone</b></div><i class="glare"></i></a><a class="rc tilt" href="guides/7-ways-to-make-your-bathroom-look-expensive.html"><div class="ri"><img src="assets/guides/3bc05d3a3286.webp" width="760" height="1140" alt="7 Ways to Make Your Bathroom Look Expensive" loading="lazy" decoding="async"></div>
+<div class="rm"><small>Home · 7 steps</small><b>7 Ways to Make Your Bathroom Look Expensive</b></div><i class="glare"></i></a><a class="rc tilt" href="guides/7-ways-to-make-a-small-living-room-look-bigger.html"><div class="ri"><img src="assets/guides/15bbd3e84fdc.webp" width="760" height="1140" alt="7 Ways to Make a Small Living Room Look Bigger" loading="lazy" decoding="async"></div>
+<div class="rm"><small>Home · 7 steps</small><b>7 Ways to Make a Small Living Room Look Bigger</b></div><i class="glare"></i></a></div>
+</section>
+
+<style>
+#rule{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:18vh 5vw}
+.pin{position:relative;aspect-ratio:2/3;max-height:82vh;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.6);display:flex;flex-direction:column;justify-content:flex-end;padding:8%}
+.pin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:-2}
+.pin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,12,.15),rgba(8,7,12,.92) 55%)}
+.pin h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1;margin:8px 0 18px}
+.pin ol{list-style:none;display:flex;flex-direction:column;gap:9px}
+.pin li{display:flex;gap:12px;align-items:center;font-size:clamp(.8rem,1.05vw,.95rem)}
+.pin li b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-size:.75rem;font-weight:600}
+.pin .rl{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-family:"Cormorant Garamond";font-style:italic;font-size:1.15rem;color:var(--gold2)}
+.rt h2{font-size:clamp(2.8rem,6vw,5.5rem);margin:14px 0 22px}
+.rt p{color:var(--mute);max-width:430px;margin-bottom:30px}
+@media (max-width:860px){#rule{grid-template-columns:1fr}}
+</style>
+<section id="rule" data-shape="3">
+  <a class="pin" id="pin" href="guides/7-ways-to-style-wide-leg-trousers.html"><img src="assets/pins/fc72177561d6/cover.webp" alt="7 Ways to Style Wide Leg Trousers" loading="lazy" decoding="async">
+    <div class="eb">Fashion guide</div><h3>7 Ways to Style Wide Leg Trousers</h3><ol><li><b>1</b>Tuck in a fitted top</li><li><b>2</b>Add a thin belt</li><li><b>3</b>Wear pointed heels</li><li><b>4</b>Keep the hem skimming the floor</li><li><b>5</b>Go monochrome</li><li><b>6</b>Add a structured bag</li><li><b>7</b>Dress it up for evening</li></ol><div class="rl">The rule: Wide legs need a fitted top.</div></a>
+  <div class="rt"><div class="eb">Every guide, one format</div><h2 class="disp words">Steps that <span class="scr gold">build</span> themselves</h2>
+  <p class="fade">A headline, numbered steps, then one rule to remember. Scroll and watch this real guide assemble, then tap it to read the full page.</p>
+  <a class="mag" href="guides/7-ways-to-style-wide-leg-trousers.html">Read this guide</a></div>
+</section>
+
+<style>
+#boards{padding:12vh 5vw 16vh}
+#boards h2{font-size:clamp(3rem,8vw,7rem);margin:10px 0 7vh}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1200px}
+.bd{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .2s ease-out}
+.bd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s}
+.bd:hover img{transform:scale(1.07)}
+.bd div{position:absolute;inset:auto 0 0 0;padding:26px;background:linear-gradient(transparent,rgba(8,7,12,.92));transform:translateZ(40px)}
+.bd small{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.bd b{display:block;font-family:Anton;font-weight:400;font-size:2.6rem;text-transform:uppercase;line-height:1.05}
+.bd span{font-size:.85rem;color:var(--mute)}
+@media (max-width:860px){.bgrid{grid-template-columns:1fr}}
+</style>
+<section id="boards" data-shape="4">
+  <div class="eb">Three boards</div><h2 class="disp words">Curated <span class="scr gold">quietly</span></h2>
+  <div class="bgrid"><a class="bd tilt" href="https://www.pinterest.com/raotraders429/elegant-home-decor-ideas/"><img src="assets/pins/9e903491ff60/cover.webp" alt="Home board" loading="lazy" decoding="async">
+<div><small>Pinterest board</small><b>Home</b><span>89 pins →</span></div><i class="glare"></i></a><a class="bd tilt" href="https://www.pinterest.com/raotraders429/elegant-outfit-ideas-fashion-tips/"><img src="assets/pins/fc72177561d6/cover.webp" alt="Fashion board" loading="lazy" decoding="async">
+<div><small>Pinterest board</small><b>Fashion</b><span>82 pins →</span></div><i class="glare"></i></a><a class="bd tilt" href="https://www.pinterest.com/raotraders429/elegant-beauty-skincare-tips/"><img src="assets/pins/2638f0ba8b09/cover.webp" alt="Beauty board" loading="lazy" decoding="async">
+<div><small>Pinterest board</small><b>Beauty</b><span>101 pins →</span></div><i class="glare"></i></a></div>
+</section>
+
+<style>
+.cta{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
+.cta h2{font-size:clamp(4rem,13vw,12rem)}
+.cta h2 .r{display:block;overflow:hidden}
+.cta p{color:var(--mute);margin:26px 0 38px}
+footer{padding:26px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.75rem;letter-spacing:.2em;color:var(--mute)}
+</style>
+<section class="cta" data-shape="5">
+  <div class="eb">Save this for later</div>
+  <h2 class="disp"><span class="r split">Save the</span><span class="r"><span class="scr gold split">elegance.</span></span></h2>
+  <p class="fade">Fresh guides every day across home, fashion and beauty.</p>
+  <div class="btns" style="justify-content:center"><a class="mag solid" href="guides/">Browse all guides</a><a class="mag" href="https://www.pinterest.com/raotraders429/">Pinterest</a></div>
+</section>
+</main>
+<footer><span>© Elegant Life</span><span>Motion preview · not indexed</span></footer>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover:none)').matches;
+var mx=innerWidth/2,my=innerHeight/2;
+/* split text */
+document.querySelectorAll('.split').forEach(function(el){el.innerHTML=Array.from(el.textContent).map(function(c){return '<span class="ch">'+(c===' '?'&nbsp;':c)+'</span>'}).join('')});
+document.querySelectorAll('.words').forEach(function(el){var o=[];el.childNodes.forEach(function(n){if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(t){if(t.trim())o.push('<span style="display:inline-block;overflow:hidden;vertical-align:top"><span class="wd" style="display:inline-block">'+t+'</span></span>');else if(t)o.push(' ')})}else o.push('<span style="display:inline-block;overflow:hidden;vertical-align:top;padding-right:.1em"><span class="wd '+n.className+'" style="display:inline-block">'+n.textContent+'</span></span>')});el.innerHTML=o.join('')});
+
+/* hero slideshow */
+var caps=[{"t": "7 Ways to Style a Cream Sofa", "u": "guides/7-ways-to-style-a-cream-sofa.html", "c": "Home"}, {"t": "7 Ways to Style a Camel Coat", "u": "guides/7-ways-to-style-a-camel-coat.html", "c": "Fashion"}, {"t": "7 Ways to Style a Bedroom for Better Sleep", "u": "guides/7-ways-to-style-a-bedroom-for-better-sleep.html", "c": "Home"}, {"t": "7 Ways to Make Your Perfume Last All Day", "u": "guides/7-ways-to-make-your-perfume-last-all-day.html", "c": "Beauty"}, {"t": "7 Ways to Make Your Bathroom Look Expensive", "u": "guides/7-ways-to-make-your-bathroom-look-expensive.html", "c": "Home"}, {"t": "7 Ways to Make Your Hair Grow Faster", "u": "guides/7-ways-to-make-your-hair-grow-faster.html", "c": "Beauty"}],sl=document.querySelectorAll('.sl'),bars=document.getElementById('bars'),cur=0,tm;
+caps.forEach(function(c,i){var b=document.createElement('button');b.className='bar';b.setAttribute('aria-label','Show slide '+(i+1));b.innerHTML='<i></i>';b.onclick=function(){go(i)};bars.appendChild(b)});
+function go(i){sl[cur].classList.remove('on');cur=(i+sl.length)%sl.length;sl[cur].classList.add('on');
+  bars.querySelectorAll('.bar').forEach(function(b,j){b.classList.toggle('on',j===cur);b.classList.toggle('done',j<cur)});
+  document.getElementById('nowt').textContent=caps[cur].t;document.getElementById('now').href=caps[cur].u;
+  clearTimeout(tm);if(!reduce)tm=setTimeout(function(){go(cur+1)},6000)}
+go(0);var tx=0;var hero=document.querySelector('.hero');
+hero.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+hero.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
+
+/* nav + cursor + magnetic + tilt */
+var nav=document.getElementById('nav');addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>60)},{passive:true});
+var cu=document.getElementById('cur'),cx=mx,cy=my;
+addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY});
+if(!touch)(function l(){cx+=(mx-cx)*.16;cy+=(my-cy)*.16;cu.style.transform='translate('+(cx-cu.offsetWidth/2)+'px,'+(cy-cu.offsetHeight/2)+'px)';requestAnimationFrame(l)})();
+document.querySelectorAll('a,button').forEach(function(a){a.addEventListener('pointerenter',function(){cu.classList.add('big')});a.addEventListener('pointerleave',function(){cu.classList.remove('big')})});
+if(!touch&&!reduce){
+document.querySelectorAll('.mag').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.3+'px,'+(e.clientY-r.top-r.height/2)*.4+'px)'});b.addEventListener('pointerleave',function(){b.style.transition='transform .6s cubic-bezier(.2,1.4,.4,1)';b.style.transform='';setTimeout(function(){b.style.transition=''},600)})});
+document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform='rotateY('+(x-.5)*14+'deg) rotateX('+(.5-y)*12+'deg)';c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('pointerleave',function(){c.style.transform=''})});}
+
+/* 3D particle stage, loaded after first paint */
+var shapeIdx=0,camP=0;
+function load(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function stage(){
+  var T3=window.THREE,cv=document.getElementById('stage'),r=new T3.WebGLRenderer({canvas:cv,alpha:true,antialias:!touch});
+  r.setPixelRatio(Math.min(devicePixelRatio,touch?1.5:2));
+  var sc=new T3.Scene(),cam=new T3.PerspectiveCamera(45,1,.1,100);sc.fog=new T3.FogExp2(0x08070c,.06);
+  var low=touch||(navigator.hardwareConcurrency||8)<=4,N=low?1800:5000,R=Math.random,TAU=Math.PI*2;
+  var S=[function(i){var p=Math.acos(1-2*(i+.5)/N),t=Math.PI*(1+Math.sqrt(5))*i,s=2.6;return[Math.cos(t)*Math.sin(p)*s,Math.sin(t)*Math.sin(p)*s,Math.cos(p)*s]},
+    function(){var u=R()*TAU,v=R()*TAU,a=2.4,q=.7;return[(a+q*Math.cos(v))*Math.cos(u),(a+q*Math.cos(v))*Math.sin(u),q*Math.sin(v)]},
+    function(){var x=(R()*2-1)*7,z=(R()*2-1)*6;return[x,Math.sin(x*1.1)*.5*Math.cos(z*.7)-2,z]},
+    function(){var t=R()*TAU*3,a=1.7+R()*.15;return[Math.cos(t)*a,t/(TAU*3)*5.5-2.75,Math.sin(t)*a]},
+    function(){var s=2,f=R()*6|0,a=(R()*2-1)*s,b=(R()*2-1)*s,c=f%2?s:-s;return f<2?[c,a,b]:f<4?[a,c,b]:[a,b,c]},
+    function(){var t=R()*TAU,k=2.6*Math.cos(2*t);return[k*Math.cos(t)*1.1,k*Math.sin(t)*1.1,(R()-.5)*.3]}];
+  var TG=S.map(function(fn){var a=new Float32Array(N*3);for(var i=0;i<N;i++)a.set(fn(i),i*3);return a});
+  var pos=new Float32Array(N*3);for(var i=0;i<pos.length;i++)pos[i]=(R()-.5)*16;
+  var g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(pos,3));
+  var c2=document.createElement('canvas');c2.width=c2.height=64;var x2=c2.getContext('2d'),gr=x2.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba(255,242,210,1)');gr.addColorStop(.3,'rgba(212,175,106,.8)');gr.addColorStop(1,'rgba(212,175,106,0)');x2.fillStyle=gr;x2.fillRect(0,0,64,64);
+  var pts=new T3.Points(g,new T3.PointsMaterial({size:low?.09:.065,map:new T3.CanvasTexture(c2),transparent:true,depthWrite:false,blending:T3.AdditiveBlending,color:0xffe2a8}));
+  var grp=new T3.Group();grp.add(pts);sc.add(grp);
+  var ring=new T3.Mesh(new T3.TorusGeometry(3.9,.01,6,160),new T3.MeshBasicMaterial({color:0xd4af6a,transparent:true,opacity:.2}));ring.rotation.x=1.2;sc.add(ring);
+  var ico=new T3.Mesh(new T3.IcosahedronGeometry(.5,1),new T3.MeshBasicMaterial({color:0xf3dca6,wireframe:true,transparent:true,opacity:.35}));ico.position.set(3.6,1.7,-1);sc.add(ico);
+  function sz(){r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}sz();addEventListener('resize',sz);
+  var clk=new T3.Clock(),smx=0,smy=0,run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)loop()});
+  cv.classList.add('on');
+  function loop(){if(!run)return;var t=clk.getElapsedTime(),tg=TG[shapeIdx];
+    for(var i=0;i<pos.length;i++)pos[i]+=(tg[i]-pos[i])*.045;g.attributes.position.needsUpdate=true;
+    smx+=((mx/innerWidth-.5)-smx)*.05;smy+=((my/innerHeight-.5)-smy)*.05;
+    grp.rotation.y=t*.08+smx*.6;grp.rotation.x=smy*.4;ring.rotation.z=t*.05;ico.rotation.x=t*.4;ico.rotation.y=t*.3;ico.position.y=1.7+Math.sin(t)*.2;
+    var a=camP*TAU;cam.position.set(Math.sin(a)*2.6,Math.cos(a*.5)*.8-.2,9.5-Math.sin(camP*Math.PI)*2.5);cam.lookAt(0,0,0);
+    r.render(sc,cam);requestAnimationFrame(loop)}
+  loop();
+}
+
+/* GSAP choreography */
+function motion(){
+  var G=window.gsap,ST=window.ScrollTrigger;G.registerPlugin(ST);
+  G.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+  ST.create({start:0,end:'max',onUpdate:function(s){camP=s.progress}});
+  document.querySelectorAll('[data-shape]').forEach(function(s){ST.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:function(e){if(e.isActive)shapeIdx=+s.dataset.shape}})});
+  document.documentElement.classList.add('ready');G.fromTo('.hero .ch',{yPercent:115,rotateX:-90,opacity:0},{yPercent:0,rotateX:0,opacity:1,stagger:.05,duration:1.3,ease:'expo.out'});
+  G.fromTo('.fade0',{y:30,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out',delay:.5});
+  G.to('.hin',{yPercent:-25,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  G.fromTo('#mq',{xPercent:0},{xPercent:-40,ease:'none',scrollTrigger:{trigger:'.marq',start:'top bottom',end:'bottom top',scrub:true}});
+  document.querySelectorAll('.words').forEach(function(h){G.from(h.querySelectorAll('.wd'),{yPercent:120,rotate:5,duration:1.1,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 82%'}})});
+  G.utils.toArray('.fade').forEach(function(e){G.from(e,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}})});
+  G.from('.st',{y:60,opacity:0,stagger:.15,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 80%'}});
+  document.querySelectorAll('.count').forEach(function(el){var o={v:0},to=+el.dataset.to;G.to(o,{v:to,duration:2.2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'},onUpdate:function(){el.textContent=Math.round(o.v)}})});
+  var tr=document.getElementById('track'),dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};
+  G.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#reel',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true}});
+  G.from('.rc',{y:100,rotateX:20,opacity:0,stagger:.08,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#reel',start:'top 75%'}});
+  var tl=G.timeline({scrollTrigger:{trigger:'#rule',start:'top 70%',end:'center 45%',scrub:1}});
+  tl.from('#pin',{rotateY:-30,rotateX:8,scale:.85,opacity:0,transformPerspective:1200,duration:1}).from('#pin h3',{y:30,opacity:0,duration:.5}).from('#pin li',{x:-40,opacity:0,stagger:.22,duration:.5}).from('#pin .rl',{y:20,opacity:0,duration:.5});
+  G.from('.bd',{y:120,rotateX:22,opacity:0,stagger:.15,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'.bgrid',start:'top 85%'}});
+  G.from('.cta .ch',{yPercent:115,rotateX:-80,opacity:0,stagger:.04,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'.cta',start:'top 60%'}});
+}
+setTimeout(function(){document.documentElement.classList.add('ready')},2500);
+if(reduce){document.getElementById('track').classList.add('nojs-scroll');return}
+var CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+load(CDN+'gsap/3.12.5/gsap.min.js').then(function(){return load(CDN+'gsap/3.12.5/ScrollTrigger.min.js')}).then(motion).catch(function(){document.getElementById('track').classList.add('nojs-scroll')});
+addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){load(CDN+'three.js/r128/three.min.js').then(stage).catch(function(){})})});
+})();
+</script>
+</body>
+</html>
