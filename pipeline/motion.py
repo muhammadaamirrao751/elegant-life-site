@@ -77,7 +77,7 @@ a{color:inherit;text-decoration:none}
 .scr{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;text-transform:none}
 .gold{background:linear-gradient(100deg,var(--gold),var(--gold2) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .split.gold{background:none;color:var(--gold)}
-.split.gold .ch{background:linear-gradient(100deg,var(--gold),var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.split.gold .ch{padding-bottom:.22em;margin-bottom:-.22em;background:linear-gradient(100deg,var(--gold),var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 .eb{font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #stage{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.5s}
@@ -114,7 +114,7 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,12,.55),rgba(8,7,12,.1) 35%,rgba(8,7,12,.9));z-index:1}
 .hin{position:relative;z-index:3;max-width:1100px}
 .hero h1{font-size:clamp(4.2rem,14vw,13rem)}
-.hero h1 .r{display:block;overflow:hidden;padding-bottom:.02em}
+.hero h1 .r{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.18em}
 .hero h1 .scr{font-size:.62em;display:inline-block;transform:rotate(-6deg);margin-left:.2em}
 .ch{display:inline-block;transform-origin:50% 100%}
 .js .hero .ch,.js .fade0{opacity:0}.js.ready .hero .ch,.js.ready .fade0{opacity:1}
@@ -233,7 +233,7 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 <style>
 .cta{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
 .cta h2{font-size:clamp(4rem,13vw,12rem)}
-.cta h2 .r{display:block;overflow:hidden}
+.cta h2 .r{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.12em}
 .cta p{color:var(--mute);margin:26px 0 38px}
 footer{padding:26px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.75rem;letter-spacing:.2em;color:var(--mute)}
 </style>
