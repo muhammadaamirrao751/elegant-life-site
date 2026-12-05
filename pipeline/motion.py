@@ -22,7 +22,7 @@ def _rule(g):
     return (r[:1].upper() + r[1:] + ".") if r else ""
 
 
-def build_motion(guides, pinterest, stats, out_name="motion.html"):
+def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=False, extra_head="", qa=None):
     from v2 import HERO_PICKS
     by = {g["slug"]: g for g in guides}
     heroes = ([by[s] for s in HERO_PICKS if s in by] or guides[:6])[:6]
@@ -46,7 +46,27 @@ def build_motion(guides, pinterest, stats, out_name="motion.html"):
     words = ["Timeless style", "A beautiful home", "Simple beauty", "One rule to remember", "New guides daily"]
     marq = "".join(f"<span>{w}</span><em>✦</em>" for w in words) * 2
 
-    page = TEMPLATE
+    answers = ""
+    if qa:
+        import datetime
+        question, answer_text = qa
+        items = "".join(f'<details><summary>{E(question(g["head"]))}</summary><p>{E(answer_text(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
+        today = datetime.date.today()
+        answers = (f'<section class="answers" id="answers"><div class="eb">Quick answers</div><h2 class="disp"><span class="r">Quick</span> <span class="scr gold">answers.</span></h2>'
+                   f'<div class="qa">{items}</div><p class="upd">Updated <time datetime="{today.isoformat()}">{today.strftime("%-d %B %Y")}</time></p></section>')
+    if indexable:
+        head = (f'<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n'
+                f'<title>Elegant Life — Timeless Style, a Beautiful Home, Simple Beauty</title>\n'
+                f'<meta name="description" content="Free step-by-step guides for timeless fashion, an elegant home and simple beauty routines. {len(guides)} guides, each with one rule to remember.">\n'
+                '<meta name="theme-color" content="#0b0709"><meta property="og:type" content="website"><meta property="og:title" content="Elegant Life">'
+                '<meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
+                '<meta property="og:image" content="https://elegantlifeguides.com/assets/og.jpg"><meta property="og:url" content="https://elegantlifeguides.com/">'
+                '<meta name="twitter:card" content="summary_large_image">\n' + extra_head)
+        foot = '<a href="about.html">About</a> · <a href="guides/">All guides</a>'
+    else:
+        head = '<meta name="robots" content="noindex, nofollow">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n<title>Elegant Life · Motion preview</title>'
+        foot = "Motion preview · not indexed"
+    page = TEMPLATE.replace("__HEAD__", head, 1).replace("__ANSWERS__", answers, 1).replace("__FOOT__", foot, 1)
     for k, v in {"__SLIDES__": slides, "__CAPS__": caps, "__REEL__": reel, "__STEPS__": steps,
                  "__FEAT_T__": E(feat["title"]), "__FEAT_IMG__": feat["image"], "__FEAT_RULE__": E(_rule(feat)),
                  "__FEAT_URL__": f"guides/{feat['slug']}.html", "__FEAT_CAT__": CAT.get(feat["cat"], ""),
@@ -62,9 +82,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://elegantlifeguides.com/">
-<title>Elegant Life · Motion preview</title>
+__HEAD__
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js'</script>
@@ -256,7 +274,17 @@ footer{padding:26px 5vw;border-top:1px solid var(--line);display:flex;justify-co
   <p class="fade">Fresh guides every day across home, fashion and beauty.</p>
   <div class="btns" style="justify-content:center"><a class="mag solid" href="guides/">Browse all guides</a><a class="mag" href="__PIN__">Pinterest</a></div>
 </section>
+__ANSWERS__
 </main>
+<style>
+.answers{position:relative;z-index:2;padding:clamp(3rem,8vw,7rem) 5vw;max-width:1100px;margin:0 auto}
+.answers .disp{margin:.4rem 0 2rem}.qa details{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;padding:1.15rem 2.5rem 1.15rem 0;position:relative;font:500 clamp(1.15rem,2.2vw,1.5rem)/1.3 'Cormorant Garamond',serif;font-style:italic}
+.qa summary::-webkit-details-marker{display:none}.qa summary:after{content:"+";position:absolute;right:.3rem;top:1rem;color:var(--gold);font:400 1.6rem/1 Inter,sans-serif;transition:transform .3s}
+.qa details[open] summary:after{transform:rotate(45deg)}.qa details p{margin:0 0 1.3rem;color:var(--mute)}.qa a{color:var(--gold)}
+.upd{margin-top:1.5rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+footer a{color:inherit}
+</style>
 <style>
 .themes{position:fixed;right:18px;top:86px;z-index:70;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:40px;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(10px);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .themes button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .3s,border-color .3s;padding:0}
@@ -269,7 +297,7 @@ footer{padding:26px 5vw;border-top:1px solid var(--line);display:flex;justify-co
 <button data-t="amethyst" aria-pressed="false" aria-label="Royal amethyst" style="background:linear-gradient(135deg,#e6dcff,#b9a0ff)"></button>
 <button data-t="emerald" aria-pressed="false" aria-label="Emerald" style="background:linear-gradient(135deg,#d3f7e8,#6fd6b0)"></button>
 <button data-t="platinum" aria-pressed="false" aria-label="Platinum" style="background:linear-gradient(135deg,#ffffff,#c9d0dc)"></button></div>
-<footer><span>© Elegant Life</span><span>Motion preview · not indexed</span></footer>
+<footer><span>© Elegant Life</span><span>__FOOT__</span></footer>
 
 <script>
 (function(){
