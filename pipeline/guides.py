@@ -197,6 +197,10 @@ SHOP = {
     "7-ways-to-make-your-bathroom-look-expensive": [
         ("Shop stylish bathroom remodel ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"),
     ],
+    # Awin: Ecosusi Fashion (US) — bags and accessories for every fashion guide.
+    **{s: [("Shop elegant bags and accessories at Ecosusi", "https://tidd.ly/493MW5H")] for s in (
+        "7-ways-to-style-wide-leg-trousers", "7-ways-to-style-a-camel-coat",
+        "white-shirt-vs-black-shirt-which-one-wins", "5-fashion-myths-that-make-you-look-older-and-the-truth")},
 }
 
 
