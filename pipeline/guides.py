@@ -200,12 +200,35 @@ SHOP = {
 }
 
 
+# Official advertiser codes from Awin "Offers" (text, code, link, last day ISO or "").
+# Awin terms: never write "<brand> coupon/promo/discount code" wording; expired deals hide automatically.
+SP = "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"
+DEALS = {
+    "7-ways-to-make-your-bathroom-look-expensive": [
+        ("Winter sale: 10% off sitewide", "COZY10", SP, "2026-12-14"),
+        ("Up to 46% off new bathroom arrivals", "TRYME", SP, ""),
+        ("First order: save up to $522", "HELLO", SP, ""),
+    ],
+}
+
+
+def deals_html(slug):
+    today = datetime.date.today().isoformat()
+    items = [d for d in DEALS.get(slug, []) if not d[3] or d[3] >= today]
+    if not items:
+        return ""
+    lis = "".join(f'<li><a href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)}</a> with code <b>{html.escape(c)}</b>'
+                  + (f' <span class="muted">(ends {datetime.date.fromisoformat(e).strftime("%-d %b")})</span>' if e else "") + "</li>"
+                  for t, c, u, e in items)
+    return f'<div class="shop"><b>Current deals:</b><ul>{lis}</ul></div>'
+
+
 def shop_html(slug):
     items = SHOP.get(slug)
     if not items:
         return ""
     links = " · ".join(f'<a href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)} →</a>' for t, u in items)
-    return (f'<p class="shop"><b>Shop the look:</b> {links}</p>'
+    return (f'<p class="shop"><b>Shop the look:</b> {links}</p>' + deals_html(slug) +
             '<p class="muted"><small>Affiliate note: Elegant Life may earn a small commission if you buy through these links, at no extra cost to you.</small></p>')
 
 
