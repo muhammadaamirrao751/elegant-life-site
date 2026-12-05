@@ -19,7 +19,7 @@ def parse_other(raw):
     if m:
         head, body = m.group(1), m.group(2)
         verdict = ""
-        v = re.search(r"Verdict:\s*(.+)$", body)
+        v = re.search(r"Verdict:\s*([^.]+)\.?", body)
         if v: verdict, body = v.group(1).strip().rstrip("."), body[:v.start()]
         steps = [x.strip().rstrip(".") for x in re.split(r"(?<=\.)\s+", body) if ":" in x]
         if len(steps) >= 3: return {"head": head.rstrip("?"), "steps": steps, "rule": verdict}
