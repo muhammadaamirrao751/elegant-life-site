@@ -495,7 +495,7 @@
   "title": "6 Bow Bag Outfits for Cute Everyday Looks",
   "cat": "fashion",
   "pin": "https://www.pinterest.com/pin/e1_AfqPShwK5Pw8STfvbIWdZWUanKPe-PrPbg6qCZUsN3z6bR3Cbqyw/",
-  "image": "assets/pins/5a43e720ffd6/cover.webp",
+  "image": "assets/guides/5a43e720ffd6.webp",
   "head": "6 bow bag outfits for cute everyday looks",
   "steps": [
    "Pair a bow bag with a sundress",
@@ -507,7 +507,7 @@
   ],
   "rule": "let the bow be the one cute detail",
   "added": "2026-12-05",
-  "tag": "Elegant Fashion · 018"
+  "tag": ""
  },
  "e1_AfqPShxvuPjJE9V1bym5rWwL8zcTSGrIilg02BmlR6LAMuOozG95": {
   "slug": "7-elegant-work-totes-for-the-office",
@@ -937,5 +937,25 @@
   "rule": "small balconies need light and green, not more stuff",
   "added": "2026-12-05",
   "tag": ""
+ },
+ "e1_AfqPShxoOWuk8MRclDoNHWFScMj0OiE8t8XRpNp-akl86SE_Bvhc": {
+  "slug": "7-ways-to-layer-your-bedding-for-a-cozy-bedroom",
+  "title": "7 Ways to Layer Your Bedding for a Cozy Bedroom",
+  "cat": "home",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShxoOWuk8MRclDoNHWFScMj0OiE8t8XRpNp-akl86SE_Bvhc/",
+  "image": "assets/pins/a55d0b7823cf/cover.webp",
+  "head": "7 ways to layer your bedding for a cozy bedroom",
+  "steps": [
+   "Start with a smooth fitted sheet",
+   "Add a flat sheet on top",
+   "Layer a light blanket",
+   "Finish with a soft duvet",
+   "Drape a throw across the foot",
+   "Add two soft cushions",
+   "Warm it with soft lighting"
+  ],
+  "rule": "layers should look inviting, not heavy",
+  "added": "2026-12-05",
+  "tag": "Elegant Home · 021"
  }
 }

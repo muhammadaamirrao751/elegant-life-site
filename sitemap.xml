@@ -2,22 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://elegantlifeguides.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/a55d0b7823cf/cover.webp</image:loc><image:title>7 Ways to Layer Your Bedding for a Cozy Bedroom</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/7d93bdd2c959/cover.webp</image:loc><image:title>7 Steps to Style a Duvet Cover Like a Luxury Hotel</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/30242a5ab202/cover.webp</image:loc><image:title>6 Reasons Bamboo Sheets Feel So Soft</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/8337cf1d49f1/cover.webp</image:loc><image:title>7 Linen Bedding Ideas for a Luxury Hotel Bedroom</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/0ce078139b21/cover.webp</image:loc><image:title>7 Ways to Sleep Cooler on Hot Nights</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/be2830d74234/cover.webp</image:loc><image:title>7 Easy Straw Bag Looks for Spring</image:title></image:image>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/5a43e720ffd6/cover.webp</image:loc><image:title>6 Bow Bag Outfits for Cute Everyday Looks</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/about.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-ways-to-make-your-perfume-last-all-day.html</loc>
@@ -77,7 +77,7 @@
   <url>
     <loc>https://elegantlifeguides.com/guides/6-bow-bag-outfits-for-cute-everyday-looks.html</loc>
     <lastmod>2026-12-05</lastmod>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/5a43e720ffd6/cover.webp</image:loc><image:title>6 Bow Bag Outfits for Cute Everyday Looks</image:title></image:image>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/guides/5a43e720ffd6.webp</image:loc><image:title>6 Bow Bag Outfits for Cute Everyday Looks</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-elegant-work-totes-for-the-office.html</loc>
@@ -188,6 +188,11 @@
     <loc>https://elegantlifeguides.com/guides/7-ways-to-style-a-small-balcony.html</loc>
     <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://elegantlifeguides.com/assets/guides/b5a2ded8f42b.webp</image:loc><image:title>7 Ways to Style a Small Balcony</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://elegantlifeguides.com/guides/7-ways-to-layer-your-bedding-for-a-cozy-bedroom.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/a55d0b7823cf/cover.webp</image:loc><image:title>7 Ways to Layer Your Bedding for a Cozy Bedroom</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-ways-to-make-your-bathroom-look-expensive.html</loc>
