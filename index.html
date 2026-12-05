@@ -201,7 +201,7 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 .rs-split i{position:absolute;left:4px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:var(--gold2);box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .rs-split i::after{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;color:var(--bg);font:600 14px Inter,sans-serif}
 .rs-split span{position:absolute;right:30px;top:14px;font:600 .65rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:rgba(8,7,12,.62);padding:6px 12px;border-radius:20px;color:var(--ink);white-space:nowrap}
-.rs-toast{position:absolute;left:50%;bottom:16px;z-index:7;transform:translate(-50%,16px);opacity:0;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(8,7,12,.88);border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:.85rem;color:var(--ink);transition:.3s;pointer-events:none}
+.rs-toast{position:absolute;left:50%;bottom:62px;z-index:7;transform:translate(-50%,16px);opacity:0;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(8,7,12,.88);border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:.85rem;color:var(--ink);transition:.3s;pointer-events:none}
 .rs-toast.on{opacity:1;transform:translate(-50%,0)}
 .rs-panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;backdrop-filter:blur(14px);position:sticky;top:90px}
 @media (max-width:960px){.rs-panel{position:static;padding:14px}}
@@ -262,6 +262,20 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 .rs-var[aria-pressed=true] .f{border-color:var(--gold)}
 .rs-var[aria-pressed=true] .n{color:var(--ink)}
 .rs-drow{display:flex;gap:8px;margin-top:12px}
+ #rs-pano{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:4;touch-action:none;cursor:grab}
+#studio.pano #rs-pano{display:block}
+#studio.pano .rs-stks,#studio.pano .rs-split,#studio.pano .rs-hl{display:none}
+#studio.pano #rs-p-decor .rs-objrow,#studio.pano #rs-p-decor .rs-objlab{display:none}
+.rs-360{position:absolute;left:14px;bottom:14px;z-index:6;display:inline-flex;align-items:center;gap:8px;font:600 .7rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px 7px 7px;border-radius:30px;background:rgba(8,7,12,.62);border:1px solid var(--line);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer}
+.rs-360 span{display:grid;place-items:center;height:24px;padding:0 8px;border-radius:20px;background:var(--gold);color:#1a1418;letter-spacing:0}
+.rs-360[aria-pressed=true]{background:#f6efe6;color:#1a1418}
+.rs-objrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.rs-have{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px 0 7px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:400 .8rem Inter,sans-serif;cursor:pointer}
+.rs-have i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);font-style:normal;font-size:.85rem}
+.rs-have.gone{color:var(--mute);border-style:dashed}
+.rs-have.gone i{background:color-mix(in srgb,var(--gold) 35%,transparent);color:var(--ink)}
+.rs-rm{position:absolute;transform:translate(-50%,-50%);z-index:6;pointer-events:auto;white-space:nowrap;font:600 .78rem Inter,sans-serif;padding:10px 16px;border-radius:30px;border:0;background:#f6efe6;color:#1a1418;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;animation:rsrm .25s ease-out}
+@keyframes rsrm{from{opacity:0;transform:translate(-50%,-30%)}}
 @media (max-width:960px){.rs-vars{grid-template-columns:repeat(4,minmax(0,1fr))}.rs-sw{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
 .rs-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .rs-act{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:40px;border:1px solid var(--line);background:none;color:var(--ink);font:400 .8rem Inter,sans-serif;cursor:pointer}
@@ -288,6 +302,8 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
       <div class="rs-stage loading">
         <canvas id="rs-gl" width="900" height="999" role="img" aria-label="Room photo in the chosen light"></canvas>
         <canvas class="rs-hl" width="900" height="999" aria-hidden="true"></canvas><div class="rs-stks"></div>
+        <canvas id="rs-pano" aria-label="360 degree view of the room, drag to look around"></canvas>
+        <button type="button" class="rs-360" aria-pressed="false"><span>360°</span> Look around</button>
         <div class="rs-split" role="slider" tabindex="0" aria-label="Drag to compare with the original photo" aria-valuemin="0" aria-valuemax="100"><span>Original</span><b>Your look</b><i></i></div>
         <span class="rs-badge">As photographed</span>
         <div class="rs-spin">Loading room…</div>
@@ -317,9 +333,13 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
         <p class="rs-tip">Tip: tap anything in the photo to paint it. Then try Light → Warm bulbs to see your colours at night.</p>
       </div>
       <div id="rs-p-decor" hidden>
+        <p class="rs-lab rs-objlab">Already in the room · tap to take out</p>
+        <div class="rs-objrow" role="group" aria-label="Items in the photo"></div>
+        <p class="rs-lab">Add something new</p>
         <div class="rs-cats" role="group" aria-label="Decor type"></div>
         <div class="rs-vars"></div>
         <div class="rs-drow"><button type="button" class="rs-act" id="rs-more">+ Add another</button><button type="button" class="rs-act" id="rs-del" disabled>Remove</button></div>
+        <div class="rs-drow"><button type="button" class="rs-act" id="rs-sm" disabled aria-label="Make smaller">− Smaller</button><button type="button" class="rs-act" id="rs-bg" disabled aria-label="Make bigger">+ Bigger</button></div>
         <p class="rs-tip">Each piece finds its own spot and true size. Tap another style to swap it in place; drag to move, corner to resize.</p>
       </div>
       <div class="rs-acts">
@@ -340,7 +360,7 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
         <button type="button" class="rs-act" id="rs-close">Keep designing</button></div></div>
   </div>
 </section>
-<script src="assets/studio/studio.js?v=3" defer></script>
+<script src="assets/studio/studio.js?v=5" defer></script>
 
 <style>
 #rule{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:18vh 5vw}
