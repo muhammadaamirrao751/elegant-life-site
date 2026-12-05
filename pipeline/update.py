@@ -16,6 +16,9 @@ BOARDS = {  # board slug on Pinterest -> (category on the site, label)
     "elegant-home-decor-ideas": ("home", "Elegant Home"),
     "elegant-outfit-ideas-fashion-tips": ("fashion", "Elegant Fashion"),
     "elegant-beauty-skincare-tips": ("beauty", "Elegant Beauty"),
+    "elegant-bedroom-bedding-ideas": ("home", "Elegant Home"),
+    "elegant-bathroom-decor-ideas": ("home", "Elegant Home"),
+    "elegant-handbags-bag-outfit-ideas": ("fashion", "Elegant Fashion"),
 }
 HOW_MANY = int(os.environ.get("FEATURED_COUNT", "6"))
 FEED_OVERRIDE = os.environ.get("FEED_DIR")  # for local testing: folder of <board>.rss files
@@ -189,14 +192,17 @@ def refresh_stats():
     path = os.path.join(ROOT, "data/stats.json")
     old = json.load(open(path)) if os.path.exists(path) else {}
     new = dict(old)
+    sums, failed = {}, set()
     for slug, (cat, _) in BOARDS.items():
         try:
             page = fetch(f"https://www.pinterest.com/{USER}/{slug}/").decode("utf-8", "ignore")
             m = re.search(r'"pin_count"\s*:\s*(\d+)', page)
-            if m: new[cat] = int(m.group(1))
-            else: print(f"  stats: no pin count on {slug}")
+            if m: sums[cat] = sums.get(cat, 0) + int(m.group(1))
+            else: failed.add(cat); print(f"  stats: no pin count on {slug}")
         except Exception as e:
-            print(f"  stats: could not read {slug}: {e}")
+            failed.add(cat); print(f"  stats: could not read {slug}: {e}")
+    for cat, n in sums.items():
+        if cat not in failed: new[cat] = n
     if all(k in new for k in ("home", "fashion", "beauty")):
         new["total"] = max(new["home"] + new["fashion"] + new["beauty"], old.get("total", 0))
     print(f"  stats: {new}")
