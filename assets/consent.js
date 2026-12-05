@@ -1,7 +1,7 @@
 /* Elegant Life: Google Consent Mode v2 + cookie banner + Google Tag Manager.
    Analytics and ad cookies stay off until the visitor taps Accept. */
 (function () {
-  var GTM = 'GTM-TM2J7J6D', KEY = 'el-consent';
+  var GTM = 'GTM-TM2J7J6D', GA = 'G-RWYE5VZVJW', KEY = 'el-consent';
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
@@ -19,6 +19,11 @@
   var s = document.createElement('script');
   s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
   document.head.appendChild(s);
+
+  var g = document.createElement('script');
+  g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+  document.head.appendChild(g);
+  gtag('config', GA);
 
   function set(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
