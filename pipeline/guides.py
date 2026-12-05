@@ -191,6 +191,10 @@ SHOP = {
     "7-ways-to-style-a-cream-sofa": [
         ("Shop soft throw blankets", "https://sovrn.co/kq7pq9i"),
     ],
+    # Awin: SimpleProject (Shenzhen Cangyu Technology), advertiser 99013. Never use coupon/promo-code wording.
+    "7-ways-to-make-your-bathroom-look-expensive": [
+        ("Shop stylish bathroom remodel ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"),
+    ],
 }
 
 
