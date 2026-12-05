@@ -234,7 +234,7 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 .rs-room img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .rs-room[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
 .rs-stage{position:relative;margin:0 auto;width:min(100%,calc(78svh * .9009));aspect-ratio:900/999;border-radius:22px;overflow:hidden;background:#141018;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 40px 110px rgba(0,0,0,.6);border:1px solid var(--line)}
-@media (max-width:960px){.rs-stage{width:min(100%,calc(60svh * .9009))}}
+@media (max-width:960px){.rs-stage{width:100%}}
 .rs-stage.decor{touch-action:none}
 #rs-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rs-stage.painting{cursor:crosshair}
@@ -253,7 +253,7 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 .rs-hot:hover span,.rs-hot:focus-visible span{opacity:1}
 .rs-stks{position:absolute;inset:0;z-index:4;pointer-events:none}
 .rs-stk{position:absolute;pointer-events:auto;cursor:grab;touch-action:none}
-.rs-stk.sel{outline:1.5px dashed var(--gold2);outline-offset:4px}
+.rs-stk.sel{outline:1.5px dashed var(--gold2);outline-offset:3px}
 .rs-stk button{position:absolute;width:32px;height:32px;border-radius:50%;display:none;place-items:center;border:2px solid var(--bg);background:var(--gold2);color:var(--bg);font-size:16px;line-height:1;padding:0;cursor:pointer}
 .rs-stk.sel button{display:grid}.rs-stk .x{right:-18px;top:-18px}.rs-stk .h{right:-18px;bottom:-18px;cursor:nwse-resize}
 .rs-split{position:absolute;top:0;bottom:0;left:0;z-index:6;width:44px;margin-left:-22px;display:none;cursor:ew-resize;touch-action:none}
@@ -291,11 +291,39 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 .rs-custom{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--mute)}
 .rs-custom input{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer}
 .rs-tip{font-size:.82rem;color:var(--mute);margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
-.rs-tray{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-@media (max-width:960px){.rs-tray{grid-template-columns:repeat(5,1fr)}}
-.rs-item{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 6px 18px;position:relative;display:grid;place-items:center;cursor:pointer}
-.rs-item img{max-width:100%;max-height:100%}
-.rs-item span{position:absolute;left:0;right:0;bottom:3px;font-size:.6rem;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden}
+.rs-panel,.rs-panel>div{min-width:0}
+.rs-hl{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;mix-blend-mode:screen}
+.rs-hl.on{animation:rshl 1.6s ease-out}
+@keyframes rshl{0%,30%{opacity:1}100%{opacity:0}}
+.rs-split b{position:absolute;left:30px;top:14px;font:600 .65rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:rgba(8,7,12,.62);padding:6px 12px;border-radius:20px;color:var(--gold2);white-space:nowrap}
+.rs-lab .rs-cname{float:right;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
+.rs-objs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.rs-obj{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px 0 9px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:400 .8rem Inter,sans-serif;cursor:pointer}
+.rs-obj i{width:14px;height:14px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35)}
+.rs-obj i.on{border:1.5px solid rgba(255,255,255,.5)}
+.rs-obj[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.rs-sw{grid-template-columns:repeat(7,minmax(0,1fr))!important;margin-bottom:12px}
+.rs-swatch{min-width:0!important;transition:transform .15s}
+.rs-swatch:active{transform:scale(.9)}
+.rs-orig{background:rgba(255,255,255,.06);color:var(--ink);font-size:1.1rem;display:grid;place-items:center}
+.rs-pals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:4px}
+.rs-pal{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:400 .76rem Inter,sans-serif;cursor:pointer;text-align:left}
+.rs-pal span{display:flex;flex:0 0 auto}.rs-pal i{width:12px;height:22px}.rs-pal i:first-child{border-radius:6px 0 0 6px}.rs-pal i:last-child{border-radius:0 6px 6px 0}
+.rs-cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 12px;padding:2px}
+.rs-cats::-webkit-scrollbar{display:none}
+.rs-cat{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:3px 13px 3px 3px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:400 .8rem Inter,sans-serif;cursor:pointer}
+.rs-cat img{width:36px;height:36px;border-radius:50%;object-fit:contain;background:#efe9e0;padding:3px}
+.rs-cat[aria-pressed=true]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.rs-vars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rs-var{min-width:0;display:flex;flex-direction:column;gap:5px;padding:0;border:0;background:none;color:var(--mute);font:400 .66rem/1.2 Inter,sans-serif;cursor:pointer;text-align:center}
+.rs-var .f{display:block;aspect-ratio:1;border-radius:12px;background:linear-gradient(160deg,#f6f2ec,#e6ded2);border:2px solid transparent;padding:12%;overflow:hidden;transition:border-color .2s,transform .2s}
+.rs-var img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.rs-var .n{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-var:hover .f{transform:translateY(-2px)}
+.rs-var[aria-pressed=true] .f{border-color:var(--gold)}
+.rs-var[aria-pressed=true] .n{color:var(--ink)}
+.rs-drow{display:flex;gap:8px;margin-top:12px}
+@media (max-width:960px){.rs-vars{grid-template-columns:repeat(4,minmax(0,1fr))}.rs-sw{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
 .rs-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .rs-act{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:40px;border:1px solid var(--line);background:none;color:var(--ink);font:400 .8rem Inter,sans-serif;cursor:pointer}
 .rs-act[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
@@ -320,8 +348,8 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
       <div class="rs-rooms" role="group" aria-label="Choose a room"></div>
       <div class="rs-stage loading">
         <canvas id="rs-gl" width="900" height="999" role="img" aria-label="Room photo in the chosen light"></canvas>
-        <div class="rs-hots"></div><div class="rs-stks"></div>
-        <div class="rs-split" role="slider" tabindex="0" aria-label="Drag to compare with the original photo" aria-valuemin="0" aria-valuemax="100"><span>Original</span><i></i></div>
+        <canvas class="rs-hl" width="900" height="999" aria-hidden="true"></canvas><div class="rs-stks"></div>
+        <div class="rs-split" role="slider" tabindex="0" aria-label="Drag to compare with the original photo" aria-valuemin="0" aria-valuemax="100"><span>Original</span><b>Your look</b><i></i></div>
         <span class="rs-badge">As photographed</span>
         <div class="rs-spin">Loading room…</div>
         <div class="rs-toast" role="status" aria-live="polite"></div>
@@ -340,16 +368,20 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
         <label class="rs-ctl">Brightness<input type="range" id="rs-b" min="50" max="160" value="100"></label>
       </div>
       <div id="rs-p-paint" hidden>
-        <p class="rs-lab">Pick a colour, then tap a dot or anywhere</p>
+        <p class="rs-lab">1 · What to recolour</p>
+        <div class="rs-objs" role="group" aria-label="Surfaces"></div>
+        <p class="rs-lab">2 · Tap a colour <span class="rs-cname">Sage</span></p>
         <div class="rs-sw"></div>
-        <p class="rs-cname">Sage</p>
-        <label class="rs-custom">Your own colour <input type="color" id="rs-custom" value="#8a9a7b"></label>
-        <label class="rs-ctl">Spread (for free taps)<input type="range" id="rs-tol" min="8" max="60" value="26"></label>
-        <p class="rs-tip">Tap a painted area again to change its colour. Then switch to Light to see your colours at night.</p>
+        <label class="rs-custom">Mix your own <input type="color" id="rs-custom" value="#8a9a7b"></label>
+        <p class="rs-lab">Or a whole scheme</p>
+        <div class="rs-pals"></div>
+        <p class="rs-tip">Tip: tap anything in the photo to paint it. Then try Light → Warm bulbs to see your colours at night.</p>
       </div>
       <div id="rs-p-decor" hidden>
-        <p class="rs-lab">Tap to add · drag to move · corner to size</p>
-        <div class="rs-tray"></div>
+        <div class="rs-cats" role="group" aria-label="Decor type"></div>
+        <div class="rs-vars"></div>
+        <div class="rs-drow"><button type="button" class="rs-act" id="rs-more">+ Add another</button><button type="button" class="rs-act" id="rs-del" disabled>Remove</button></div>
+        <p class="rs-tip">Each piece finds its own spot and true size. Tap another style to swap it in place; drag to move, corner to resize.</p>
       </div>
       <div class="rs-acts">
         <button type="button" class="rs-act" id="rs-compare" aria-pressed="false">Before / after</button>
@@ -369,7 +401,7 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
         <button type="button" class="rs-act" id="rs-close">Keep designing</button></div></div>
   </div>
 </section>
-<script src="assets/studio/studio.js?v=2" defer></script>
+<script src="assets/studio/studio.js?v=3" defer></script>
 
 <style>
 #rule{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:18vh 5vw}
