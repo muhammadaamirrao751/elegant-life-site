@@ -127,7 +127,29 @@ def build():
     build_motion(guides, PINTEREST, st)
     open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1))
     write_sitemap(pins, guides)
+    add_consent()
     return out
+
+def add_consent():
+    """Put the consent banner + Google Tag Manager loader on every public page (idempotent)."""
+    tag = '<script src="/assets/consent.js?v=1"></script>'
+    pv = ('<h2 id="privacy">Privacy and cookies</h2><p>This website uses Google Analytics (through Google Tag Manager) '
+          'to count visits and see which guides are read most. Analytics and advertising cookies are only set after you tap '
+          'Accept on the cookie notice; if you tap Decline, none are set. You can change your choice at any time: '
+          '<a href="#" onclick="elCookieSettings();return false">cookie settings</a>.</p>')
+    for dp, dn, fs in os.walk(ROOT):
+        if "/." in dp or "template" in dp or "/pipeline" in dp or "/assets" in dp or "/muse" in dp:
+            continue
+        for f in fs:
+            if not f.endswith(".html") or f.startswith("google"):
+                continue
+            fp = os.path.join(dp, f); h = open(fp, encoding="utf-8").read(); o = h
+            if "consent.js" not in h:
+                h = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + tag, h, count=1)
+            if f == "about.html" and dp == ROOT and 'id="privacy"' not in h:
+                h = h.replace("<h2>Latest guides</h2>", pv + "<h2>Latest guides</h2>", 1)
+            if h != o:
+                open(fp, "w", encoding="utf-8").write(h)
 
 if __name__ == "__main__":
     print(len(build()) // 1024, "KB")
