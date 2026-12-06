@@ -211,6 +211,8 @@ SHOP = {
     "6-reasons-bamboo-sheets-feel-so-soft": [("Shop bamboo sheets at Sleep Zone", "https://tidd.ly/4B9ZODd")],
     "7-steps-to-style-a-duvet-cover-like-a-luxury-hotel": [("Shop duvet covers at Sleep Zone", "https://tidd.ly/3XMOI8Q")],
     "7-ways-to-layer-your-bedding": [("Shop comforter sets at Sleep Zone", "https://tidd.ly/3XfNZNn")],
+    # Awin: Simbye travel eSIMs (30-day cookie). No paid search, no prices or "free" claims, only Simbye-issued codes.
+    "7-ways-to-pack-for-a-chic-city-break": [("Get a travel eSIM for your trip at Simbye", "https://tidd.ly/4AoUtbb")],
     # Awin: Ecosusi Fashion (US) — bags and accessories for every fashion guide.
     **{s: [("Shop elegant bags and accessories at Ecosusi", "https://tidd.ly/493MW5H")] for s in (
         "7-ways-to-style-wide-leg-trousers", "7-ways-to-style-a-camel-coat",
