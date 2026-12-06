@@ -4,12 +4,12 @@
     <loc>https://elegantlifeguides.com/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/60fb912b98b9/cover.webp</image:loc><image:title>Gel vs Regular Nail Polish — Which One Wins?</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/a8688383886c/cover.webp</image:loc><image:title>7 Ways to Style Wide Leg Trousers</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/2a72d606f8cd/cover.webp</image:loc><image:title>6 Throw Blanket Textures That Matter</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/2ec287887645/cover.webp</image:loc><image:title>Cheap vs Expensive Mascara — Which One Wins?</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/2a1aff39de97/cover.webp</image:loc><image:title>5 Styling Mistakes That Age Your Outfit</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/548759cc1fa8/cover.webp</image:loc><image:title>7 Details of a Cozy Reading Nook</image:title></image:image>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/eeeded57f747/cover.webp</image:loc><image:title>7 Hair Products for Every Hair Type</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/about.html</loc>
@@ -402,7 +402,7 @@
   <url>
     <loc>https://elegantlifeguides.com/guides/7-hair-products-for-every-hair-type.html</loc>
     <lastmod>2026-12-06</lastmod>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/eeeded57f747/cover.webp</image:loc><image:title>7 Hair Products for Every Hair Type</image:title></image:image>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/guides/eeeded57f747.webp</image:loc><image:title>7 Hair Products for Every Hair Type</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-denim-rules-for-great-jeans.html</loc>
@@ -443,6 +443,11 @@
     <loc>https://elegantlifeguides.com/guides/5-bedroom-mistakes-that-ruin-your-sleep-space.html</loc>
     <lastmod>2026-12-06</lastmod>
     <image:image><image:loc>https://elegantlifeguides.com/assets/guides/a1137c8d191d.webp</image:loc><image:title>5 Bedroom Mistakes That Ruin Your Sleep Space</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://elegantlifeguides.com/guides/gel-vs-regular-nail-polish-which-one-wins.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/60fb912b98b9/cover.webp</image:loc><image:title>Gel vs Regular Nail Polish — Which One Wins?</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-ways-to-make-your-perfume-last-all-day.html</loc>

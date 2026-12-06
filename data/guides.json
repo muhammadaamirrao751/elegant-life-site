@@ -2451,7 +2451,7 @@
   "title": "7 Hair Products for Every Hair Type",
   "cat": "beauty",
   "pin": "https://www.pinterest.com/pin/e1_AfqPShw6Ogyt8Ky5Tm3l5OWn8fWVmMj-Q7dlbJ6Lg1vrtqkl7geH/",
-  "image": "assets/pins/eeeded57f747/cover.webp",
+  "image": "assets/guides/eeeded57f747.webp",
   "head": "7 hair products for every hair type",
   "steps": [
    "Sulfate free shampoo for all hair",
@@ -2464,7 +2464,7 @@
   ],
   "rule": "the right product depends on your hair, not the trend",
   "added": "2026-12-06",
-  "tag": "Elegant Beauty · 015"
+  "tag": ""
  },
  "e1_AfqPShyxy8-PuiwnI-5VJb2QGq8f_gFIQ83khWMRCCTdb2_IgVxv": {
   "slug": "7-denim-rules-for-great-jeans",
@@ -2617,5 +2617,23 @@
   "rule": "your bedroom should calm you, not stimulate you",
   "added": "2026-12-06",
   "tag": ""
+ },
+ "e1_AfqPShy35aobHgpKfXInPzy5uTeQKb9dyLYCWfPbxQq7lFq0rPZ0": {
+  "slug": "gel-vs-regular-nail-polish-which-one-wins",
+  "title": "Gel vs Regular Nail Polish — Which One Wins?",
+  "cat": "beauty",
+  "pin": "https://www.pinterest.com/pin/e1_AfqPShy35aobHgpKfXInPzy5uTeQKb9dyLYCWfPbxQq7lFq0rPZ0/",
+  "image": "assets/pins/60fb912b98b9/cover.webp",
+  "head": "Gel vs regular nail polish — which one wins",
+  "steps": [
+   "Lasting: gel lasts two weeks",
+   "Removal: regular polish removes easily",
+   "Damage: gel can weaken nails",
+   "Cost: regular polish costs less",
+   "Shine: gel stays glossier longer"
+  ],
+  "rule": "gel wins for holidays, regular wins for everyday",
+  "added": "2026-12-06",
+  "tag": "Elegant Beauty · 016"
  }
 }
