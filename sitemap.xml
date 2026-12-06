@@ -4,12 +4,12 @@
     <loc>https://elegantlifeguides.com/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/b08148a42bbc/cover.webp</image:loc><image:title>7 Hair Rules for Healthy Hair</image:title></image:image>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/0fcf2657ae8f/cover.webp</image:loc><image:title>7 Ways to Wear a Silk Scarf</image:title></image:image>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/69525af9d15d/cover.webp</image:loc><image:title>7 Steps to Refresh Your Home for the Weekend</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/60fb912b98b9/cover.webp</image:loc><image:title>Gel vs Regular Nail Polish — Which One Wins?</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/a8688383886c/cover.webp</image:loc><image:title>7 Ways to Style Wide Leg Trousers</image:title></image:image>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/2a72d606f8cd/cover.webp</image:loc><image:title>6 Throw Blanket Textures That Matter</image:title></image:image>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/2ec287887645/cover.webp</image:loc><image:title>Cheap vs Expensive Mascara — Which One Wins?</image:title></image:image>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/2a1aff39de97/cover.webp</image:loc><image:title>5 Styling Mistakes That Age Your Outfit</image:title></image:image>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/548759cc1fa8/cover.webp</image:loc><image:title>7 Details of a Cozy Reading Nook</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/about.html</loc>
@@ -387,17 +387,17 @@
   <url>
     <loc>https://elegantlifeguides.com/guides/cheap-vs-expensive-mascara-which-one-wins.html</loc>
     <lastmod>2026-12-06</lastmod>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/2ec287887645/cover.webp</image:loc><image:title>Cheap vs Expensive Mascara — Which One Wins?</image:title></image:image>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/guides/2ec287887645.webp</image:loc><image:title>Cheap vs Expensive Mascara — Which One Wins?</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/5-styling-mistakes-that-age-your-outfit.html</loc>
     <lastmod>2026-12-06</lastmod>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/2a1aff39de97/cover.webp</image:loc><image:title>5 Styling Mistakes That Age Your Outfit</image:title></image:image>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/guides/2a1aff39de97.webp</image:loc><image:title>5 Styling Mistakes That Age Your Outfit</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-details-of-a-cozy-reading-nook.html</loc>
     <lastmod>2026-12-06</lastmod>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/548759cc1fa8/cover.webp</image:loc><image:title>7 Details of a Cozy Reading Nook</image:title></image:image>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/guides/548759cc1fa8.webp</image:loc><image:title>7 Details of a Cozy Reading Nook</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-hair-products-for-every-hair-type.html</loc>
@@ -448,6 +448,21 @@
     <loc>https://elegantlifeguides.com/guides/gel-vs-regular-nail-polish-which-one-wins.html</loc>
     <lastmod>2026-12-06</lastmod>
     <image:image><image:loc>https://elegantlifeguides.com/assets/pins/60fb912b98b9/cover.webp</image:loc><image:title>Gel vs Regular Nail Polish — Which One Wins?</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://elegantlifeguides.com/guides/7-hair-rules-for-healthy-hair.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/b08148a42bbc/cover.webp</image:loc><image:title>7 Hair Rules for Healthy Hair</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://elegantlifeguides.com/guides/7-ways-to-wear-a-silk-scarf.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/0fcf2657ae8f/cover.webp</image:loc><image:title>7 Ways to Wear a Silk Scarf</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://elegantlifeguides.com/guides/7-steps-to-refresh-your-home-for-the-weekend.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/pins/69525af9d15d/cover.webp</image:loc><image:title>7 Steps to Refresh Your Home for the Weekend</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-ways-to-make-your-perfume-last-all-day.html</loc>
