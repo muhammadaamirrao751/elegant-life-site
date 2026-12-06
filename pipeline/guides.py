@@ -261,6 +261,16 @@ SHOP = {
 # Awin terms: never write "<brand> coupon/promo/discount code" wording; expired deals hide automatically.
 SP = "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"
 DEALS = {
+    # Simbye reader code, issued to us on Awin: 15% off eSIMs, not valid on phone numbers or wallet top-ups, not combinable.
+    "7-airport-outfits-that-look-effortless": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
+    "7-carry-on-essentials-for-stress-free-flights": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
+    "6-ways-to-stay-connected-when-you-travel-abroad": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
+    "7-packing-tips-for-a-week-in-europe": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
+    "6-travel-skincare-tips-for-long-flights": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
+    "7-hotel-room-hacks-for-a-better-stay": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
+    "6-ways-to-pack-light-for-a-winter-trip": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
+    "7-things-to-do-before-an-international-trip": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
+    "7-ways-to-pack-for-a-chic-city-break": [("Reader offer: 15% off eSIMs", "ELEGANTLIFE15", "https://tidd.ly/4AoUtbb", "")],
     "7-ways-to-make-your-bathroom-look-expensive": [
         ("Winter sale: 10% off sitewide", "COZY10", SP, "2026-12-14"),
         ("Up to 46% off new bathroom arrivals", "TRYME", SP, ""),
