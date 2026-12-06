@@ -31,6 +31,11 @@ jobs:
         with:
           path: ~/.u2net
           key: u2net-model-v1
+      - name: Sync Awin programmes
+        continue-on-error: true
+        env:
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+        run: python pipeline/awin_sync.py
       - name: Check Pinterest and rebuild
         run: python pipeline/update.py
       - name: Publish changes
