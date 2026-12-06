@@ -249,6 +249,24 @@ SHOP = {
     "7-hotel-room-hacks-for-a-better-stay": [("Get a travel eSIM for your trip at Simbye", "https://tidd.ly/4AoUtbb")],
     "6-ways-to-pack-light-for-a-winter-trip": [("Get a travel eSIM for your trip at Simbye", "https://tidd.ly/4AoUtbb")],
     "7-things-to-do-before-an-international-trip": [("Get a travel eSIM for your trip at Simbye", "https://tidd.ly/4AoUtbb")],
+    # Added 2026-12-07: remaining supplier-topic guides (Awin links).
+    **{s: [(t, u)] for s, t, u in (
+        ("6-small-bathroom-ideas-that-save-space-and-look-luxe", "Shop bathroom vanities and ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"),
+        ("6-ways-to-add-warmth-to-a-white-bathroom", "Shop bathroom vanities and ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"),
+        ("7-bathroom-mirror-ideas-that-make-a-statement", "Shop bathroom vanities and ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"),
+        ("7-calm-touches-for-a-spa-bathroom-at-home", "Shop bathroom vanities and ideas at SimpleProject", "https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781"),
+        ("5-bedroom-mistakes-that-ruin-your-sleep-space", "Shop bedding at Sleep Zone", "https://tidd.ly/4fzrxoP"),
+        ("6-bedding-colours-that-make-a-bedroom-feel-calm", "Shop bedding at Sleep Zone", "https://tidd.ly/4fzrxoP"),
+        ("7-bedroom-rules-for-a-calm-room", "Shop bedding at Sleep Zone", "https://tidd.ly/4fzrxoP"),
+        ("7-ways-to-style-a-bedroom-for-better-sleep", "Shop bedding at Sleep Zone", "https://tidd.ly/4fzrxoP"),
+        ("7-ways-to-style-a-small-bedroom", "Shop bedding at Sleep Zone", "https://tidd.ly/4fzrxoP"),
+        ("6-small-bag-outfits-for-a-night-out", "Shop elegant bags and accessories at Ecosusi", "https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781"),
+        ("7-elegant-work-totes-for-the-office", "Shop elegant bags and accessories at Ecosusi", "https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781"),
+        ("7-ways-to-style-a-tote-bag-for-work", "Shop elegant bags and accessories at Ecosusi", "https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781"),
+        ("cheap-vs-expensive-handbag-which-look-wins", "Shop elegant bags and accessories at Ecosusi", "https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781"),
+        ("7-packing-tips-for-a-beach-holiday", "Get a travel eSIM for your trip at Simbye", "https://tidd.ly/4AoUtbb"),
+        ("7-tips-for-your-first-solo-trip-abroad", "Get a travel eSIM for your trip at Simbye", "https://tidd.ly/4AoUtbb"),
+    )},
     # Awin: Ecosusi Fashion (US) — bags and accessories for every fashion guide.
     **{s: [("Shop elegant bags and accessories at Ecosusi", "https://tidd.ly/493MW5H")] for s in (
         "7-ways-to-style-wide-leg-trousers", "7-ways-to-style-a-camel-coat",
