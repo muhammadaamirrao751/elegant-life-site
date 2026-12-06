@@ -186,6 +186,7 @@ addEventListener("scroll",function(){{if(t)return;t=requestAnimationFrame(functi
 if(document.readyState!="loading")go();else document.addEventListener("DOMContentLoaded",go)}})();</script></body></html>"""
 
 SITE = PINTEREST = ""
+PERSON = {"@type": "Person", "name": "Muhammad Aamir Rao", "url": "https://elegantlifeguides.com/about.html#author", "jobTitle": "Founder and editor, Elegant Life"}
 BOARDS = ["elegant-home-decor-ideas", "elegant-outfit-ideas-fashion-tips", "elegant-beauty-skincare-tips"]
 
 # Affiliate "shop the look" links (Sovrn Commerce), keyed by guide slug.
@@ -313,7 +314,7 @@ def write_all(guides, site, pinterest):
         related = [r for r in guides if r is not g and r["cat"] == g["cat"]][:4] or [r for r in guides if r is not g][:4]
         ld = [
             {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
-             "image": img, "url": url, "datePublished": g["added"], "dateModified": g["added"], "author": org, "publisher": org,
+             "image": img, "url": url, "datePublished": g["added"], "dateModified": g["added"], "author": PERSON, "publisher": org,
              "mainEntityOfPage": url, "inLanguage": "en", "about": cat,
              "step": [{"@type": "HowToStep", "position": n + 1, "name": s, "text": s} for n, s in enumerate(g["steps"])]},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -324,7 +325,7 @@ def write_all(guides, site, pinterest):
                 {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]},
         ]
         steps = "".join(f"<li>{html.escape(s)}</li>" for s in g["steps"])
-        rel = "".join(f'<a class="card" href="{r["slug"]}.html"><img src="../{r["image"]}" alt="{html.escape(r["title"])}" loading="lazy"/><div><b>{html.escape(r["title"])}</b><span>{CAT_LABEL.get(r["cat"], "")} guide</span></div></a>' for r in related)
+        rel = "".join(f'<a class="card" href="{r["slug"]}.html"><img src="../{r["image"]}" alt="{html.escape(r["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(r["title"])}</b><span>{CAT_LABEL.get(r["cat"], "")} guide</span></div></a>' for r in related)
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {cat}</p>
 <p class="k">Elegant {cat} · Guide</p>
 <h1>{html.escape(g['title'])}</h1>
@@ -334,7 +335,7 @@ def write_all(guides, site, pinterest):
 {f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
 {shop_html(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
-<p class="muted">Published {g['added']} by <a href="../about.html">Elegant Life</a>, a home, fashion and beauty guide publisher on Pinterest.</p></div></div>
+<p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}.</p></div></div>
 <h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
         open(os.path.join(out, g["slug"] + ".html"), "w", encoding="utf-8").write(
             page(meta_title, desc, url, body, ld, img, prefix="../"))
@@ -345,8 +346,9 @@ def write_all(guides, site, pinterest):
         items = [g for g in guides if g["cat"] == c]
         if not items: continue
         sections += f"<h2>{label} guides</h2><div class='cards'>" + "".join(
-            f'<a class="card" href="{g["slug"]}.html"><img src="../{g["image"]}" alt="{html.escape(g["title"])}" loading="lazy"/><div><b>{html.escape(g["title"])}</b><span>{len(g["steps"])} steps · {g["added"]}</span></div></a>' for g in items) + "</div>"
+            f'<a class="card" href="{g["slug"]}.html"><img src="../{g["image"]}" alt="{html.escape(g["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(g["title"])}</b><span>{len(g["steps"])} steps · {g["added"]}</span></div></a>' for g in items) + "</div>"
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "All Elegant Life guides", "url": SITE + "/guides/",
+           "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"}]},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guides/{g['slug']}.html", "name": g["title"]} for i, g in enumerate(guides)]}}]
     body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
 <h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p>{sections}"""
@@ -371,7 +373,7 @@ def write_about(guides, org):
         ("How many guides are there?", f"This website currently lists {len(guides)} written guides ({counts['home']} home, {counts['fashion']} fashion, {counts['beauty']} beauty). New guides are added automatically as they are published on Pinterest."),
         ("Is Elegant Life free?", "Yes. All guides are free to read on this website and free to save on Pinterest."),
     ]
-    ld = [dict(org, **{"@context": "https://schema.org", "description": facts[0][1], "foundingDate": first,
+    ld = [dict(org, **{"@context": "https://schema.org", "description": facts[0][1], "foundingDate": first, "founder": {"@type": "Person", "name": "Muhammad Aamir Rao"},
                         "knowsAbout": ["Home decor", "Interior styling", "Fashion styling", "Capsule wardrobe", "Skincare", "Makeup", "Fragrance"]}),
           {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about.html", "mainEntity": {"@id": SITE + "/#org"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -381,6 +383,7 @@ def write_about(guides, org):
     body = f"""<p class="crumbs"><a href="./">Home</a> › About</p><p class="k">About the brand</p>
 <h1>About Elegant Life</h1>
 <p class="tldr"><b>In one line:</b> {html.escape(facts[0][1])}</p>{qa}
+<h2 id="author">About the author: Muhammad Aamir Rao</h2><p>Muhammad Aamir Rao is the founder and editor of Elegant Life. He writes and curates every home, fashion and beauty guide on this site and publishes them on Pinterest.</p>
 <h2>Latest guides</h2><ul>{latest}</ul>
 <a class="btn" href="{PINTEREST}" target="_blank" rel="noopener">Follow Elegant Life on Pinterest</a>"""
     open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8").write(
