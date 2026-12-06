@@ -19,6 +19,7 @@ BOARDS = {  # board slug on Pinterest -> (category on the site, label)
     "elegant-bedroom-bedding-ideas": ("home", "Elegant Home"),
     "elegant-bathroom-decor-ideas": ("home", "Elegant Home"),
     "elegant-handbags-bag-outfit-ideas": ("fashion", "Elegant Fashion"),
+    "elegant-travel-packing-ideas": ("fashion", "Elegant Fashion"),
 }
 HOW_MANY = int(os.environ.get("FEATURED_COUNT", "6"))
 FEED_OVERRIDE = os.environ.get("FEED_DIR")  # for local testing: folder of <board>.rss files
