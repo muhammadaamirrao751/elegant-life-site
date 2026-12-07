@@ -1,0 +1,12 @@
+name: Check Kit connection
+on:
+  workflow_dispatch: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Kit API
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+        run: python pipeline/kit_check.py
