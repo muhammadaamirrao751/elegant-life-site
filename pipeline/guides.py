@@ -309,6 +309,12 @@ def deals_html(slug):
     return f'<div class="shop"><b>Current deals:</b><ul>{lis}</ul></div>'
 
 
+SIGNUP_CTA = (
+    '<div class="signup" style="margin:30px 0;padding:20px 22px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:rgba(212,175,55,.06)">'
+    '<b style="font-size:19px">Get one calm idea a week</b>'
+    '<p class="muted" style="margin:6px 0 12px">Our best new guides for style, home and beauty, in one short email. Free, and you can unsubscribe any time.</p>'
+    '<a class="btn" href="{prefix}subscribe.html">Join the weekly list</a></div>')
+
 def shop_html(slug):
     items = SHOP.get(slug)
     if not items:
@@ -354,6 +360,7 @@ def write_all(guides, site, pinterest):
 {shop_html(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
 <p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}.</p></div></div>
+{SIGNUP_CTA.format(prefix="../")}
 <h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
         open(os.path.join(out, g["slug"] + ".html"), "w", encoding="utf-8").write(
             page(meta_title, desc, url, body, ld, img, prefix="../"))
@@ -369,7 +376,7 @@ def write_all(guides, site, pinterest):
            "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"}]},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guides/{g['slug']}.html", "name": g["title"]} for i, g in enumerate(guides)]}}]
     body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
-<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p>{sections}"""
+<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p>{SIGNUP_CTA.format(prefix="../")}{sections}"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")
