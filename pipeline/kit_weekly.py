@@ -61,8 +61,7 @@ def main():
     if not key:
         print("KIT_API_KEY not set"); return 1
     payload = {"subject": subject, "content": body, "public": False,
-               "description": "Weekly digest " + datetime.date.today().isoformat(),
-               "subscriber_filter": [{"all": [{"type": "all_subscribers"}]}]}
+               "description": "Weekly digest " + datetime.date.today().isoformat()}
     if os.environ.get("KIT_AUTO_SEND") == "1":
         payload["send_at"] = (datetime.datetime.utcnow() + datetime.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
     req = urllib.request.Request("https://api.kit.com/v4/broadcasts", data=json.dumps(payload).encode(),
