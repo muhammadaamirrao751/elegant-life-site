@@ -62,7 +62,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                 '<meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
                 '<meta property="og:image" content="https://elegantlifeguides.com/assets/og.jpg"><meta property="og:url" content="https://elegantlifeguides.com/">'
                 '<meta name="twitter:card" content="summary_large_image">\n' + extra_head)
-        foot = '<a href="about.html">About</a> · <a href="guides/">All guides</a>'
+        foot = '<a href="about.html">About</a> · <a href="guides/">All guides</a> · <a href="subscribe.html">Join the weekly list</a>'
     else:
         head = '<meta name="robots" content="noindex, nofollow">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n<title>Elegant Life · Motion preview</title>'
         foot = "Motion preview · not indexed"
@@ -126,7 +126,7 @@ nav .links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.2em;text-trans
 nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
 </style>
-<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a class="pill mag" href="guides/">All guides</a></div></nav>
+<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a class="pill mag" href="guides/">All guides</a></div></nav>
 
 <main>
 <style>
