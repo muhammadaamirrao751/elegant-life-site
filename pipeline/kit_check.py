@@ -14,10 +14,11 @@ def get(path):
         return e.code, {"error": e.read().decode()[:300]}
 
 s, acct = get("/account")
-print("account:", s, {k: acct.get(k) for k in ("user", "account") if isinstance(acct, dict)} if s == 200 else acct)
+pl = (acct.get("account") or {}).get("plan", {}) if s == 200 else {}
+print("account:", s, {"plan": pl.get("plan_type"), "subscriber_limit": pl.get("subscriber_limit")} if s == 200 else "error")
 s, forms = get("/forms")
 print("forms:", s, [(f.get("id"), f.get("name"), f.get("type")) for f in forms.get("forms", [])] if s == 200 else forms)
 s, b = get("/broadcasts")
 print("broadcasts:", s, "ok" if s == 200 else b)
 s, subs = get("/subscribers?per_page=1")
-print("subscribers:", s, (subs.get("pagination") if s == 200 else subs))
+print("subscribers:", s)
