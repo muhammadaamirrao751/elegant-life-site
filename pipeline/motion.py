@@ -39,7 +39,7 @@ def _shop(guides):
         seen.add(slug)
         g = by[slug]
         cards.append(f'<div class="sc"><a href="guides/{slug}.html"><img src="{g["image"]}" width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></a>'
-                     f'<a class="sb" href="{E(url)}" target="_blank" rel="sponsored nofollow noopener">{E(text)} →</a></div>')
+                     f'<a class="sb" href="{E(url)}" target="_blank" rel="sponsored nofollow noopener">{E("Shop at " + shop if " at " in text else text)} →</a></div>')
         if len(cards) == 8:
             break
     if not cards:
@@ -151,7 +151,7 @@ nav .links a:not(.pill){position:relative;padding:12px 0}nav .links a:not(.pill)
 nav .br{font-family:Anton;letter-spacing:.2em;font-size:1.05rem}
 nav .links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
 nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
-nav .shopnav{background:var(--gold);color:var(--bg)}@media (max-width:760px){nav .links{gap:8px}nav .pill{padding:11px 12px;letter-spacing:.1em}nav .br{font-size:.9rem;letter-spacing:.1em;white-space:nowrap}}
+nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}nav .pill{padding:11px 12px;letter-spacing:.1em}nav .br{font-size:.9rem;letter-spacing:.1em;white-space:nowrap}}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
 </style>
 <nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a class="pill mag" href="guides/">All guides</a></div></nav>
@@ -200,21 +200,21 @@ nav .shopnav{background:var(--gold);color:var(--bg)}@media (max-width:760px){nav
     <div class="eb fade0">Home · Fashion · Beauty</div>
     <h1 class="disp"><span class="r split">Live</span><span class="r"><span class="split gold">Elegantly</span><span class="scr gold split">daily</span></span></h1>
     <p class="fade0">Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
-    <div class="btns fade0"><a class="mag solid" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
+    <div class="btns fade0"><a class="mag" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
   </div>
   <a class="now" id="now" href="#"><small>Now showing</small><b id="nowt"></b></a>
   <div class="cue" aria-hidden="true"></div><div class="bars" id="bars"></div>
 </section>
 
 <style>
-#shop{padding:9vh 5vw;scroll-margin-top:70px;text-align:center}
-#shop h2{font-size:clamp(2.6rem,7vw,5.5rem);margin:10px 0}
-#shop .sd{color:var(--mute);font-size:.85rem;max-width:52ch;margin:0 auto 26px}
-.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1200px;margin:0 auto}
-.sc{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:18px;padding:10px;background:var(--card)}
-.sc img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:12px}
-.sb{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 12px;border-radius:30px;background:var(--gold);color:var(--bg);font-weight:600;font-size:.82rem;line-height:1.3}
-@media (max-width:860px){.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+#shop{padding:4vh 5vw 6vh;scroll-margin-top:70px;text-align:center}
+#shop h2{font-size:clamp(2.2rem,7vw,5.5rem);margin:4px 0}
+#shop .sd{color:var(--mute);font-size:.85rem;max-width:52ch;margin:0 auto 16px}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1200px;margin:0 auto}
+.sc{display:flex;flex-direction:column;gap:4px}
+.sc img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
+.sb{align-self:center;display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:.85rem;letter-spacing:.04em;text-decoration:underline;text-underline-offset:5px}
+@media (max-width:860px){.sg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -5vw;padding:0 5vw 8px}.sc{flex:0 0 82%;scroll-snap-align:center}}
 </style>
 __SHOP__
 
