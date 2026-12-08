@@ -22,6 +22,33 @@ def _rule(g):
     return (r[:1].upper() + r[1:] + ".") if r else ""
 
 
+def _shop(guides):
+    """Front-page shop grid: two guides per retailer, linking straight to the shop."""
+    from guides import SHOP
+    by = {g["slug"]: g for g in guides}
+    order = ["7-ways-to-make-your-bathroom-look-expensive", "7-ways-to-style-a-cream-sofa"] + [g["slug"] for g in guides]
+    count, seen, cards = {}, set(), []
+    for slug in order:
+        if slug in seen or slug not in by or not SHOP.get(slug):
+            continue
+        text, url = SHOP[slug][0]
+        shop = text.split(" at ")[-1] if " at " in text else text
+        if count.get(shop, 0) >= 2:
+            continue
+        count[shop] = count.get(shop, 0) + 1
+        seen.add(slug)
+        g = by[slug]
+        cards.append(f'<div class="sc"><a href="guides/{slug}.html"><img src="{g["image"]}" width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></a>'
+                     f'<a class="sb" href="{E(url)}" target="_blank" rel="sponsored nofollow noopener">{E(text)} →</a></div>')
+        if len(cards) == 8:
+            break
+    if not cards:
+        return ""
+    return ('<section id="shop" data-shape="1"><div class="eb">Shop the look</div><h2 class="disp">Shop <span class="scr gold">the look</span></h2>'
+            '<p class="sd">Affiliate note: Elegant Life may earn a small commission if you buy through these links, at no extra cost to you.</p>'
+            f'<div class="sg">{"".join(cards)}</div></section>')
+
+
 def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=False, extra_head="", qa=None):
     from v2 import HERO_PICKS
     by = {g["slug"]: g for g in guides}
@@ -70,7 +97,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
     for k, v in {"__SLIDES__": slides, "__CAPS__": caps, "__REEL__": reel, "__STEPS__": steps,
                  "__FEAT_T__": E(feat["title"]), "__FEAT_IMG__": feat["image"], "__FEAT_RULE__": E(_rule(feat)),
                  "__FEAT_URL__": f"guides/{feat['slug']}.html", "__FEAT_CAT__": CAT.get(feat["cat"], ""),
-                 "__BOARDS__": boards, "__MARQ__": marq, "__TOTAL__": str(stats.get("total", 0)),
+                 "__SHOP__": _shop(guides), "__BOARDS__": boards, "__MARQ__": marq, "__TOTAL__": str(stats.get("total", 0)),
                  "__GUIDES__": str(len(guides)), "__PIN__": pinterest}.items():
         page = page.replace(k, v)
     open(os.path.join(ROOT, out_name), "w", encoding="utf-8").write(page)
@@ -124,9 +151,10 @@ nav .links a:not(.pill){position:relative;padding:12px 0}nav .links a:not(.pill)
 nav .br{font-family:Anton;letter-spacing:.2em;font-size:1.05rem}
 nav .links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
 nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
+nav .shopnav{background:var(--gold);color:var(--bg)}@media (max-width:760px){nav .links{gap:8px}nav .pill{padding:11px 12px;letter-spacing:.1em}nav .br{font-size:.9rem;letter-spacing:.1em;white-space:nowrap}}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
 </style>
-<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a class="pill mag" href="guides/">All guides</a></div></nav>
+<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a class="pill mag" href="guides/">All guides</a></div></nav>
 
 <main>
 <style>
@@ -172,11 +200,23 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
     <div class="eb fade0">Home · Fashion · Beauty</div>
     <h1 class="disp"><span class="r split">Live</span><span class="r"><span class="split gold">Elegantly</span><span class="scr gold split">daily</span></span></h1>
     <p class="fade0">Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
-    <div class="btns fade0"><a class="mag solid" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
+    <div class="btns fade0"><a class="mag solid" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
   </div>
   <a class="now" id="now" href="#"><small>Now showing</small><b id="nowt"></b></a>
   <div class="cue" aria-hidden="true"></div><div class="bars" id="bars"></div>
 </section>
+
+<style>
+#shop{padding:9vh 5vw;scroll-margin-top:70px;text-align:center}
+#shop h2{font-size:clamp(2.6rem,7vw,5.5rem);margin:10px 0}
+#shop .sd{color:var(--mute);font-size:.85rem;max-width:52ch;margin:0 auto 26px}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1200px;margin:0 auto}
+.sc{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:18px;padding:10px;background:var(--card)}
+.sc img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:12px}
+.sb{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 12px;border-radius:30px;background:var(--gold);color:var(--bg);font-weight:600;font-size:.82rem;line-height:1.3}
+@media (max-width:860px){.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+__SHOP__
 
 <style>
 .marq{background:var(--gold);color:var(--bg);overflow:hidden;padding:18px 0}

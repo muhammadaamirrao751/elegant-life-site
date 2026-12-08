@@ -55,9 +55,10 @@ nav .links a:not(.pill){position:relative;padding:12px 0}nav .links a:not(.pill)
 nav .br{font-family:Anton;letter-spacing:.2em;font-size:1.05rem}
 nav .links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
 nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
+nav .shopnav{background:var(--gold);color:var(--bg)}@media (max-width:760px){nav .links{gap:8px}nav .pill{padding:11px 12px;letter-spacing:.1em}nav .br{font-size:.9rem;letter-spacing:.1em;white-space:nowrap}}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
 </style>
-<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a class="pill mag" href="guides/">All guides</a></div></nav>
+<nav id="nav"><a class="br" href="index.html">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a class="pill mag" href="guides/">All guides</a></div></nav>
 
 <main>
 <style>
@@ -103,11 +104,23 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
     <div class="eb fade0">Home · Fashion · Beauty</div>
     <h1 class="disp"><span class="r split">Live</span><span class="r"><span class="split gold">Elegantly</span><span class="scr gold split">daily</span></span></h1>
     <p class="fade0">Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
-    <div class="btns fade0"><a class="mag solid" href="#reel">Explore guides</a><a class="mag" href="https://www.pinterest.com/raotraders429/">Follow on Pinterest</a></div>
+    <div class="btns fade0"><a class="mag solid" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="https://www.pinterest.com/raotraders429/">Follow on Pinterest</a></div>
   </div>
   <a class="now" id="now" href="#"><small>Now showing</small><b id="nowt"></b></a>
   <div class="cue" aria-hidden="true"></div><div class="bars" id="bars"></div>
 </section>
+
+<style>
+#shop{padding:9vh 5vw;scroll-margin-top:70px;text-align:center}
+#shop h2{font-size:clamp(2.6rem,7vw,5.5rem);margin:10px 0}
+#shop .sd{color:var(--mute);font-size:.85rem;max-width:52ch;margin:0 auto 26px}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1200px;margin:0 auto}
+.sc{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:18px;padding:10px;background:var(--card)}
+.sc img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:12px}
+.sb{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 12px;border-radius:30px;background:var(--gold);color:var(--bg);font-weight:600;font-size:.82rem;line-height:1.3}
+@media (max-width:860px){.sg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+<section id="shop" data-shape="1"><div class="eb">Shop the look</div><h2 class="disp">Shop <span class="scr gold">the look</span></h2><p class="sd">Affiliate note: Elegant Life may earn a small commission if you buy through these links, at no extra cost to you.</p><div class="sg"><div class="sc"><a href="guides/7-ways-to-make-your-bathroom-look-expensive.html"><img src="assets/guides/3bc05d3a3286.webp" width="760" height="1140" alt="7 Ways to Make Your Bathroom Look Expensive" loading="lazy" decoding="async"></a><a class="sb" href="https://www.awin1.com/cread.php?awinmid=99013&amp;awinaffid=3177781" target="_blank" rel="sponsored nofollow noopener">Shop stylish bathroom remodel ideas at SimpleProject →</a></div><div class="sc"><a href="guides/7-ways-to-style-a-cream-sofa.html"><img src="assets/guides/30c531728d19.webp" width="760" height="1140" alt="7 Ways to Style a Cream Sofa" loading="lazy" decoding="async"></a><a class="sb" href="https://sovrn.co/kq7pq9i" target="_blank" rel="sponsored nofollow noopener">Shop soft throw blankets →</a></div><div class="sc"><a href="guides/7-bedroom-rules-for-a-calm-room.html"><img src="assets/guides/d83ac5709a0f.webp" width="760" height="1140" alt="7 Bedroom Rules for a Calm Room" loading="lazy" decoding="async"></a><a class="sb" href="https://tidd.ly/4fzrxoP" target="_blank" rel="sponsored nofollow noopener">Shop bedding at Sleep Zone →</a></div><div class="sc"><a href="guides/7-packing-tips-for-a-beach-holiday.html"><img src="assets/guides/d9cd6e56369d.webp" width="760" height="1140" alt="7 Packing Tips for a Beach Holiday" loading="lazy" decoding="async"></a><a class="sb" href="https://tidd.ly/4AoUtbb" target="_blank" rel="sponsored nofollow noopener">Get a travel eSIM for your trip at Simbye →</a></div><div class="sc"><a href="guides/7-tips-for-your-first-solo-trip-abroad.html"><img src="assets/guides/5f37ef2f32a6.webp" width="760" height="1140" alt="7 Tips for Your First Solo Trip Abroad" loading="lazy" decoding="async"></a><a class="sb" href="https://tidd.ly/4AoUtbb" target="_blank" rel="sponsored nofollow noopener">Get a travel eSIM for your trip at Simbye →</a></div><div class="sc"><a href="guides/6-small-bag-outfits-for-a-night-out.html"><img src="assets/guides/562a370b2670.webp" width="760" height="1140" alt="6 Small Bag Outfits for a Night Out" loading="lazy" decoding="async"></a><a class="sb" href="https://www.awin1.com/cread.php?awinmid=23275&amp;awinaffid=3177781" target="_blank" rel="sponsored nofollow noopener">Shop elegant bags and accessories at Ecosusi →</a></div><div class="sc"><a href="guides/7-ways-to-style-a-tote-bag-for-work.html"><img src="assets/guides/5340c00b9236.webp" width="760" height="1140" alt="7 Ways to Style a Tote Bag for Work" loading="lazy" decoding="async"></a><a class="sb" href="https://www.awin1.com/cread.php?awinmid=23275&amp;awinaffid=3177781" target="_blank" rel="sponsored nofollow noopener">Shop elegant bags and accessories at Ecosusi →</a></div><div class="sc"><a href="guides/6-bedding-colours-that-make-a-bedroom-feel-calm.html"><img src="assets/guides/0fe42b3c6689.webp" width="760" height="1140" alt="6 Bedding Colours That Make a Bedroom Feel Calm" loading="lazy" decoding="async"></a><a class="sb" href="https://tidd.ly/4fzrxoP" target="_blank" rel="sponsored nofollow noopener">Shop bedding at Sleep Zone →</a></div></div></section>
 
 <style>
 .marq{background:var(--gold);color:var(--bg);overflow:hidden;padding:18px 0}
