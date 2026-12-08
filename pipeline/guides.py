@@ -153,6 +153,7 @@ ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps l
 .btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s}.btn:hover{background:var(--gold-hi);transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(212,175,55,.6)}
 .card{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .5s}.card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 26px 50px -24px rgba(0,0,0,.9),0 0 40px -14px rgba(212,175,55,.35)}.card:hover img{transform:scale(1.05)}
+.shop[id="shop"]{margin:16px 0 22px;padding:16px 18px;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:rgba(212,175,55,.07)}#shop,#deals{scroll-margin-top:16px}.shop-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.shop-links .btn{margin:0}#shop p{margin:10px 0 6px}
 .top a{transition:color .3s}.top a:hover{color:var(--gold-hi)}
 @media (prefers-reduced-motion: reduce){.bar{display:none}.js .rv,.js .pic img,.js h1.rv{opacity:1!important;transform:none!important;filter:none!important;transition:none}.rule:after{display:none}ol.steps li,.card,.card img,.btn{transition:none}}
 """
@@ -160,6 +161,7 @@ ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps l
 def page(title, desc, canonical, body, ld, image=None, prefix=""):
     ld_html = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in ld)
     og_img = image or f"{SITE}/assets/og.jpg"
+    shop_nav = '<a href="#shop">Shop the look</a> &nbsp; ' if 'id="shop"' in body else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"/>
@@ -172,7 +174,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <style>{CSS}</style>
 {ld_html}
 </head><body><div class="wrap">
-<div class="top"><a href="{prefix}./">Elegant Life</a><span><a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></div>
+<div class="top"><a href="{prefix}./">Elegant Life</a><span>{shop_nav}<a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></div>
 {body}
 <footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}./">Home</a></footer>
 </div><script>(function(){{var d=document.documentElement;d.classList.add("js");var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -306,7 +308,8 @@ def deals_html(slug):
     lis = "".join(f'<li><a href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)}</a> with code <b>{html.escape(c)}</b>'
                   + (f' <span class="muted">(ends {datetime.date.fromisoformat(e).strftime("%-d %b")})</span>' if e else "") + "</li>"
                   for t, c, u, e in items)
-    return f'<div class="shop"><b>Current deals:</b><ul>{lis}</ul></div>'
+    return (f'<div class="shop" id="deals"><b>Current deals:</b><ul>{lis}</ul>'
+            '<p class="muted"><small>Affiliate links: we may earn a small commission, at no extra cost to you.</small></p></div>')
 
 
 SIGNUP_CTA = (
@@ -316,12 +319,15 @@ SIGNUP_CTA = (
     '<a class="btn" href="{prefix}subscribe.html">Join the weekly list</a></div>')
 
 def shop_html(slug):
+    """Shop box shown at the top of a guide, with the disclosure next to the links."""
     items = SHOP.get(slug)
     if not items:
         return ""
-    links = " · ".join(f'<a href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)} →</a>' for t, u in items)
-    return (f'<p class="shop"><b>Shop the look:</b> {links}</p>' + deals_html(slug) +
-            '<p class="muted"><small>Affiliate note: Elegant Life may earn a small commission if you buy through these links, at no extra cost to you.</small></p>')
+    links = "".join(f'<a class="btn" href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)} →</a>' for t, u in items)
+    more = '<a href="#deals">See current deals ↓</a>' if deals_html(slug) else ""
+    return (f'<div class="shop" id="shop"><b>Shop the look</b><div class="shop-links">{links}</div>'
+            '<p class="muted"><small>Affiliate note: Elegant Life may earn a small commission if you buy through these links, at no extra cost to you.</small></p>'
+            f'{more}</div>')
 
 
 def write_all(guides, site, pinterest):
@@ -353,11 +359,12 @@ def write_all(guides, site, pinterest):
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {cat}</p>
 <p class="k">Elegant {cat} · Guide</p>
 <h1>{html.escape(g['title'])}</h1>
+{shop_html(g['slug'])}
 <div class="grid"><div class="pic"><img src="../{g['image']}" width="760" height="1140" alt="{html.escape(g['title'])} — Elegant Life {cat.lower()} guide"/></div>
 <div><p class="tldr"><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
 <h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
 {f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
-{shop_html(g['slug'])}
+{deals_html(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
 <p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}.</p></div></div>
 {SIGNUP_CTA.format(prefix="../")}
