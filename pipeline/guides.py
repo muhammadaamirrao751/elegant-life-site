@@ -46,12 +46,16 @@ def parse(raw):
     rule = re.search(r"The rule:\s*([^.]+)\.?", body)
     return {"head": head, "steps": steps, "rule": rule.group(1).strip() if rule else ""}
 
+NOT_BEST = re.compile(r"\b(mistakes|myths|reasons)\b", re.I)
+
 def question(head):
     h = head.rstrip("?.")
     m = re.match(r"\d+\s+ways\s+to\s+(.+)", h, re.I)
     if m: return f"How to {m.group(1)}?"
+    m = re.match(r"\d+\s+steps\s+to\s+(.+)", h, re.I)
+    if m: return f"How to {m.group(1)}?"
     m = re.match(r"\d+\s+(.+)", h)
-    if m: return f"What are the best {m.group(1)}?"
+    if m: return f"What are the {'' if NOT_BEST.search(m.group(1)) else 'best '}{m.group(1)}?"
     return h + "?"
 
 def meta_for(g):
@@ -78,9 +82,10 @@ def meta_for(g):
     else:
         what = re.sub(r"^\d+\s+", "", head)
         names = [x.split(",")[0].strip() for x in g["steps"]]
+        best = "" if NOT_BEST.search(what) else "best "
         for k in (4, 3, 2):
-            options += [f"The {n} best {what}: {', '.join(names[:k])} and more, with who each suits. {rule}".strip(),
-                        f"The {n} best {what}: {', '.join(names[:k])} and more. {rule}".strip()]
+            options += [f"The {n} {best}{what}: {', '.join(names[:k])} and more, with who each suits. {rule}".strip(),
+                        f"The {n} {best}{what}: {', '.join(names[:k])} and more. {rule}".strip()]
     options += [f"{head}: a free {n}-step {cat.lower()} guide with one simple rule. {rule}".strip(), f"{head}: a free {n}-step {cat.lower()} guide."]
     desc = next((o for o in options if 110 <= len(o) <= 155), None) or next((o for o in options if len(o) <= 155), options[-1][:155])
     return title, desc
