@@ -11,6 +11,8 @@ If something else needs changing (design, code, other pages), write it in `needs
 
 ## Daily
 1. Read `muse/board.md` and `dashboard.html` / `status.html`.
+   Also read `muse/seo-report.md` and `muse/seo-lessons.md`. Do the blog jobs listed there,
+   and write longer guides for the thin ones first.
 2. Write up to 2 longer guides (rules: `muse/inbox-instructions.md`).
 3. Pins and blog as in `muse/pinterest-muse-instructions.md` and `muse/wordpress-muse-instructions.md`.
 4. New Pins point to our website first: `https://elegantlifeguides.com/looks/<pin id>.html`

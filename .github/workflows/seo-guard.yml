@@ -1,0 +1,39 @@
+name: SEO guard (daily)
+
+on:
+  schedule:
+    - cron: "37 18 * * *"     # about 5:37 am Sydney in summer
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-update          # never runs at the same time as the site update
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check and repair
+        run: python pipeline/seoguard.py
+      - name: Save repairs and report
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "site-robot"
+            git config user.email "site-robot@users.noreply.github.com"
+            git add -A
+            git commit -m "SEO guard: daily check and repairs"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
+      - name: Alert if something serious is left
+        run: grep -q "## Serious (0)" muse/seo-report.md

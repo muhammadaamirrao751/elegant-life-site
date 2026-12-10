@@ -40,9 +40,33 @@ def longer(desc):
     return html.escape(out, quote=True)
 
 
+def link_fixes():
+    """Old address -> new address, collected by the daily guard (seoguard.py)."""
+    try:
+        with open(os.path.join(ROOT, "data", "link_fixes.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def drop_dead_links(page, text):
+    """A link to a page of ours that no longer exists becomes plain text."""
+    def check(m):
+        href = m.group(1).split("#")[0].split("?")[0]
+        if not href.endswith(".html") or re.match(r"[a-z]+:|//", href):
+            return m.group(0)
+        base = ROOT if href.startswith("/") else os.path.join(ROOT, os.path.dirname(page))
+        return m.group(0) if os.path.exists(os.path.join(base, href.lstrip("/"))) else m.group(2)
+    parts = re.split(r"(<script\b.*?</script>)", text, flags=re.S)
+    return "".join(p if p.startswith("<script") else re.sub(r'<a [^>]*href="([^"{}+\']*)"[^>]*>(.*?)</a>', check, p, flags=re.S) for p in parts)
+
+
 def fix_page(page, text):
     if page in ("404.html", "status.html", "dashboard.html") or not indexable(text):
         return text
+    for old, new in link_fixes().items():
+        text = text.replace(f'href="{html.escape(old)}"', f'href="{html.escape(new)}"')
+    text = drop_dead_links(page, text)
     text = re.sub(r'(<meta name="description" content=")([^"]*)(")',
                   lambda m: m.group(1) + (longer(m.group(2)) if len(html.unescape(m.group(2))) < 110 else m.group(2)) + m.group(3), text, count=1)
     # Cloudflare hides email addresses behind a link that search crawlers see as broken.

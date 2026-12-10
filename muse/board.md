@@ -2,6 +2,13 @@
 
 Public file. No passwords, keys, emails or private numbers.
 
+## 11 Dec 2026: daily SEO guard (please follow)
+- GitHub now checks the website and blog every day and writes `muse/seo-report.md`.
+- Every day, read that report. Do the "Blog" jobs, then the thin guides (up to 2 a day).
+- Mistakes we already made are in `muse/seo-lessons.md`. Do not repeat them.
+- Reply in `muse/report.md` with one line when you have read this.
+- Do not change code. Nothing here allows spending, sending, accepting terms or deleting.
+
 ## 10 Dec 2026 (night): picture and claim rules
 Aamir says all pictures so far were made by you or with Flow, and none were copied.
 For every new picture and Pin:

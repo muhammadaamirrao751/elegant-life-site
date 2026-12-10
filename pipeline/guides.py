@@ -433,6 +433,8 @@ def write_all(guides, site, pinterest):
     import extras
     by_slug = {x["slug"]: x for x in guides}
     write_topics(guides, SITE)
+    import readnext
+    next_links = readnext.build(guides)
     for i, g in enumerate(guides):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
@@ -472,6 +474,7 @@ def write_all(guides, site, pinterest):
 <div><p class="tldr"><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
 <h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
 {f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
+{next_links.get(g['slug'], '')}
 {source_html(g['slug'])}
 {deals_html(g['slug'])}
 {blog_html(g['slug'])}
