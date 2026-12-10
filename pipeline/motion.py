@@ -154,7 +154,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                 '<meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
                 '<meta property="og:image" content="https://elegantlifeguides.com/assets/og.jpg"><meta property="og:url" content="https://elegantlifeguides.com/">'
                 '<meta name="twitter:card" content="summary_large_image">\n' + extra_head)
-        foot = '<a href="about.html">About</a> · <a href="guides/">All guides</a> · <a href="subscribe.html">Join the weekly list</a>'
+        foot = '<a href="/about.html">About</a> · <a href="guides/">All guides</a> · <a href="subscribe.html">Join the weekly list</a>'
     else:
         head = '<meta name="robots" content="noindex, nofollow">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n<title>Elegant Life · Motion preview</title>'
         foot = "Motion preview · not indexed"
@@ -219,7 +219,7 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}nav .pill{padding:11px 12px;letter-spacing:.1em}nav .br{font-size:.9rem;letter-spacing:.1em;white-space:nowrap}}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
 </style>
-<nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a class="pill mag" href="guides/">All guides</a></div></nav>
+<nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a href="/about.html">About</a><a class="pill mag" href="guides/">All guides</a></div></nav>
 
 <main>
 <style>
@@ -232,6 +232,7 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,12,.55),rgba(8,7,12,.1) 35%,rgba(8,7,12,.9));z-index:1}
 .hin{position:relative;z-index:3;max-width:1100px}
 .hero h1{font-size:clamp(4.2rem,14vw,13rem)}
+@media (min-width:761px){.hero h1{font-size:clamp(4.2rem,min(14vw,19svh),13rem)}}
 .hero h1 .r{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.18em}
 .hero h1 .scr{font-size:.62em;display:inline-block;transform:rotate(-6deg);margin-left:.2em}
 .ch{display:inline-block;transform-origin:50% 100%}
@@ -492,15 +493,15 @@ __SHOP__
       <div id="rs-p-light">
         <div class="rs-scenes" role="group" aria-label="Lighting"></div>
         <p class="rs-desc" aria-live="polite"></p>
-        <label class="rs-ctl rs-kwrap">Bulb colour <span class="rs-kval"></span><input type="range" id="rs-k" min="1800" max="9000" step="100" value="2700"></label>
-        <label class="rs-ctl">Brightness<input type="range" id="rs-b" min="50" max="160" value="100"></label>
+        <label class="rs-ctl rs-kwrap">Bulb colour <span class="rs-kval"></span><input type="range" id="rs-k" aria-label="Bulb colour" min="1800" max="9000" step="100" value="2700"></label>
+        <label class="rs-ctl">Brightness<input type="range" id="rs-b" aria-label="Brightness" min="50" max="160" value="100"></label>
       </div>
       <div id="rs-p-paint" hidden>
         <p class="rs-lab">1 · What to recolour</p>
         <div class="rs-objs" role="group" aria-label="Surfaces"></div>
         <p class="rs-lab">2 · Tap a colour <span class="rs-cname">Sage</span></p>
         <div class="rs-sw"></div>
-        <label class="rs-custom">Mix your own <input type="color" id="rs-custom" value="#8a9a7b"></label>
+        <label class="rs-custom">Mix your own <input type="color" id="rs-custom" aria-label="Mix your own colour" value="#8a9a7b"></label>
         <p class="rs-lab">Or a whole scheme</p>
         <div class="rs-pals"></div>
         <p class="rs-tip">Tip: tap anything in the photo to paint it. Then try Light → Warm bulbs to see your colours at night.</p>

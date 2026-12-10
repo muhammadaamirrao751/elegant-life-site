@@ -1,3 +1,4 @@
+import email.utils
 """Build index.html from template/index.template.html + data/pins.json."""
 import json, html, os, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,6 +57,37 @@ def write_llms(guides, answer_text):
         lines.append(f"- [{g['title']}]({SITE}/guides/{g['slug']}.html): {answer_text(g)}")
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
+def write_feed(guides):
+    """RSS feed of the newest guides."""
+    items = ""
+    for x in sorted(guides, key=lambda x: x["added"], reverse=True)[:30]:
+        url = f'{SITE}/guides/{x["slug"]}.html'
+        day = datetime.date.fromisoformat(x["added"])
+        stamp = email.utils.format_datetime(datetime.datetime(day.year, day.month, day.day, tzinfo=datetime.timezone.utc))
+        items += (f"<item><title>{html.escape(x['title'])}</title><link>{url}</link><guid>{url}</guid>"
+                  f"<pubDate>{stamp}</pubDate><description>{html.escape(x['title'])}: a step-by-step guide from Elegant Life.</description></item>\n")
+    open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Elegant Life</title>'
+        f"<link>{SITE}/</link><description>New home, fashion and beauty guides.</description><language>en</language>\n{items}</channel></rss>\n")
+
+
+def write_ai_files(guides, question, answer_text):
+    """Small discovery files some AI crawlers and GEO checkers look for."""
+    about = "Free step-by-step home decor, fashion and beauty guides, each with one rule to remember."
+    for d in (".well-known", "ai"):
+        os.makedirs(os.path.join(ROOT, d), exist_ok=True)
+    open(os.path.join(ROOT, ".well-known/ai.txt"), "w").write(f"User-Agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    files = {
+        "summary": {"name": "Elegant Life", "description": about, "url": SITE + "/", "about": SITE + "/about.html"},
+        "faq": {"faqs": [{"question": question(x["head"]), "answer": answer_text(x), "url": f'{SITE}/guides/{x["slug"]}.html'} for x in guides[:10]]},
+        "service": {"name": "Elegant Life", "description": about, "url": SITE + "/",
+                    "capabilities": ["Home decor guides", "Fashion guides", "Beauty guides", "Free weekly email"]},
+    }
+    for name, data in files.items():
+        with open(os.path.join(ROOT, f"ai/{name}.json"), "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+
+
 def seo_block(pins, guides=(), question=None, answer_text=None):
     """Structured data so Google understands the brand and the featured guides."""
     data = [
@@ -74,7 +106,12 @@ def seo_block(pins, guides=(), question=None, answer_text=None):
         data.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": question(g["head"]), "acceptedAnswer": {"@type": "Answer",
              "text": answer_text(g) + f" Full guide: {SITE}/guides/{g['slug']}.html"}} for g in guides[:10]]})
-    return "\n".join('    <script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in data) + "\n"
+    days = sorted(x["added"] for x in guides if x.get("added"))
+    if days:
+        data.append({"@context": "https://schema.org", "@type": "WebPage", "url": SITE + "/", "name": "Elegant Life",
+                     "datePublished": days[0], "dateModified": days[-1], "publisher": {"@id": SITE + "/#org"}})
+    feed = '    <link rel="alternate" type="application/rss+xml" title="Elegant Life guides" href="/feed.xml">\n'
+    return feed + "\n".join('    <script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in data) + "\n"
 
 def write_sitemap(pins, guides=()):
     today = datetime.date.today().isoformat()
@@ -118,6 +155,8 @@ def build():
     out = out.replace("<!--LIBRARY-->", library_html(guides, question, answer_text), 1)
     out = out.replace("<!--SEO-->", seo_block(pins, guides, question, answer_text), 1)
     write_llms(guides, answer_text)
+    write_feed(guides)
+    write_ai_files(guides, question, answer_text)
     from v2 import build_v2
     head = re.search(r'<meta name="google-site-verification"[^>]*>', t)
     extra = (head.group(0) if head else "") + "\n" + seo_block(pins, guides, question, answer_text)

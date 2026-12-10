@@ -1,0 +1,11 @@
+{
+ "name": "Elegant Life",
+ "description": "Free step-by-step home decor, fashion and beauty guides, each with one rule to remember.",
+ "url": "https://elegantlifeguides.com/",
+ "capabilities": [
+  "Home decor guides",
+  "Fashion guides",
+  "Beauty guides",
+  "Free weekly email"
+ ]
+}

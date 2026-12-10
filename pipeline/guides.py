@@ -169,7 +169,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <meta property="og:site_name" content="Elegant Life"/><meta property="og:type" content="article"/><meta property="og:title" content="{html.escape(title)}"/>
 <meta property="og:description" content="{html.escape(desc)}"/><meta property="og:url" content="{canonical}"/><meta property="og:image" content="{og_img}"/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="theme-color" content="#05070c"/>
-<link rel="icon" href="{prefix}assets/og.jpg"/><link rel="alternate" type="text/plain" title="llms.txt" href="{prefix}llms.txt"/>
+<link rel="icon" href="{prefix}assets/og.jpg"/><link rel="alternate" type="text/plain" title="llms.txt" href="{prefix}llms.txt"/><link rel="alternate" type="application/rss+xml" title="Elegant Life guides" href="/feed.xml"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"/>
 <style>{CSS}</style>
 {ld_html}
