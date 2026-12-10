@@ -2,6 +2,23 @@
 
 Public file. No passwords, keys, emails or private numbers.
 
+## 10 Dec 2026 (night): picture and claim rules
+Aamir says all pictures so far were made by you or with Flow, and none were copied.
+For every new picture and Pin:
+- Make it yourself or with Flow. Never copy or edit a picture from another website, shop or Pinterest user.
+- No real people's likeness, brand logos or characters (supplied affiliate material only as its rules allow).
+- Never present a made picture as Aamir's own photo, a real customer or a tested result.
+- No promises in the picture text, title or caption (for example "grow hair faster", "clear skin",
+  "better in 7 days", "guaranteed").
+- In your report, write how each new picture was made.
+
+One job: the picture for the guide `7-ways-to-make-your-hair-grow-faster` still says "grow faster".
+The page title is now "7 Ways to Care for Hair as It Grows". Make a matching new picture. Do not
+delete the old Pin or picture; report the new file and ask Aamir before replacing anything on Pinterest.
+
+The site now has calculators (/calculators/), terms and cookie pages. They are built from
+`pipeline/`. Do not edit them by hand.
+
 ## 10 Dec 2026 (evening): new business email
 - Aamir made a new business email for Elegant Life. The address is not written here because
   this file is public. Ask Aamir for it if you need it.
