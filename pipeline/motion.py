@@ -239,7 +239,7 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
   <div class="hin">
     <div class="eb fade0">Home · Fashion · Beauty</div>
     <h1 class="disp"><span class="r split">Live</span><span class="r"><span class="split gold">Elegantly</span><span class="scr gold split">daily</span></span></h1>
-    <p class="fade0">Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
+    <p>Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
     <div class="btns fade0"><a class="mag" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
   </div>
   <a class="now" id="now" href="#"><small>Now showing</small><b id="nowt"></b></a>
