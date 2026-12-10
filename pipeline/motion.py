@@ -120,11 +120,16 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
         items = "".join(f'<details><summary>{E(question(g["head"]))}</summary><p>{E(answer_text(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
         today = datetime.date.today()
         answers = (f'<section class="answers" id="answers"><div class="eb">Quick answers</div><h2 class="disp"><span class="r">Quick</span> <span class="scr gold">answers.</span></h2>'
-                   f'<div class="qa">{items}</div><p class="upd">Updated <time datetime="{today.isoformat()}">{today.strftime("%-d %B %Y")}</time></p></section>')
+                   f'<div class="qa">{items}</div>'
+                   '<h3 style="margin:2rem 0 .4rem">What is Elegant Life?</h3><p>Elegant Life is a free library of step-by-step guides for home decor, fashion and beauty.</p>'
+                   '<h3 style="margin:1.4rem 0 .4rem">Key takeaways</h3><ul style="padding-left:1.2rem"><li>Each guide gives short steps you can follow.</li><li>Each guide ends with one rule to remember.</li><li>Shop links are affiliate links, at no extra cost to you.</li></ul>'
+                   '<p style="margin-top:1rem">By <a href="about.html#author" rel="author">Muhammad Aamir Rao</a>, founder and editor of Elegant Life.</p>'
+                   '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Aamir Rao","jobTitle":"Founder and editor, Elegant Life","url":"https://elegantlifeguides.com/about.html#author"}</script>'
+                   f'<p class="upd">Updated <time datetime="{today.isoformat()}">{today.strftime("%-d %B %Y")}</time></p></section>')
     if indexable:
         head = (f'<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n'
-                f'<title>Elegant Life — Timeless Style, a Beautiful Home, Simple Beauty</title>\n'
-                f'<meta name="description" content="Free step-by-step guides for timeless fashion, an elegant home and simple beauty routines. {len(guides)} guides, each with one rule to remember.">\n'
+                f'<title>Elegant Life: Timeless Style, Home and Beauty Guides</title>\n'
+                f'<meta name="description" content="Free step-by-step guides for timeless fashion, an elegant home and simple beauty routines. {len(guides)} guides, each with one rule to remember. Written for real homes and wardrobes.">\n'
                 '<meta name="theme-color" content="#0b0709"><meta property="og:type" content="website"><meta property="og:title" content="Elegant Life">'
                 '<meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
                 '<meta property="og:image" content="https://elegantlifeguides.com/assets/og.jpg"><meta property="og:url" content="https://elegantlifeguides.com/">'
