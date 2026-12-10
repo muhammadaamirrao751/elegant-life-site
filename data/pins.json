@@ -1,335 +1,317 @@
 {
  "featured": [
   {
-   "id": "e1_AfqPShxWPNbAKeKq4KeqsXk32HI7vmVf9tFH7UDzSN9fhpzz5lRH",
+   "id": "e1_AfqPShyTjno5-LrCeE5BtitB25e8BSk4puCeX6fymmQ4qsSzf4aS",
    "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShxWPNbAKeKq4KeqsXk32HI7vmVf9tFH7UDzSN9fhpzz5lRH/",
-   "image": "assets/pins/0864bdfbcbd8/cover.webp",
-   "alt": "A Bold Lip Changes Everything? \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 021",
-   "title": "A Bold Lip Changes Everything?",
-   "raw": "A bold lip changes everything? These 3 striking looks show red, berry, and nude lips, each with its own mood. Save this for later. Which look is your favourite: 1, 2 or 3? #BoldLip #LipstickLooks #MakeupLooks #BeautyTips #ElegantBeauty (AI-generated images)",
-   "meta_html": "These 3 striking looks show red, berry, and nude lips, each with its own mood.",
-   "plate": "assets/pins/0864bdfbcbd8/plate.webp",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShyTjno5-LrCeE5BtitB25e8BSk4puCeX6fymmQ4qsSzf4aS/",
+   "image": "assets/pins/9f0163560f04/cover.webp",
+   "alt": "Stuck for a Gift for Him? \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 022",
+   "title": "Stuck for a Gift for Him?",
+   "raw": "Stuck for a gift for him? This men's styling kit is the one gift he will actually use \u2014 here it is three ways: a warm grooming set on dark wood, a gift box with ribbon on marble in bright daylight, and a festive Christmas gift with soft fairy lights. Save this for later. Which look is your favourite: 1, 2 or 3? #GiftForHim #MensGrooming #ChristmasGift #GiftIdeasForHim #MensHair",
+   "meta_html": "This men&#x27;s styling kit is the one gift he will actually use \u2014 here it is three ways: a warm grooming set on dark wood, a gift box with ribbon on marble in bright daylight, and a festive Christmas gift with soft fairy lights.",
+   "plate": "assets/pins/9f0163560f04/plate.webp",
    "items": [
     {
      "r": [
-      187,
-      150,
-      624,
-      785
+      63,
+      249,
+      733,
+      848
      ],
-     "src": "assets/pins/0864bdfbcbd8/cut0.webp",
-     "ox": 359,
-     "oy": -630,
-     "rot": 0.71,
-     "s": 1.54,
+     "src": "assets/pins/9f0163560f04/cut0.webp",
+     "ox": 261,
+     "oy": -548,
+     "rot": 0.08,
+     "s": 1.5,
      "delay": 0.0,
      "k": 0.009,
      "c": 0.12,
      "sway": 0
-    }
+    },
+    [
+     222,
+     442,
+     291,
+     599
+    ]
    ],
    "source": "auto"
   },
   {
-   "id": "e1_AfqPShyKt0QLvitWCDfIes_K0bHtwgFMQnUfXZyh_edYiGZIOA6E",
+   "id": "e1_AfqPShyH01fbP5zrLUlo5DGQGaTWtTJMc-jRKKK38vagsuikSa20",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShyH01fbP5zrLUlo5DGQGaTWtTJMc-jRKKK38vagsuikSa20/",
+   "image": "assets/pins/1f30932dfbac/cover.webp",
+   "alt": "Want a Clean Hairstyle That Holds All Day Without Looking Greasy? \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 023",
+   "title": "Want a Clean Hairstyle That Holds All Day Without Looking Greasy?",
+   "raw": "Want a clean hairstyle that holds all day without looking greasy? These 3 clean looks show one style three ways: sculpted hair in bright daylight, a neat side part in warm indoor light, and modern texture in soft evening light. Save this for later. Which look is your favourite: 1, 2 or 3? #MensHair #HairClay #CleanHaircut #MensGrooming #HairStyling",
+   "meta_html": "These 3 clean looks show one style three ways: sculpted hair in bright daylight, a neat side part in warm indoor light, and modern texture in soft evening light.",
+   "plate": "assets/pins/1f30932dfbac/plate.webp",
+   "items": [
+    [
+     0,
+     0,
+     253,
+     285
+    ],
+    [
+     253,
+     0,
+     506,
+     285
+    ],
+    [
+     506,
+     0,
+     760,
+     285
+    ],
+    [
+     0,
+     285,
+     253,
+     570
+    ],
+    [
+     253,
+     285,
+     506,
+     570
+    ],
+    [
+     506,
+     285,
+     760,
+     570
+    ],
+    [
+     0,
+     570,
+     253,
+     855
+    ],
+    [
+     253,
+     570,
+     506,
+     855
+    ],
+    [
+     506,
+     570,
+     760,
+     855
+    ],
+    [
+     0,
+     855,
+     253,
+     1140
+    ],
+    [
+     253,
+     855,
+     506,
+     1140
+    ],
+    [
+     506,
+     855,
+     760,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShz6IX_EBju3mLhiqs1rLj-8q6YT8D980WcW312MkGXFl6q0",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShz6IX_EBju3mLhiqs1rLj-8q6YT8D980WcW312MkGXFl6q0/",
+   "image": "assets/pins/e8ac0ee1ef59/cover.webp",
+   "alt": "Want Hair with Real Volume That Lasts All Day? \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 024",
+   "title": "Want Hair with Real Volume That Lasts All Day?",
+   "raw": "Want hair with real volume that lasts all day? These 3 volume looks show one style three ways: full texture in bright studio light, matte volume in warm afternoon sun, and natural texture in soft evening light. Save this for later. Which look is your favourite: 1, 2 or 3? #MensHair #HairVolume #TexturePowder #MensGrooming #HairStyling",
+   "meta_html": "These 3 volume looks show one style three ways: full texture in bright studio light, matte volume in warm afternoon sun, and natural texture in soft evening light.",
+   "plate": "assets/pins/e8ac0ee1ef59/plate.webp",
+   "items": [
+    [
+     476,
+     133,
+     539,
+     192
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShzIB-rn1NmGz2VXpLja12JyKf538Ks4dMunRqikPDgpuZWV",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzIB-rn1NmGz2VXpLja12JyKf538Ks4dMunRqikPDgpuZWV/",
+   "image": "assets/pins/ab959b0a7ecf/cover.webp",
+   "alt": "Want Hair That Looks Like You Just Came From the Beach? \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 025",
+   "title": "Want Hair That Looks Like You Just Came From the Beach?",
+   "raw": "Want hair that looks like you just came from the beach? These 3 beachy looks show one style three ways: windblown texture by the sea in bright daylight, wavy hair in warm golden-hour light, and tousled hair in soft morning light. Save this for later. Which look is your favourite: 1, 2 or 3? #MensHair #SeaSaltSpray #BeachyHair #MensGrooming #HairStyling",
+   "meta_html": "These 3 beachy looks show one style three ways: windblown texture by the sea in bright daylight, wavy hair in warm golden-hour light, and tousled hair in soft morning light.",
+   "plate": "assets/pins/ab959b0a7ecf/plate.webp",
+   "items": [
+    [
+     0,
+     0,
+     253,
+     285
+    ],
+    [
+     253,
+     0,
+     506,
+     285
+    ],
+    [
+     506,
+     0,
+     760,
+     285
+    ],
+    [
+     0,
+     285,
+     253,
+     570
+    ],
+    [
+     253,
+     285,
+     506,
+     570
+    ],
+    [
+     506,
+     285,
+     760,
+     570
+    ],
+    [
+     0,
+     570,
+     253,
+     855
+    ],
+    [
+     253,
+     570,
+     506,
+     855
+    ],
+    [
+     506,
+     570,
+     760,
+     855
+    ],
+    [
+     0,
+     855,
+     253,
+     1140
+    ],
+    [
+     253,
+     855,
+     506,
+     1140
+    ],
+    [
+     506,
+     855,
+     760,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShyzd9sGLeyH_AMZNfEsks4B8T0EzfT0yltkJvKfNDK30CKY",
    "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShyKt0QLvitWCDfIes_K0bHtwgFMQnUfXZyh_edYiGZIOA6E/",
-   "image": "assets/pins/89b4def731ad/cover.webp",
-   "alt": "A Bag That Makes the Whole Outfit? \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 031",
-   "title": "A Bag That Makes the Whole Outfit?",
-   "raw": "A bag that makes the whole outfit? These 3 striking looks show handbags in bold colour: emerald, ruby, and navy. Save this for later. Which look is your favourite: 1, 2 or 3? #HandbagStyle #BoldBag #BagOutfit #ElegantStyle #Accessories Affiliate link: https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781&ued=https%3A%2F%2Fwww.ecosusi.com%2Fcollections%2Fall",
-   "meta_html": "These 3 striking looks show handbags in bold colour: emerald, ruby, and navy.",
-   "plate": "assets/pins/89b4def731ad/plate.webp",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShyzd9sGLeyH_AMZNfEsks4B8T0EzfT0yltkJvKfNDK30CKY/",
+   "image": "assets/pins/96dec723e0e4/cover.webp",
+   "alt": "One Bag Can Change Your Whole Outfit? \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 033",
+   "title": "One Bag Can Change Your Whole Outfit?",
+   "raw": "One bag can change your whole outfit? These 3 elegant handbags show one classic style three ways: tan leather in bright daylight, black leather in moody evening light, and cream leather in soft morning light. Save this for later. Which look is your favourite: 1, 2 or 3? #Handbags #ElegantStyle #LeatherBag #BagLover #ClassicStyle",
+   "meta_html": "These 3 elegant handbags show one classic style three ways: tan leather in bright daylight, black leather in moody evening light, and cream leather in soft morning light.",
+   "plate": "assets/pins/96dec723e0e4/plate.webp",
+   "items": [
+    [
+     157,
+     575,
+     226,
+     623
+    ],
+    [
+     472,
+     843,
+     591,
+     952
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShwMLhjZ0GvVpmpFHduYvMKgAvhXKFgWM2dE_F0vYymxd5JB",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwMLhjZ0GvVpmpFHduYvMKgAvhXKFgWM2dE_F0vYymxd5JB/",
+   "image": "assets/pins/a8232e18a04c/cover.webp",
+   "alt": "Want a Bedroom That Feels Calm and Soft Every Night? \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 038",
+   "title": "Want a Bedroom That Feels Calm and Soft Every Night?",
+   "raw": "Want a bedroom that feels calm and soft every night? These 3 home textiles show one bed dressed three ways: cream linen in morning light, sage green in soft daylight, and charcoal in warm evening lamplight. Save this for later. Which look is your favourite: 1, 2 or 3? #HomeTextiles #Bedding #CalmBedroom #LinenBedding #ElegantHome",
+   "meta_html": "These 3 home textiles show one bed dressed three ways: cream linen in morning light, sage green in soft daylight, and charcoal in warm evening lamplight.",
+   "plate": "assets/pins/a8232e18a04c/plate.webp",
    "items": [
     {
      "r": [
-      0,
-      692,
-      108,
-      908
+      60,
+      524,
+      342,
+      792
      ],
-     "src": "assets/pins/89b4def731ad/cut0.webp",
-     "ox": -518,
-     "oy": 303,
-     "rot": -0.16,
-     "s": 1.42,
+     "src": "assets/pins/a8232e18a04c/cut0.webp",
+     "ox": -506,
+     "oy": 180,
+     "rot": -0.56,
+     "s": 1.34,
      "delay": 0.0,
-     "k": 0.017,
+     "k": 0.0149,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      121,
-      296,
+      45,
+      533,
       760,
-      974
+      1140
      ],
-     "src": "assets/pins/89b4def731ad/cut1.webp",
-     "ox": 447,
-     "oy": 330,
-     "rot": -0.46,
-     "s": 1.31,
+     "src": "assets/pins/a8232e18a04c/cut1.webp",
+     "ox": -79,
+     "oy": 723,
+     "rot": 0.79,
+     "s": 1.35,
      "delay": 0.16,
      "k": 0.009,
      "c": 0.12,
      "sway": 0
     },
     [
-     0,
-     904,
-     132,
-     965
+     246,
+     917,
+     440,
+     1020
     ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShxtQNqQXuKA_hz0Zv_cyDK2Q6JeL8vesvyAa857UduVjoNo",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShxtQNqQXuKA_hz0Zv_cyDK2Q6JeL8vesvyAa857UduVjoNo/",
-   "image": "assets/pins/90994d5d2ad8/cover.webp",
-   "alt": "One Coat, Three Elegant Ways? \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 032",
-   "title": "One Coat, Three Elegant Ways?",
-   "raw": "One coat, three elegant ways? These 3 looks show winter coats styled three ways: camel, black, and burgundy. Save this for later. Which look is your favourite: 1, 2 or 3? #WinterCoat #CoatOutfit #ElegantStyle #OutfitIdeas #WinterFashion",
-   "meta_html": "These 3 looks show winter coats styled three ways: camel, black, and burgundy.",
-   "plate": "assets/pins/90994d5d2ad8/plate.webp",
-   "items": [
-    [
-     0,
-     0,
-     253,
-     285
-    ],
-    [
-     253,
-     0,
-     506,
-     285
-    ],
-    [
-     506,
-     0,
-     760,
-     285
-    ],
-    [
-     0,
-     285,
-     253,
-     570
-    ],
-    [
-     253,
-     285,
-     506,
-     570
-    ],
-    [
-     506,
-     285,
-     760,
-     570
-    ],
-    [
-     0,
-     570,
-     253,
-     855
-    ],
-    [
-     253,
-     570,
-     506,
-     855
-    ],
-    [
-     506,
-     570,
-     760,
-     855
-    ],
-    [
-     0,
-     855,
-     253,
-     1140
-    ],
-    [
-     253,
-     855,
-     506,
-     1140
-    ],
-    [
-     506,
-     855,
-     760,
-     1140
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShwIrr340WYWASbMhUxj5SSKKPr4aIfQR0LqS2EdWEDuptpM",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwIrr340WYWASbMhUxj5SSKKPr4aIfQR0LqS2EdWEDuptpM/",
-   "image": "assets/pins/71ecbf618c3a/cover.webp",
-   "alt": "A Bath That Feels Like a Spa? \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 035",
-   "title": "A Bath That Feels Like a Spa?",
-   "raw": "A bath that feels like a spa? These 3 looks show one freestanding bath three ways: white marble, dark green, and soft blush. Save this for later. Which look is your favourite: 1, 2 or 3? #FreestandingBath #SpaBathroom #BathroomDecor #BathroomIdeas #SpaAtHome Affiliate link: https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781&ued=https%3A%2F%2Fsimpleprojectus.com%2Fcollections%2Ffreestanding-tub-faucet-with-handshower",
-   "meta_html": "These 3 looks show one freestanding bath three ways: white marble, dark green, and soft blush.",
-   "plate": "assets/pins/71ecbf618c3a/plate.webp",
-   "items": [
-    {
-     "r": [
-      24,
-      651,
-      727,
-      1054
-     ],
-     "src": "assets/pins/71ecbf618c3a/cut0.webp",
-     "ox": 317,
-     "oy": 737,
-     "rot": 0.07,
-     "s": 1.57,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    },
-    [
-     557,
-     879,
-     702,
-     965
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShx1CgVJz6vHxGksvh-27HUjdk_jfiPP910w_YlamFY__YLU",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShx1CgVJz6vHxGksvh-27HUjdk_jfiPP910w_YlamFY__YLU/",
-   "image": "assets/pins/4b8fec4aab49/cover.webp",
-   "alt": "Want Guests to Feel Truly Welcome? \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 036",
-   "title": "Want Guests to Feel Truly Welcome?",
-   "raw": "Want guests to feel truly welcome? These 3 warm looks show one guest room three ways: sage, terracotta, and navy. Save this for later. Which look is your favourite: 1, 2 or 3? #GuestRoom #GuestBedroom #HostingIdeas #BedroomDecor #WelcomeGuests Affiliate link: https://www.awin1.com/cread.php?awinmid=115216&awinaffid=3177781&ued=https%3A%2F%2Fkingkoilairbeds.com%2F",
-   "meta_html": "These 3 warm looks show one guest room three ways: sage, terracotta, and navy.",
-   "plate": "assets/pins/4b8fec4aab49/plate.webp",
-   "items": [
-    {
-     "r": [
-      382,
-      481,
-      601,
-      681
-     ],
-     "src": "assets/pins/4b8fec4aab49/cut0.webp",
-     "ox": 857,
-     "oy": 27,
-     "rot": 0.53,
-     "s": 1.46,
-     "delay": 0.0,
-     "k": 0.0162,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      0,
-      576,
-      658,
-      1100
-     ],
-     "src": "assets/pins/4b8fec4aab49/cut1.webp",
-     "ox": -224,
-     "oy": 525,
-     "rot": 0.05,
-     "s": 1.33,
-     "delay": 0.16,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    },
-    [
-     0,
-     0,
-     51,
-     46
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShymKvJeOjNB1WPr6_ai_V4Lbn3Lkakvi1dR1z18hWLbgArQ",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShymKvJeOjNB1WPr6_ai_V4Lbn3Lkakvi1dR1z18hWLbgArQ/",
-   "image": "assets/pins/4b724faed890/cover.webp",
-   "alt": "A Bed Dressed in Colour, Not Just White? \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 037",
-   "title": "A Bed Dressed in Colour, Not Just White?",
-   "raw": "A bed dressed in colour, not just white? These 3 calm looks show layered bedding three ways: dusty blue, blush pink, and charcoal. Save this for later. Which look is your favourite: 1, 2 or 3? #LayeredBedding #BedroomDecor #CalmBedroom #BeddingIdeas #CozyBedroom Affiliate link: https://www.awin1.com/cread.php?awinmid=79814&awinaffid=3177781&ued=https%3A%2F%2Fsleepzonelife.com%2Fcollections%2Fcotton-nest",
-   "meta_html": "These 3 calm looks show layered bedding three ways: dusty blue, blush pink, and charcoal.",
-   "plate": "assets/pins/4b724faed890/plate.webp",
-   "items": [
-    {
-     "r": [
-      354,
-      216,
-      532,
-      458
-     ],
-     "src": "assets/pins/4b724faed890/cut0.webp",
-     "ox": 246,
-     "oy": -691,
-     "rot": -0.57,
-     "s": 1.28,
-     "delay": 0.0,
-     "k": 0.0162,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      192,
-      517,
-      616,
-      663
-     ],
-     "src": "assets/pins/4b724faed890/cut1.webp",
-     "ox": 326,
-     "oy": 578,
-     "rot": 0.34,
-     "s": 1.48,
-     "delay": 0.16,
-     "k": 0.0154,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      6,
-      645,
-      760,
-      1067
-     ],
-     "src": "assets/pins/4b724faed890/cut2.webp",
-     "ox": 125,
-     "oy": 634,
-     "rot": 0.7,
-     "s": 1.57,
-     "delay": 0.32,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
    ],
    "source": "auto"
   }
