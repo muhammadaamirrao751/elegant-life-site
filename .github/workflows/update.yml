@@ -41,6 +41,8 @@ jobs:
         run: python pipeline/indexnow.py
       - name: Check Pinterest and rebuild
         run: python pipeline/update.py
+      - name: Self-check (stops a broken build from publishing)
+        run: python pipeline/monitor.py
       - name: Publish changes
         run: |
           if [ -n "$(git status --porcelain)" ]; then
@@ -52,3 +54,8 @@ jobs:
           else
             echo "Website already up to date."
           fi
+      - name: Raise the alarm if the live site is down
+        if: env.SITE_DOWN == '1'
+        run: |
+          echo "The live website did not load. See status.html."
+          exit 1
