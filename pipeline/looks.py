@@ -41,7 +41,7 @@ def sync():
         print(f"! looks: could not read pins: {e}"); return False
     store = load(); before = json.dumps(store, sort_keys=True)
     for p in pins:
-        pid, link = str(p.get("id", "")), p.get("link") or ""
+        pid, link = str(p.get("id", "")), html.unescape(p.get("link") or "")
         if not pid.isdigit() or (pid not in store and "/guides/" in link and link.endswith(".html")):
             continue
         img = ((p.get("images") or {}).get("564x") or {}).get("url", "")
