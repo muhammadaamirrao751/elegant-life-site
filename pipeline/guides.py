@@ -109,7 +109,7 @@ def collect(featured, archive, store_path):
         taken = {v["slug"] for k, v in store.items() if k != key}
         base, n = slug, 2
         while slug in taken: slug = f"{base}-{n}"; n += 1
-        store[key] = {"slug": slug, "title": p["title"], "cat": p["cat"], "pin": p["href"], "image": p["image"],
+        store[key] = {"slug": slug, "title": old.get("title") or p["title"], "cat": p["cat"], "pin": p["href"], "image": p["image"],
                       # keep hand-edited text once a guide exists (the parser can shorten rules)
                       "head": old.get("head") or g["head"], "steps": old.get("steps") or g["steps"],
                       "rule": old.get("rule") or g["rule"],
