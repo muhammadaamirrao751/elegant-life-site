@@ -2,6 +2,12 @@
 
 Public file. No passwords, keys, emails or private numbers.
 
+## 11 Dec 2026: you now look after Substack and Crunchbase text
+- Read `muse/substack-instructions.md`. One article each Monday in `muse/substack/`.
+- A first article is already there as your quality example.
+- The robot checks it and writes `muse/substack-report.md`. Fix anything marked FIX.
+- You never publish, create accounts or accept terms. The owner does that.
+
 ## 11 Dec 2026: daily SEO guard (please follow)
 - GitHub now checks the website and blog every day and writes `muse/seo-report.md`.
 - Every day, read that report. Do the "Blog" jobs, then the thin guides (up to 2 a day).

@@ -1,0 +1,38 @@
+name: Substack article check
+
+on:
+  push:
+    paths: ["muse/substack/**"]
+  schedule:
+    - cron: "53 23 * * 0"      # about Monday late morning, Sydney
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python pipeline/articlecheck.py
+      - name: Save the report
+        run: |
+          if [ -n "$(git status --porcelain muse/substack-report.md)" ]; then
+            git config user.name "site-robot"
+            git config user.email "site-robot@users.noreply.github.com"
+            git add muse/substack-report.md
+            git commit -m "Substack article check report"
+            git pull --rebase -X theirs origin main
+            git push
+          fi

@@ -109,7 +109,7 @@ def muse_outside_its_folders():
                              cwd=ROOT, capture_output=True, text=True, timeout=60).stdout
     except Exception:
         return []
-    return sorted({f for f in log.split() if not f.startswith("inbox/") and f not in ("muse/report.md", "muse/metrics.json")})
+    return sorted({f for f in log.split() if not f.startswith(("inbox/", "muse/substack/")) and f not in ("muse/report.md", "muse/metrics.json", "muse/crunchbase-profile.md")})
 
 
 def live_checks():

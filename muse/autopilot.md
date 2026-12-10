@@ -6,7 +6,8 @@ Public file. No passwords, keys, emails, earnings or private numbers anywhere in
 More real visitors from Google and Pinterest, and more of them using the guides and shop links.
 
 ## What you may change
-`inbox/*.json`, `muse/report.md`, `muse/metrics.json`. Nothing else. Start commit messages with `muse:`.
+`inbox/*.json`, `muse/report.md`, `muse/metrics.json`, `muse/substack/*.md`,
+`muse/crunchbase-profile.md`. Nothing else. Start commit messages with `muse:`.
 If something else needs changing (design, code, other pages), write it in `needs_owner`.
 
 ## Daily
@@ -20,6 +21,7 @@ If something else needs changing (design, code, other pages), write it in `needs
    until the page is live. Open the page and check it before changing the Pin.
 
 ## Every Monday: look, decide, improve, report
+0. Write the weekly Substack article and fix any marked FIX (`muse/substack-instructions.md`).
 1. Read last 28 days in Google Search Console and Pinterest analytics, if you have access.
 2. Add one row to `muse/metrics.json` (layout below). Only numbers you actually read.
    Never estimate or invent. Leave a field out if you cannot read it.
