@@ -56,6 +56,17 @@ def build_checks():
     add("Important pages exist", missing, "All there", "Missing: " + ", ".join(missing))
     add("Links inside the website", broken, "No broken links", f"{len(broken)} broken, e.g. {broken[:3]}")
     add("Information for Google", schema, "Readable", f"Broken on {len(schema)} pages")
+    seo = []
+    try:
+        import xml.dom.minidom
+        xml.dom.minidom.parse(os.path.join(ROOT, "sitemap.xml"))
+    except Exception:
+        seo.append("sitemap.xml cannot be read")
+    add("Sitemap can be read", seo, "Yes", "Broken sitemap")
+    from seofix import pages as seo_pages, indexable, fix_page
+    open_loops = [p for p in seo_pages() if fix_page(p, read(p)) != read(p)]
+    out.append(("Search problems left open", "yellow" if open_loops else "green",
+                f"{len(open_loops)} pages, e.g. {open_loops[:3]}" if open_loops else "None found"))
     add("Our ID on shop links", affiliate, "Correct", f"Missing on {len(set(affiliate))} pages")
     add("Guide pages", written < len(guides), f"{written} pages", f"Only {written} of {len(guides)} built")
     return out, guides

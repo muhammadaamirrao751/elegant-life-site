@@ -157,7 +157,7 @@ def write_sitemap(pins, guides=()):
         f"  <url>\n    <loc>{SITE}/about.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/contact.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/privacy.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
-        "".join(f"  <url>\n    <loc>{SITE}/{n}.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for n in ("terms", "cookies"))
+        + "".join(f"  <url>\n    <loc>{SITE}/{n}.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for n in ("terms", "cookies"))
         + f"  <url>\n    <loc>{SITE}/calculators/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/wellness/calorie-calculator.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
@@ -218,6 +218,8 @@ def build():
     from looks import write as write_looks
     write_looks(SITE)
     add_consent()
+    from seofix import run as close_seo_gaps
+    close_seo_gaps()
     return out
 
 def add_consent():
