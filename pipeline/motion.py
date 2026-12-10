@@ -6,6 +6,7 @@ a pin that builds itself, and tilt/magnetic micro-interactions. Rebuilt on every
 """
 import os, json, html
 from htmlutil import heading_ids
+from bodycheck import BLOCK as BODYCHECK
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = {"home": "Home", "fashion": "Fashion", "beauty": "Beauty"}
@@ -196,7 +197,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
     for k, v in {"__SLIDES__": slides, "__CAPS__": caps, "__REEL__": reel, "__STEPS__": steps,
                  "__FEAT_T__": E(feat["title"]), "__FEAT_IMG__": feat["image"], "__FEAT_RULE__": E(_rule(feat)),
                  "__FEAT_URL__": f"guides/{feat['slug']}.html", "__FEAT_CAT__": CAT.get(feat["cat"], ""),
-                 "__SHOP__": _shop(guides), "__BOARDS__": boards, "__MARQ__": marq, "__TOTAL__": str(stats.get("total", 0)),
+                 "__BODY__": BODYCHECK, "__SHOP__": _shop(guides), "__BOARDS__": boards, "__MARQ__": marq, "__TOTAL__": str(stats.get("total", 0)),
                  "__GUIDES__": str(len(guides)), "__PIN__": pinterest}.items():
         page = page.replace(k, v)
     page = heading_ids(page)
@@ -305,7 +306,7 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
   <div class="hin">
     <h1 class="disp"><span class="kw fade0">Home, fashion and beauty guides</span> <span class="r split">Live</span> <span class="r"><span class="split gold">Elegantly</span> <span class="scr gold split">daily</span></span></h1>
     <p>Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
-    <div class="btns fade0"><a class="mag" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
+    <div class="btns fade0"><a class="mag solid" href="#bodycheck">Free BMI check</a><a class="mag" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
   </div>
   <a class="now" id="now" href="#"><small>Now showing</small><b id="nowt"></b></a>
   <div class="cue" aria-hidden="true"></div><div class="bars" id="bars"></div>
@@ -322,6 +323,7 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
 .sb{align-self:center;display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:.85rem;letter-spacing:.04em;text-decoration:underline;text-underline-offset:5px}
 @media (max-width:860px){.sg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -5vw;padding:0 5vw 8px}.sc{flex:0 0 82%;scroll-snap-align:center}}
 </style>
+__BODY__
 __SHOP__
 
 <style>

@@ -3,6 +3,7 @@ import os
 
 import guides
 from calculators import STYLE
+from orb import CSS as ORB_CSS, SCRIPT as ORB_SCRIPT
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = "wellness/calorie-calculator.html"
@@ -37,7 +38,14 @@ EXTRA = """<style>
 .bar3{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:1rem 0 .4rem;background:#07090f}.bar3 i{display:block;transition:width .4s}
 table.plan{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}table.plan th,table.plan td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line)}
 #extra[hidden],#cm[hidden],.ft[hidden]{display:none}
+.stage{margin:1rem 0;padding:1rem .5rem 1.2rem;border-radius:24px;border:1px solid var(--line);text-align:center;background:radial-gradient(70% 55% at 50% 42%,rgba(232,176,70,.24),transparent 72%),#07060c;}
+.stage .orb{width:min(100%,300px)}.stage p{margin:.2rem auto 0;max-width:40ch;font-size:.9rem}
+.save{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;margin-top:.8rem;border:0;border-radius:50px;background:linear-gradient(100deg,#d4a847,#fbeab0,#d4a847);color:#150f05;font:600 .95rem Archivo,sans-serif;cursor:pointer}
+.save[hidden]{display:none}
 </style>"""
+
+STAGE = """<div class="stage"><div class="orb" id="orb"><canvas aria-hidden="true"></canvas><div class="num"><span id="orbtop">Daily</span><b id="orbnum"></b><span id="orbsub">calories</span></div></div>
+<p>Change any number below and watch it move.</p><button type="button" class="save" id="save">Save my result card</button></div>"""
 
 FORM = """<div class="units" role="group" aria-label="Units"><button type="button" data-u="m" aria-pressed="true">Metric</button><button type="button" data-u="i" aria-pressed="false">Pounds and feet</button></div>
 <section class="panel" id="calc" aria-label="Calorie calculator">
@@ -68,7 +76,9 @@ function num(i){return parseFloat($(i).value)}
 function cal(v){return Math.round(v/10)*10}
 function fmt(v){return cal(v).toLocaleString("en")+" kcal"}
 function wt(kg){return metric?Math.round(kg):Math.round(kg/LB)}
-function stop(a,b){$("big").textContent=a;$("note").textContent=b;$("extra").hidden=true}
+var orb=ELOrb($("orb")),shown=0,goalN=0,anim=0,card=null;
+function count(){shown+=(goalN-shown)*.14;if(Math.abs(goalN-shown)<4)shown=goalN;$("orbnum").textContent=Math.round(shown).toLocaleString("en");anim=shown===goalN?0:requestAnimationFrame(count)}
+function stop(a,b){$("big").textContent=a;$("note").textContent=b;$("extra").hidden=true;card=null;$("save").hidden=true;cancelAnimationFrame(anim);anim=0;shown=goalN=0;$("orbnum").textContent="–";orb.set(.12)}
 function run(){
   var age=num("age"),h=metric?num("hcm"):(num("hft")*12+num("hin"))*2.54,w=metric?num("wt"):num("wt")*LB,male=$("sex").value=="m",a=+$("act").value,g=+$("goal").value;
   if(age<18)return stop("For adults only","This calculator is for people aged 18 and over. Please ask a doctor about a young person's needs.");
@@ -80,6 +90,7 @@ function run(){
   $("extra").hidden=false;
   $("big").textContent=fmt(target)+" a day";
   $("note").textContent=d!==g?(bmi<18.5?"A weight-loss target is not shown because your BMI is under 18.5. This is your maintenance estimate. Please talk to a health professional.":"That loss target would be very low, so this shows your maintenance estimate instead. Please talk to a dietitian or doctor."):(d===0?"Estimated calories to keep your current weight.":d<0?"Estimated calories to lose weight at this pace.":"Estimated calories to gain weight slowly.");
+  goalN=cal(target);if(!anim)count();orb.set((target-800)/3200);$("save").hidden=false;
   $("tdee").textContent=fmt(tdee);$("bmr").textContent=fmt(bmr);
   var b=Math.round(bmi*10)/10;$("bmi").textContent=b.toFixed(1);
   $("bmicat").textContent="BMI: "+(b<18.5?"underweight range":b<25?"healthy weight range":b<30?"overweight range":"obesity range");
@@ -87,6 +98,7 @@ function run(){
   var pw=Math.min(w,30*m2),lo=PRO[a][0],hi=PRO[a][1];if(d<0){lo=Math.max(lo,1.2);hi=Math.max(hi,1.6)}
   var p=pw*(lo+hi)/2,f=target*0.3/9,c=Math.max(0,(target-p*4-f*9)/4);
   $("protein").textContent=Math.round(pw*lo)+" to "+Math.round(pw*hi)+" g";$("fat").textContent="about "+Math.round(f)+" g";$("carbs").textContent="about "+Math.round(c)+" g";
+  card={kcal:cal(target).toLocaleString("en"),rows:[["Maintenance",fmt(tdee)],["Protein",$("protein").textContent],["Fat",$("fat").textContent],["Carbs",$("carbs").textContent]]};
   var bars=$("bar").children,parts=[p*4,f*9,c*4],sum=parts[0]+parts[1]+parts[2];
   parts.forEach(function(x,i){bars[i].style.width=(x/sum*100)+"%"});
   var rows=[["Keep weight",0,"none"],["Lose gently",-250,metric?"about 0.25 kg":"about 0.5 lb"],["Lose steadily",-500,metric?"about 0.5 kg":"about 1 lb"],["Gain slowly",250,metric?"about +0.25 kg":"about +0.5 lb"]];
@@ -105,6 +117,17 @@ $("copy").onclick=function(){var b=$("copy"),t=$("big").textContent+". "+$("note
   function done(m){b.textContent=m;setTimeout(function(){b.textContent="Copy result"},1800)}
   if(!navigator.clipboard)return done("Copy not available");
   navigator.clipboard.writeText(t).then(function(){done("Copied")},function(){done("Copy not available")})};
+$("save").onclick=function(){
+  if(!card)return;if(orb.draw)orb.draw();
+  var k=document.createElement("canvas"),x=k.getContext("2d");k.width=1000;k.height=1500;
+  var g=x.createRadialGradient(500,520,60,500,520,900);g.addColorStop(0,"#3a2a10");g.addColorStop(.6,"#0d0a12");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,1000,1500);
+  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 34px sans-serif";x.fillText("MY DAILY CALORIES (ESTIMATE)",500,130);
+  if(orb.draw)x.drawImage(orb.canvas,130,170,740,740);
+  x.shadowColor="#000";x.shadowBlur=24;x.fillStyle="#fff";x.font="600 170px Georgia,serif";x.fillText(card.kcal,500,590);x.font="600 36px sans-serif";x.fillText("KCAL A DAY",500,660);x.shadowBlur=0;
+  card.rows.forEach(function(r,i){var y=990+i*90;x.font="32px sans-serif";x.textAlign="left";x.fillStyle="#bdb3a0";x.fillText(r[0],130,y);x.textAlign="right";x.fillStyle="#fff";x.fillText(r[1],870,y);x.fillStyle="rgba(243,221,143,.25)";x.fillRect(130,y+28,740,2)});
+  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 36px sans-serif";x.fillText("elegantlifeguides.com",500,1400);x.fillStyle="#8d8576";x.font="24px sans-serif";x.fillText("A general estimate, not medical advice",500,1445);
+  var a=document.createElement("a");a.download="my-calorie-card.png";a.href=k.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()};
+try{var s=JSON.parse(sessionStorage.getItem("elBody"));if(s&&s.cm>=120&&s.cm<=230&&s.kg>=35&&s.kg<=300){$("hcm").value=Math.round(s.cm);$("wt").value=Math.round(s.kg);if(s.m===false)document.querySelector('.units button[data-u="i"]').click()}}catch(e){}
 run()})();</script>"""
 
 
@@ -114,18 +137,18 @@ def write(site):
     url = f"{site}/{PATH}"
     explain = "".join(f"<h2>{q}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for q, ps in EXPLAIN)
     sources = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in SOURCES)
-    body = (STYLE + EXTRA + '<p class="crumbs"><a href="../">Home</a> › Wellness</p><p class="kicker">Elegant Life Wellness</p>'
+    body = (STYLE + ORB_CSS + EXTRA + '<p class="crumbs"><a href="../">Home</a> › Wellness</p><p class="kicker">Elegant Life Wellness</p>'
             "<h1>Calorie Calculator</h1>"
             "<p>Daily calories, calorie deficit, TDEE, protein, macros and BMI in one place. Free, for adults, and your numbers stay on your device.</p>"
             "<noscript><p>Please turn on JavaScript to use the calculator.</p></noscript>"
-            + FORM + explain
+            + STAGE + FORM + explain
             + "<h2>Please read</h2><p>This is a general guide for healthy adults, not medical or diet advice. It was made with AI help and has not been reviewed by a doctor or dietitian. "
               "Talk to a health professional before changing your diet, especially if you have a medical condition.</p>"
               "<p>If food, weight or body image is worrying you, support is available. In Australia, call the Butterfly National Helpline on "
               '<a href="tel:1800334673">1800 33 4673</a>.</p>'
             + f"<h2>Sources</h2><ul>{sources}</ul>"
             + '<p><a href="../calculators/">Home calculators: rug, curtain, paint and wallpaper</a></p>'
-            + SCRIPT)
+            + ORB_SCRIPT + SCRIPT)
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Elegant Life Calorie Calculator", "url": url,
            "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

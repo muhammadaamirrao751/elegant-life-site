@@ -64,6 +64,14 @@ ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps l
 .copy{margin-top:.7rem;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold-hi);font:600 .85rem Archivo,sans-serif;cursor:pointer}
 .panel{box-shadow:0 30px 60px -35px rgba(212,175,55,.35)}.tabs button svg{width:20px;height:20px;vertical-align:-5px;margin-right:.45rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style><style>
+.orb{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.orb::before{content:"";position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c8,#d4a847 22%,#5a4010 55%,#140f08 100%);box-shadow:0 0 70px rgba(232,190,90,.35)}
+.orb.gl::before{background:none}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%}
+.orb .num{position:relative;text-align:center;color:#fff;text-shadow:0 2px 4px #000,0 0 18px #000;pointer-events:none;line-height:1.1}
+.orb .num b{display:block;font:600 clamp(2.8rem,13vw,4rem)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.orb .num span{display:block;font:600 .75rem Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+</style><style>
 .kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font:600 .75rem Archivo,sans-serif;margin:0}
 .check{display:flex;gap:.6rem;align-items:center;min-height:44px;margin-top:.8rem;font-size:.9rem;color:var(--muted)}.check input{width:22px;height:22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;margin-top:1rem}
@@ -71,7 +79,12 @@ ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps l
 .bar3{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:1rem 0 .4rem;background:#07090f}.bar3 i{display:block;transition:width .4s}
 table.plan{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}table.plan th,table.plan td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line)}
 #extra[hidden],#cm[hidden],.ft[hidden]{display:none}
-</style><p class="crumbs"><a href="../">Home</a> › Wellness</p><p class="kicker">Elegant Life Wellness</p><h1 id="calorie-calculator">Calorie Calculator</h1><p>Daily calories, calorie deficit, TDEE, protein, macros and BMI in one place. Free, for adults, and your numbers stay on your device.</p><noscript><p>Please turn on JavaScript to use the calculator.</p></noscript><div class="units" role="group" aria-label="Units"><button type="button" data-u="m" aria-pressed="true">Metric</button><button type="button" data-u="i" aria-pressed="false">Pounds and feet</button></div>
+.stage{margin:1rem 0;padding:1rem .5rem 1.2rem;border-radius:24px;border:1px solid var(--line);text-align:center;background:radial-gradient(70% 55% at 50% 42%,rgba(232,176,70,.24),transparent 72%),#07060c;}
+.stage .orb{width:min(100%,300px)}.stage p{margin:.2rem auto 0;max-width:40ch;font-size:.9rem}
+.save{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;margin-top:.8rem;border:0;border-radius:50px;background:linear-gradient(100deg,#d4a847,#fbeab0,#d4a847);color:#150f05;font:600 .95rem Archivo,sans-serif;cursor:pointer}
+.save[hidden]{display:none}
+</style><p class="crumbs"><a href="../">Home</a> › Wellness</p><p class="kicker">Elegant Life Wellness</p><h1 id="calorie-calculator">Calorie Calculator</h1><p>Daily calories, calorie deficit, TDEE, protein, macros and BMI in one place. Free, for adults, and your numbers stay on your device.</p><noscript><p>Please turn on JavaScript to use the calculator.</p></noscript><div class="stage"><div class="orb" id="orb"><canvas aria-hidden="true"></canvas><div class="num"><span id="orbtop">Daily</span><b id="orbnum"></b><span id="orbsub">calories</span></div></div>
+<p>Change any number below and watch it move.</p><button type="button" class="save" id="save">Save my result card</button></div><div class="units" role="group" aria-label="Units"><button type="button" data-u="m" aria-pressed="true">Metric</button><button type="button" data-u="i" aria-pressed="false">Pounds and feet</button></div>
 <section class="panel" id="calc" aria-label="Calorie calculator">
 <div class="fields">
 <label>Sex (used by the formula)<select id="sex"><option value="f">Female</option><option value="m">Male</option></select></label>
@@ -92,13 +105,67 @@ table.plan{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
 <table class="plan"><thead><tr><th>Goal</th><th>Calories a day</th><th>Rough weekly change</th></tr></thead><tbody id="plan"></tbody></table>
 </div>
 <button type="button" class="copy" id="copy">Copy result</button>
-</section><h2 id="how-many-calories-do-i-need-a-day">How many calories do I need a day?</h2><p>This calculator first estimates the energy your body uses at rest (BMR) with the Mifflin-St Jeor equation, using your sex, age, height and weight.</p><p>It then multiplies that by an activity level to estimate your total daily energy use, often called TDEE or maintenance calories.</p><p>It is an estimate. Your real needs can be higher or lower.</p><h2 id="what-is-a-calorie-deficit">What is a calorie deficit?</h2><p>A calorie deficit means eating less energy than you use. A gentle deficit of about 250 calories a day, or a steady one of about 500, is shown here.</p><p>Weight change is not exact or even, so treat any weekly figure as a rough guide.</p><p>This tool will not suggest a loss target below 1200 calories a day for women or 1500 for men, or if your BMI is under 18.5.</p><h2 id="how-much-protein-do-i-need">How much protein do I need?</h2><p>A common baseline for a sedentary adult is 0.8 grams per kilogram of body weight a day. Active people often aim for about 1.2 to 2 grams per kilogram.</p><p>For a BMI over 30, this tool bases protein on the weight at BMI 30, so the figure does not become very high.</p><p>If you have kidney disease or another medical condition, ask your doctor before changing your protein intake.</p><h2 id="what-does-bmi-mean">What does BMI mean?</h2><p>BMI is your weight in kilograms divided by your height in metres squared. For adults, under 18.5 is called underweight, 18.5 to 24.9 healthy weight, 25 to 29.9 overweight and 30 or more obesity.</p><p>BMI is a screening number. It does not measure body fat directly and can mislead for muscular people, older people and some ethnic groups.</p><h2 id="please-read">Please read</h2><p>This is a general guide for healthy adults, not medical or diet advice. It was made with AI help and has not been reviewed by a doctor or dietitian. Talk to a health professional before changing your diet, especially if you have a medical condition.</p><p>If food, weight or body image is worrying you, support is available. In Australia, call the Butterfly National Helpline on <a href="tel:1800334673">1800 33 4673</a>.</p><h2 id="sources">Sources</h2><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK278991/table/diet-treatment-obes.table12est/" target="_blank" rel="noopener">National Library of Medicine: Mifflin-St Jeor equation</a></li><li><a href="https://pressbooks.calstate.edu/nutritionandfitness/chapter/7-5-estimating-protein-needs/" target="_blank" rel="noopener">California State University: estimating protein needs</a></li><li><a href="https://www.cdc.gov/bmi/adult-calculator/" target="_blank" rel="noopener">CDC: adult BMI categories</a></li></ul><p><a href="../calculators/">Home calculators: rug, curtain, paint and wallpaper</a></p><script>(function(){
+</section><h2 id="how-many-calories-do-i-need-a-day">How many calories do I need a day?</h2><p>This calculator first estimates the energy your body uses at rest (BMR) with the Mifflin-St Jeor equation, using your sex, age, height and weight.</p><p>It then multiplies that by an activity level to estimate your total daily energy use, often called TDEE or maintenance calories.</p><p>It is an estimate. Your real needs can be higher or lower.</p><h2 id="what-is-a-calorie-deficit">What is a calorie deficit?</h2><p>A calorie deficit means eating less energy than you use. A gentle deficit of about 250 calories a day, or a steady one of about 500, is shown here.</p><p>Weight change is not exact or even, so treat any weekly figure as a rough guide.</p><p>This tool will not suggest a loss target below 1200 calories a day for women or 1500 for men, or if your BMI is under 18.5.</p><h2 id="how-much-protein-do-i-need">How much protein do I need?</h2><p>A common baseline for a sedentary adult is 0.8 grams per kilogram of body weight a day. Active people often aim for about 1.2 to 2 grams per kilogram.</p><p>For a BMI over 30, this tool bases protein on the weight at BMI 30, so the figure does not become very high.</p><p>If you have kidney disease or another medical condition, ask your doctor before changing your protein intake.</p><h2 id="what-does-bmi-mean">What does BMI mean?</h2><p>BMI is your weight in kilograms divided by your height in metres squared. For adults, under 18.5 is called underweight, 18.5 to 24.9 healthy weight, 25 to 29.9 overweight and 30 or more obesity.</p><p>BMI is a screening number. It does not measure body fat directly and can mislead for muscular people, older people and some ethnic groups.</p><h2 id="please-read">Please read</h2><p>This is a general guide for healthy adults, not medical or diet advice. It was made with AI help and has not been reviewed by a doctor or dietitian. Talk to a health professional before changing your diet, especially if you have a medical condition.</p><p>If food, weight or body image is worrying you, support is available. In Australia, call the Butterfly National Helpline on <a href="tel:1800334673">1800 33 4673</a>.</p><h2 id="sources">Sources</h2><ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK278991/table/diet-treatment-obes.table12est/" target="_blank" rel="noopener">National Library of Medicine: Mifflin-St Jeor equation</a></li><li><a href="https://pressbooks.calstate.edu/nutritionandfitness/chapter/7-5-estimating-protein-needs/" target="_blank" rel="noopener">California State University: estimating protein needs</a></li><li><a href="https://www.cdc.gov/bmi/adult-calculator/" target="_blank" rel="noopener">CDC: adult BMI categories</a></li></ul><p><a href="../calculators/">Home calculators: rug, curtain, paint and wallpaper</a></p><script>
+window.ELOrb=window.ELOrb||function(box){
+  var c=box.querySelector("canvas"),gl=c.getContext("webgl",{premultipliedAlpha:true,preserveDrawingBuffer:true}),target=.5,level=.15,slosh=0,seen=true,raf=0,t0=Date.now();
+  var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var api={canvas:c,set:function(v){v=Math.max(.12,Math.min(.88,v));slosh=Math.min(1,slosh+Math.abs(v-target)*4);target=v;if(still){level=v;slosh=0;frame()}}};
+  if(!gl)return api;
+  var FS=["precision mediump float;uniform vec2 r;uniform float t,lv,sl;",
+  "float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}",
+  "float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}",
+  "void main(){vec2 p=(gl_FragCoord.xy*2.-r)/r.x;float R=.74,d=length(p);vec3 col=vec3(0);float a=0.;",
+  "float halo=exp(-max(d-R,0.)*9.)*.5;col=vec3(1.,.72,.28)*halo;a=halo*.8;",
+  "float ang=atan(p.y,p.x);float ring=exp(-abs(length(p*vec2(1.,3.3)+vec2(0,.12))-.94)*55.);",
+  "float sweep=.35+.65*pow(.5+.5*sin(ang*1.+t*1.4),4.);vec3 rc=vec3(1.,.85,.5)*ring*sweep;",
+  "if(d<R){vec2 q=p/R;float z=sqrt(1.-dot(q,q));vec3 N=vec3(q,z);vec2 u=q/(.55+.75*z);",
+  "float wave=sin(u.x*4.+t*2.2)*(.035+.09*sl)+sin(u.x*7.-t*3.1)*(.018+.05*sl);",
+  "float surf=lv*2.-1.+wave;float liq=smoothstep(.015,-.015,q.y-surf);",
+  "float sw=n(u*3.+vec2(t*.25,-t*.5))*.6+n(u*7.-vec2(t*.4,t*.7))*.4;",
+  "vec3 gold=mix(vec3(.22,.11,.01),vec3(1.,.68,.16),clamp((q.y-surf)*.8+1.,0.,1.));",
+  "gold+=vec3(1.,.85,.45)*pow(sw,4.)*1.6;",
+  "for(int i=0;i<12;i++){float f=float(i);vec2 b=vec2(sin(f*7.3+t*.6)*.07+h(vec2(f,2.))*1.3-.65,mod(h(vec2(f,5.))*2.+t*(.12+.2*h(vec2(f,9.))),2.)-1.);",
+  "float br=.012+.03*h(vec2(f,3.));float bd=length(u-b);gold+=vec3(1.,.92,.7)*smoothstep(br,br*.7,bd)*smoothstep(br*.35,br*.8,bd)*.9;}",
+  "vec3 glass=vec3(.05,.045,.06)+vec3(.10,.09,.12)*(1.-z);",
+  "vec3 body=mix(glass,gold,liq);",
+  "body+=vec3(1.,.9,.6)*exp(-abs(q.y-surf)*38.)*(.55+.45*n(vec2(u.x*14.,t*2.)));",
+  "float fr=pow(1.-z,2.6);body+=mix(vec3(1.,.74,.3),vec3(.55,.7,1.),smoothstep(-.2,.8,q.x))*fr*.95;",
+  "vec3 L=normalize(vec3(-.55,.65,.55));body+=vec3(1.)*pow(max(dot(N,L),0.),60.)*.9;",
+  "body+=vec3(1.)*smoothstep(.05,.0,abs(length(q-vec2(-.04,.02))-.84))*smoothstep(.1,.7,dot(normalize(q+1e-4),vec2(-.6,.8)))*.35;",
+  "body+=vec3(.9,.7,.35)*pow(max(dot(N,normalize(vec3(.5,-.75,.35))),0.),14.)*.55;",
+  "float edge=smoothstep(R,R-.012,d);col=mix(col,body,edge);a=mix(a,1.,edge);if(p.y>0.)rc*=0.;}",
+  "col*=smoothstep(1.,.8,d);a*=smoothstep(1.,.8,d);col+=rc;a=max(a,max(rc.r,rc.g));",
+  "for(int i=0;i<22;i++){float f=float(i);float an=h(vec2(f,11.))*6.283+t*(.08+.16*h(vec2(f,12.)));float rad=.78+.2*h(vec2(f,13.));",
+  "vec2 s=vec2(cos(an),sin(an))*rad;float tw=.5+.5*sin(t*3.+f*2.);float g=.000045*tw/(dot(p-s,p-s)+.00008);col+=vec3(1.,.86,.55)*g;a=max(a,min(g,1.));}",
+  "gl_FragColor=vec4(min(col,vec3(1.)),clamp(a,0.,1.));}"].join("\n");
+  function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 v;void main(){gl_Position=vec4(v,0,1);}"));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return api;
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var v=gl.getAttribLocation(pr,"v");gl.enableVertexAttribArray(v);gl.vertexAttribPointer(v,2,gl.FLOAT,false,0,0);
+  var ur=gl.getUniformLocation(pr,"r"),ut=gl.getUniformLocation(pr,"t"),ul=gl.getUniformLocation(pr,"lv"),us=gl.getUniformLocation(pr,"sl");
+  box.classList.add("gl");
+  function frame(){
+    var s=Math.min(window.devicePixelRatio||1,1.5),w=Math.round(c.clientWidth*s)||340;
+    if(c.width!==w||c.height!==w){c.width=w;c.height=w}
+    gl.viewport(0,0,w,w);gl.uniform2f(ur,w,w);gl.uniform1f(ut,still?2:(Date.now()-t0)/1000);gl.uniform1f(ul,level);gl.uniform1f(us,slosh);
+    gl.drawArrays(gl.TRIANGLES,0,3)}
+  function loop(){raf=0;if(!seen)return;level+=(target-level)*.05;slosh*=.975;frame();raf=requestAnimationFrame(loop)}
+  api.draw=frame;
+  if(still){frame();return api}
+  if("IntersectionObserver" in window){seen=false;new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen&&!raf)loop()}).observe(box)}else loop();
+  return api};
+</script><script>(function(){
 var metric=true,$=function(i){return document.getElementById(i)},LB=0.45359237,ACT=[1.2,1.375,1.55,1.725,1.9],PRO=[[0.8,1.0],[1.0,1.2],[1.2,1.5],[1.4,1.8],[1.6,2.0]];
 function num(i){return parseFloat($(i).value)}
 function cal(v){return Math.round(v/10)*10}
 function fmt(v){return cal(v).toLocaleString("en")+" kcal"}
 function wt(kg){return metric?Math.round(kg):Math.round(kg/LB)}
-function stop(a,b){$("big").textContent=a;$("note").textContent=b;$("extra").hidden=true}
+var orb=ELOrb($("orb")),shown=0,goalN=0,anim=0,card=null;
+function count(){shown+=(goalN-shown)*.14;if(Math.abs(goalN-shown)<4)shown=goalN;$("orbnum").textContent=Math.round(shown).toLocaleString("en");anim=shown===goalN?0:requestAnimationFrame(count)}
+function stop(a,b){$("big").textContent=a;$("note").textContent=b;$("extra").hidden=true;card=null;$("save").hidden=true;cancelAnimationFrame(anim);anim=0;shown=goalN=0;$("orbnum").textContent="–";orb.set(.12)}
 function run(){
   var age=num("age"),h=metric?num("hcm"):(num("hft")*12+num("hin"))*2.54,w=metric?num("wt"):num("wt")*LB,male=$("sex").value=="m",a=+$("act").value,g=+$("goal").value;
   if(age<18)return stop("For adults only","This calculator is for people aged 18 and over. Please ask a doctor about a young person's needs.");
@@ -110,6 +177,7 @@ function run(){
   $("extra").hidden=false;
   $("big").textContent=fmt(target)+" a day";
   $("note").textContent=d!==g?(bmi<18.5?"A weight-loss target is not shown because your BMI is under 18.5. This is your maintenance estimate. Please talk to a health professional.":"That loss target would be very low, so this shows your maintenance estimate instead. Please talk to a dietitian or doctor."):(d===0?"Estimated calories to keep your current weight.":d<0?"Estimated calories to lose weight at this pace.":"Estimated calories to gain weight slowly.");
+  goalN=cal(target);if(!anim)count();orb.set((target-800)/3200);$("save").hidden=false;
   $("tdee").textContent=fmt(tdee);$("bmr").textContent=fmt(bmr);
   var b=Math.round(bmi*10)/10;$("bmi").textContent=b.toFixed(1);
   $("bmicat").textContent="BMI: "+(b<18.5?"underweight range":b<25?"healthy weight range":b<30?"overweight range":"obesity range");
@@ -117,6 +185,7 @@ function run(){
   var pw=Math.min(w,30*m2),lo=PRO[a][0],hi=PRO[a][1];if(d<0){lo=Math.max(lo,1.2);hi=Math.max(hi,1.6)}
   var p=pw*(lo+hi)/2,f=target*0.3/9,c=Math.max(0,(target-p*4-f*9)/4);
   $("protein").textContent=Math.round(pw*lo)+" to "+Math.round(pw*hi)+" g";$("fat").textContent="about "+Math.round(f)+" g";$("carbs").textContent="about "+Math.round(c)+" g";
+  card={kcal:cal(target).toLocaleString("en"),rows:[["Maintenance",fmt(tdee)],["Protein",$("protein").textContent],["Fat",$("fat").textContent],["Carbs",$("carbs").textContent]]};
   var bars=$("bar").children,parts=[p*4,f*9,c*4],sum=parts[0]+parts[1]+parts[2];
   parts.forEach(function(x,i){bars[i].style.width=(x/sum*100)+"%"});
   var rows=[["Keep weight",0,"none"],["Lose gently",-250,metric?"about 0.25 kg":"about 0.5 lb"],["Lose steadily",-500,metric?"about 0.5 kg":"about 1 lb"],["Gain slowly",250,metric?"about +0.25 kg":"about +0.5 lb"]];
@@ -135,6 +204,17 @@ $("copy").onclick=function(){var b=$("copy"),t=$("big").textContent+". "+$("note
   function done(m){b.textContent=m;setTimeout(function(){b.textContent="Copy result"},1800)}
   if(!navigator.clipboard)return done("Copy not available");
   navigator.clipboard.writeText(t).then(function(){done("Copied")},function(){done("Copy not available")})};
+$("save").onclick=function(){
+  if(!card)return;if(orb.draw)orb.draw();
+  var k=document.createElement("canvas"),x=k.getContext("2d");k.width=1000;k.height=1500;
+  var g=x.createRadialGradient(500,520,60,500,520,900);g.addColorStop(0,"#3a2a10");g.addColorStop(.6,"#0d0a12");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,1000,1500);
+  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 34px sans-serif";x.fillText("MY DAILY CALORIES (ESTIMATE)",500,130);
+  if(orb.draw)x.drawImage(orb.canvas,130,170,740,740);
+  x.shadowColor="#000";x.shadowBlur=24;x.fillStyle="#fff";x.font="600 170px Georgia,serif";x.fillText(card.kcal,500,590);x.font="600 36px sans-serif";x.fillText("KCAL A DAY",500,660);x.shadowBlur=0;
+  card.rows.forEach(function(r,i){var y=990+i*90;x.font="32px sans-serif";x.textAlign="left";x.fillStyle="#bdb3a0";x.fillText(r[0],130,y);x.textAlign="right";x.fillStyle="#fff";x.fillText(r[1],870,y);x.fillStyle="rgba(243,221,143,.25)";x.fillRect(130,y+28,740,2)});
+  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 36px sans-serif";x.fillText("elegantlifeguides.com",500,1400);x.fillStyle="#8d8576";x.font="24px sans-serif";x.fillText("A general estimate, not medical advice",500,1445);
+  var a=document.createElement("a");a.download="my-calorie-card.png";a.href=k.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()};
+try{var s=JSON.parse(sessionStorage.getItem("elBody"));if(s&&s.cm>=120&&s.cm<=230&&s.kg>=35&&s.kg<=300){$("hcm").value=Math.round(s.cm);$("wt").value=Math.round(s.kg);if(s.m===false)document.querySelector('.units button[data-u="i"]').click()}}catch(e){}
 run()})();</script></main>
 <footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="../guides/">All guides</a> · <a href=".././">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../cookies.html">Cookies</a> · <a href="../contact.html">Contact</a></footer>
 </div><script>(function(){var d=document.documentElement;d.classList.add("js");var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
