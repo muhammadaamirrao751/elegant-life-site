@@ -33,6 +33,7 @@ def main(out):
             + '<footer>Estimates only. Check measurements before buying.<br>'
               '<a href="https://elegantlifeguides.com/calculators/" target="_blank" rel="noopener">How these are worked out</a></footer>'
               '<script src="popup.js"></script></body></html>')
+    page = page.replace("Just above the end point", "Just above")  # fits the narrow popup
     script = re.sub(r"^<script>|</script>$", "", c.SCRIPT.strip())
     manifest = """{
   "manifest_version": 3,
