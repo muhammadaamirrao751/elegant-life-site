@@ -188,6 +188,47 @@ addEventListener("scroll",function(){{if(t)return;t=requestAnimationFrame(functi
 if(document.readyState!="loading")go();else document.addEventListener("DOMContentLoaded",go)}})();</script></body></html>"""
 
 SITE = PINTEREST = ""
+# One trusted source per guide where it counts (checked 10 Dec 2026). Each note says only what that page says.
+_AAD = "American Academy of Dermatology"
+_SF = "Sleep Foundation"
+_AAD_URL = "https://www.aad.org/public/"
+_SUN = (_AAD, "Five unsafe skin care trends to avoid", "https://www.aad.org/news/5-unsafe-skin-care-trends-to-avoid",
+        "Use a broad-spectrum, water-resistant sunscreen of SPF 30 or higher on skin not covered by clothing, and reapply every two hours or after swimming or sweating.")
+_TIPS = (_AAD, "Skin care tips dermatologists use", _AAD_URL + "everyday-care/skin-care-basics/care/skin-care-tips-dermatologists-use",
+         "Wash gently with warm water, a mild cleanser and your fingertips, then pat dry. Do not scrub. Outdoors, use broad-spectrum, water-resistant sunscreen of SPF 30 or higher.")
+_BED = (_SF, "Bedroom environment", "https://www.sleepfoundation.org/bedroom-environment",
+        "Around 18.3\u00b0C (65\u00b0F) is generally considered ideal for sleep. Keep light low, block noise, and keep screens, including a TV, out of the bedroom.")
+SOURCES = {
+    "7-hair-washing-mistakes-that-damage-your-hair": (_AAD, "10 hair care habits that can damage your hair",
+        _AAD_URL + "everyday-care/hair-scalp-care/hair/habits-that-damage-hair",
+        "Massage shampoo into the scalp, condition after every shampoo, and wrap hair in a towel instead of rubbing it."),
+    "7-skincare-mistakes-that-cause-breakouts": (_AAD, "10 skin care habits that can worsen acne",
+        _AAD_URL + "diseases/acne/skin-care/habits-stop",
+        "Wash twice a day and after sweating, do not scrub or squeeze, and give an acne treatment 6 to 8 weeks before judging it."),
+    "7-foods-that-give-you-clear-skin": (_AAD, "Can the right diet get rid of acne?",
+        _AAD_URL + "diseases/acne-and-rosacea/can-the-right-diet-get-rid-of-acne",
+        "The evidence on food and acne is limited. A low-glycemic diet may help some people, and diet does not replace skin care or treatment."),
+    "vitamin-c-vs-retinol-which-one-wins": (_AAD, "Retinoid or retinol?",
+        _AAD_URL + "everyday-care/skin-care-secrets/anti-aging/retinoid-retinol",
+        "Use retinol at night, start with a low strength every other night, and protect skin from the sun by day. Do not use retinoids during pregnancy."),
+    "7-summer-skincare-tips-for-healthy-glowing-skin": _SUN,
+    "5-skincare-mistakes-that-age-your-skin-faster-and-the-fix-for-each": _SUN,
+    "7-skincare-rules-for-healthy-skin": _TIPS,
+    "7-skincare-mistakes-that-dry-out-your-skin": _TIPS,
+    "7-ways-to-sleep-cooler-on-hot-nights": (_SF, "Bedroom environment", "https://www.sleepfoundation.org/bedroom-environment",
+        "Around 18.3\u00b0C (65\u00b0F) is generally considered ideal for sleep. If you are too warm, remove a layer of bedding or wear lighter sleepwear."),
+    "7-ways-to-style-a-bedroom-for-better-sleep": _BED,
+    "5-bedroom-mistakes-that-ruin-your-sleep-space": _BED,
+}
+
+
+def source_html(slug):
+    if slug not in SOURCES:
+        return ""
+    org, title, url, note = SOURCES[slug]
+    return (f'<p class="rule"><b>What the experts say:</b> {html.escape(note)}<br><span class="muted">Source: '
+            f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(org)}: {html.escape(title)}</a></span></p>')
+
 PERSON = {"@type": "Person", "name": "Muhammad Aamir Rao", "url": "https://elegantlifeguides.com/about.html#author", "jobTitle": "Founder and editor, Elegant Life"}
 BOARDS = ["elegant-home-decor-ideas", "elegant-outfit-ideas-fashion-tips", "elegant-beauty-skincare-tips"]
 
@@ -341,10 +382,10 @@ def write_all(guides, site, pinterest):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
         meta_title, desc = meta_for(g)
-        # the next 4 in the same category (wrapping round), so every guide gets links from 4 others
+        # the next 6 in the same category (wrapping round), so every guide gets links from 6 others
         same = [r for r in guides if r["cat"] == g["cat"]]
         k = next(n for n, r in enumerate(same) if r is g)
-        related = [same[(k + n) % len(same)] for n in range(1, min(5, len(same)))] or [r for r in guides if r is not g][:4]
+        related = [same[(k + n) % len(same)] for n in range(1, min(7, len(same)))] or [r for r in guides if r is not g][:6]
         ld = [
             {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
              "image": img, "url": url, "datePublished": g["added"], "dateModified": g["added"], "author": PERSON, "publisher": org,
@@ -357,6 +398,8 @@ def write_all(guides, site, pinterest):
                 {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
                 {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]},
         ]
+        if g["slug"] in SOURCES:
+            ld[0]["citation"] = SOURCES[g["slug"]][2]
         steps = "".join(f"<li>{html.escape(s)}</li>" for s in g["steps"])
         rel = "".join(f'<a class="card" href="{r["slug"]}.html"><img src="../{r["image"]}" alt="{html.escape(r["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(r["title"])}</b><span>{CAT_LABEL.get(r["cat"], "")} guide</span></div></a>' for r in related)
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {cat}</p>
@@ -367,6 +410,7 @@ def write_all(guides, site, pinterest):
 <div><p class="tldr"><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
 <h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
 {f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
+{source_html(g['slug'])}
 {deals_html(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
 <p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}.</p></div></div>
