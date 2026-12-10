@@ -252,7 +252,7 @@ Both:
 
 ---------------------------------------------------------------------
 ## 12. FILES, STORAGE AND SECURITY
-- Google Drive Pinterest folder (muhammadaamirrao751@gmail.com only) is a staging area. Remove each file once its pin is live.
+- Google Drive Pinterest folder (the owner's Google account only) is a staging area. Remove each file once its pin is live.
 - Never paste a bot token in chat; never store tokens in files or memory. Use only the saved secure connector for each board's bot.
 - Find extra tools with muse.connector_search / muse.skill_search. If nothing fits, look for a maintained API or MCP server and set it up with Custom Connectors.
 
