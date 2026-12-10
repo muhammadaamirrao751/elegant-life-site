@@ -105,6 +105,26 @@ def _shop(guides):
             f'{_all_shops(by)}<div class="sg">{"".join(cards)}</div></section>')
 
 
+def _heading_ids(page):
+    """Give every heading an id so each section can be linked to. Scripts are left alone."""
+    import re
+    seen = set(re.findall(r'\sid="([^"]+)"', page))
+
+    def add(m):
+        tag, attrs, inner = m.group(1), m.group(2), m.group(3)
+        if re.search(r'\sid=', attrs):
+            return m.group(0)
+        base = re.sub(r"[^a-z0-9]+", "-", html.unescape(re.sub(r"<[^>]+>", "", inner)).lower()).strip("-")[:60] or "section"
+        slug, n = base, 2
+        while slug in seen:
+            slug = f"{base}-{n}"; n += 1
+        seen.add(slug)
+        return f'<{tag}{attrs} id="{slug}">{inner}</{tag}>'
+
+    parts = re.split(r"(<script\b.*?</script>)", page, flags=re.S)
+    return "".join(p if p.startswith("<script") else re.sub(r"<(h[1-6])\b([^>]*)>(.*?)</\1>", add, p, flags=re.S) for p in parts)
+
+
 def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=False, extra_head="", qa=None):
     from v2 import HERO_PICKS
     import home_qa
@@ -156,8 +176,9 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                 '<meta property="og:image" content="https://elegantlifeguides.com/assets/og.jpg"><meta property="og:url" content="https://elegantlifeguides.com/">'
                 '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Elegant Life">'
                 '<meta name="twitter:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
-                '<meta name="twitter:image" content="https://elegantlifeguides.com/assets/og.jpg">\n' + extra_head)
-        foot = '<a href="/about.html">About</a> · <a href="contact.html">Contact</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="subscribe.html">Join the weekly list</a>'
+                '<meta name="twitter:image" content="https://elegantlifeguides.com/assets/og.jpg">'
+                '<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n' + extra_head)
+        foot = '<a href="/about.html">About</a> · <a href="contact.html">Contact</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="topics/bathroom-ideas.html">Bathroom ideas</a> · <a href="subscribe.html">Join the weekly list</a>'
     else:
         head = '<meta name="robots" content="noindex, nofollow">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n<title>Elegant Life · Motion preview</title>'
         foot = "Motion preview · not indexed"
@@ -168,6 +189,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                  "__SHOP__": _shop(guides), "__BOARDS__": boards, "__MARQ__": marq, "__TOTAL__": str(stats.get("total", 0)),
                  "__GUIDES__": str(len(guides)), "__PIN__": pinterest}.items():
         page = page.replace(k, v)
+    page = _heading_ids(page)
     open(os.path.join(ROOT, out_name), "w", encoding="utf-8").write(page)
     return page
 

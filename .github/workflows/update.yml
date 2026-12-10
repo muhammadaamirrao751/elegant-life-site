@@ -36,6 +36,9 @@ jobs:
         env:
           AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
         run: python pipeline/awin_sync.py
+      - name: Tell search engines about new pages
+        continue-on-error: true
+        run: python pipeline/indexnow.py
       - name: Check Pinterest and rebuild
         run: python pipeline/update.py
       - name: Publish changes

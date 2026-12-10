@@ -1,0 +1,127 @@
+"""Longer help for selected guides: how-to detail, a small table where it helps, and common questions.
+
+Text only states general, checkable advice. No invented testing or personal experience.
+In the text, [words](guide-slug) becomes a link to that guide.
+"""
+import html, re
+
+LINK = re.compile(r"\[([^\]]+)\]\(([a-z0-9-]+)\)")
+
+EXTRA = {
+    "6-sheet-fabrics-to-know-for-better-sleep": {
+        "sections": [
+            ("How do you choose a sheet fabric?", [
+                "Start with one question: do you usually wake up too warm or too cold? Warm sleepers tend to prefer open, light weaves such as percale and linen. Cold sleepers often like brushed fabrics such as flannel.",
+                "Then think about the finish you like to touch. Percale feels crisp. Sateen feels smooth. Linen feels textured and relaxed, and it creases by nature."]),
+            ("What should you check on the label?", [
+                "Read the fibre content first, because words like sateen and percale describe a weave, not a fibre. A sateen can be cotton or a blend. Fabric sold as bamboo is usually viscose or lyocell made from bamboo pulp.",
+                "A higher thread count does not always mean a better sheet. Fibre quality and weave matter too. Also check the washing temperature, whether it can be tumble dried and the fitted sheet depth."]),
+        ],
+        "table": (("Fabric", "Feel", "Often chosen for", "Keep in mind"), [
+            ("Cotton percale", "Crisp, matte", "Warm sleepers", "Can crease"),
+            ("Cotton sateen", "Smooth, soft sheen", "A dressed-up bed", "Usually feels warmer than percale"),
+            ("Linen", "Textured, airy", "Warm weather", "Creases easily"),
+            ("Bamboo viscose or lyocell", "Silky, drapey", "A soft feel", "Often needs a gentle wash"),
+            ("Flannel", "Brushed, warm", "Cold nights", "Can feel hot in summer"),
+        ]),
+        "faq": [
+            ("Which sheet fabric is coolest?", "Linen and cotton percale are common choices for warm nights because their weaves let air move. Your room temperature, duvet and sleepwear matter as much as the sheet."),
+            ("Is a higher thread count better?", "Not always. Thread count is only one detail. A well made sheet with a lower count can feel better than a poorly made one with a high count."),
+            ("What size sheets do I need in Australia?", "Common mattress sizes are single 92 by 188 cm, double 138 by 188 cm, queen 153 by 203 cm and king 183 by 203 cm. Measure your mattress and its depth, as brands differ."),
+        ],
+        "related": ["6-reasons-bamboo-sheets-feel-so-soft", "7-ways-to-sleep-cooler-on-hot-nights", "6-ways-to-make-a-cozy-winter-bed"],
+    },
+    "7-ways-to-make-your-bed-look-like-a-hotel-bed": {
+        "sections": [
+            ("How do you make the bed, step by step?", [
+                "Put on the fitted sheet and smooth it from the centre outwards. Lay the flat sheet with the finished side facing down, so it shows the right way when you fold it back. Tuck the foot, then fold each bottom corner into a neat diagonal and tuck it under.",
+                "Add the duvet and shake it so the filling sits evenly. Fold the top third back, stand the back pillows against the headboard and place the front pillows over them. Finish with a throw folded across the foot."]),
+            ("How do you get the full, plump look?", [
+                "A duvet insert one size larger than the cover can look fuller, if it fits without bunching badly. Two pillows on each side also add height. White or one pale colour keeps the whole bed looking calm.",
+                "Smooth the creases by hand after you make it. If you like a very flat finish, iron or steam the pillowcases and the fold of the top sheet, since these are what you see first."]),
+        ],
+        "faq": [
+            ("Why do hotels use white bedding?", "White looks clean, matches any room and can be washed together. At home you can get the same calm effect with white or a single soft neutral."),
+            ("Do I need a flat sheet?", "No. Many people use only a fitted sheet and a duvet cover. A flat sheet gives the folded-back hotel look and is easy to wash often."),
+            ("How many pillows should a bed have?", "Two per side gives a full look on a queen or king bed. Use fewer if moving them each night becomes a chore."),
+        ],
+        "related": ["7-steps-to-style-a-duvet-cover-like-a-luxury-hotel", "6-pillow-arrangements-for-a-styled-bed", "7-ways-to-keep-white-bedding-bright"],
+    },
+    "7-ways-to-style-a-small-bedroom": {
+        "sections": [
+            ("How do you plan the layout of a small bedroom?", [
+                "Measure the room, the door swing and the wardrobe doors before moving anything. Place the bed first, usually on the wall you see least from the doorway or the one that leaves the clearest path.",
+                "Try to keep a comfortable walking space, about 60 cm where you can. If that is not possible on both sides, put one side against the wall and use a wall shelf or hanging light in place of a second table."]),
+            ("What makes a small room feel bigger?", [
+                "Keep large surfaces quiet: similar colours on walls, curtains and bedding have fewer hard edges. Hang curtains high and wide so more of the window shows in the day.",
+                "Choose furniture that does two jobs, such as a stool that works as a bedside table or a bed with drawers. Leave some floor and some wall empty."]),
+        ],
+        "table": (("Mattress (Australia)", "Size", "Room with 60 cm on both sides"), [
+            ("Single", "92 x 188 cm", "About 212 cm wide"),
+            ("Double", "138 x 188 cm", "About 258 cm wide"),
+            ("Queen", "153 x 203 cm", "About 273 cm wide"),
+            ("King", "183 x 203 cm", "About 303 cm wide"),
+        ]),
+        "faq": [
+            ("Can a queen bed fit in a small bedroom?", "Often, yes. A queen mattress is 153 by 203 cm in Australia. Mark that size on the floor with tape, add the frame, and check that doors and drawers still open."),
+            ("Should a small bedroom be painted white?", "It does not have to be. Light colours help bounce light, but one soft or even deep colour used consistently can also feel calm."),
+            ("Where should the mirror go?", "Place it where it reflects a window or a lamp. Some people prefer not to see a mirror from the bed, so check the view from your pillow."),
+        ],
+        "related": ["7-bedroom-rules-for-a-calm-room", "7-guest-bedroom-ideas-that-feel-like-a-hotel", "6-bedding-colours-that-make-a-bedroom-feel-calm"],
+    },
+    "7-ways-to-keep-white-bedding-bright": {
+        "sections": [
+            ("How do you wash white bedding?", [
+                "Read the care label first and use the warmest temperature it allows. Wash whites on their own and leave room in the drum so water can move through the sheets.",
+                "Use the amount of detergent the packet gives. Too much can stay in the fabric and make it look dull. Dry fully before folding."]),
+            ("Why do white sheets turn yellow?", [
+                "Sweat, body oils, skin products and leftover detergent build up over time. Washing regularly, treating marks early and using a mattress and pillow protector all help.",
+                "An oxygen bleach may help with dullness if the label allows it. Chlorine bleach can damage or yellow some fabrics, and it should never be mixed with other cleaning products."]),
+        ],
+        "faq": [
+            ("How often should you wash sheets?", "About once a week is a common guide. Wash more often if you sweat a lot, share the bed with pets or have been unwell."),
+            ("Can I put vinegar in the wash?", "Many people add a little white vinegar to the rinse. Check your washing machine manual first, and never use vinegar together with chlorine bleach."),
+            ("How do I treat a stain on white sheets?", "Act quickly, rinse with cold water and dab on a little detergent or a stain remover that suits the fabric. Check that the mark has gone before drying, as heat can set it."),
+        ],
+        "related": ["7-ways-to-make-your-bed-look-like-a-hotel-bed", "6-sheet-fabrics-to-know-for-better-sleep", "7-neutral-bedding-ideas-for-a-calm-bedroom"],
+    },
+    "7-ways-to-sleep-cooler-on-hot-nights": {
+        "sections": [
+            ("What should you do before bedtime?", [
+                "Close blinds or curtains on the sunny side during the day. When the air outside is cooler than inside, open windows to let it through, if it is safe to do so.",
+                "Take away the heavy layers early, so the mattress is not holding extra warmth. Keep a glass of water near the bed and wear light, loose sleepwear."]),
+            ("What if it is still too hot?", [
+                "A fan can help air move across your skin. A lukewarm shower before bed may help you feel more comfortable. Sleeping in the coolest room of the home is worth trying.",
+                "Very hot weather can be dangerous, especially for babies, older people and people who are unwell. Follow your local health service's heat advice and get medical help for signs of heat illness. In Australia, call 000 in an emergency."]),
+        ],
+        "faq": [
+            ("What bedding is best for hot nights?", "A cotton percale or linen sheet with a thin cover is a common choice. Use layers you can push off, not one heavy duvet."),
+            ("Does the colour of bedding keep you cool?", "Indoors at night, the weave and thickness matter far more than the colour. Light colours mainly make the room feel fresher."),
+            ("What room temperature is good for sleep?", "The Sleep Foundation describes around 18.3°C (65°F) as generally ideal. Comfort differs between people, so adjust layers to suit you."),
+        ],
+        "related": ["6-sheet-fabrics-to-know-for-better-sleep", "6-reasons-bamboo-sheets-feel-so-soft", "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom"],
+    },
+}
+
+
+def faq(slug):
+    return EXTRA.get(slug, {}).get("faq", [])
+
+
+def block(slug, by):
+    x = EXTRA.get(slug)
+    if not x:
+        return ""
+    out = "".join(f"<h2>{html.escape(h)}</h2>" + "".join(f"<p>{html.escape(p)}</p>" for p in ps) for h, ps in x["sections"])
+    if "table" in x:
+        head, rows = x["table"]
+        out += ('<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:.92rem"><thead><tr>'
+                + "".join(f'<th scope="col" style="text-align:left;border:1px solid var(--line);padding:.5rem">{html.escape(c)}</th>' for c in head)
+                + "</tr></thead><tbody>"
+                + "".join("<tr>" + "".join(f'<td style="border:1px solid var(--line);padding:.5rem;vertical-align:top">{html.escape(c)}</td>' for c in r) + "</tr>" for r in rows)
+                + "</tbody></table></div>")
+    out += "<h2>Common questions</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in x["faq"])
+    links = [f'<li><a href="{s}.html">{html.escape(by[s]["title"])}</a></li>' for s in x.get("related", []) if s in by]
+    if links:
+        out += f"<h2>Read next</h2><ul>{''.join(links)}</ul>"
+    return out

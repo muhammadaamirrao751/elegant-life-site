@@ -35,7 +35,38 @@ BEDROOM = {
             "The full list is in [guest bedroom ideas](7-guest-bedroom-ideas-that-feel-like-a-hotel)."]),
     ],
 }
-TOPICS = [BEDROOM]
+BATHROOM = {
+    "slug": "bathroom-ideas",
+    "name": "Bathroom ideas",
+    "title": "Elegant Bathroom Ideas: Small Spaces and Style",
+    "h1": "Elegant bathroom ideas: space, light, storage and style",
+    "desc": "How to plan an elegant bathroom: make a small room feel bigger, choose a vanity, mirror and lighting, add storage and update a rental.",
+    "intro": "An elegant bathroom starts with a clear counter and good light. Decide what must be stored, then choose the larger pieces, then add warmth. Each part below links to a short guide.",
+    "sections": [
+        ("Plan the space first", [
+            "Measure the room, the door swing and where the water and drain already are. Moving plumbing usually costs far more than changing a mirror, tap or cabinet, and plumbing and electrical work should be done by licensed trades.",
+            "For tight rooms, see [small bathroom ideas](6-small-bathroom-ideas-that-save-space-and-look-luxe), the [small hotel-style bathroom](7-ways-to-make-a-small-bathroom-feel-like-a-hotel) and [basement bathroom ideas](7-smart-ways-to-add-a-basement-bathroom-anywhere)."]),
+        ("Choose the vanity", [
+            "A floating vanity shows more floor, while a vanity on legs or the floor can hold more. Check drawer clearance and whether two people really need two basins.",
+            "Compare [floating vanities](7-ways-a-floating-vanity-makes-a-small-bathroom-feel-bigger), [double vanities](6-double-vanity-ideas-for-a-shared-bathroom) and [farmhouse and rattan styles](7-farmhouse-and-rattan-vanity-ideas-for-a-warm-elegant-bathroom)."]),
+        ("Get the mirror and light right", [
+            "Light from both sides of the mirror at face height gives fewer shadows than a single light from above. Use fittings rated for bathrooms.",
+            "See [bathroom lighting tips](7-bathroom-lighting-tips-for-a-flattering-glow), [statement mirrors](7-bathroom-mirror-ideas-that-make-a-statement) and [lighted mirror cabinets](7-lighted-mirror-cabinet-ideas-for-a-luxe-bathroom)."]),
+        ("Hide the clutter", [
+            "Keep daily items at hand and move spares elsewhere. A mirror cabinet, drawers with dividers and matching baskets do most of the work.",
+            "Start with [storage that hides clutter](7-bathroom-storage-ideas-that-hide-clutter)."]),
+        ("Showers and tubs", [
+            "A frameless screen keeps the view open. A freestanding tub needs room around it for cleaning, and a curbless shower needs proper falls and waterproofing.",
+            "Look at [curbless shower looks](6-curbless-walk-in-shower-looks-with-frameless-glass) and [freestanding tubs](6-freestanding-tub-ideas-for-a-spa-feel)."]),
+        ("Add warmth and finish", [
+            "Repeat one metal finish, add wood or stone, and keep towels in one colour.",
+            "Try [warmth for a white bathroom](6-ways-to-add-warmth-to-a-white-bathroom), [black fixtures](6-black-fixture-ideas-for-a-modern-bathroom), [spa touches](7-calm-touches-for-a-spa-bathroom-at-home) or [ways to look expensive](7-ways-to-make-your-bathroom-look-expensive)."]),
+        ("Renting", [
+            "Choose changes you can reverse and take with you, and ask your landlord before drilling or replacing fittings.",
+            "See [rental bathroom updates](7-ways-to-update-a-rental-bathroom-without-renovating)."]),
+    ],
+}
+TOPICS = [BEDROOM, BATHROOM]
 LINK = re.compile(r"\[([^\]]+)\]\(([a-z0-9-]+)\)")
 
 
@@ -72,7 +103,7 @@ def write(guides, site):
 <h1>{html.escape(t['h1'])}</h1>
 <p class="tldr">{html.escape(t['intro'])}</p>
 {text}
-<h2>All bedroom guides</h2><div class="cards">{cards}</div>"""
+<h2>All {t['name'].split()[0].lower()} guides</h2><div class="cards">{cards}</div>"""
         image = f"{site}/{have[0]['image']}" if have else None
         open(os.path.join(out, t["slug"] + ".html"), "w", encoding="utf-8").write(
             page(f"{t['title']} | Elegant Life", t["desc"], url, body, ld, image, prefix="../"))

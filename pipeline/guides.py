@@ -132,6 +132,7 @@ a{color:var(--gold-hi)}:focus-visible{outline:2px solid var(--gold-hi);outline-o
 .top a{color:var(--ink);text-decoration:none}.crumbs{margin:2.2rem 0 .6rem;font-size:.8rem;color:var(--muted)}.crumbs a{color:var(--muted)}
 .k{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.78rem}
 h1{font:600 clamp(2rem,5vw,3.2rem)/1.1 "Cormorant Garamond",Georgia,serif;margin:.4rem 0 1rem;color:var(--gold-hi)}
+h3{font:600 1.25rem/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:1.4rem 0 .3rem}
 h2{font:600 1.7rem/1.2 "Cormorant Garamond",Georgia,serif;color:var(--gold-hi);margin:2.4rem 0 .8rem}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.2rem;align-items:start}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
@@ -160,7 +161,7 @@ ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps l
 .btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s}.btn:hover{background:var(--gold-hi);transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(212,175,55,.6)}
 .card{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .5s}.card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 26px 50px -24px rgba(0,0,0,.9),0 0 40px -14px rgba(212,175,55,.35)}.card:hover img{transform:scale(1.05)}
-.shop[id="shop"]{margin:16px 0 22px;padding:16px 18px;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:rgba(212,175,55,.07)}#shop,#deals{scroll-margin-top:16px}.shop-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.shop-links .btn{margin:0}#shop p{margin:10px 0 6px}
+.shop{margin:16px 0 22px;padding:16px 18px;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:rgba(212,175,55,.07)}#shop,#deals{scroll-margin-top:16px}.shop-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.shop-links .btn{margin:0}#shop p{margin:10px 0 6px}
 .top a{transition:color .3s}.top a:hover{color:var(--gold-hi)}
 @media (prefers-reduced-motion: reduce){.bar{display:none}.js .rv,.js .pic img,.js h1.rv{opacity:1!important;transform:none!important;filter:none!important;transition:none}.rule:after{display:none}ol.steps li,.card,.card img,.btn{transition:none}}
 """
@@ -378,6 +379,11 @@ def shop_html(slug):
             f'{more}</div>')
 
 
+def shop_again(slug):
+    """The same shop links once more, below a long guide."""
+    return shop_html(slug).replace(' id="shop"', "").replace('<a href="#deals">See current deals ↓</a>', "")
+
+
 def blog_html(slug):
     """A button to the blog post that tells the same story, when there is one."""
     from build_wp_mapping import BLOG, DECISIONS
@@ -392,6 +398,8 @@ def write_all(guides, site, pinterest):
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Elegant Life", "url": SITE + "/",
            "logo": SITE + "/assets/og.jpg", "sameAs": [PINTEREST, "https://elegantlifeofficial.wordpress.com/"] + [PINTEREST + b + "/" for b in BOARDS]}
     from topics import back_link, write as write_topics
+    import extras
+    by_slug = {x["slug"]: x for x in guides}
     write_topics(guides, SITE)
     for i, g in enumerate(guides):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
@@ -409,7 +417,8 @@ def write_all(guides, site, pinterest):
              "mainEntityOfPage": url, "inLanguage": "en", "about": cat,
              "step": [{"@type": "HowToStep", "position": n + 1, "name": s, "text": s} for n, s in enumerate(g["steps"])]},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": answer_text(g)}}]},
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": answer_text(g)}}]
+                + [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in extras.faq(g["slug"])]},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
@@ -433,6 +442,8 @@ def write_all(guides, site, pinterest):
 {back_link(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
 <p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}. Updated {upd_long}.</p></div></div>
+{extras.block(g["slug"], by_slug)}
+{shop_again(g["slug"]) if g["slug"] in extras.EXTRA else ""}
 {SIGNUP_CTA.format(prefix="../")}
 <h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
         open(os.path.join(out, g["slug"] + ".html"), "w", encoding="utf-8").write(
@@ -449,7 +460,7 @@ def write_all(guides, site, pinterest):
            "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"}]},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guides/{g['slug']}.html", "name": g["title"]} for i, g in enumerate(guides)]}}]
     body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
-<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p><p><a class="btn" href="../topics/bedroom-ideas.html">Calm bedroom ideas</a></p>{SIGNUP_CTA.format(prefix="../")}{sections}"""
+<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p><p><a class="btn" href="../topics/bedroom-ideas.html">Calm bedroom ideas</a> <a class="btn" href="../topics/bathroom-ideas.html">Elegant bathroom ideas</a></p>{SIGNUP_CTA.format(prefix="../")}{sections}"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")

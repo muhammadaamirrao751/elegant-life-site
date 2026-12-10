@@ -35,4 +35,7 @@ def block():
             + '<h3 id="which-sheet-fabric">Which sheet fabric should you choose?</h3>'
             + '<p>Choose by how warm you sleep and the season where you live. Percale and linen suit warmer nights, sateen gives a smoother finish and flannel adds warmth in winter. Check the care label before buying, because washing needs differ between fabrics and brands.</p>'
             + f'<table><thead><tr><th scope="col">Fabric</th><th scope="col">Feel</th><th scope="col">Suits</th></tr></thead><tbody>{rows}</tbody></table>'
+            + '<h3 id="how-to-choose-a-colour-palette">How to choose a bedroom colour palette</h3>'
+            + '<p>A colour palette is a small set of colours that you repeat around a room. Choosing it before you shop makes it easier to say no to things that will not match.</p>'
+            + '<ol style="padding-left:1.2rem"><li>Pick one main colour you already like</li><li>Add one or two quiet partner colours</li><li>Test fabric in daylight and lamp light</li><li>Repeat the colours on bedding and curtains</li></ol>'
             + f'<h3 id="words-we-use">What do the words on this site mean?</h3><dl>{terms}</dl>')
