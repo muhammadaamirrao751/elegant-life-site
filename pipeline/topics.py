@@ -94,7 +94,36 @@ LIVING = {
             "Try this simple [daily living room routine](7-steps-for-a-calm-living-room-day)."]),
     ],
 }
-TOPICS = [BEDROOM, BATHROOM, LIVING]
+SKINCARE = {
+    "slug": "skincare-routine",
+    "kind": "Beauty",
+    "name": "Skincare ideas",
+    "title": "Simple Skincare Routine: Morning, Night and Mistakes",
+    "h1": "A simple skincare routine: morning, night and common mistakes",
+    "desc": "How to build a simple skincare routine: what to do morning and night, how to add one product at a time and which everyday mistakes to avoid.",
+    "intro": "A good routine is one you will actually keep: cleanse, moisturise and use sunscreen in the day. This is general information, not medical advice. For a skin condition, a reaction, pregnancy or prescription products, ask a pharmacist, doctor or dermatologist.",
+    "sections": [
+        ("Start with the basics", [
+            "Begin with a gentle cleanser, a moisturiser and a sunscreen. Add anything else later, one product at a time, so you can tell what suits you. Patch test first and stop if your skin stings or turns red.",
+            "Read these [everyday skincare rules](7-skincare-rules-for-healthy-skin), and if budget matters, the [affordable swaps](7-affordable-swaps-for-glowing-skin)."]),
+        ("Morning", [
+            "Keep mornings short. Sunscreen goes last in your skincare, before makeup. Follow the label for how much to use and when to reapply.",
+            "See how to [use a vitamin C serum](7-ways-to-use-a-vitamin-c-serum), and adjust for warm weather with these [summer tips](7-summer-skincare-tips-for-healthy-glowing-skin)."]),
+        ("Night", [
+            "Take off makeup and sunscreen before bed, then moisturise. Extra steps are optional.",
+            "Follow a [step-by-step evening routine](7-steps-for-a-night-skincare-routine), or save a slower [Sunday reset](7-steps-for-a-relaxing-sunday-skincare-reset) for the weekend."]),
+        ("Choosing ingredients", [
+            "Check the ingredient list and the directions on the pack. Strong ingredients are easier to judge when you introduce them one at a time.",
+            "Get to know [common serum ingredients](6-serum-ingredients-that-matter), or compare [vitamin C and retinol](vitamin-c-vs-retinol-which-one-wins)."]),
+        ("Mistakes to avoid", [
+            "Scrubbing hard, very hot water and many new products at once are easy habits to change.",
+            "Check the lists for [dry-feeling skin](7-skincare-mistakes-that-dry-out-your-skin) and for [breakouts](7-skincare-mistakes-that-cause-breakouts)."]),
+        ("Travel and tools", [
+            "On a trip, take the few products you already know. Clean any tool after each use.",
+            "See [skincare for long flights](6-travel-skincare-tips-for-long-flights) and how to [use a jade roller](7-ways-to-use-a-jade-roller)."]),
+    ],
+}
+TOPICS = [BEDROOM, BATHROOM, LIVING, SKINCARE]
 LINK = re.compile(r"\[([^\]]+)\]\(([a-z0-9-]+)\)")
 
 
@@ -127,7 +156,7 @@ def write(guides, site):
                   {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": site + "/"},
                   {"@type": "ListItem", "position": 2, "name": t["name"], "item": url}]}]
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="../guides/">Guides</a> › {t['name']}</p>
-<p class="k">Elegant Home · Topic</p>
+<p class="k">Elegant {t.get('kind', 'Home')} · Topic</p>
 <h1>{html.escape(t['h1'])}</h1>
 <p class="tldr">{html.escape(t['intro'])}</p>
 {text}

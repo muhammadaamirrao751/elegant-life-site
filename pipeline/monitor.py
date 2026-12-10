@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://elegantlifeguides.com"
 AFFID = "3177781"
 KEY_PAGES = ["index.html", "about.html", "contact.html", "subscribe.html", "sitemap.xml", "robots.txt",
-             "guides/index.html", "topics/bedroom-ideas.html", "topics/bathroom-ideas.html", "topics/living-room-ideas.html",
+             "guides/index.html", "topics/bedroom-ideas.html", "topics/bathroom-ideas.html", "topics/living-room-ideas.html", "topics/skincare-routine.html",
              "calculators/index.html", "wellness/calorie-calculator.html", "privacy.html", "terms.html", "cookies.html"]
 
 

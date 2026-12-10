@@ -48,7 +48,7 @@ def write_llms(guides, answer_text):
     lines = ["# Elegant Life", "",
              "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
              "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
-             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Home calculators (rug, curtain, paint, wallpaper): {SITE}/calculators/", f"- Calorie calculator (calories, TDEE, protein, BMI): {SITE}/wellness/calorie-calculator.html", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html", f"- Bathroom ideas (topic page): {SITE}/topics/bathroom-ideas.html", f"- Living room ideas (topic page): {SITE}/topics/living-room-ideas.html",
+             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Home calculators (rug, curtain, paint, wallpaper): {SITE}/calculators/", f"- Calorie calculator (calories, TDEE, protein, BMI): {SITE}/wellness/calorie-calculator.html", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html", f"- Bathroom ideas (topic page): {SITE}/topics/bathroom-ideas.html", f"- Living room ideas (topic page): {SITE}/topics/living-room-ideas.html", f"- Skincare routine (topic page): {SITE}/topics/skincare-routine.html",
              f"- Full text of every guide: {SITE}/llms-full.txt", "",
              "## Brand facts", "",
              "- Name: Elegant Life",
@@ -164,6 +164,7 @@ def write_sitemap(pins, guides=()):
         f"  <url>\n    <loc>{SITE}/topics/bedroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bathroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/living-room-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/topics/skincare-routine.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         + "".join(f"  <url>\n    <loc>{SITE}/guides/{g['slug']}.html</loc>\n    <lastmod>{g['added']}</lastmod>\n"
                   f"    <image:image><image:loc>{SITE}/{g['image']}</image:loc><image:title>{html.escape(g['title'])}</image:title></image:image>\n  </url>\n" for g in guides)
         + "</urlset>\n")
