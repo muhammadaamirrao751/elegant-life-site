@@ -45,7 +45,8 @@ If something else needs changing (design, code, other pages), write it in `needs
 ## Pins still to move to the website (retry slowly, at most 5 a day)
 Add 961307482984 in front of each number:
 729193 728978 728908 728846 728385 727963 727887 727787 725954 725546 725326 725229 715953 715650 715407
-Change only the destination link. If Pinterest shows any block or warning, stop for 2 days.
+Start from 12 December. First check each Pin: if it already points to our website, skip it
+(Claude may have moved some). Change only the destination link. If Pinterest shows any block or warning, stop for 2 days.
 A save worked only if the edit window closed. Mark finished numbers in `muse/report.md`.
 
 ## Never
