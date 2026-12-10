@@ -1,0 +1,53 @@
+CHROME WEB STORE: COPY AND PASTE
+
+STEPS (you do these)
+1. Open https://chrome.google.com/webstore/devconsole and sign in with the Google account you want to keep.
+   (The account email cannot be changed later.)
+2. Read and accept the terms, pay the one-time US$5 fee.
+3. Click "New item" and upload UPLOAD-THIS.zip.
+4. Fill the tabs with the text below, add the pictures, then "Submit for review".
+
+------ STORE LISTING ------
+Name (comes from the zip):
+Elegant Life Room Calculator
+
+Summary (comes from the zip):
+Work out rug size, curtain size, paint and wallpaper while you shop. Metric or feet. Works offline.
+
+Description:
+Shopping for your room and not sure what size or how much to buy? Open Room Calculator and get an answer without leaving the page.
+
+What it works out:
+- Rug size for a living room, under a dining table or under a bed
+- Curtain panels and length
+- Paint needed, allowing for doors, windows, coats and 10% spare
+- Wallpaper rolls, including pattern repeat
+
+Use metric or feet and inches. Copy your result with one tap.
+
+It works offline, asks for no permissions and collects no data.
+
+Results are estimates. Check your measurements and the product label before you buy.
+
+Category: choose the closest to "Home" or "Tools" in the list shown.
+Language: English
+Store icon: store-icon-128.png
+Screenshots: screenshot-1.png to screenshot-4.png
+Small promo tile: promo-small-440x280.png
+Marquee tile and video: leave empty
+Homepage URL: https://elegantlifeguides.com/calculators/
+Support URL: https://elegantlifeguides.com/contact.html
+
+------ PRIVACY ------
+Single purpose:
+Calculate rug size, curtain size, paint quantity and wallpaper rolls for home decorating.
+
+Permission justification: none needed (the extension requests no permissions).
+Remote code: No.
+Data collected: tick nothing.
+Tick the data use statements only after reading them. They are true for this version:
+no data is collected, sold or shared.
+If a privacy policy link is asked for: https://elegantlifeguides.com/privacy.html
+
+------ DISTRIBUTION ------
+Free. Public. All regions.
