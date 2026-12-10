@@ -12,9 +12,34 @@ CSS = """<style>
 .orb .num{position:relative;text-align:center;color:#fff;text-shadow:0 2px 4px #000,0 0 18px #000;pointer-events:none;line-height:1.1}
 .orb .num b{display:block;font:600 clamp(2.8rem,13vw,4rem)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
 .orb .num span{display:block;font:600 .75rem Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+/* 3D glass buttons: soft glass, one shine only on the main action */
+:is(.tabs button,.pick button,.units button,.bc-units button,.save,.copy,.bc-go){position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(255,232,170,.26)!important;color:#f3ecdb;
+background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 50%,rgba(212,168,71,.08))!important;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 3px 0 #2a1f0a,0 8px 16px rgba(0,0,0,.42)!important;
+transition:transform .15s,box-shadow .15s,color .2s;margin-bottom:4px;-webkit-tap-highlight-color:transparent;cursor:pointer}
+:is(.tabs button,.pick button,.units button,.bc-units button,.save,.copy,.bc-go):hover{transform:translateY(-1px)}
+:is(.tabs button,.pick button,.units button,.bc-units button,.save,.copy,.bc-go):active{transform:translateY(3px) scale(.98);box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 0 0 #2a1f0a,0 2px 6px rgba(0,0,0,.4)!important}
+:is(.tabs button[aria-selected=true],.pick button[aria-pressed=true],.units button[aria-pressed=true],.bc-units button[aria-pressed=true],.save,.bc-go){color:#1c1303!important;border-color:#fff0bd!important;
+background:linear-gradient(180deg,#fbeeba,#e9c566 55%,#d3a53c)!important;
+box-shadow:inset 0 1px 0 #fff8dc,inset 0 -3px 6px rgba(120,80,0,.28),0 3px 0 #6d4d0f,0 6px 16px rgba(232,190,80,.28)!important}
+:is(.tabs button[aria-selected=true],.pick button[aria-pressed=true]){animation:pop .32s ease-out}
+@keyframes pop{45%{transform:scale(1.045)}}
+:is(.save,.bc-go)::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:glint 5s ease-in-out infinite;pointer-events:none}
+@keyframes glint{0%,72%{left:-60%}100%{left:135%}}
+#ggoal button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px}
+#ggoal button::before{font-size:1.25rem;line-height:1.2}
+#ggoal [data-v=cut]::before{content:"🔥"}#ggoal [data-v=keep]::before{content:"⚖️"}#ggoal [data-v=build]::before{content:"💪"}
+.rip{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:rgba(255,236,175,.6);pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(14);opacity:0}}
+.day{animation:rise .35s ease-out}@keyframes rise{from{opacity:.4;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){:is(.tabs button,.pick button,.units button,.bc-units button,.save,.copy,.bc-go),:is(.tabs button,.pick button,.units button,.bc-units button,.save,.copy,.bc-go)::after,.day{animation:none!important}.rip{display:none}}
 </style>"""
 
 SCRIPT = r"""<script>
+window.ELRipple||(window.ELRipple=1,document.addEventListener("pointerdown",function(e){
+  var b=e.target.closest&&e.target.closest(".tabs button,.pick button,.units button,.bc-units button,.save,.copy,.bc-go");if(!b)return;
+  var r=b.getBoundingClientRect(),i=document.createElement("i");i.className="rip";i.style.left=(e.clientX-r.left)+"px";i.style.top=(e.clientY-r.top)+"px";
+  b.appendChild(i);setTimeout(function(){i.remove()},600)}));
 window.ELOrb=window.ELOrb||function(box){
   var c=box.querySelector("canvas"),gl=c.getContext("webgl",{premultipliedAlpha:true,preserveDrawingBuffer:true}),target=.5,level=.15,slosh=0,seen=true,raf=0,t0=Date.now();
   var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;

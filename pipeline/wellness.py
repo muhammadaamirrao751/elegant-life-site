@@ -21,6 +21,11 @@ EXPLAIN = [
      ["A common baseline for a sedentary adult is 0.8 grams per kilogram of body weight a day. Active people often aim for about 1.2 to 2 grams per kilogram.",
       "For a BMI over 30, this tool bases protein on the weight at BMI 30, so the figure does not become very high.",
       "If you have kidney disease or another medical condition, ask your doctor before changing your protein intake."]),
+    ("How do I make a gym calorie chart?",
+     ["Start with your maintenance calories (TDEE). To lose fat, eat below it. To build muscle, eat a little above it, about 250 calories a day. To keep your weight, eat about the same.",
+      "Set protein next. Sports nutrition guidance says 1.4 to 2 grams per kilogram a day is enough for most people who exercise. Then set fat, and give the rest to carbs.",
+      "Split the day into 3 to 6 meals. The gym chart tab can also move a few more calories to training days while your weekly average stays the same.",
+      "Check your progress over two to three weeks and adjust slowly."]),
     ("What does BMI mean?",
      ["BMI is your weight in kilograms divided by your height in metres squared. For adults, under 18.5 is called underweight, 18.5 to 24.9 healthy weight, 25 to 29.9 overweight and 30 or more obesity.",
       "BMI is a screening number. It does not measure body fat directly and can mislead for muscular people, older people and some ethnic groups."]),
@@ -28,6 +33,7 @@ EXPLAIN = [
 
 SOURCES = [("National Library of Medicine: Mifflin-St Jeor equation", "https://www.ncbi.nlm.nih.gov/books/NBK278991/table/diet-treatment-obes.table12est/"),
            ("California State University: estimating protein needs", "https://pressbooks.calstate.edu/nutritionandfitness/chapter/7-5-estimating-protein-needs/"),
+           ("International Society of Sports Nutrition: protein and exercise", "https://pubmed.ncbi.nlm.nih.gov/28642676/"),
            ("CDC: adult BMI categories", "https://www.cdc.gov/bmi/adult-calculator/")]
 
 EXTRA = """<style>
@@ -39,15 +45,47 @@ EXTRA = """<style>
 table.plan{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}table.plan th,table.plan td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line)}
 #extra[hidden],#cm[hidden],.ft[hidden]{display:none}
 .stage{margin:1rem 0;padding:1rem .5rem 1.2rem;border-radius:24px;border:1px solid var(--line);text-align:center;background:radial-gradient(70% 55% at 50% 42%,rgba(232,176,70,.24),transparent 72%),#07060c;}
-.stage .orb{width:min(100%,300px)}.stage p{margin:.2rem auto 0;max-width:40ch;font-size:.9rem}
+.stage .orb{width:min(100%,260px)}.stage p{margin:.2rem auto 0;max-width:40ch;font-size:.9rem}
 .save{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;margin-top:.8rem;border:0;border-radius:50px;background:linear-gradient(100deg,#d4a847,#fbeab0,#d4a847);color:#150f05;font:600 .95rem Archivo,sans-serif;cursor:pointer}
-.save[hidden]{display:none}
+.save[hidden],#gym[hidden],#tab-cal[hidden]{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;margin:1rem 0;border:1px solid var(--line);border-radius:50px;background:#0b0d15}
+.tabs button{min-height:48px;border:0;border-radius:50px;background:none;color:var(--muted);font:600 .95rem Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(100deg,#d4a847,#fbeab0,#d4a847);color:#150f05}
+.step{display:flex;align-items:center;gap:.6rem;margin:1.4rem 0 .6rem;font:600 1rem Archivo,sans-serif;color:#f3dd8f}
+.step i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #d4a847;font-style:normal}
+#calc .fields{grid-template-columns:1fr 1fr}#calc .wide{grid-column:1/-1}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.8rem 0}
+.quick div{border:1px solid var(--line);border-radius:14px;padding:.6rem .2rem;font-size:.75rem;color:var(--muted)}.quick b{display:block;color:#fff;font-size:1.05rem}
+.pick{margin:.9rem 0}.pick span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.35rem}
+.pick div{display:flex;gap:6px}.pick button{flex:1;min-height:48px;padding:0 .3rem;border-radius:14px;border:1px solid var(--line);background:#07090f;color:inherit;font:600 .9rem Archivo,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:#f3dd8f;background:rgba(212,168,71,.22);color:#fbeab0}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}@media (max-width:340px){.days{grid-template-columns:1fr}}
+.day{border:1px solid var(--line);border-radius:18px;padding:.9rem .8rem;background:linear-gradient(170deg,rgba(212,168,71,.2),#07090f 55%)}
+.day h3{margin:0;font:600 .8rem Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f3dd8f}
+.day strong{display:block;font:600 2.3rem/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:#fff}.day small{color:var(--muted)}
+.day dl{margin:.7rem 0 0}.day dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:.35rem 0;font-size:.9rem}.day dt{color:var(--muted)}.day dd{margin:0}
+.meal{margin:.6rem 0 0;padding:.6rem;border-radius:12px;background:rgba(255,255,255,.06);font-size:.85rem}
+#gym{margin-top:1.2rem}#gym h2{margin-top:0}.gymwrap{overflow-x:auto}#gym table.plan{font-size:.85rem}
 </style>"""
 
-STAGE = """<div class="stage"><div class="orb" id="orb"><canvas aria-hidden="true"></canvas><div class="num"><span id="orbtop">Daily</span><b id="orbnum"></b><span id="orbsub">calories</span></div></div>
-<p>Change any number below and watch it move.</p><button type="button" class="save" id="save">Save my result card</button></div>"""
+TABS = """<div class="tabs" role="tablist" aria-label="Choose a tool"><button type="button" role="tab" id="t-cal" aria-selected="true">My calories</button><button type="button" role="tab" id="t-gym" aria-selected="false">Gym chart</button></div>"""
 
-FORM = """<div class="units" role="group" aria-label="Units"><button type="button" data-u="m" aria-pressed="true">Metric</button><button type="button" data-u="i" aria-pressed="false">Pounds and feet</button></div>
+STAGE = """<div class="stage"><div class="orb" id="orb"><canvas aria-hidden="true"></canvas><div class="num"><span id="orbtop">Daily</span><b id="orbnum"></b><span id="orbsub">calories</span></div></div>
+<div class="quick"><div><b id="qp">–</b>Protein</div><div><b id="qc">–</b>Carbs</div><div><b id="qf">–</b>Fat</div></div><button type="button" class="save" id="save">Save my result card</button></div>"""
+
+GYM = """<section class="panel" id="gym" aria-labelledby="gym-title" hidden>
+<h2 id="gym-title">Gym calorie chart</h2>
+<p>Tap three buttons. It uses your details from the Calories tab.</p>
+<div class="pick" id="ggoal"><span>1. Your goal</span><div role="group" aria-label="1. Your goal"><button type="button" data-v="cut" aria-pressed="false">Lose fat</button><button type="button" data-v="keep" aria-pressed="false">Stay fit</button><button type="button" data-v="build" aria-pressed="true">Build muscle</button></div></div>
+<div class="pick" id="gdays"><span>2. Gym days a week</span><div role="group" aria-label="2. Gym days a week"><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="6" aria-pressed="false">6</button></div></div>
+<div class="pick" id="gmeals"><span>3. Meals a day</span><div role="group" aria-label="3. Meals a day"><button type="button" data-v="3" aria-pressed="false">3</button><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="6" aria-pressed="false">6</button></div></div>
+<p id="gnote" aria-live="polite"></p>
+<div class="days" id="gdaycards"></div>
+<button type="button" class="save" id="gsave">Save my gym chart</button>
+</section>"""
+
+FORM = """<p class="step"><i>1</i> Enter your details</p>
+<div class="units" role="group" aria-label="Units"><button type="button" data-u="m" aria-pressed="true">Metric</button><button type="button" data-u="i" aria-pressed="false">Pounds and feet</button></div>
 <section class="panel" id="calc" aria-label="Calorie calculator">
 <div class="fields">
 <label>Sex (used by the formula)<select id="sex"><option value="f">Female</option><option value="m">Male</option></select></label>
@@ -56,11 +94,12 @@ FORM = """<div class="units" role="group" aria-label="Units"><button type="butto
 <label class="ft" hidden>Height (feet)<input id="hft" type="number" inputmode="numeric" value="5"/></label>
 <label class="ft" hidden>Height (inches)<input id="hin" type="number" inputmode="decimal" value="5"/></label>
 <label><span>Weight (<span id="wu">kg</span>)</span><input id="wt" type="number" inputmode="decimal" value="65"/></label>
-<label>How active are you?<select id="act"><option value="0">Mostly sitting</option><option value="1">Light: exercise 1 to 3 days a week</option><option value="2" selected>Moderate: 3 to 5 days a week</option><option value="3">Very active: 6 to 7 days a week</option><option value="4">Hard physical job or twice-a-day training</option></select></label>
-<label>Goal<select id="goal"><option value="0">Keep my weight</option><option value="-250">Lose gently</option><option value="-500">Lose steadily</option><option value="250">Gain slowly</option></select></label>
+<label class="wide">How active are you?<select id="act"><option value="0">Mostly sitting</option><option value="1">Light: exercise 1 to 3 days a week</option><option value="2" selected>Moderate: 3 to 5 days a week</option><option value="3">Very active: 6 to 7 days a week</option><option value="4">Hard physical job or twice-a-day training</option></select></label>
+<label class="wide">Goal<select id="goal"><option value="0">Keep my weight</option><option value="-250">Lose gently</option><option value="-500">Lose steadily</option><option value="250">Gain slowly</option></select></label>
 </div>
 <label class="check"><input type="checkbox" id="preg"/> I am pregnant or breastfeeding</label>
-<div class="out" aria-live="polite" style="margin-top:1rem"><strong id="big"></strong><span id="note"></span></div>
+<p class="step"><i>2</i> Your result</p>
+<div class="out" aria-live="polite"><strong id="big"></strong><span id="note"></span></div>
 <div id="extra">
 <div class="cards"><div><b id="tdee"></b>Maintenance (TDEE)</div><div><b id="bmr"></b>At rest (BMR)</div><div><b id="bmi"></b><span id="bmicat"></span></div><div><b id="range"></b>Weight range for BMI 18.5 to 24.9</div></div>
 <div class="bar3" role="img" id="bar" aria-label="Macro split"><i style="background:#f3dd8f"></i><i style="background:#8a6d1f"></i><i style="background:#3f6191"></i></div>
@@ -76,9 +115,9 @@ function num(i){return parseFloat($(i).value)}
 function cal(v){return Math.round(v/10)*10}
 function fmt(v){return cal(v).toLocaleString("en")+" kcal"}
 function wt(kg){return metric?Math.round(kg):Math.round(kg/LB)}
-var orb=ELOrb($("orb")),shown=0,goalN=0,anim=0,card=null;
+var G=null,orb=ELOrb($("orb")),shown=0,goalN=0,anim=0,card=null;
 function count(){shown+=(goalN-shown)*.14;if(Math.abs(goalN-shown)<4)shown=goalN;$("orbnum").textContent=Math.round(shown).toLocaleString("en");anim=shown===goalN?0:requestAnimationFrame(count)}
-function stop(a,b){$("big").textContent=a;$("note").textContent=b;$("extra").hidden=true;card=null;$("save").hidden=true;cancelAnimationFrame(anim);anim=0;shown=goalN=0;$("orbnum").textContent="–";orb.set(.12)}
+function stop(a,b){G=null;chart=null;$("gdaycards").innerHTML="";$("gsave").hidden=true;$("gnote").textContent=a+". "+b;$("qp").textContent=$("qc").textContent=$("qf").textContent="–";$("big").textContent=a;$("note").textContent=b;$("extra").hidden=true;card=null;$("save").hidden=true;cancelAnimationFrame(anim);anim=0;shown=goalN=0;$("orbnum").textContent="–";orb.set(.12)}
 function run(){
   var age=num("age"),h=metric?num("hcm"):(num("hft")*12+num("hin"))*2.54,w=metric?num("wt"):num("wt")*LB,male=$("sex").value=="m",a=+$("act").value,g=+$("goal").value;
   if(age<18)return stop("For adults only","This calculator is for people aged 18 and over. Please ask a doctor about a young person's needs.");
@@ -99,11 +138,48 @@ function run(){
   var p=pw*(lo+hi)/2,f=target*0.3/9,c=Math.max(0,(target-p*4-f*9)/4);
   $("protein").textContent=Math.round(pw*lo)+" to "+Math.round(pw*hi)+" g";$("fat").textContent="about "+Math.round(f)+" g";$("carbs").textContent="about "+Math.round(c)+" g";
   card={kcal:cal(target).toLocaleString("en"),rows:[["Maintenance",fmt(tdee)],["Protein",$("protein").textContent],["Fat",$("fat").textContent],["Carbs",$("carbs").textContent]]};
+  G={tdee:tdee,pw:pw,floor:floor,bmi:bmi};gym();
+  $("qp").textContent=Math.round(p)+" g";$("qc").textContent=Math.round(c)+" g";$("qf").textContent=Math.round(f)+" g";
   var bars=$("bar").children,parts=[p*4,f*9,c*4],sum=parts[0]+parts[1]+parts[2];
   parts.forEach(function(x,i){bars[i].style.width=(x/sum*100)+"%"});
   var rows=[["Keep weight",0,"none"],["Lose gently",-250,metric?"about 0.25 kg":"about 0.5 lb"],["Lose steadily",-500,metric?"about 0.5 kg":"about 1 lb"],["Gain slowly",250,metric?"about +0.25 kg":"about +0.5 lb"]];
   $("plan").innerHTML=rows.map(function(r){var ok=allowed(r[1]);return"<tr><td>"+r[0]+"</td><td>"+(ok?fmt(tdee+r[1]):"not suggested")+"</td><td>"+(ok?r[2]:"")+"</td></tr>"}).join("");
 }
+var chart=null;
+function picked(i){return $(i).querySelector('[aria-pressed="true"]')}
+function gym(){
+  if(!G)return;$("gsave").hidden=false;
+  var goal=picked("ggoal").dataset.v,n=+picked("gdays").dataset.v,m=+picked("gmeals").dataset.v,t=G.tdee,note="",avg=t;
+  function ok(v){return G.bmi>=18.5&&cal(v)>=G.floor}
+  if(goal=="build"){avg=t+250;note="About 250 calories a day above maintenance."}
+  else if(goal=="cut"){if(ok(t-500)){avg=t-500;note="About 500 calories a day under maintenance."}else if(ok(t-250)){avg=t-250;note="A gentle 250 calories a day under maintenance."}else note="A fat-loss target is not suggested for your numbers, so this shows maintenance. Please talk to a dietitian or doctor."}
+  else note="Maintenance calories with higher protein.";
+  var train=avg+200*(7-n)/7,rest=avg-200*n/7;
+  if(goal=="cut"&&rest<G.floor){train=rest=avg}
+  var p=Math.round(G.pw*(goal=="cut"&&avg<t?2:1.6)),f=Math.round(avg*0.25/9);
+  function row(name,k,d){return[name,cal(k/d).toLocaleString("en"),Math.round(p/d)+" g",Math.max(0,Math.round((k-p*4-f*9)/4/d))+" g",Math.round(f/d)+" g"]}
+  chart={goal:picked("ggoal").textContent,days:n,meals:m,rows:[row("Training day",train,1),row("per meal",train,m),row("Rest day",rest,1),row("per meal",rest,m)]};
+  $("gnote").textContent=note;
+  function box(r,e,d){return'<div class="day"><h3>'+r[0]+'</h3><small>'+d+' a week</small><strong>'+r[1]+'</strong><small>calories</small><dl><div><dt>Protein</dt><dd>'+r[2]+'</dd></div><div><dt>Carbs</dt><dd>'+r[3]+'</dd></div><div><dt>Fat</dt><dd>'+r[4]+'</dd></div></dl><p class="meal">Each of '+m+' meals:<br><b>'+e[1]+' cal, '+e[2]+' protein</b></p></div>'}
+  var was=[].map.call(document.querySelectorAll(".day strong"),function(e){return +e.dataset.n});
+  $("gdaycards").innerHTML=box(chart.rows[0],chart.rows[1],n+" days")+box(chart.rows[2],chart.rows[3],(7-n)+(7-n==1?" day":" days"));
+  [].forEach.call(document.querySelectorAll(".day strong"),function(e,i){
+    var to=+e.textContent.replace(/,/g,""),from=was[i]||to-300,t0=0;e.dataset.n=to;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    requestAnimationFrame(function step(t){if(!e.isConnected)return;t0=t0||t;var k=Math.min(1,(t-t0)/500);e.textContent=(Math.round((from+(to-from)*(1-Math.pow(1-k,3)))/10)*10).toLocaleString("en");if(k<1)requestAnimationFrame(step)})});
+}
+[].forEach.call(document.querySelectorAll(".pick button"),function(btn){btn.onclick=function(){[].forEach.call(btn.parentNode.children,function(x){x.setAttribute("aria-pressed",x===btn)});gym()}});
+function tab(isGym){$("gym").hidden=!isGym;$("tab-cal").hidden=isGym;$("t-gym").setAttribute("aria-selected",isGym);$("t-cal").setAttribute("aria-selected",!isGym)}
+$("t-cal").onclick=function(){tab(false)};$("t-gym").onclick=function(){tab(true)};
+if(location.hash==="#gym-chart")tab(true);
+$("gsave").onclick=function(){
+  if(!chart)return;
+  var k=document.createElement("canvas"),x=k.getContext("2d");k.width=1000;k.height=1000;
+  x.fillStyle="#0b0910";x.fillRect(0,0,1000,1000);x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 52px Georgia,serif";x.fillText("My gym calorie chart",500,120);
+  x.fillStyle="#bdb3a0";x.font="28px sans-serif";x.fillText(chart.goal+" · "+chart.days+" training days · "+chart.meals+" meals",500,175);
+  [["","kcal","Protein","Carbs","Fat"]].concat(chart.rows).forEach(function(r,i){var y=300+i*105;r.forEach(function(v,j){x.textAlign=j?"right":"left";x.fillStyle=i?(j?"#fff":"#bdb3a0"):"#f3dd8f";x.font=(i%2?"600 ":"")+"30px sans-serif";x.fillText(v,j?400+j*140:70,y)});x.fillStyle="rgba(243,221,143,.22)";x.fillRect(70,y+34,890,2)});
+  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 32px sans-serif";x.fillText("elegantlifeguides.com",500,900);x.fillStyle="#8d8576";x.font="22px sans-serif";x.fillText("A general estimate for healthy adults, not medical advice",500,945);
+  var a=document.createElement("a");a.download="my-gym-chart.png";a.href=k.toDataURL("image/png");document.body.appendChild(a);a.click();a.remove()};
 [].forEach.call(document.querySelectorAll(".units button"),function(btn){btn.onclick=function(){
   var m=btn.dataset.u=="m";if(m==metric)return;
   var w=num("wt");
@@ -141,7 +217,7 @@ def write(site):
             "<h1>Calorie Calculator</h1>"
             "<p>Daily calories, calorie deficit, TDEE, protein, macros and BMI in one place. Free, for adults, and your numbers stay on your device.</p>"
             "<noscript><p>Please turn on JavaScript to use the calculator.</p></noscript>"
-            + STAGE + FORM + explain
+            + TABS + '<div id="tab-cal">' + STAGE + FORM + "</div>" + GYM + explain
             + "<h2>Please read</h2><p>This is a general guide for healthy adults, not medical or diet advice. It was made with AI help and has not been reviewed by a doctor or dietitian. "
               "Talk to a health professional before changing your diet, especially if you have a medical condition.</p>"
               "<p>If food, weight or body image is worrying you, support is available. In Australia, call the Butterfly National Helpline on "
