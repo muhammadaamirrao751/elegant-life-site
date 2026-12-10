@@ -22,6 +22,34 @@ def _rule(g):
     return (r[:1].upper() + r[1:] + ".") if r else ""
 
 
+# Joined Awin shops shown on the front page: (name, advertiser id, line under the name, guide used for the picture)
+ALL_SHOPS = [
+    ("Sleep Zone", 79814, "Bedding", "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom"),
+    ("SimpleProject", 99013, "Bathroom", "7-ways-to-make-your-bathroom-look-expensive"),
+    ("King Koil", 115216, "Air beds for guests", "7-guest-bedroom-ideas-that-feel-like-a-hotel"),
+    ("CozySpiritStudio", 130331, "Home", "dark-walls-cream-linen-warm-brass-light-one-elegant-home-in-three"),
+    ("Ecosusi", 23275, "Bags", "7-ways-to-style-a-tote-bag-for-work"),
+    ("Soul Perla", 130976, "Skincare", "7-ways-to-use-a-vitamin-c-serum"),
+    ("Simpletics", 117109, "Men's hair styling", "7-hair-products-for-every-hair-type"),
+    ("Simbye", 107814, "Travel eSIM", "7-packing-tips-for-a-beach-holiday"),
+    ("Lunzo Slovakia", 54353, "Online shop (Slovak)", "7-smart-swaps-to-look-expensive-on-a-budget"),
+    ("Lunzo Romania", 40456, "Online shop (Romanian)", "7-shoe-pairs-every-woman-needs"),
+]
+REL = 'target="_blank" rel="sponsored nofollow noopener"'
+
+
+def _all_shops(by):
+    """One picture card per joined shop; picture and name both open the shop."""
+    cards = []
+    for name, mid, line, slug in ALL_SHOPS:
+        if slug not in by:
+            continue
+        url = E(f"https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3177781")
+        cards.append(f'<a class="as" href="{url}" {REL}><img src="{by[slug]["image"]}" width="760" height="1140" alt="Shop at {E(name)}" loading="lazy" decoding="async">'
+                     f'<b>{E(name)} →</b><small>{E(line)}</small></a>')
+    return f'<div class="ag">{"".join(cards)}</div>' if cards else ""
+
+
 def _shop(guides):
     """Front-page shop grid: two guides per retailer, linking straight to the shop."""
     from guides import SHOP
@@ -38,15 +66,15 @@ def _shop(guides):
         count[shop] = count.get(shop, 0) + 1
         seen.add(slug)
         g = by[slug]
-        cards.append(f'<div class="sc"><a href="guides/{slug}.html"><img src="{g["image"]}" width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></a>'
-                     f'<a class="sb" href="{E(url)}" target="_blank" rel="sponsored nofollow noopener">{E("Shop at " + shop if " at " in text else text)} →</a></div>')
+        cards.append(f'<div class="sc"><a href="{E(url)}" {REL}><img src="{g["image"]}" width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></a>'
+                     f'<a class="sb" href="{E(url)}" {REL}>{E("Shop at " + shop if " at " in text else text)} →</a></div>')
         if len(cards) == 8:
             break
     if not cards:
         return ""
     return ('<section id="shop" data-shape="1"><div class="eb">Shop the look</div><h2 class="disp">Shop <span class="scr gold">the look</span></h2>'
             '<p class="sd">Affiliate note: Elegant Life may earn a small commission if you buy through these links, at no extra cost to you.</p>'
-            f'<div class="sg">{"".join(cards)}</div></section>')
+            f'{_all_shops(by)}<div class="sg">{"".join(cards)}</div></section>')
 
 
 def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=False, extra_head="", qa=None):
@@ -210,6 +238,7 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
 #shop{padding:4vh 5vw 6vh;scroll-margin-top:70px;text-align:center}
 #shop h2{font-size:clamp(2.2rem,7vw,5.5rem);margin:4px 0}
 #shop .sd{color:var(--mute);font-size:.85rem;max-width:52ch;margin:0 auto 16px}
+.ag{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;max-width:1200px;margin:0 auto 40px}.as{display:flex;flex-direction:column}.as img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}.as b{color:var(--gold);font-weight:600;font-size:.9rem;margin-top:8px}.as small{color:var(--mute);font-size:.75rem}@media (max-width:860px){.ag{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 .sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1200px;margin:0 auto}
 .sc{display:flex;flex-direction:column;gap:4px}
 .sc img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line)}
