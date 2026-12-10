@@ -4,6 +4,7 @@ Each guide gets its own page with the full steps, the rule, the picture and a li
 plus structured data (HowTo / ItemList / FAQ) so search and AI answers can quote it accurately.
 """
 import os, re, json, html, datetime
+from htmlutil import heading_ids
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT_LABEL = {"home": "Home", "fashion": "Fashion", "beauty": "Beauty"}
@@ -96,6 +97,31 @@ def answer_text(g):
     if g["rule"]: a += f" The rule: {g['rule']}."
     return a
 
+
+def snippet_answer(g):
+    """A 40-60 word version of the quick answer, built only from the guide's own steps and rule.
+
+    Shown under each question on the homepage, where 40-60 words is the ideal length for a
+    featured-snippet paragraph. Steps are taken in order until the budget is used up, then
+    the rule is added if it still fits. Guides with very short steps stay shorter; nothing
+    is invented to pad them. The homepage adds "Read the full guide" (4 words) after it,
+    so the snippet itself is capped at 56 words."""
+    rule = (g["rule"] or "").strip()
+    rule_words = len(rule.split()) + 3 if rule else 0  # "The rule: ..." plus full stop
+    chosen, total = [], 0
+    for s in g["steps"]:
+        w = len(s.split())
+        if chosen and total + w + rule_words > 56:
+            break
+        chosen.append(s); total += w
+    if not chosen:
+        chosen = g["steps"][:1]; total = len(chosen[0].split())
+    text = "; ".join(x[:1].lower() + x[1:] for x in chosen)
+    text = text[:1].upper() + text[1:] + "."
+    if rule and total + rule_words <= 60:
+        text += f" The rule: {rule}."
+    return text
+
 def collect(featured, archive, store_path):
     store = json.load(open(store_path)) if os.path.exists(store_path) else {}
     today = datetime.date.today().isoformat()
@@ -170,7 +196,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
     ld_html = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in ld)
     og_img = image or f"{SITE}/assets/og.jpg"
     shop_nav = '<a href="#shop">Shop the look</a> &nbsp; ' if 'id="shop"' in body else ""
-    return f"""<!doctype html>
+    doc = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"/>
 <meta name="robots" content="index, follow, max-image-preview:large"/><link rel="canonical" href="{canonical}"/>
@@ -194,6 +220,7 @@ els.forEach(function(e){{io.observe(e)}});
 var b=document.createElement("div");b.className="bar";document.body.appendChild(b);var t=0;
 addEventListener("scroll",function(){{if(t)return;t=requestAnimationFrame(function(){{t=0;var h=d.scrollHeight-innerHeight;b.style.transform="scaleX("+(h>0?scrollY/h:0)+")"}})}},{{passive:true}})}}
 if(document.readyState!="loading")go();else document.addEventListener("DOMContentLoaded",go)}})();</script></body></html>"""
+    return heading_ids(doc)
 
 SITE = PINTEREST = ""
 # One trusted source per guide where it counts (checked 10 Dec 2026). Each note says only what that page says.
@@ -417,8 +444,12 @@ def write_all(guides, site, pinterest):
              "mainEntityOfPage": url, "inLanguage": "en", "about": cat,
              "step": [{"@type": "HowToStep", "position": n + 1, "name": s, "text": s} for n, s in enumerate(g["steps"])]},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": answer_text(g)}}]
-                + [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in extras.faq(g["slug"])]},
+                {"@type": "Question", "name": q, "text": q, "dateCreated": g["added"],
+                 "acceptedAnswer": {"@type": "Answer", "text": answer_text(g)},
+                 "suggestedAnswer": {"@type": "Answer", "text": answer_text(g)}}]
+                + [{"@type": "Question", "name": a, "text": a, "dateCreated": g["added"],
+                    "acceptedAnswer": {"@type": "Answer", "text": b},
+                    "suggestedAnswer": {"@type": "Answer", "text": b}} for a, b in extras.faq(g["slug"])]},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
@@ -499,7 +530,9 @@ def write_about(guides, org):
                         "knowsAbout": ["Home decor", "Interior styling", "Fashion styling", "Capsule wardrobe", "Skincare", "Makeup", "Fragrance"]}),
           {"@context": "https://schema.org", "@type": "AboutPage", "url": SITE + "/about.html", "mainEntity": {"@id": SITE + "/#org"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in facts]}]
+              {"@type": "Question", "name": q, "text": q,
+               "acceptedAnswer": {"@type": "Answer", "text": a},
+               "suggestedAnswer": {"@type": "Answer", "text": a}} for q, a in facts]}]
     qa = "".join(f"<h2>{html.escape(q)}</h2><p>{html.escape(a)}</p>" for q, a in facts)
     latest = "".join(f'<li><a href="guides/{g["slug"]}.html">{html.escape(g["title"])}</a></li>' for g in guides[:8])
     body = f"""<p class="crumbs"><a href="./">Home</a> › About</p><p class="k">About the brand</p>

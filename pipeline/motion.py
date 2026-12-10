@@ -5,6 +5,7 @@ per section, letter-by-letter headlines, a camera that moves with scroll, a pinn
 a pin that builds itself, and tilt/magnetic micro-interactions. Rebuilt on every pipeline run.
 """
 import os, json, html
+from htmlutil import heading_ids
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CAT = {"home": "Home", "fashion": "Fashion", "beauty": "Beauty"}
@@ -105,24 +106,32 @@ def _shop(guides):
             f'{_all_shops(by)}<div class="sg">{"".join(cards)}</div></section>')
 
 
-def _heading_ids(page):
-    """Give every heading an id so each section can be linked to. Scripts are left alone."""
-    import re
-    seen = set(re.findall(r'\sid="([^"]+)"', page))
-
-    def add(m):
-        tag, attrs, inner = m.group(1), m.group(2), m.group(3)
-        if re.search(r'\sid=', attrs):
-            return m.group(0)
-        base = re.sub(r"[^a-z0-9]+", "-", html.unescape(re.sub(r"<[^>]+>", "", inner)).lower()).strip("-")[:60] or "section"
-        slug, n = base, 2
-        while slug in seen:
-            slug = f"{base}-{n}"; n += 1
-        seen.add(slug)
-        return f'<{tag}{attrs} id="{slug}">{inner}</{tag}>'
-
-    parts = re.split(r"(<script\b.*?</script>)", page, flags=re.S)
-    return "".join(p if p.startswith("<script") else re.sub(r"<(h[1-6])\b([^>]*)>(.*?)</\1>", add, p, flags=re.S) for p in parts)
+WEBMCP_SCRIPT = r"""
+<script>
+/* WebMCP tools for AI agents. Guarded: does nothing where the API is absent, and any
+   error is swallowed so normal browsers never see a failure. No polyfill, no external
+   scripts, no visible change. */
+(function () {
+  try {
+    if (typeof navigator === "undefined" || !navigator.modelContext || typeof navigator.modelContext.registerTool !== "function") return;
+    function searchAnswers(q) {
+      q = (q || "").toLowerCase();
+      var ds = document.querySelectorAll("#answers details");
+      for (var i = 0; i < ds.length; i++) {
+        if (q && ds[i].textContent.toLowerCase().indexOf(q) !== -1) {
+          ds[i].open = true; ds[i].scrollIntoView();
+          return ds[i].textContent.replace(/\s+/g, " ").trim().slice(0, 500);
+        }
+      }
+      return "No matching answer on this page. See the full list at https://elegantlifeguides.com/guides/.";
+    }
+    navigator.modelContext.registerTool({name: "searchFAQ", description: "Search the quick answers to common questions about Elegant Life guides", parameters: {type: "object", properties: {query: {type: "string", description: "Words to look for in the answers"}}, required: ["query"]}, execute: function (a) { return searchAnswers(a && a.query); }});
+    navigator.modelContext.registerTool({name: "submitQuestion", description: "Send a question to Elegant Life (opens the contact page)", parameters: {type: "object", properties: {question: {type: "string", description: "The question to ask"}}, required: ["question"]}, execute: function () { location.href = "contact.html"; return "Opening the Elegant Life contact page."; }});
+    navigator.modelContext.registerTool({name: "subscribeEmail", description: "Join the Elegant Life weekly email list", parameters: {type: "object", properties: {email: {type: "string", description: "Email address for the weekly email"}}, required: ["email"]}, execute: function () { location.href = "subscribe.html"; return "Opening the Elegant Life weekly email signup."; }});
+  } catch (e) { /* WebMCP is experimental; never let it break the page. */ }
+})();
+</script>
+"""
 
 
 def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=False, extra_head="", qa=None):
@@ -157,10 +166,11 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
     answers = ""
     if qa:
         import datetime
-        question, answer_text = qa
-        items = "".join(f'<details><summary><h3>{E(question(g["head"]))}</h3></summary><p>{E(answer_text(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
+        question, answer_text = qa[0], qa[1]
+        snippet_answer = qa[2] if len(qa) > 2 else answer_text
+        items = "".join(f'<details><summary><h3>{E(question(g["head"]))}</h3></summary><p>{E(snippet_answer(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
         today = datetime.date.today()
-        answers = (f'<section class="answers" id="answers"><div class="eb">Quick answers</div><h2 class="disp"><span class="r">Quick</span> <span class="scr gold">answers.</span></h2>'
+        answers = (f'<section class="answers" id="answers" toolname="searchFAQ" tooldescription="Search the quick answers to common questions about Elegant Life guides"><div class="eb">Quick answers</div><h2 class="disp"><span class="r">Quick</span> <span class="scr gold">answers.</span></h2>'
                    f'<div class="qa">{items}</div>'
                    + home_qa.block() +
                    '<h3 id="key-takeaways">Key takeaways</h3><ul style="padding-left:1.2rem"><li>Each guide gives short steps you can follow.</li><li>Each guide ends with one rule to remember.</li><li>Shop links are affiliate links, at no extra cost to you.</li></ul>'
@@ -189,7 +199,9 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                  "__SHOP__": _shop(guides), "__BOARDS__": boards, "__MARQ__": marq, "__TOTAL__": str(stats.get("total", 0)),
                  "__GUIDES__": str(len(guides)), "__PIN__": pinterest}.items():
         page = page.replace(k, v)
-    page = _heading_ids(page)
+    page = heading_ids(page)
+    if indexable:
+        page = page.replace("</body>", WEBMCP_SCRIPT + "</body>", 1)
     open(os.path.join(ROOT, out_name), "w", encoding="utf-8").write(page)
     return page
 

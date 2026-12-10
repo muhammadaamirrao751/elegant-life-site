@@ -30,12 +30,15 @@ def block():
     terms = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in TERMS)
     return (CSS + qa
             + '<h3 id="how-to-make-a-hotel-bed">How to make a bed look like a hotel bed</h3>'
-            + '<p>Use clean, smooth layers and keep the lines straight. Work from the sheet upward, add the pillows, then finish with a throw. Six small steps are enough for most beds at home, and the <a href="guides/7-ways-to-make-your-bed-look-like-a-hotel-bed.html">full hotel bed guide</a> has more detail.</p>'
+            + '<p>A hotel bed is a bed made with smooth, layered bedding, plump pillows and a folded throw. Use clean layers and keep the lines straight. Work from the sheet upward, add the pillows, then finish with a throw. Six small steps are enough for most beds at home, and the <a href="guides/7-ways-to-make-your-bed-look-like-a-hotel-bed.html">full hotel bed guide</a> has more detail.</p>'
             + f"<ol style=\"padding-left:1.2rem\">{steps}</ol>"
             + '<h3 id="which-sheet-fabric">Which sheet fabric should you choose?</h3>'
-            + '<p>Choose by how warm you sleep and the season where you live. Percale and linen suit warmer nights, sateen gives a smoother finish and flannel adds warmth in winter. Check the care label before buying, because washing needs differ between fabrics and brands.</p>'
+            + '<p>Percale is a plain cotton weave that feels crisp and cool, and linen is airy and relaxed, so both suit warmer nights. Sateen is a smooth cotton weave with a soft sheen, and flannel adds warmth in winter. Check the care label before buying, because washing needs differ between fabrics and brands.</p>'
             + f'<table><thead><tr><th scope="col">Fabric</th><th scope="col">Feel</th><th scope="col">Suits</th></tr></thead><tbody>{rows}</tbody></table>'
             + '<h3 id="how-to-choose-a-colour-palette">How to choose a bedroom colour palette</h3>'
-            + '<p>A colour palette is a small set of colours that you repeat around a room. Choosing it before you shop makes it easier to say no to things that will not match.</p>'
+            + '<p>A colour palette is a small set of colours that you repeat around a room. Choosing it before you shop makes it easier to say no to things that will not match. Start with one main colour, add one or two quiet partners, then repeat them on bedding and curtains.</p>'
             + '<ol style="padding-left:1.2rem"><li>Pick one main colour you already like</li><li>Add one or two quiet partner colours</li><li>Test fabric in daylight and lamp light</li><li>Repeat the colours on bedding and curtains</li></ol>'
+            + '<h3 id="how-to-save-a-guide-on-pinterest">How to save a guide on Pinterest</h3>'
+            + '<p>Every guide on this site has a save button that opens its Pinterest pin, so you can keep it on one of your boards and come back to it later. Saving takes a few seconds, costs nothing, and keeps the full steps one tap away whenever you need them.</p>'
+            + '<ol style="padding-left:1.2rem"><li>Open the guide you want to keep</li><li>Tap the Save this guide on Pinterest button</li><li>Choose a board, or make a new one for it</li><li>Add a short note if it helps you find it later</li><li>Open your board any time to read the full guide again</li></ol>'
             + f'<h3 id="words-we-use">What do the words on this site mean?</h3><dl>{terms}</dl>')

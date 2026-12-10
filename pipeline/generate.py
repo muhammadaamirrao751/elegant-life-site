@@ -1,6 +1,7 @@
 import email.utils
 """Build index.html from template/index.template + data/pins.json."""
 import json, html, os, re, datetime
+from htmlutil import heading_ids
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get("SITE_URL", "https://elegantlifeguides.com")
 PINTEREST = "https://www.pinterest.com/raotraders429/"
@@ -24,11 +25,12 @@ def guide_html(p):
             </div>
           </a>'''
 
-def library_html(guides, question, answer_text):
+def library_html(guides, question, answer_text, snippet_answer=None):
     if not guides: return ""
+    short = snippet_answer or answer_text
     items = "".join(f'''
           <details><summary>{html.escape(question(g["head"]))}</summary>
-            <p class="ans">{html.escape(answer_text(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>''' for g in guides[:10])
+            <p class="ans">{html.escape(short(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>''' for g in guides[:10])
     return f'''      <section id="answers">
         <div class="sec-head fadein">
           <h2>Quick Answers</h2>
@@ -134,8 +136,9 @@ def seo_block(pins, guides=(), question=None, answer_text=None):
     ]
     if guides:
         data.append({"@context": "https://schema.org", "@type": "FAQPage", "description": "Quick answers from Elegant Life home, fashion and beauty guides.", "mainEntity": [
-            {"@type": "Question", "name": question(g["head"]), "acceptedAnswer": {"@type": "Answer",
-             "text": answer_text(g) + f" Full guide: {SITE}/guides/{g['slug']}.html"}} for g in guides[:10]]})
+            {"@type": "Question", "name": question(g["head"]), "text": question(g["head"]), "dateCreated": g["added"],
+             "acceptedAnswer": {"@type": "Answer", "text": answer_text(g) + f" Full guide: {SITE}/guides/{g['slug']}.html"},
+             "suggestedAnswer": {"@type": "Answer", "text": answer_text(g)}} for g in guides[:10]]})
     days = sorted(x["added"] for x in guides if x.get("added"))
     if days:
         data.append({"@context": "https://schema.org", "@type": "WebPage", "url": SITE + "/", "name": "Elegant Life",
@@ -180,13 +183,13 @@ def build():
     st = json.load(open(st_path)) if os.path.exists(st_path) else {}
     for k in ("total", "home", "fashion", "beauty"):
         out = out.replace(f"__PINS_{k.upper()}__", str(st.get(k, "")))
-    from guides import collect, write_all, question, answer_text
+    from guides import collect, write_all, question, answer_text, snippet_answer
     arch_path = os.path.join(ROOT, "data/archive.json")
     archive = json.load(open(arch_path)) if os.path.exists(arch_path) else []
     lib_path = os.path.join(ROOT, "data/library.json")
     library = [p for p in (json.load(open(lib_path)) if os.path.exists(lib_path) else []) if p.get("image")]
     guides = write_all(collect(pins, archive + library, os.path.join(ROOT, "data/guides.json")), SITE, PINTEREST)
-    out = out.replace("<!--LIBRARY-->", library_html(guides, question, answer_text), 1)
+    out = out.replace("<!--LIBRARY-->", library_html(guides, question, answer_text, snippet_answer), 1)
     out = out.replace("<!--SEO-->", seo_block(pins, guides, question, answer_text), 1)
     write_llms(guides, answer_text)
     write_feed(guides)
@@ -198,9 +201,9 @@ def build():
     extra = (head.group(0) if head else "") + "\n" + seo_block(pins, guides, question, answer_text)
     build_v2(guides, SITE, PINTEREST, st, out_name="v2.html", indexable=False)
     from motion import build_motion
-    build_motion(guides, PINTEREST, st, out_name="index.html", indexable=True, extra_head=extra, qa=(question, answer_text))
+    build_motion(guides, PINTEREST, st, out_name="index.html", indexable=True, extra_head=extra, qa=(question, answer_text, snippet_answer))
     build_motion(guides, PINTEREST, st)
-    open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1))
+    open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(heading_ids(out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1)))
     write_sitemap(pins, guides)
     from looks import write as write_looks
     write_looks(SITE)
@@ -224,7 +227,8 @@ def add_consent():
             if "consent.js" not in h:
                 h = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + tag, h, count=1)
             if f == "about.html" and dp == ROOT and 'id="privacy"' not in h:
-                h = h.replace("<h2>Latest guides</h2>", pv + "<h2>Latest guides</h2>", 1)
+                # Headings now carry ids (see htmlutil.heading_ids), so match the h2 by text, not by literal tag.
+                h = re.sub(r'(<h2[^>]*>Latest guides</h2>)', pv + r'\1', h, count=1)
             if h != o:
                 open(fp, "w", encoding="utf-8").write(h)
 
