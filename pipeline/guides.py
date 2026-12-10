@@ -341,7 +341,10 @@ def write_all(guides, site, pinterest):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
         meta_title, desc = meta_for(g)
-        related = [r for r in guides if r is not g and r["cat"] == g["cat"]][:4] or [r for r in guides if r is not g][:4]
+        # the next 4 in the same category (wrapping round), so every guide gets links from 4 others
+        same = [r for r in guides if r["cat"] == g["cat"]]
+        k = next(n for n, r in enumerate(same) if r is g)
+        related = [same[(k + n) % len(same)] for n in range(1, min(5, len(same)))] or [r for r in guides if r is not g][:4]
         ld = [
             {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
              "image": img, "url": url, "datePublished": g["added"], "dateModified": g["added"], "author": PERSON, "publisher": org,
