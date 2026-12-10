@@ -48,7 +48,7 @@ def write_llms(guides, answer_text):
     lines = ["# Elegant Life", "",
              "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
              "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
-             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Home calculators (rug, curtain, paint, wallpaper): {SITE}/calculators/", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html", f"- Bathroom ideas (topic page): {SITE}/topics/bathroom-ideas.html",
+             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Home calculators (rug, curtain, paint, wallpaper): {SITE}/calculators/", f"- Calorie calculator (calories, TDEE, protein, BMI): {SITE}/wellness/calorie-calculator.html", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html", f"- Bathroom ideas (topic page): {SITE}/topics/bathroom-ideas.html",
              f"- Full text of every guide: {SITE}/llms-full.txt", "",
              "## Brand facts", "",
              "- Name: Elegant Life",
@@ -159,6 +159,7 @@ def write_sitemap(pins, guides=()):
         f"  <url>\n    <loc>{SITE}/privacy.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         "".join(f"  <url>\n    <loc>{SITE}/{n}.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for n in ("terms", "cookies"))
         + f"  <url>\n    <loc>{SITE}/calculators/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/wellness/calorie-calculator.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bedroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bathroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
@@ -210,6 +211,8 @@ def build():
     write_sitemap(pins, guides)
     from calculators import write as write_calculators
     write_calculators(SITE)
+    from wellness import write as write_wellness
+    write_wellness(SITE)
     from legal import write as write_legal
     write_legal(SITE)
     from looks import write as write_looks

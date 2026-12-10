@@ -195,6 +195,7 @@ def write(site):
             "<noscript><p>Please turn on JavaScript to use the calculators.</p></noscript>"
             + "".join(panel(i, t, n) for i, (t, n) in enumerate(TABS))
             + explain
+            + '<p><a href="../wellness/calorie-calculator.html">Wellness: calorie calculator</a></p>'
             + '<p class="muted">Results are estimates. Check your measurements and the product label before buying.</p>'
             + SCRIPT)
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Elegant Life Home Calculators", "url": url,

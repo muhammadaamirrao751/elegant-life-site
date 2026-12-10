@@ -12,7 +12,7 @@ SITE = "https://elegantlifeguides.com"
 AFFID = "3177781"
 KEY_PAGES = ["index.html", "about.html", "contact.html", "subscribe.html", "sitemap.xml", "robots.txt",
              "guides/index.html", "topics/bedroom-ideas.html", "topics/bathroom-ideas.html",
-             "calculators/index.html", "privacy.html", "terms.html", "cookies.html"]
+             "calculators/index.html", "wellness/calorie-calculator.html", "privacy.html", "terms.html", "cookies.html"]
 
 
 def read(path):

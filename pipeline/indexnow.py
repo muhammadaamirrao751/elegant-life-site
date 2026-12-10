@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = "03fc76f49e0197d39d20961b634cbc07"
 SITE = "https://elegantlifeguides.com"
 STATE = os.path.join(ROOT, "data/indexnow.json")
-PAGES = ["index.html", "about.html", "contact.html", "guides/*.html", "topics/*.html", "calculators/index.html"]
+PAGES = ["index.html", "about.html", "contact.html", "guides/*.html", "topics/*.html", "calculators/index.html", "wellness/*.html"]
 
 
 def main():
