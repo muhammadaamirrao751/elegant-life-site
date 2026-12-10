@@ -132,7 +132,7 @@ def build():
 
 def add_consent():
     """Put the consent banner + Google Tag Manager loader on every public page (idempotent)."""
-    tag = '<script src="/assets/consent.js?v=2"></script>'
+    tag = '<script src="/assets/consent.js?v=2" defer></script>'
     pv = ('<h2 id="privacy">Privacy and cookies</h2><p>This website uses Google Analytics (through Google Tag Manager) '
           'to count visits and see which guides are read most. Analytics and advertising cookies are only set after you tap '
           'Accept on the cookie notice; if you tap Decline, none are set. You can change your choice at any time: '

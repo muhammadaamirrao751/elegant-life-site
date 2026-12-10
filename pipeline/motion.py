@@ -17,6 +17,18 @@ def _hero(g):
     return hd if os.path.exists(os.path.join(ROOT, hd)) else g["image"]
 
 
+def _srcset(src):
+    """Phones get an 900px-wide copy of each hero picture (made here if missing)."""
+    if not src.startswith("assets/hero/"):
+        return ""
+    small = src.replace("assets/hero/", "assets/hero/m-")
+    if not os.path.exists(os.path.join(ROOT, small)):
+        from PIL import Image
+        im = Image.open(os.path.join(ROOT, src))
+        im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS).save(os.path.join(ROOT, small), "WEBP", quality=72, method=6)
+    return f'srcset="{small} 900w, {src} 1800w" sizes="100vw" '
+
+
 def _rule(g):
     r = (g.get("rule") or "").strip()
     return (r[:1].upper() + r[1:] + ".") if r else ""
@@ -85,7 +97,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
     feat = next((g for g in guides if g.get("steps") and _rule(g) and g["cat"] == "fashion"), None) or next(g for g in guides if g.get("steps"))
 
     slides = "".join(
-        f'<figure class="sl{" on" if i == 0 else ""}"><img src="{_hero(g)}" alt="{E(g["title"])}" '
+        f'<figure class="sl{" on" if i == 0 else ""}"><img src="{_hero(g)}" {_srcset(_hero(g))}alt="{E(g["title"])}" '
         f'{"fetchpriority=high" if i == 0 else "loading=lazy"} decoding="async"></figure>' for i, g in enumerate(heroes))
     caps = json.dumps([{"t": g["title"], "u": f"guides/{g['slug']}.html", "c": CAT.get(g["cat"], "")} for g in heroes])
     reel = "".join(f'''<a class="rc tilt" href="guides/{g["slug"]}.html"><div class="ri"><img src="{g["image"]}" width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></div>
@@ -139,7 +151,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 __HEAD__
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>document.documentElement.className='js'</script>
 <style>
 :root{--bg:#0b0709;--ink:#fbf1ec;--mute:#bfaea8;--gold:#e7b8a0;--gold2:#fbe2d6;--line:rgba(231,184,160,.26);--card:rgba(28,18,22,.6);--pc:#f6cdb9}
