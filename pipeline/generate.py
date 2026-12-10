@@ -156,6 +156,7 @@ def write_sitemap(pins, guides=()):
         f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>daily</changefreq>{imgs}\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/about.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/contact.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/privacy.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bedroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bathroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"

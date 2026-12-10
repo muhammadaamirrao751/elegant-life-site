@@ -650,7 +650,7 @@ footer a{color:inherit}
 <button data-t="amethyst" aria-pressed="false" aria-label="Royal amethyst" style="background:linear-gradient(135deg,#e6dcff,#b9a0ff)"></button>
 <button data-t="emerald" aria-pressed="false" aria-label="Emerald" style="background:linear-gradient(135deg,#d3f7e8,#6fd6b0)"></button>
 <button data-t="platinum" aria-pressed="false" aria-label="Platinum" style="background:linear-gradient(135deg,#ffffff,#c9d0dc)"></button></div>
-<footer><span>© Elegant Life</span><span>__FOOT__</span></footer>
+<footer><span>© Elegant Life</span><span>__FOOT__</span><span><a href="/privacy.html" style="color:inherit">Privacy</a></span></footer>
 
 <script>
 (function(){

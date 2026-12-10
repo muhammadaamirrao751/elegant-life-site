@@ -50,7 +50,7 @@
     var d = document.createElement('div');
     d.id = 'el-cookie'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookie choices');
     d.innerHTML = '<b>A small note on cookies</b><p>We use analytics cookies to see which guides you love, so we can make more of them. ' +
-      'Nothing is set unless you agree. <a href="/about.html#privacy">Privacy</a></p>' +
+      'Nothing is set unless you agree. <a href="/privacy.html">Privacy</a></p>' +
       '<div class="r"><button class="n" type="button">Decline</button><button class="y" type="button">Accept</button></div>';
     document.body.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('in'); }); });

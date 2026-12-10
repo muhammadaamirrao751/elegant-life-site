@@ -210,7 +210,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 </head><body><div class="wrap">
 <div class="top"><a href="{prefix}./">Elegant Life</a><span>{shop_nav}<a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></div>
 {body}
-<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}./">Home</a></footer>
+<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}./">Home</a> · <a href="{prefix}privacy.html">Privacy</a></footer>
 </div><script>(function(){{var d=document.documentElement;d.classList.add("js");var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function go(){{var sel="h1,.tldr,h2,ol.steps li,.rule,.pic,.card,.btn,.crumbs,.k,details";var els=[].slice.call(document.querySelectorAll(sel));
 var n={{}};els.forEach(function(e){{e.classList.add("rv");var p=e.parentNode;n[p]=(n[p]||0);if(e.matches("ol.steps li,.card")){{e.style.setProperty("--d",(Math.min(n[p]++,8)*0.07)+"s")}}}});
