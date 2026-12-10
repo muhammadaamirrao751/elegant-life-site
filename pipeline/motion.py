@@ -143,7 +143,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                    f'<div class="qa">{items}</div>'
                    '<h3 style="margin:2rem 0 .4rem">What is Elegant Life?</h3><p>Elegant Life is a free library of step-by-step guides for home decor, fashion and beauty.</p>'
                    '<h3 style="margin:1.4rem 0 .4rem">Key takeaways</h3><ul style="padding-left:1.2rem"><li>Each guide gives short steps you can follow.</li><li>Each guide ends with one rule to remember.</li><li>Shop links are affiliate links, at no extra cost to you.</li></ul>'
-                   '<p style="margin-top:1rem">By <a href="about.html#author" rel="author">Muhammad Aamir Rao</a>, founder and editor of Elegant Life.</p>'
+                   '<p style="margin-top:1rem">By <a href="about.html#author" rel="author" style="text-decoration:underline;text-underline-offset:3px">Muhammad Aamir Rao</a>, founder and editor of Elegant Life.</p>'
                    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Aamir Rao","jobTitle":"Founder and editor, Elegant Life","url":"https://elegantlifeguides.com/about.html#author"}</script>'
                    f'<p class="upd">Updated <time datetime="{today.isoformat()}">{today.strftime("%-d %B %Y")}</time></p></section>')
     if indexable:
