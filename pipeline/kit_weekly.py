@@ -45,6 +45,7 @@ def build(chosen):
         '<p>Hello, here are this week\'s favourite ideas for timeless style, a calm home and easy beauty.</p>'
         f'<table width="100%" cellpadding="0" cellspacing="0">{"".join(rows)}</table>'
         f'<p style="font-size:13px;color:#888;margin-top:22px">{DISCLOSURE}</p>'
+        '<p style="font-size:13px;color:#888">Elegant Life is run by Muhammad Aamir Rao, Australia. Contact: elegantlifeguides@hotmail.com</p>'
         f'<p style="font-size:13px;color:#888"><a href="{SITE}/guides/" style="color:#888">All guides</a> &middot; '
         '<a href="{{ unsubscribe_url }}" style="color:#888">Unsubscribe</a></p></div>')
     subject = "This week at Elegant Life: " + chosen[0]["title"]

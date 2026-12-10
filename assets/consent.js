@@ -40,7 +40,7 @@
       'backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(20px);opacity:0;transition:.45s ease}' +
       '#el-cookie.in{transform:none;opacity:1}' +
       '#el-cookie b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:500;color:#e8cfa0;margin-bottom:4px}' +
-      '#el-cookie p{margin:0 0 14px;color:#cfc3b6}#el-cookie a{color:#e8cfa0}' +
+      '#el-cookie p{margin:0 0 14px;color:#cfc3b6}#el-cookie p a{color:#e8cfa0;background:none;padding:0;border-radius:0;text-decoration:underline}' +
       '#el-cookie .r{display:flex;gap:10px;flex-wrap:wrap}' +
       '#el-cookie button{flex:1;min-width:120px;padding:11px 16px;border-radius:999px;font:600 12px/1 Inter,system-ui,sans-serif;' +
       'letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(201,169,110,.6)}' +
@@ -50,7 +50,7 @@
     var d = document.createElement('div');
     d.id = 'el-cookie'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookie choices');
     d.innerHTML = '<b>A small note on cookies</b><p>We use analytics cookies to see which guides you love, so we can make more of them. ' +
-      'Nothing is set unless you agree. <a href="/privacy.html">Privacy</a></p>' +
+      'Nothing is set unless you agree. <a href="/privacy.html">Privacy</a> · <a href="/cookies.html">Cookie policy</a></p>' +
       '<div class="r"><button class="n" type="button">Decline</button><button class="y" type="button">Accept</button></div>';
     document.body.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('in'); }); });

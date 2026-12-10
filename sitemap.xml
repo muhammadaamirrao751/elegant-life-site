@@ -1,3 +1,7 @@
+  <url>
+    <loc>https://elegantlifeguides.com/terms.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
@@ -21,6 +25,14 @@
   </url>
   <url>
     <loc>https://elegantlifeguides.com/privacy.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://elegantlifeguides.com/cookies.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://elegantlifeguides.com/calculators/</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
   <url>
@@ -778,7 +790,7 @@
   <url>
     <loc>https://elegantlifeguides.com/guides/7-ways-to-make-your-hair-grow-faster.html</loc>
     <lastmod>2026-12-04</lastmod>
-    <image:image><image:loc>https://elegantlifeguides.com/assets/guides/00c42cbeb577.webp</image:loc><image:title>7 Ways to Make Your Hair Grow Faster</image:title></image:image>
+    <image:image><image:loc>https://elegantlifeguides.com/assets/guides/00c42cbeb577.webp</image:loc><image:title>7 Ways to Care for Hair as It Grows</image:title></image:image>
   </url>
   <url>
     <loc>https://elegantlifeguides.com/guides/7-foods-that-give-you-clear-skin.html</loc>

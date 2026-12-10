@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#05070c;--panel:#0b0e15;--ink:#ede8dc;--muted:#a3aab6;--gold:#d4af37;--gold-hi:#f3dd8f;--line:rgba(212,175,55,.22)}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#05070c,#131824);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--gold-hi)}:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem;white-space:nowrap}.top span{display:flex;gap:.6rem}@media(max-width:560px){body .top{letter-spacing:.1em;font-size:.75rem;gap:.4rem}.top span{gap:0}.top a{padding:0 .2rem}.top{flex-wrap:wrap}}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
+a{color:var(--gold-hi)}.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--gold);color:#141005;padding:12px 18px}.skip:focus{left:8px;top:8px}:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem;white-space:nowrap}.top span{display:flex;gap:.6rem}@media(max-width:560px){body .top{letter-spacing:.1em;font-size:.75rem;gap:.4rem}.top span{gap:0}.top a{padding:0 .2rem}.top{flex-wrap:wrap}}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:600 .8rem/1 Archivo,sans-serif;letter-spacing:.28em;text-transform:uppercase}
 .top a{color:var(--ink);text-decoration:none}.crumbs{margin:2.2rem 0 .6rem;font-size:.8rem;color:var(--muted)}.crumbs a{color:var(--muted)}
 .k{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.78rem}
@@ -49,17 +49,17 @@ ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps l
 @media (prefers-reduced-motion: reduce){.bar{display:none}.js .rv,.js .pic img,.js h1.rv{opacity:1!important;transform:none!important;filter:none!important;transition:none}.rule:after{display:none}ol.steps li,.card,.card img,.btn{transition:none}}
 </style>
 
-</head><body><div class="wrap">
-<div class="top"><a href=".././">Elegant Life</a><span><a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="https://www.pinterest.com/raotraders429/" target="_blank" rel="noopener">Pinterest →</a></span></div>
-<p class="crumbs"><a href="../">Home</a> › Looks</p>
+</head><body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="top"><a href=".././">Elegant Life</a><span><a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="https://www.pinterest.com/raotraders429/" target="_blank" rel="noopener">Pinterest →</a></span></header>
+<main id="main"><p class="crumbs"><a href="../">Home</a> › Looks</p>
 <p class="k">Elegant Life · Look</p>
 <h1 id="want-a-clean-hairstyle-that-holds-all-day-without-looking-gr">Want a clean hairstyle that holds all day without looking greasy?</h1>
 <div class="grid"><div class="pic"><img src="https://i.pinimg.com/736x/97/fc/3a/97fc3a9903ff5f74c27028bee9115c58.jpg" alt="Want a clean hairstyle that holds all day without looking greasy?" width="736" height="1104"/></div>
 <div><p class="tldr">These 3 clean looks show one style three ways: sculpted hair in bright daylight, a neat side part in warm indoor light, and modern texture in soft evening light.</p>
 <p><a class="btn" href="https://www.awin1.com/cread.php?awinmid=117109&amp;awinaffid=3177781&amp;ued=https://www.simpletics.com/products/clay" target="_blank" rel="sponsored noopener">Shop this look</a></p><p class="muted">Affiliate link: we may earn a commission if you buy, at no extra cost to you.</p>
 <p><a class="btn" href="https://elegantlifeofficial.wordpress.com/2026/12/10/gift-for-him-mens-styling-kit-3-looks/" target="_blank" rel="noopener">Read the story on the blog</a></p>
-<p><a class="btn" href="../guides/">See all free guides</a></p></div></div>
-<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="../guides/">All guides</a> · <a href=".././">Home</a> · <a href="../privacy.html">Privacy</a></footer>
+<p><a class="btn" href="../guides/">See all free guides</a></p></div></div></main>
+<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="../guides/">All guides</a> · <a href=".././">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../cookies.html">Cookies</a> · <a href="../contact.html">Contact</a></footer>
 </div><script>(function(){var d=document.documentElement;d.classList.add("js");var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function go(){var sel="h1,.tldr,h2,ol.steps li,.rule,.pic,.card,.btn,.crumbs,.k,details";var els=[].slice.call(document.querySelectorAll(sel));
 var n={};els.forEach(function(e){e.classList.add("rv");var p=e.parentNode;n[p]=(n[p]||0);if(e.matches("ol.steps li,.card")){e.style.setProperty("--d",(Math.min(n[p]++,8)*0.07)+"s")}});

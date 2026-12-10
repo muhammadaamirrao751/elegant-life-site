@@ -122,6 +122,9 @@ def snippet_answer(g):
         text += f" The rule: {rule}."
     return text
 
+# Titles that promised a result we cannot back up. The page address stays the same.
+CLAIM_FIXES = {"7-ways-to-make-your-hair-grow-faster": {"title": "7 Ways to Care for Hair as It Grows", "head": "7 ways to care for hair as it grows"}}
+
 def collect(featured, archive, store_path):
     store = json.load(open(store_path)) if os.path.exists(store_path) else {}
     today = datetime.date.today().isoformat()
@@ -147,13 +150,15 @@ def collect(featured, archive, store_path):
                       "added": old.get("added", today),
                       # GEO refresh date: kept once set, so a rebuild never drops it
                       "updated": old.get("updated") or today, "tag": p.get("tag", "")}
+    for v in store.values():
+        v.update(CLAIM_FIXES.get(v["slug"], {}))
     json.dump(store, open(store_path, "w"), indent=1, ensure_ascii=False)
     return sorted(store.values(), key=lambda g: g["added"], reverse=True)
 
 CSS = """
 :root{--bg:#05070c;--panel:#0b0e15;--ink:#ede8dc;--muted:#a3aab6;--gold:#d4af37;--gold-hi:#f3dd8f;--line:rgba(212,175,55,.22)}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#05070c,#131824);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--gold-hi)}:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem;white-space:nowrap}.top span{display:flex;gap:.6rem}@media(max-width:560px){body .top{letter-spacing:.1em;font-size:.75rem;gap:.4rem}.top span{gap:0}.top a{padding:0 .2rem}.top{flex-wrap:wrap}}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
+a{color:var(--gold-hi)}.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--gold);color:#141005;padding:12px 18px}.skip:focus{left:8px;top:8px}:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem;white-space:nowrap}.top span{display:flex;gap:.6rem}@media(max-width:560px){body .top{letter-spacing:.1em;font-size:.75rem;gap:.4rem}.top span{gap:0}.top a{padding:0 .2rem}.top{flex-wrap:wrap}}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:600 .8rem/1 Archivo,sans-serif;letter-spacing:.28em;text-transform:uppercase}
 .top a{color:var(--ink);text-decoration:none}.crumbs{margin:2.2rem 0 .6rem;font-size:.8rem;color:var(--muted)}.crumbs a{color:var(--muted)}
 .k{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.78rem}
@@ -207,10 +212,10 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"/>
 <style>{CSS}</style>
 {ld_html}
-</head><body><div class="wrap">
-<div class="top"><a href="{prefix}./">Elegant Life</a><span>{shop_nav}<a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></div>
-{body}
-<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}./">Home</a> · <a href="{prefix}privacy.html">Privacy</a></footer>
+</head><body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="top"><a href="{prefix}./">Elegant Life</a><span>{shop_nav}<a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></header>
+<main id="main">{body}</main>
+<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}./">Home</a> · <a href="{prefix}privacy.html">Privacy</a> · <a href="{prefix}terms.html">Terms</a> · <a href="{prefix}cookies.html">Cookies</a> · <a href="{prefix}contact.html">Contact</a></footer>
 </div><script>(function(){{var d=document.documentElement;d.classList.add("js");var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function go(){{var sel="h1,.tldr,h2,ol.steps li,.rule,.pic,.card,.btn,.crumbs,.k,details";var els=[].slice.call(document.querySelectorAll(sel));
 var n={{}};els.forEach(function(e){{e.classList.add("rv");var p=e.parentNode;n[p]=(n[p]||0);if(e.matches("ol.steps li,.card")){{e.style.setProperty("--d",(Math.min(n[p]++,8)*0.07)+"s")}}}});
@@ -506,7 +511,8 @@ def write_contact():
     url = SITE + "/contact.html"
     body = f"""<p class="crumbs"><a href="./">Home</a> › Contact</p><p class="k">Say hello</p>
 <h1>Contact Elegant Life</h1>
-<p>Have a question about a guide, a correction or a partnership idea? Send us a message on Pinterest.</p>
+<p>Have a question about a guide, a correction or a partnership idea? Email <a href="mailto:elegantlifeguides@hotmail.com">elegantlifeguides@hotmail.com</a> or send us a message on Pinterest.</p>
+<p>Elegant Life is run by Muhammad Aamir Rao, a sole trader in Australia.</p>
 <p><a class="btn" href="{PINTEREST}" target="_blank" rel="noopener">Message us on Pinterest</a></p>
 <p><a class="btn" href="about.html">About Elegant Life</a></p>"""
     ld = [{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Elegant Life", "url": url}]

@@ -74,7 +74,7 @@ def _all_shops(by):
         if slug not in by:
             continue
         url = E(f"https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3177781")
-        cards.append(f'<a class="as" href="{url}" aria-label="Shop at {E(name)}" {REL}><img src="{by[slug]["image"]}" {_thumb(by[slug]["image"], "(max-width:760px) 45vw, 230px")}width="760" height="1140" alt="Shop at {E(name)}" loading="lazy" decoding="async">'
+        cards.append(f'<a class="as" href="{url}" {REL}><img src="{by[slug]["image"]}" {_thumb(by[slug]["image"], "(max-width:760px) 45vw, 230px")}width="760" height="1140" alt="Shop at" loading="lazy" decoding="async">'
                      f'<b>{E(name)} →</b><small>{E(line)}</small></a>')
     return f'<div class="ag">{"".join(cards)}</div>' if cards else ""
 
@@ -188,7 +188,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                 '<meta name="twitter:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
                 '<meta name="twitter:image" content="https://elegantlifeguides.com/assets/og.jpg">'
                 '<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n' + extra_head)
-        foot = '<a href="/about.html">About</a> · <a href="contact.html">Contact</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="topics/bathroom-ideas.html">Bathroom ideas</a> · <a href="subscribe.html">Join the weekly list</a>'
+        foot = '<a href="/about.html">About</a> · <a href="contact.html">Contact</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="topics/bathroom-ideas.html">Bathroom ideas</a> · <a href="calculators/">Home calculators</a> · <a href="subscribe.html">Join the weekly list</a>'
     else:
         head = '<meta name="robots" content="noindex, nofollow">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n<title>Elegant Life · Motion preview</title>'
         foot = "Motion preview · not indexed"
@@ -255,10 +255,11 @@ nav .links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.2em;text-trans
 nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
 nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}nav .pill{padding:11px 12px;letter-spacing:.1em}nav .br{font-size:.9rem;letter-spacing:.1em;white-space:nowrap}}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
+@media (max-width:1279px){nav .links a[href="calculators/"]{display:none}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <style>.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--gold);color:var(--bg);padding:12px 18px}.skip:focus{left:8px;top:8px}.hero h1 .kw{display:block;font:600 .75rem/1.6 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}</style>
-<nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a href="/about.html">About</a><a class="pill mag" href="guides/">All guides</a></div></nav>
+<nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="calculators/">Calculators</a><a href="subscribe.html">Weekly email</a><a href="/about.html">About</a><a class="pill mag" href="guides/">All guides</a></div></nav>
 
 <main id="main">
 <style>
@@ -644,13 +645,13 @@ footer a{color:inherit}
 .themes button:hover{transform:scale(1.2)}.themes button[aria-pressed=true]{border-color:var(--ink)}
 @media (max-width:760px){.themes span{display:none}}
 </style>
-<div class="themes" role="group" aria-label="Colour theme"><span>Colour</span>
+<div class="themes" role="region" aria-label="Colour theme"><span>Colour</span>
 <button data-t="" aria-pressed="true" aria-label="Rose champagne" style="background:linear-gradient(135deg,#fbe2d6,#e7b8a0)"></button>
 <button data-t="gold" aria-pressed="false" aria-label="Classic gold" style="background:linear-gradient(135deg,#f3dca6,#d4af6a)"></button>
 <button data-t="amethyst" aria-pressed="false" aria-label="Royal amethyst" style="background:linear-gradient(135deg,#e6dcff,#b9a0ff)"></button>
 <button data-t="emerald" aria-pressed="false" aria-label="Emerald" style="background:linear-gradient(135deg,#d3f7e8,#6fd6b0)"></button>
 <button data-t="platinum" aria-pressed="false" aria-label="Platinum" style="background:linear-gradient(135deg,#ffffff,#c9d0dc)"></button></div>
-<footer><span>© Elegant Life</span><span>__FOOT__</span><span><a href="/privacy.html" style="color:inherit">Privacy</a></span></footer>
+<footer><span>© Elegant Life</span><span>__FOOT__</span><span><a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/cookies.html" style="color:inherit">Cookies</a></span></footer>
 
 <script>
 (function(){

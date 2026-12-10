@@ -48,7 +48,7 @@ def write_llms(guides, answer_text):
     lines = ["# Elegant Life", "",
              "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
              "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
-             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html", f"- Bathroom ideas (topic page): {SITE}/topics/bathroom-ideas.html",
+             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Home calculators (rug, curtain, paint, wallpaper): {SITE}/calculators/", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html", f"- Bathroom ideas (topic page): {SITE}/topics/bathroom-ideas.html",
              f"- Full text of every guide: {SITE}/llms-full.txt", "",
              "## Brand facts", "",
              "- Name: Elegant Life",
@@ -157,6 +157,8 @@ def write_sitemap(pins, guides=()):
         f"  <url>\n    <loc>{SITE}/about.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/contact.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/privacy.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        "".join(f"  <url>\n    <loc>{SITE}/{n}.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for n in ("terms", "cookies"))
+        + f"  <url>\n    <loc>{SITE}/calculators/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bedroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bathroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
@@ -206,6 +208,10 @@ def build():
     build_motion(guides, PINTEREST, st)
     open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(heading_ids(out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1)))
     write_sitemap(pins, guides)
+    from calculators import write as write_calculators
+    write_calculators(SITE)
+    from legal import write as write_legal
+    write_legal(SITE)
     from looks import write as write_looks
     write_looks(SITE)
     add_consent()
