@@ -138,7 +138,7 @@ $$(".copy").forEach(function(b){b.onclick=function(){var o=$(".out",b.parentNode
   if(!navigator.clipboard)return done("Copy not available");
   navigator.clipboard.writeText(t).then(function(){done("Copied")},function(){done("Copy not available")})}});
 $(".tabs").onkeydown=function(e){var t=$$(".tabs button"),i=t.indexOf(document.activeElement),n={ArrowRight:i+1,ArrowLeft:i-1}[e.key];if(i<0||n===undefined)return;e.preventDefault();var b=t[(n+t.length)%t.length];b.focus();b.click()};
-function fromHash(){var h=location.hash.slice(1);if(CALC[h])show(h)}
+function fromHash(){var h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(CALC,h))show(h)}
 addEventListener("hashchange",fromHash);units(true);fromHash()})();</script></main>
 <footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="../guides/">All guides</a> · <a href=".././">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../cookies.html">Cookies</a> · <a href="../contact.html">Contact</a></footer>
 </div><script>(function(){var d=document.documentElement;d.classList.add("js");var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;

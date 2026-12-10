@@ -151,7 +151,7 @@ $$(".copy").forEach(function(b){b.onclick=function(){var o=$(".out",b.parentNode
   if(!navigator.clipboard)return done("Copy not available");
   navigator.clipboard.writeText(t).then(function(){done("Copied")},function(){done("Copy not available")})}});
 $(".tabs").onkeydown=function(e){var t=$$(".tabs button"),i=t.indexOf(document.activeElement),n={ArrowRight:i+1,ArrowLeft:i-1}[e.key];if(i<0||n===undefined)return;e.preventDefault();var b=t[(n+t.length)%t.length];b.focus();b.click()};
-function fromHash(){var h=location.hash.slice(1);if(CALC[h])show(h)}
+function fromHash(){var h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(CALC,h))show(h)}
 addEventListener("hashchange",fromHash);units(true);fromHash()})();</script>"""
 
 UNIT = {"len": ("m", "ft"), "small": ("cm", "in"), "cover": ("m² per litre", "sq ft per gallon")}
