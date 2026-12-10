@@ -113,7 +113,9 @@ def collect(featured, archive, store_path):
                       # keep hand-edited text once a guide exists (the parser can shorten rules)
                       "head": old.get("head") or g["head"], "steps": old.get("steps") or g["steps"],
                       "rule": old.get("rule") or g["rule"],
-                      "added": old.get("added", today), "tag": p.get("tag", "")}
+                      "added": old.get("added", today),
+                      # GEO refresh date: kept once set, so a rebuild never drops it
+                      "updated": old.get("updated") or today, "tag": p.get("tag", "")}
     json.dump(store, open(store_path, "w"), indent=1, ensure_ascii=False)
     return sorted(store.values(), key=lambda g: g["added"], reverse=True)
 
@@ -381,6 +383,8 @@ def write_all(guides, site, pinterest):
     for i, g in enumerate(guides):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
+        upd = g.get("updated") or g["added"]
+        upd_long = datetime.date.fromisoformat(upd).strftime("%-d %B %Y")
         meta_title, desc = meta_for(g)
         # the next 6 in the same category (wrapping round), so every guide gets links from 6 others
         same = [r for r in guides if r["cat"] == g["cat"]]
@@ -388,7 +392,7 @@ def write_all(guides, site, pinterest):
         related = [same[(k + n) % len(same)] for n in range(1, min(7, len(same)))] or [r for r in guides if r is not g][:6]
         ld = [
             {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
-             "image": img, "url": url, "datePublished": g["added"], "dateModified": g["added"], "author": PERSON, "publisher": org,
+             "image": img, "url": url, "datePublished": g["added"], "dateModified": upd, "author": PERSON, "publisher": org,
              "mainEntityOfPage": url, "inLanguage": "en", "about": cat,
              "step": [{"@type": "HowToStep", "position": n + 1, "name": s, "text": s} for n, s in enumerate(g["steps"])]},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -413,7 +417,7 @@ def write_all(guides, site, pinterest):
 {source_html(g['slug'])}
 {deals_html(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
-<p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}.</p></div></div>
+<p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}. Updated {upd_long}.</p></div></div>
 {SIGNUP_CTA.format(prefix="../")}
 <h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
         open(os.path.join(out, g["slug"] + ".html"), "w", encoding="utf-8").write(

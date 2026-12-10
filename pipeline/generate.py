@@ -46,7 +46,8 @@ def write_llms(guides, answer_text):
     lines = ["# Elegant Life", "",
              "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
              "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
-             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", "",
+             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/",
+             f"- Full text of every guide: {SITE}/llms-full.txt", "",
              "## Brand facts", "",
              "- Name: Elegant Life",
              "- What: free step-by-step guides for home decor, fashion and beauty",
@@ -87,6 +88,34 @@ def write_ai_files(guides, question, answer_text):
         with open(os.path.join(ROOT, f"ai/{name}.json"), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
 
+def write_llms_full(guides, answer_text):
+    """llms-full.txt: the complete text of every guide, so AI assistants can read and quote it."""
+    lines = ["# Elegant Life — Full Guide Text", "",
+             "> The complete text of every Elegant Life guide: each guide's quick answer, all numbered steps and its rule.",
+             "",
+             f"- Website: {SITE}/",
+             f"- Blog (full articles): {BLOG}",
+             f"- Guides on this site: {len(guides)}",
+             "",
+             "## Brand facts",
+             "",
+             "- Name: Elegant Life",
+             "- What: free step-by-step guides for home decor, fashion and beauty",
+             "- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site",
+             ""]
+    for g in guides:
+        lines.append(f"## {g['title']}")
+        lines.append("")
+        lines.append(f"Link: {SITE}/guides/{g['slug']}.html")
+        lines.append(f"Quick answer: {answer_text(g)}")
+        lines.append("")
+        for n, s in enumerate(g["steps"], 1):
+            lines.append(f"{n}. {s}")
+        if g["rule"]:
+            lines.append("")
+            lines.append(f"The rule: {g['rule']}.")
+        lines.append("")
+    open(os.path.join(ROOT, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(lines))
 
 def seo_block(pins, guides=(), question=None, answer_text=None):
     """Structured data so Google understands the brand and the featured guides."""
@@ -157,6 +186,8 @@ def build():
     write_llms(guides, answer_text)
     write_feed(guides)
     write_ai_files(guides, question, answer_text)
+
+    write_llms_full(guides, answer_text)
     from v2 import build_v2
     head = re.search(r'<meta name="google-site-verification"[^>]*>', t)
     extra = (head.group(0) if head else "") + "\n" + seo_block(pins, guides, question, answer_text)
