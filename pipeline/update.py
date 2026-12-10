@@ -228,7 +228,7 @@ def hero_photos(lib):
             im = im.crop((0, 0, im.width, int(im.height * .74)))
             if im.width > 1800: im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
             os.makedirs(os.path.dirname(path), exist_ok=True)
-            im.save(path, "WEBP", quality=80); changed = True
+            im.save(path, "WEBP", quality=68, method=6); changed = True
             print(f"  hero photo: {slug} {im.size}")
         except Exception as e:
             print(f"  ! hero photo {slug}: {e}")

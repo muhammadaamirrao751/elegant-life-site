@@ -1,5 +1,5 @@
 import email.utils
-"""Build index.html from template/index.template.html + data/pins.json."""
+"""Build index.html from template/index.template + data/pins.json."""
 import json, html, os, re, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get("SITE_URL", "https://elegantlifeguides.com")
@@ -159,7 +159,7 @@ def write_sitemap(pins, guides=()):
         + f"Sitemap: {SITE}/sitemap.xml\n")
 
 def build():
-    t = open(os.path.join(ROOT, "template/index.template.html"), encoding="utf-8").read()
+    t = open(os.path.join(ROOT, "template/index.template"), encoding="utf-8").read()
     pins = json.load(open(os.path.join(ROOT, "data/pins.json")))["featured"]
     chips = ['          <button class="chip" data-f="all" aria-pressed="true">All<span>%d</span></button>' % len(pins)]
     for key, label in CATS:

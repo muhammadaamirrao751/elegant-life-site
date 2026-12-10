@@ -149,7 +149,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
     if indexable:
         head = (f'<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n'
                 f'<title>Elegant Life: Timeless Style, Home and Beauty Guides</title>\n'
-                f'<meta name="description" content="Free step-by-step guides for timeless fashion, an elegant home and simple beauty routines. {len(guides)} guides, each with one rule to remember. Written for real homes and wardrobes.">\n'
+                f'<meta name="description" content="Free step-by-step guides for timeless fashion, an elegant home and simple beauty. {len(guides)} guides, each with one rule to remember.">\n'
                 '<meta name="theme-color" content="#0b0709"><meta property="og:type" content="website"><meta property="og:title" content="Elegant Life">'
                 '<meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
                 '<meta property="og:image" content="https://elegantlifeguides.com/assets/og.jpg"><meta property="og:url" content="https://elegantlifeguides.com/">'
