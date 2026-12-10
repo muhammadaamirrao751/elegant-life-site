@@ -35,7 +35,7 @@ def build_checks():
             link = html.unescape(link)
             if "awin1.com/cread" in link and f"awinaffid={AFFID}" not in link:
                 affiliate.append(page)
-            if re.match(r"(https?:|mailto:|data:|//|#)", link):
+            if re.match(r"(https?:|mailto:|tel:|data:|//|#)", link):
                 continue
             link = link.split("#")[0].split("?")[0]
             if not link:
