@@ -154,7 +154,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                 '<meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
                 '<meta property="og:image" content="https://elegantlifeguides.com/assets/og.jpg"><meta property="og:url" content="https://elegantlifeguides.com/">'
                 '<meta name="twitter:card" content="summary_large_image">\n' + extra_head)
-        foot = '<a href="/about.html">About</a> · <a href="guides/">All guides</a> · <a href="subscribe.html">Join the weekly list</a>'
+        foot = '<a href="/about.html">About</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="subscribe.html">Join the weekly list</a>'
     else:
         head = '<meta name="robots" content="noindex, nofollow">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n<title>Elegant Life · Motion preview</title>'
         foot = "Motion preview · not indexed"

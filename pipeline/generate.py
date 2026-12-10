@@ -46,7 +46,7 @@ def write_llms(guides, answer_text):
     lines = ["# Elegant Life", "",
              "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
              "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
-             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/",
+             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html",
              f"- Full text of every guide: {SITE}/llms-full.txt", "",
              "## Brand facts", "",
              "- Name: Elegant Life",
@@ -151,6 +151,7 @@ def write_sitemap(pins, guides=()):
         f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>daily</changefreq>{imgs}\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/about.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/topics/bedroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         + "".join(f"  <url>\n    <loc>{SITE}/guides/{g['slug']}.html</loc>\n    <lastmod>{g['added']}</lastmod>\n"
                   f"    <image:image><image:loc>{SITE}/{g['image']}</image:loc><image:title>{html.escape(g['title'])}</image:title></image:image>\n  </url>\n" for g in guides)
         + "</urlset>\n")

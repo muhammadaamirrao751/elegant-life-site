@@ -386,6 +386,8 @@ def write_all(guides, site, pinterest):
     keep = set()
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Elegant Life", "url": SITE + "/",
            "logo": SITE + "/assets/og.jpg", "sameAs": [PINTEREST, "https://elegantlifeofficial.wordpress.com/"] + [PINTEREST + b + "/" for b in BOARDS]}
+    from topics import back_link, write as write_topics
+    write_topics(guides, SITE)
     for i, g in enumerate(guides):
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
@@ -423,6 +425,7 @@ def write_all(guides, site, pinterest):
 {source_html(g['slug'])}
 {deals_html(g['slug'])}
 {blog_html(g['slug'])}
+{back_link(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
 <p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}. Updated {upd_long}.</p></div></div>
 {SIGNUP_CTA.format(prefix="../")}
@@ -441,7 +444,7 @@ def write_all(guides, site, pinterest):
            "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"}]},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guides/{g['slug']}.html", "name": g["title"]} for i, g in enumerate(guides)]}}]
     body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
-<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p>{SIGNUP_CTA.format(prefix="../")}{sections}"""
+<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p><p><a class="btn" href="../topics/bedroom-ideas.html">Calm bedroom ideas</a></p>{SIGNUP_CTA.format(prefix="../")}{sections}"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")
