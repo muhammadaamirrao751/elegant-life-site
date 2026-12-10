@@ -234,7 +234,7 @@ _SF = "Sleep Foundation"
 _AAD_URL = "https://www.aad.org/public/"
 _SUN = (_AAD, "Five unsafe skin care trends to avoid", "https://www.aad.org/news/5-unsafe-skin-care-trends-to-avoid",
         "Use a broad-spectrum, water-resistant sunscreen of SPF 30 or higher on skin not covered by clothing, and reapply every two hours or after swimming or sweating.")
-_TIPS = (_AAD, "Skin care tips dermatologists use", _AAD_URL + "everyday-care/skin-care-basics/care/skin-care-tips-dermatologists-use",
+_TIPS = (_AAD, "10 skin care secrets for healthier-looking skin", _AAD_URL + "everyday-care/skin-care-secrets/routine/healthier-looking-skin",
          "Wash gently with warm water, a mild cleanser and your fingertips, then pat dry. Do not scrub. Outdoors, use broad-spectrum, water-resistant sunscreen of SPF 30 or higher.")
 _BED = (_SF, "Bedroom environment", "https://www.sleepfoundation.org/bedroom-environment",
         "Around 18.3\u00b0C (65\u00b0F) is generally considered ideal for sleep. Keep light low, block noise, and keep screens, including a TV, out of the bedroom.")
@@ -246,7 +246,7 @@ SOURCES = {
         _AAD_URL + "diseases/acne/skin-care/habits-stop",
         "Wash twice a day and after sweating, do not scrub or squeeze, and give an acne treatment 6 to 8 weeks before judging it."),
     "7-foods-that-give-you-clear-skin": (_AAD, "Can the right diet get rid of acne?",
-        _AAD_URL + "diseases/acne-and-rosacea/can-the-right-diet-get-rid-of-acne",
+        _AAD_URL + "diseases/acne/causes/diet",
         "The evidence on food and acne is limited. A low-glycemic diet may help some people, and diet does not replace skin care or treatment."),
     "vitamin-c-vs-retinol-which-one-wins": (_AAD, "Retinoid or retinol?",
         _AAD_URL + "everyday-care/skin-care-secrets/anti-aging/retinoid-retinol",

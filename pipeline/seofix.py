@@ -10,6 +10,8 @@ SITE = "https://elegantlifeguides.com"
 TAILS = (" A free step-by-step guide from Elegant Life.",
          " Elegant Life shares free home, fashion and beauty guides.",
          " Easy to read.")
+# First publish dates of the hand-written topic pages (from the repository history).
+TOPIC_DATES = {"topics/bathroom-ideas.html": "2026-12-10", "topics/bedroom-ideas.html": "2026-12-10"}
 
 
 def pages():
@@ -46,6 +48,15 @@ def fix_page(page, text):
     # Cloudflare hides email addresses behind a link that search crawlers see as broken.
     if "mailto:" in text and "<!--email_off-->" not in text:
         text = re.sub(r"(<body[^>]*>)", r"\1<!--email_off-->", text, count=1).replace("</body>", "<!--/email_off--></body>", 1)
+    if 'property="og:title"' not in text:
+        title = re.search(r"<title>(.*?)</title>", text, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', text)
+        if title and desc:
+            name, about, image = title.group(1).strip(), desc.group(1), SITE + "/assets/og.jpg"
+            tags = (f'<meta property="og:type" content="website"/><meta property="og:title" content="{name}"/>'
+                    f'<meta property="og:description" content="{about}"/><meta property="og:url" content="{url_of(page)}"/>'
+                    f'<meta property="og:image" content="{image}"/><meta name="twitter:card" content="summary_large_image"/>')
+            text = text.replace("</head>", tags + "</head>", 1)
     is_article = page.startswith(("guides/", "topics/")) and not page.endswith("index.html")
     if is_article and not re.search(r'"@type":\s*"(Article|BlogPosting)"', text):
         title = re.search(r"<title>(.*?)</title>", text, re.S)
@@ -59,9 +70,10 @@ def fix_page(page, text):
                     "publisher": {"@type": "Organization", "name": "Elegant Life", "url": SITE + "/"}}
             if image:
                 data["image"] = html.unescape(image.group(1))
-            if published:
-                data["datePublished"] = published.group(1)
-                data["dateModified"] = (modified or published).group(1)
+            first = published.group(1) if published else TOPIC_DATES.get(page)
+            if first:
+                data["datePublished"] = first
+                data["dateModified"] = modified.group(1) if modified else first
             block = '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
             text = text.replace("</head>", block + "</head>", 1)
     return text
