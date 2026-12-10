@@ -16,12 +16,13 @@ If something else needs changing (design, code, other pages), write it in `needs
    and write longer guides for the thin ones first.
 2. Write up to 2 longer guides (rules: `muse/inbox-instructions.md`).
 3. Pins and blog as in `muse/pinterest-muse-instructions.md` and `muse/wordpress-muse-instructions.md`.
-4. New Pins point to our website first: `https://elegantlifeguides.com/looks/<pin id>.html`
+4. Substack: write and publish as in `muse/substack-instructions.md`.
+5. New Pins point to our website first: `https://elegantlifeguides.com/looks/<pin id>.html`
    once that page exists (the robot makes it within 6 hours). Keep the shop link on the Pin
    until the page is live. Open the page and check it before changing the Pin.
 
 ## Every Monday: look, decide, improve, report
-0. Write the weekly Substack article and fix any marked FIX (`muse/substack-instructions.md`).
+0. Look at which Substack subjects got readers (`muse/substack-instructions.md`).
 1. Read last 28 days in Google Search Console and Pinterest analytics, if you have access.
 2. Add one row to `muse/metrics.json` (layout below). Only numbers you actually read.
    Never estimate or invent. Leave a field out if you cannot read it.
@@ -54,7 +55,7 @@ Start from 12 December. First check each Pin: if it already points to our websit
 A save worked only if the edit window closed. Mark finished numbers in `muse/report.md`.
 
 ## Never
-- Spend money, run ads, send messages or emails, accept terms, delete anything, solve CAPTCHAs.
+- Spend money, run ads, send messages or emails (publishing a Substack post with email off is allowed), accept terms, delete anything, solve CAPTCHAs.
 - Post on Reddit.
 - Put the owner's email on the website.
 - Health or medical claims, fake reviews, invented experience, copied text.
