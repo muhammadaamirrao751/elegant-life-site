@@ -87,7 +87,7 @@ def write(rows, longer_slugs):
     recent = sorted((guides[s] for s in longer_slugs if s in guides), key=lambda g: g.get("updated", ""), reverse=True)[:8]
     improved = "".join(f'<li><a href="guides/{g["slug"]}.html">{E(g["title"])}</a><span>{E(g.get("updated", ""))}</span></li>' for g in recent)
     latest = lambda key: next((r[key] for r in reversed(data) if key in r), [])
-    notes = "".join(f"<li>{E(x)}</li>" for x in latest("improved")) or "<li>Muse has not added a note yet.</li>"
+    notes = "".join(f"<li>{E(x)}</li>" for x in latest("improved")) or "<li>No note yet.</li>"
     needs = "".join(f"<li>{E(x)}</li>" for x in (data[-1].get("needs_owner", []) if data else [])) or "<li>Nothing. Relax.</li>"
     worst = "red" if any(r[1] == "red" for r in rows) else "yellow" if any(r[1] == "yellow" for r in rows) else "green"
     banner = {"green": "Everything is working", "yellow": "Working, one thing to look at", "red": "Something is broken"}[worst]
@@ -112,7 +112,7 @@ i{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8p
 <h2>Visitors and search</h2><div class="grid">{cards}</div>
 <h2>Your website</h2><div class="grid">{site}</div>
 <h2>Needs you</h2><div class="box"><ul>{needs}</ul></div>
-<h2>What Muse did</h2><div class="box"><ul>{notes}</ul></div>
+<h2>Latest work</h2><div class="box"><ul>{notes}</ul></div>
 <h2>Recently improved guides</h2><div class="box"><ul>{improved}</ul></div>
 <h2>System check</h2><div class="box"><ul>{health}</ul></div>
 <p><small>Anyone with this link can see this page. It is hidden from Google and holds no money figures.</small></p>
