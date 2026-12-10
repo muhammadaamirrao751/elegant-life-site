@@ -8,6 +8,57 @@ import html, re
 LINK = re.compile(r"\[([^\]]+)\]\(([a-z0-9-]+)\)")
 
 EXTRA = {
+    "7-ways-to-make-your-makeup-last-all-day": {
+        "sections": [
+            ("How do you make makeup stay on all day?", [
+                "Build it in thin layers and give each layer a moment to settle. Cleanse, moisturise and wait a few minutes. In the daytime, apply sunscreen and let it set before primer.",
+                "Use a small amount of foundation, press it in with a damp sponge or brush, and add more only where you need it. Press a light dusting of powder into the areas that crease or shine, often the sides of the nose, the forehead and under the eyes."]),
+            ("What should you do during the day?", [
+                "Blot shine with a tissue or blotting paper, pressing instead of rubbing. Try not to touch your face. Carry only what you will use, such as your lip colour and a small concealer."]),
+        ],
+        "table": (("Skin or situation", "What may help", "What to ease up on"), [
+            ("Oily", "Blotting, powder on the centre of the face", "Heavy creams under makeup"),
+            ("Dry", "Moisturiser first, powder only where needed", "A lot of powder"),
+            ("Hot or humid day", "Thin layers, long-wear or waterproof formulas", "Thick full coverage"),
+            ("Around the eyes", "Eyeshadow primer, very little concealer", "Heavy layers that crease"),
+        ]),
+        "faq": [
+            ("How can I make makeup last without setting spray or powder?", "Start with moisturiser that has fully settled, use a primer, and apply very thin layers of long-wear products. Press each layer in with a clean sponge, then blot gently with a tissue."),
+            ("Does primer make makeup last longer?", "It can help foundation sit more smoothly and move less, but results differ with skin type and products. Test it on one side of your face for a day and compare."),
+            ("Why does my makeup slide off?", "Common reasons are skincare that has not settled, layers that are too thick, oil, heat and touching your face. Change one thing at a time to find yours."),
+        ],
+        "related": ["vitamin-c-vs-retinol-which-one-wins", "7-summer-skincare-tips-for-healthy-glowing-skin", "6-easy-makeup-steps-for-beginners"],
+    },
+    "7-summer-skincare-tips-for-healthy-glowing-skin": {
+        "sections": [
+            ("What is a simple summer skincare routine?", [
+                "In the morning, rinse or cleanse gently, apply a light moisturiser if you need one, then sunscreen. At night, cleanse off sunscreen and sweat and moisturise.",
+                "Use a broad-spectrum, water-resistant sunscreen of SPF 30 or higher. Apply it generously, and reapply every two hours outdoors and after swimming or sweating. Shade, a hat and sunglasses add protection."]),
+            ("What if you get sunburnt?", [
+                "Get out of the sun, cool the skin with cool water, drink fluids and use a gentle moisturiser. Do not pop blisters. See a doctor for severe blistering, fever, dizziness or sunburn in a baby."]),
+        ],
+        "faq": [
+            ("Do I need sunscreen on cloudy days?", "Yes, UV can still reach your skin through cloud. In Australia, check the daily UV level and protect your skin when it is 3 or higher."),
+            ("Should I stop using moisturiser in summer?", "Not necessarily. If your usual cream feels heavy, try a lighter lotion or gel."),
+            ("Can makeup with SPF replace sunscreen?", "It is usually applied too thinly to rely on. Wear sunscreen underneath."),
+        ],
+        "related": ["7-ways-to-make-your-makeup-last-all-day", "7-skincare-rules-for-healthy-skin", "vitamin-c-vs-retinol-which-one-wins"],
+    },
+    "vitamin-c-vs-retinol-which-one-wins": {
+        "sections": [
+            ("Which one should you choose?", [
+                "It depends on what you want. Vitamin C is usually chosen for brighter, more even looking skin. Retinol is usually chosen for fine lines and texture. Neither works overnight.",
+                "Add one new product at a time and test a small area first. Stop if your skin burns, swells or stays irritated, and ask a pharmacist or dermatologist."]),
+            ("How do you use both?", [
+                "A common routine is vitamin C in the morning under sunscreen and retinol at night. Start retinol at a low strength every other night, then moisturise.",
+                "Do not use retinoids if you are pregnant, and ask a doctor if you are breastfeeding or planning a pregnancy."]),
+        ],
+        "faq": [
+            ("Can beginners use retinol?", "Many can, by starting low and slow. If your skin is very sensitive or you have a skin condition, ask a professional first."),
+            ("Do I need sunscreen with these?", "Yes. Use sunscreen every day, especially with retinol, which can make skin more sensitive to the sun."),
+        ],
+        "related": ["7-skincare-rules-for-healthy-skin", "7-summer-skincare-tips-for-healthy-glowing-skin", "6-serum-ingredients-that-matter"],
+    },
     "6-sheet-fabrics-to-know-for-better-sleep": {
         "sections": [
             ("How do you choose a sheet fabric?", [
