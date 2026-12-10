@@ -373,6 +373,12 @@ def shop_html(slug):
             f'{more}</div>')
 
 
+def blog_html(slug):
+    """A button to the blog post that tells the same story, when there is one."""
+    from build_wp_mapping import BLOG, DECISIONS
+    post = next((wp for wp, gs, _ in DECISIONS if gs == slug), None)
+    return f'<a class="btn" href="{BLOG}/{post}/" target="_blank" rel="noopener">Read more on the blog</a> ' if post else ""
+
 def write_all(guides, site, pinterest):
     global SITE, PINTEREST
     SITE, PINTEREST = site, pinterest
@@ -416,6 +422,7 @@ def write_all(guides, site, pinterest):
 {f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
 {source_html(g['slug'])}
 {deals_html(g['slug'])}
+{blog_html(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
 <p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}. Updated {upd_long}.</p></div></div>
 {SIGNUP_CTA.format(prefix="../")}

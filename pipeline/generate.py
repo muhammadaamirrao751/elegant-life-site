@@ -197,6 +197,8 @@ def build():
     build_motion(guides, PINTEREST, st)
     open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1))
     write_sitemap(pins, guides)
+    from looks import write as write_looks
+    write_looks(SITE)
     add_consent()
     return out
 
