@@ -449,9 +449,22 @@ def write_all(guides, site, pinterest):
         page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")
     write_about(guides, org)
+    write_contact()
     for f in os.listdir(out):
         if f.endswith(".html") and f not in keep: os.remove(os.path.join(out, f))
     return guides
+
+
+def write_contact():
+    url = SITE + "/contact.html"
+    body = f"""<p class="crumbs"><a href="./">Home</a> › Contact</p><p class="k">Say hello</p>
+<h1>Contact Elegant Life</h1>
+<p>Have a question about a guide, a correction or a partnership idea? Send us a message on Pinterest.</p>
+<p><a class="btn" href="{PINTEREST}" target="_blank" rel="noopener">Message us on Pinterest</a></p>
+<p><a class="btn" href="about.html">About Elegant Life</a></p>"""
+    ld = [{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Elegant Life", "url": url}]
+    open(os.path.join(ROOT, "contact.html"), "w", encoding="utf-8").write(
+        page("Contact Elegant Life", "How to contact Elegant Life about a guide, a correction or a partnership idea.", url, body, ld))
 
 
 def write_about(guides, org):

@@ -121,24 +121,26 @@ def seo_block(pins, guides=(), question=None, answer_text=None):
     """Structured data so Google understands the brand and the featured guides."""
     data = [
         {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Elegant Life", "url": SITE + "/",
-         "logo": SITE + "/assets/og.jpg", "description": "Free step-by-step home decor, fashion and beauty guides, published on Pinterest.",
+         "logo": SITE + "/assets/og.jpg", "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": SITE + "/contact.html"},
+         "description": "Free step-by-step home decor, fashion and beauty guides, published on Pinterest.",
          "sameAs": [PINTEREST, BLOG] + [PINTEREST + b + "/" for b in ("elegant-home-decor-ideas", "elegant-outfit-ideas-fashion-tips", "elegant-beauty-skincare-tips")]},
         {"@context": "https://schema.org", "@type": "WebSite", "name": "Elegant Life", "url": SITE + "/",
          "description": "Home decor, fashion and beauty guides, explained on the image."},
-        {"@context": "https://schema.org", "@type": "ItemList", "name": "Featured guides",
+        {"@context": "https://schema.org", "@type": "ItemList", "name": "Featured guides", "numberOfItems": len(pins), "itemListOrder": "https://schema.org/ItemListOrderAscending",
          "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {
              "@type": "CreativeWork", "name": p["title"], "url": p["href"],
              "image": SITE + "/" + p["image"], "genre": p["cat"].title(),
              "description": re.sub(r"<[^>]+>", "", html.unescape(p["meta_html"]))}} for i, p in enumerate(pins)]},
     ]
     if guides:
-        data.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        data.append({"@context": "https://schema.org", "@type": "FAQPage", "description": "Quick answers from Elegant Life home, fashion and beauty guides.", "mainEntity": [
             {"@type": "Question", "name": question(g["head"]), "acceptedAnswer": {"@type": "Answer",
              "text": answer_text(g) + f" Full guide: {SITE}/guides/{g['slug']}.html"}} for g in guides[:10]]})
     days = sorted(x["added"] for x in guides if x.get("added"))
     if days:
         data.append({"@context": "https://schema.org", "@type": "WebPage", "url": SITE + "/", "name": "Elegant Life",
-                     "datePublished": days[0], "dateModified": days[-1], "publisher": {"@id": SITE + "/#org"}})
+                     "datePublished": days[0], "dateModified": days[-1], "publisher": {"@id": SITE + "/#org"},
+                     "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#answers h3 + p"]}})
     feed = '    <link rel="alternate" type="application/rss+xml" title="Elegant Life guides" href="/feed.xml">\n'
     return feed + "\n".join('    <script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in data) + "\n"
 
@@ -150,6 +152,7 @@ def write_sitemap(pins, guides=()):
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>daily</changefreq>{imgs}\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/about.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/contact.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bedroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         + "".join(f"  <url>\n    <loc>{SITE}/guides/{g['slug']}.html</loc>\n    <lastmod>{g['added']}</lastmod>\n"

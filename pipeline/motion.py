@@ -73,7 +73,7 @@ def _all_shops(by):
         if slug not in by:
             continue
         url = E(f"https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3177781")
-        cards.append(f'<a class="as" href="{url}" {REL}><img src="{by[slug]["image"]}" {_thumb(by[slug]["image"], "(max-width:760px) 45vw, 230px")}width="760" height="1140" alt="Shop at {E(name)}" loading="lazy" decoding="async">'
+        cards.append(f'<a class="as" href="{url}" aria-label="Shop at {E(name)}" {REL}><img src="{by[slug]["image"]}" {_thumb(by[slug]["image"], "(max-width:760px) 45vw, 230px")}width="760" height="1140" alt="Shop at {E(name)}" loading="lazy" decoding="async">'
                      f'<b>{E(name)} →</b><small>{E(line)}</small></a>')
     return f'<div class="ag">{"".join(cards)}</div>' if cards else ""
 
@@ -94,7 +94,7 @@ def _shop(guides):
         count[shop] = count.get(shop, 0) + 1
         seen.add(slug)
         g = by[slug]
-        cards.append(f'<div class="sc"><a href="{E(url)}" {REL}><img src="{g["image"]}" {_thumb(g["image"], "(max-width:760px) 45vw, 290px")}width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></a>'
+        cards.append(f'<div class="sc"><a href="{E(url)}" aria-label="Shop the look: {E(g["title"])}" {REL}><img src="{g["image"]}" {_thumb(g["image"], "(max-width:760px) 45vw, 290px")}width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></a>'
                      f'<a class="sb" href="{E(url)}" {REL}>{E("Shop at " + shop if " at " in text else text)} →</a></div>')
         if len(cards) == 8:
             break
@@ -107,6 +107,7 @@ def _shop(guides):
 
 def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=False, extra_head="", qa=None):
     from v2 import HERO_PICKS
+    import home_qa
     by = {g["slug"]: g for g in guides}
     heroes = ([by[s] for s in HERO_PICKS if s in by] or guides[:6])[:6]
     latest = guides[:8]
@@ -118,7 +119,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
         if i:  # later slides: the script fills these in just before they are shown
             attrs = attrs.replace('src="', 'data-src="').replace('srcset="', 'data-srcset="')
         slides += (f'<figure class="sl{" on" if i == 0 else ""}"><img {attrs}alt="{E(g["title"])}" '
-                   f'{"fetchpriority=high " if i == 0 else ""}decoding="async"></figure>')
+                   f'width="1800" height="1998" {"fetchpriority=high " if i == 0 else "loading=lazy "}decoding="async"></figure>')
     caps = json.dumps([{"t": g["title"], "u": f"guides/{g['slug']}.html", "c": CAT.get(g["cat"], "")} for g in heroes])
     reel = "".join(f'''<a class="rc tilt" href="guides/{g["slug"]}.html"><div class="ri"><img src="{g["image"]}" {_thumb(g["image"], "(max-width:760px) 70vw, 360px")}width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></div>
 <div class="rm"><small>{CAT.get(g["cat"], "")} · {len(g.get("steps", []))} steps</small><b>{E(g["title"])}</b></div><i class="glare"></i></a>''' for g in latest)
@@ -128,7 +129,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
         g = next((x for x in guides if x["cat"] == c), None)
         if not g:
             continue
-        boards += f'''<a class="bd tilt" href="{pinterest}{BOARDS[c]}/"><img src="{g["image"]}" {_thumb(g["image"], "(max-width:760px) 90vw, 360px")}alt="{label} board" loading="lazy" decoding="async">
+        boards += f'''<a class="bd tilt" href="{pinterest}{BOARDS[c]}/"><img src="{g["image"]}" {_thumb(g["image"], "(max-width:760px) 90vw, 360px")}width="760" height="1140" alt="{label} board" loading="lazy" decoding="async">
 <div><small>Pinterest board</small><b>{label}</b><span>{stats.get(c, "")} pins →</span></div><i class="glare"></i></a>'''
     words = ["Timeless style", "A beautiful home", "Simple beauty", "One rule to remember", "New guides daily"]
     marq = "".join(f"<span>{w}</span><em>✦</em>" for w in words) * 2
@@ -137,12 +138,12 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
     if qa:
         import datetime
         question, answer_text = qa
-        items = "".join(f'<details><summary>{E(question(g["head"]))}</summary><p>{E(answer_text(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
+        items = "".join(f'<details><summary><h3>{E(question(g["head"]))}</h3></summary><p>{E(answer_text(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
         today = datetime.date.today()
         answers = (f'<section class="answers" id="answers"><div class="eb">Quick answers</div><h2 class="disp"><span class="r">Quick</span> <span class="scr gold">answers.</span></h2>'
                    f'<div class="qa">{items}</div>'
-                   '<h3 style="margin:2rem 0 .4rem">What is Elegant Life?</h3><p>Elegant Life is a free library of step-by-step guides for home decor, fashion and beauty.</p>'
-                   '<h3 style="margin:1.4rem 0 .4rem">Key takeaways</h3><ul style="padding-left:1.2rem"><li>Each guide gives short steps you can follow.</li><li>Each guide ends with one rule to remember.</li><li>Shop links are affiliate links, at no extra cost to you.</li></ul>'
+                   + home_qa.block() +
+                   '<h3 id="key-takeaways">Key takeaways</h3><ul style="padding-left:1.2rem"><li>Each guide gives short steps you can follow.</li><li>Each guide ends with one rule to remember.</li><li>Shop links are affiliate links, at no extra cost to you.</li></ul>'
                    '<p style="margin-top:1rem">By <a href="about.html#author" rel="author" style="text-decoration:underline;text-underline-offset:3px">Muhammad Aamir Rao</a>, founder and editor of Elegant Life.</p>'
                    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Aamir Rao","jobTitle":"Founder and editor, Elegant Life","url":"https://elegantlifeguides.com/about.html#author"}</script>'
                    f'<p class="upd">Updated <time datetime="{today.isoformat()}">{today.strftime("%-d %B %Y")}</time></p></section>')
@@ -153,8 +154,10 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                 '<meta name="theme-color" content="#0b0709"><meta property="og:type" content="website"><meta property="og:title" content="Elegant Life">'
                 '<meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
                 '<meta property="og:image" content="https://elegantlifeguides.com/assets/og.jpg"><meta property="og:url" content="https://elegantlifeguides.com/">'
-                '<meta name="twitter:card" content="summary_large_image">\n' + extra_head)
-        foot = '<a href="/about.html">About</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="subscribe.html">Join the weekly list</a>'
+                '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Elegant Life">'
+                '<meta name="twitter:description" content="Timeless style, a beautiful home and simple beauty — step by step.">'
+                '<meta name="twitter:image" content="https://elegantlifeguides.com/assets/og.jpg">\n' + extra_head)
+        foot = '<a href="/about.html">About</a> · <a href="contact.html">Contact</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="subscribe.html">Join the weekly list</a>'
     else:
         head = '<meta name="robots" content="noindex, nofollow">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n<title>Elegant Life · Motion preview</title>'
         foot = "Motion preview · not indexed"
@@ -219,9 +222,11 @@ nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-
 nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}nav .pill{padding:11px 12px;letter-spacing:.1em}nav .br{font-size:.9rem;letter-spacing:.1em;white-space:nowrap}}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
 </style>
+<a class="skip" href="#main">Skip to content</a>
+<style>.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--gold);color:var(--bg);padding:12px 18px}.skip:focus{left:8px;top:8px}.hero h1 .kw{display:block;font:600 .75rem/1.6 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}</style>
 <nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="subscribe.html">Weekly email</a><a href="/about.html">About</a><a class="pill mag" href="guides/">All guides</a></div></nav>
 
-<main>
+<main id="main">
 <style>
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;padding:0 5vw 13vh;perspective:900px}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
@@ -263,8 +268,7 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
 <section class="hero" data-shape="0">
   __SLIDES__<div class="shade"></div>
   <div class="hin">
-    <div class="eb fade0">Home · Fashion · Beauty</div>
-    <h1 class="disp"><span class="r split">Live</span><span class="r"><span class="split gold">Elegantly</span><span class="scr gold split">daily</span></span></h1>
+    <h1 class="disp"><span class="kw fade0">Home, fashion and beauty guides</span> <span class="r split">Live</span> <span class="r"><span class="split gold">Elegantly</span> <span class="scr gold split">daily</span></span></h1>
     <p>Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
     <div class="btns fade0"><a class="mag" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
   </div>
@@ -526,7 +530,7 @@ __SHOP__
     </div>
   </div>
   <div class="rs-modal" hidden role="dialog" aria-modal="true" aria-label="Your saved look">
-    <div class="rs-mbox"><img id="rs-out" alt="Your room design">
+    <div class="rs-mbox"><img id="rs-out" width="900" height="900" style="height:auto" loading="lazy" alt="Your room design">
       <h3>Your look is ready</h3><p>Download it, share it, or pin it to find it later.</p>
       <div class="rs-mrow"><a class="rs-act go" id="rs-dl" href="#" download style="flex-basis:auto">Download</a>
         <button type="button" class="rs-act" id="rs-share" hidden>Share</button>
@@ -551,7 +555,7 @@ __SHOP__
 @media (max-width:860px){#rule{grid-template-columns:1fr}}
 </style>
 <section id="rule" data-shape="3">
-  <a class="pin" id="pin" href="__FEAT_URL__"><img src="__FEAT_IMG__" alt="__FEAT_T__" loading="lazy" decoding="async">
+  <a class="pin" id="pin" href="__FEAT_URL__"><img src="__FEAT_IMG__" width="760" height="1140" alt="__FEAT_T__" loading="lazy" decoding="async">
     <div class="eb">__FEAT_CAT__ guide</div><h3>__FEAT_T__</h3><ol>__STEPS__</ol><div class="rl">The rule: __FEAT_RULE__</div></a>
   <div class="rt"><div class="eb">Every guide, one format</div><h2 class="disp words">Steps that <span class="scr gold">build</span> themselves</h2>
   <p class="fade">A headline, numbered steps, then one rule to remember. Scroll and watch this real guide assemble, then tap it to read the full page.</p>
