@@ -477,7 +477,7 @@ def write_all(guides, site, pinterest):
 {blog_html(g['slug'])}
 {back_link(g['slug'])}
 <a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>
-<p class="muted">Written by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}. Updated {upd_long}.</p></div></div>
+<p class="muted">Edited by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}. Updated {upd_long}.</p></div></div>
 {extras.block(g["slug"], by_slug)}
 {shop_again(g["slug"]) if g["slug"] in extras.EXTRA else ""}
 {SIGNUP_CTA.format(prefix="../")}
@@ -544,7 +544,7 @@ def write_about(guides, org):
     body = f"""<p class="crumbs"><a href="./">Home</a> › About</p><p class="k">About the brand</p>
 <h1>About Elegant Life</h1>
 <p class="tldr"><b>In one line:</b> {html.escape(facts[0][1])}</p>{qa}
-<h2 id="author">About the author: Muhammad Aamir Rao</h2><p>Muhammad Aamir Rao is the founder and editor of Elegant Life. He writes and curates every home, fashion and beauty guide on this site and publishes them on Pinterest.</p>
+<h2 id="author">About the author: Muhammad Aamir Rao</h2><p>Muhammad Aamir Rao is the founder and editor of Elegant Life. He chooses and curates the home, fashion and beauty guides on this site and publishes them on Pinterest. The guides are written and illustrated with the help of AI tools.</p>
 <h2>Latest guides</h2><ul>{latest}</ul>
 <a class="btn" href="{PINTEREST}" target="_blank" rel="noopener">Follow Elegant Life on Pinterest</a>"""
     open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8").write(
