@@ -258,6 +258,8 @@ def main():
     lib_changed = hero_photos(lib) or lib_changed
     from looks import sync as sync_looks
     lib_changed = sync_looks() or lib_changed
+    from inbox import changed as inbox_changed
+    lib_changed = inbox_changed() or lib_changed
     by_slug = {re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"): x["href"] for x in lib}
     newest = found[:HOW_MANY]
     if all(p["id"] in known for p in newest) and [known[p["id"]]["id"] for p in newest] == [p["id"] for p in current]:

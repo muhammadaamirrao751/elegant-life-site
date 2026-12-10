@@ -155,6 +155,15 @@ EXTRA = {
 }
 
 
+def _add_inbox():
+    from inbox import load
+    for slug, x in load()[0].items():
+        EXTRA.setdefault(slug, x)
+
+
+_add_inbox()
+
+
 def faq(slug):
     return EXTRA.get(slug, {}).get("faq", [])
 

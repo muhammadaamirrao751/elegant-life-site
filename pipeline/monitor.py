@@ -75,6 +75,10 @@ def look_checks(guides):
     out.append(("Guides with a shop link", "green", f"{shop} of {len(guides)}"))
     import extras
     out.append(("Longer guides", "green", f"{len(extras.EXTRA)} of {len(guides)}"))
+    from inbox import load
+    good, bad = load()
+    out.append(("Inbox from Muse", "yellow" if bad else "green",
+                f"{len(good)} accepted" + "".join(f"; rejected {n} ({why})" for n, why in bad[:3])))
     return out
 
 
