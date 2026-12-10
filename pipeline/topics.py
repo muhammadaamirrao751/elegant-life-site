@@ -66,7 +66,35 @@ BATHROOM = {
             "See [rental bathroom updates](7-ways-to-update-a-rental-bathroom-without-renovating)."]),
     ],
 }
-TOPICS = [BEDROOM, BATHROOM]
+LIVING = {
+    "slug": "living-room-ideas",
+    "name": "Living room ideas",
+    "title": "Elegant Living Room Ideas: Space, Light and Sofa",
+    "h1": "Elegant living room ideas: space, light, sofa and finishing touches",
+    "desc": "How to plan an elegant living room: make a small space feel bigger, choose a sofa and rug, layer warm lighting and style the finishing touches.",
+    "intro": "An elegant living room is mostly about space and light. Clear what you do not use, place the large pieces, then add lamps and a few finishing touches. Each part below links to a short guide.",
+    "sections": [
+        ("Start with the space", [
+            "Look at the room from the doorway. Notice what blocks the window, what crowds the walkway and what you no longer use. Moving furniture costs nothing, so try that before buying.",
+            "Check your room against these [layout and decor mistakes](7-living-room-mistakes-that-make-it-look-smaller). For tight rooms, see how to [make a small living room look bigger](7-ways-to-make-a-small-living-room-look-bigger) or browse more [small-space ideas](8-small-living-room-ideas-that-feel-bigger)."]),
+        ("Choose the sofa", [
+            "The sofa is usually the largest piece, so measure the wall, the doorway and any stairs first. Sit on it before you decide, and pick a fabric that suits pets, children and how you really live.",
+            "Work through the [checks to make before buying a sofa](7-things-to-check-before-buying-a-sofa). If yours is a pale one, see [cream sofa styling](7-ways-to-style-a-cream-sofa)."]),
+        ("Decide about the rug", [
+            "A rug marks out where people sit and softens sound. Going without shows more floor and is easier to clean. If you use one, check that it is large enough to connect the seats.",
+            "Compare both sides in [rug or no rug](rug-vs-no-rug-in-a-small-living-room-which-one-wins)."]),
+        ("Layer the light", [
+            "One ceiling light tends to feel flat. Add a lamp beside the seat you use most and another in a darker corner, and use warm bulbs. Keep cords away from walkways.",
+            "See how to [light the room in layers](7-ways-to-light-a-living-room-like-a-designer), and what to look for in a [reading lamp](6-features-of-a-perfect-reading-lamp)."]),
+        ("Add texture and finishing touches", [
+            "A few larger pieces usually look calmer than many small ones. Repeat two or three colours and let the textures do the rest.",
+            "For ideas, look at [throw blanket textures](6-throw-blanket-textures-that-matter), a [curated bookshelf](7-ways-to-style-a-bookshelf-that-looks-curated), a [cosy reading corner](7-details-of-a-cozy-reading-nook) and affordable [upgrades that look more luxurious](7-living-room-upgrades-from-cheap-to-luxe)."]),
+        ("Keep it easy every day", [
+            "A room stays elegant when tidying takes minutes. Give remotes, chargers and blankets one home each.",
+            "Try this simple [daily living room routine](7-steps-for-a-calm-living-room-day)."]),
+    ],
+}
+TOPICS = [BEDROOM, BATHROOM, LIVING]
 LINK = re.compile(r"\[([^\]]+)\]\(([a-z0-9-]+)\)")
 
 
@@ -103,7 +131,7 @@ def write(guides, site):
 <h1>{html.escape(t['h1'])}</h1>
 <p class="tldr">{html.escape(t['intro'])}</p>
 {text}
-<h2>All {t['name'].split()[0].lower()} guides</h2><div class="cards">{cards}</div>"""
+<h2>All {t['name'].lower().replace(' ideas', '')} guides</h2><div class="cards">{cards}</div>"""
         image = f"{site}/{have[0]['image']}" if have else None
         open(os.path.join(out, t["slug"] + ".html"), "w", encoding="utf-8").write(
             page(f"{t['title']} | Elegant Life", t["desc"], url, body, ld, image, prefix="../"))
