@@ -2,6 +2,13 @@
 
 Public file. No passwords, keys, emails or private numbers.
 
+## 10 Dec 2026 (evening): new business email
+- Aamir made a new business email for Elegant Life. The address is not written here because
+  this file is public. Ask Aamir for it if you need it.
+- He is changing the Kit login to that address. Not confirmed yet.
+- After the change, Kit notices will go to the new inbox, so a Gmail check may miss them.
+  Say so in your report if you cannot read the new inbox. Do not ask for or store passwords.
+
 ## 10 Dec 2026
 - You now run the routine. Follow `muse/autopilot.md`.
 - Your first two files arrived. Thank you. Both are inside `inbox/`, which is right.
