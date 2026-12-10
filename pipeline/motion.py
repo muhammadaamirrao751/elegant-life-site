@@ -29,6 +29,22 @@ def _srcset(src):
     return f'srcset="{small} 900w, {src} 1800w" sizes="100vw" '
 
 
+def _thumb(src, sizes):
+    """Phones get a 480px-wide copy of each card picture (made here if missing)."""
+    if not src.startswith("assets/"):
+        return ""
+    small = "assets/thumb/" + os.path.splitext(os.path.basename(src))[0] + ".webp"
+    full = os.path.join(ROOT, small)
+    from PIL import Image
+    im = Image.open(os.path.join(ROOT, src))
+    if im.width <= 480:
+        return ""
+    if not os.path.exists(full):
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        im.convert("RGB").resize((480, round(im.height * 480 / im.width)), Image.LANCZOS).save(full, "WEBP", quality=72, method=6)
+    return f'srcset="{small} 480w, {src} {im.width}w" sizes="{sizes}" '
+
+
 def _rule(g):
     r = (g.get("rule") or "").strip()
     return (r[:1].upper() + r[1:] + ".") if r else ""
@@ -57,7 +73,7 @@ def _all_shops(by):
         if slug not in by:
             continue
         url = E(f"https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3177781")
-        cards.append(f'<a class="as" href="{url}" {REL}><img src="{by[slug]["image"]}" width="760" height="1140" alt="Shop at {E(name)}" loading="lazy" decoding="async">'
+        cards.append(f'<a class="as" href="{url}" {REL}><img src="{by[slug]["image"]}" {_thumb(by[slug]["image"], "(max-width:760px) 45vw, 230px")}width="760" height="1140" alt="Shop at {E(name)}" loading="lazy" decoding="async">'
                      f'<b>{E(name)} →</b><small>{E(line)}</small></a>')
     return f'<div class="ag">{"".join(cards)}</div>' if cards else ""
 
@@ -78,7 +94,7 @@ def _shop(guides):
         count[shop] = count.get(shop, 0) + 1
         seen.add(slug)
         g = by[slug]
-        cards.append(f'<div class="sc"><a href="{E(url)}" {REL}><img src="{g["image"]}" width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></a>'
+        cards.append(f'<div class="sc"><a href="{E(url)}" {REL}><img src="{g["image"]}" {_thumb(g["image"], "(max-width:760px) 45vw, 290px")}width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></a>'
                      f'<a class="sb" href="{E(url)}" {REL}>{E("Shop at " + shop if " at " in text else text)} →</a></div>')
         if len(cards) == 8:
             break
@@ -96,11 +112,15 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
     latest = guides[:8]
     feat = next((g for g in guides if g.get("steps") and _rule(g) and g["cat"] == "fashion"), None) or next(g for g in guides if g.get("steps"))
 
-    slides = "".join(
-        f'<figure class="sl{" on" if i == 0 else ""}"><img src="{_hero(g)}" {_srcset(_hero(g))}alt="{E(g["title"])}" '
-        f'{"fetchpriority=high" if i == 0 else "loading=lazy"} decoding="async"></figure>' for i, g in enumerate(heroes))
+    slides = ""
+    for i, g in enumerate(heroes):
+        attrs = f'src="{_hero(g)}" {_srcset(_hero(g))}'
+        if i:  # later slides: the script fills these in just before they are shown
+            attrs = attrs.replace('src="', 'data-src="').replace('srcset="', 'data-srcset="')
+        slides += (f'<figure class="sl{" on" if i == 0 else ""}"><img {attrs}alt="{E(g["title"])}" '
+                   f'{"fetchpriority=high " if i == 0 else ""}decoding="async"></figure>')
     caps = json.dumps([{"t": g["title"], "u": f"guides/{g['slug']}.html", "c": CAT.get(g["cat"], "")} for g in heroes])
-    reel = "".join(f'''<a class="rc tilt" href="guides/{g["slug"]}.html"><div class="ri"><img src="{g["image"]}" width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></div>
+    reel = "".join(f'''<a class="rc tilt" href="guides/{g["slug"]}.html"><div class="ri"><img src="{g["image"]}" {_thumb(g["image"], "(max-width:760px) 70vw, 360px")}width="760" height="1140" alt="{E(g["title"])}" loading="lazy" decoding="async"></div>
 <div class="rm"><small>{CAT.get(g["cat"], "")} · {len(g.get("steps", []))} steps</small><b>{E(g["title"])}</b></div><i class="glare"></i></a>''' for g in latest)
     steps = "".join(f"<li><b>{i + 1}</b>{E(s)}</li>" for i, s in enumerate(feat["steps"][:7]))
     boards = ""
@@ -108,7 +128,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
         g = next((x for x in guides if x["cat"] == c), None)
         if not g:
             continue
-        boards += f'''<a class="bd tilt" href="{pinterest}{BOARDS[c]}/"><img src="{g["image"]}" alt="{label} board" loading="lazy" decoding="async">
+        boards += f'''<a class="bd tilt" href="{pinterest}{BOARDS[c]}/"><img src="{g["image"]}" {_thumb(g["image"], "(max-width:760px) 90vw, 360px")}alt="{label} board" loading="lazy" decoding="async">
 <div><small>Pinterest board</small><b>{label}</b><span>{stats.get(c, "")} pins →</span></div><i class="glare"></i></a>'''
     words = ["Timeless style", "A beautiful home", "Simple beauty", "One rule to remember", "New guides daily"]
     marq = "".join(f"<span>{w}</span><em>✦</em>" for w in words) * 2
@@ -215,7 +235,7 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
 .hero h1 .r{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.18em}
 .hero h1 .scr{font-size:.62em;display:inline-block;transform:rotate(-6deg);margin-left:.2em}
 .ch{display:inline-block;transform-origin:50% 100%}
-.js .hero .ch,.js .fade0{opacity:0}.js.ready .hero .ch,.js.ready .fade0{opacity:1}
+@media (min-width:761px){.js .hero .ch,.js .fade0{opacity:0}.js.ready .hero .ch,.js.ready .fade0{opacity:1}}
 .hero p{max-width:460px;color:#ddd3c0;margin:22px 0 30px}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
 .mag{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:50px;border:1px solid var(--gold);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;z-index:0}
@@ -615,11 +635,12 @@ if(!touch&&!reduce){var lastS=0;addEventListener('pointermove',function(e){var n
 /* hero slideshow */
 var caps=__CAPS__,sl=document.querySelectorAll('.sl'),bars=document.getElementById('bars'),cur=0,tm;
 caps.forEach(function(c,i){var b=document.createElement('button');b.className='bar';b.setAttribute('aria-label','Show slide '+(i+1));b.innerHTML='<i></i>';b.onclick=function(){go(i)};bars.appendChild(b)});
-function go(i){sl[cur].classList.remove('on');cur=(i+sl.length)%sl.length;sl[cur].classList.add('on');
+function fill(i){var m=sl[(i+sl.length)%sl.length].querySelector('img[data-src]');if(m){m.srcset=m.dataset.srcset||'';m.src=m.dataset.src;m.removeAttribute('data-src')}}
+function go(i){sl[cur].classList.remove('on');cur=(i+sl.length)%sl.length;fill(cur);sl[cur].classList.add('on');
   bars.querySelectorAll('.bar').forEach(function(b,j){b.classList.toggle('on',j===cur);b.classList.toggle('done',j<cur)});
   document.getElementById('nowt').textContent=caps[cur].t;document.getElementById('now').href=caps[cur].u;
   clearTimeout(tm);if(!reduce)tm=setTimeout(function(){go(cur+1)},6000)}
-go(0);var tx=0;var hero=document.querySelector('.hero');
+go(0);addEventListener('load',function(){setTimeout(function(){fill(cur+1)},3000)});var tx=0;var hero=document.querySelector('.hero');
 hero.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
 hero.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
 
@@ -686,8 +707,8 @@ function motion(){
   G.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
   ST.create({start:0,end:'max',onUpdate:function(s){camP=s.progress}});
   document.querySelectorAll('[data-shape]').forEach(function(s){ST.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:function(e){if(e.isActive)shapeIdx=+s.dataset.shape}})});
-  document.documentElement.classList.add('ready');G.fromTo('.hero .ch',{yPercent:115,rotateX:-90,opacity:0},{yPercent:0,rotateX:0,opacity:1,stagger:.05,duration:1.3,ease:'expo.out'});
-  G.fromTo('.fade0',{y:30,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out',delay:.5});
+  document.documentElement.classList.add('ready');if(innerWidth>760)G.fromTo('.hero .ch',{yPercent:115,rotateX:-90,opacity:0},{yPercent:0,rotateX:0,opacity:1,stagger:.05,duration:1.3,ease:'expo.out'});
+  if(innerWidth>760)G.fromTo('.fade0',{y:30,opacity:0},{y:0,opacity:1,stagger:.12,duration:1,ease:'power3.out',delay:.5});
   G.to('.hin',{yPercent:-25,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   G.fromTo('#mq',{xPercent:0},{xPercent:-40,ease:'none',scrollTrigger:{trigger:'.marq',start:'top bottom',end:'bottom top',scrub:true}});
   document.querySelectorAll('.words').forEach(function(h){G.from(h.querySelectorAll('.wd'),{yPercent:120,rotate:5,duration:1.1,stagger:.07,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 82%'}})});
@@ -707,7 +728,9 @@ setTimeout(function(){document.documentElement.classList.add('ready')},2500);
 if(reduce){document.getElementById('track').classList.add('nojs-scroll');return}
 var CDN='https://cdnjs.cloudflare.com/ajax/libs/';
 load(CDN+'gsap/3.12.5/gsap.min.js').then(function(){return load(CDN+'gsap/3.12.5/ScrollTrigger.min.js')}).then(motion).catch(function(){document.getElementById('track').classList.add('nojs-scroll')});
-addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){Promise.all([load(CDN+'three.js/r128/three.min.js'),document.fonts?document.fonts.load("italic 500 300px 'Cormorant Garamond'").catch(function(){}):0]).then(stage).catch(function(){})})});
+function start3d(){(window.requestIdleCallback||setTimeout)(function(){Promise.all([load(CDN+'three.js/r128/three.min.js'),document.fonts?document.fonts.load("italic 500 300px 'Cormorant Garamond'").catch(function(){}):0]).then(stage).catch(function(){})})}
+if(innerWidth>760&&!touch)addEventListener('load',start3d);
+else{var ev=['pointerdown','touchstart','scroll'],once=function(){ev.forEach(function(n){removeEventListener(n,once)});start3d()};ev.forEach(function(n){addEventListener(n,once,{passive:true})})}
 })();
 </script>
 </body>
