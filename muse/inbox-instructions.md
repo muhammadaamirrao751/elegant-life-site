@@ -3,11 +3,13 @@
 Public file. No passwords or keys here.
 
 ## Your job, once a day
+0. Read `muse/board.md` first. When you finish, add a short note to `muse/report.md`.
 1. Pick up to 2 home or fashion guides that are not longer yet. A guide is already done if
    `inbox/<slug>.json` exists or its slug is listed in `pipeline/extras.py`.
    Guide names (slugs) are in `data/guides.json`. Beauty and health guides are not accepted.
 2. Write one file per guide: `inbox/<slug>.json`.
-3. Commit to the `main` branch. Add or edit files in `inbox/` ONLY. Never change any other file.
+3. Commit to the `main` branch. Add or edit files in `inbox/` and `muse/report.md` ONLY. Never change any other file.
+   Start each commit message with `muse:`.
 
 ## File layout
 ```json

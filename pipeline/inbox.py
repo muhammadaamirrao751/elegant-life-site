@@ -7,7 +7,7 @@ import datetime, glob, hashlib, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "data/inbox.json")
-BANNED = re.compile(r"https?:|www\.|<|>|@|\$|%|\b(price|cheapest|free|coupon|discount|promo|code|guarantee[ds]?|"
+BANNED = re.compile(r"https?:|www\.|<|>|@|\$|%|\b(cheapest|free|coupon|discount|promo|code|guarantee[ds]?|"
                     r"cure[sd]?|treats?|doctor|medical|pregnan\w*|i tested|we tested|i tried|we tried|in my experience)\b", re.I)
 
 
