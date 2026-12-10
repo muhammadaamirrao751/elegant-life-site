@@ -83,7 +83,8 @@ def check_site():
                 continue
             open_ += [f"{url}: {p}" for p in page_problems(url, text)]
             plain = re.sub(r"<(script|style)\b.*?</\1>", " ", text, flags=re.S)
-            if "/guides/" in url and not url.endswith("/") and len(re.sub(r"<[^>]+>", " ", plain).split()) < 300:
+            plain_words = re.sub(r'<p class="readnext">.*?</p>', " ", plain, flags=re.S)  # not real content
+            if "/guides/" in url and not url.endswith("/") and len(re.sub(r"<[^>]+>", " ", plain_words).split()) < 300:
                 thin.append(url)
             for href in re.findall(r'<a [^>]*href="([^"{}]+)"', plain):
                 href = html.unescape(href)
