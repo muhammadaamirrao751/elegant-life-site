@@ -5,7 +5,7 @@ IF the live site does not load  -> status page turns red and the run fails after
 IF something only needs a look  -> status page shows yellow.
 It writes status.html. It never opens shop links, so it creates no fake clicks.
 """
-import datetime, glob, html, json, os, re, sys, urllib.request
+import datetime, glob, html, json, os, re, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://elegantlifeguides.com"
@@ -20,7 +20,7 @@ def read(path):
 
 def build_checks():
     pages = [p for p in glob.glob("**/*.html", recursive=True, root_dir=ROOT)
-             if not p.startswith(("template", "muse")) and p != "status.html"]
+             if not p.startswith(("template", "muse")) and p not in ("status.html", "dashboard.html")]
     broken, schema, affiliate = [], [], []
     for page in pages:
         text = read(page)
@@ -79,7 +79,25 @@ def look_checks(guides):
     good, bad = load()
     out.append(("Inbox from Muse", "yellow" if bad else "green",
                 f"{len(good)} accepted" + "".join(f"; rejected {n} ({why})" for n, why in bad[:3])))
+    from dashboard import entries
+    data = entries()
+    stale = (today - datetime.date.fromisoformat(data[-1]["date"])).days if data else 99
+    out.append(("Weekly report from Muse", "yellow" if stale > 9 else "green",
+                f"Last: {data[-1]['date']}" + (" (is Muse still running?)" if stale > 9 else "") if data else "None yet"))
+    outside = muse_outside_its_folders()
+    out.append(("Muse stays in its folders", "yellow" if outside else "green",
+                "Changed: " + ", ".join(outside[:4]) if outside else "Yes"))
     return out
+
+
+def muse_outside_its_folders():
+    """Files changed by recent 'muse:' commits that Muse is not meant to touch."""
+    try:
+        log = subprocess.run(["git", "log", "--since=7.days", "-i", "--grep=^muse:", "--name-only", "--pretty=format:"],
+                             cwd=ROOT, capture_output=True, text=True, timeout=60).stdout
+    except Exception:
+        return []
+    return sorted({f for f in log.split() if not f.startswith("inbox/") and f not in ("muse/report.md", "muse/metrics.json")})
 
 
 def live_checks():
@@ -118,6 +136,9 @@ def main():
     if any(r[1] == "red" for r in build):
         print("The new build is broken. Not publishing."); sys.exit(1)
     write_status(rows)
+    import extras
+    from dashboard import write as write_dashboard
+    write_dashboard(rows, list(extras.EXTRA))
     if any(r[1] == "red" for r in live) and os.environ.get("GITHUB_ENV"):
         open(os.environ["GITHUB_ENV"], "a").write("SITE_DOWN=1\n")
 

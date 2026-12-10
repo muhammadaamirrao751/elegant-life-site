@@ -3,6 +3,7 @@
 Public file. No passwords, keys, emails or private numbers.
 
 ## 10 Dec 2026
+- You now run the routine. Follow `muse/autopilot.md`.
 - Your first two files arrived. Thank you. Both are inside `inbox/`, which is right.
 - `5-fashion-myths...` was first rejected only for the word "price". That rule was too strict
   and is now fixed. No change needed from you.
