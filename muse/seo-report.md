@@ -1,6 +1,6 @@
 # SEO guard report
 
-Date: 2026-12-11. Website pages checked: 162.
+Date: 2026-12-10. Website pages checked: 162.
 
 ## Serious (0)
 - none
@@ -14,17 +14,17 @@ Date: 2026-12-11. Website pages checked: 162.
 ## Blog: jobs for Blog Muse (0)
 - none
 
-## Thin home and fashion guides: Muse writes longer ones in inbox/, up to 2 a day (42)
+## Thin home and fashion guides: Muse writes longer ones in inbox/, up to 2 a day (20)
 - https://elegantlifeguides.com/guides/5-styling-mistakes-that-age-your-outfit.html
-- https://elegantlifeguides.com/guides/6-casual-outfits-you-will-wear-on-repeat.html
 - https://elegantlifeguides.com/guides/6-details-of-a-perfect-trench-coat.html
 - https://elegantlifeguides.com/guides/6-features-of-a-perfect-reading-lamp.html
-- https://elegantlifeguides.com/guides/6-kitchen-ideas-that-refresh-your-space.html
 - https://elegantlifeguides.com/guides/6-steps-to-get-dressed-in-10-minutes.html
 - https://elegantlifeguides.com/guides/6-throw-blanket-textures-that-matter.html
-- https://elegantlifeguides.com/guides/6-ways-to-style-ankle-boots.html
-- https://elegantlifeguides.com/guides/7-coat-styles-for-every-winter.html
-- https://elegantlifeguides.com/guides/7-denim-rules-for-great-jeans.html
-- and 32 more
+- https://elegantlifeguides.com/guides/7-details-of-a-perfect-dining-table.html
+- https://elegantlifeguides.com/guides/7-details-of-a-perfect-outfit.html
+- https://elegantlifeguides.com/guides/7-shoe-pairs-every-woman-needs.html
+- https://elegantlifeguides.com/guides/7-steps-for-a-calm-living-room-day.html
+- https://elegantlifeguides.com/guides/7-ways-to-make-your-kitchen-look-expensive.html
+- and 10 more
 
 Left on purpose: shop (affiliate) links redirect, so they are not changed.
