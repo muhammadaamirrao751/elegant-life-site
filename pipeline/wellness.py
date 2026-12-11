@@ -330,6 +330,8 @@ ARTICLES = [
      "<p>For example, if your maintenance is 2,200 calories, a gentle target is about 1,950 and a steady one about 1,700. These are estimates, and your results may differ.</p>"
      '<h2>How to begin</h2><ol><li><a href="calorie-calculator.html">Work out your daily calories</a>.</li><li>Pick the gentle or steady option.</li>'
      "<li>Plan meals you enjoy and can repeat. Including protein may help you feel satisfied.</li><li>Review after a few weeks and adjust if needed.</li></ol>"
+     '<h2>How fast is safe?</h2><p>In Australia, the government-funded <a href="https://www.healthdirect.gov.au/weight-loss-and-dieting" target="_blank" rel="noopener">healthdirect</a> service '
+     "puts a safe, steady pace of weight loss at roughly 0.5 to 1 kg a week. Our two choices aim at the lower end of that or slower.</p>"
      '<h2>Stay safe</h2><p>Bigger is not better. <a href="https://www.nutrition.org.uk/health-conditions/obesity-healthy-weight-loss-and-nutrition/" target="_blank" rel="noopener">The British Nutrition Foundation</a> '
      "advises gradual loss and says rapid weight loss needs medical supervision. Our calculator sets no loss target below 1,200 calories a day for women or 1,500 for men, and none if BMI is under 18.5.</p>"
      "<p>This is general information for healthy adults, not medical advice. Check with a doctor or dietitian first if you are pregnant, breastfeeding, have a medical condition or have had an eating disorder. "
