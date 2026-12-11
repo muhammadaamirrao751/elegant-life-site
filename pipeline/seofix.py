@@ -13,7 +13,8 @@ TAILS = (" A free step-by-step guide from Elegant Life.",
 # First publish dates of the hand-written topic pages (from the repository history).
 TOPIC_DATES = {"topics/bathroom-ideas.html": "2026-12-10", "topics/bedroom-ideas.html": "2026-12-10",
                "topics/living-room-ideas.html": "2026-12-11",
-               "topics/skincare-routine.html": "2026-12-11"}
+               "topics/skincare-routine.html": "2026-12-11",
+               "topics/fashion-style.html": "2026-12-12"}
 
 
 def pages():

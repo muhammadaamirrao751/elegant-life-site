@@ -21,7 +21,7 @@ def read(path):
 
 def build_checks():
     pages = [p for p in glob.glob("**/*.html", recursive=True, root_dir=ROOT)
-             if not p.startswith(("template", "muse")) and p not in ("status.html", "dashboard.html")]
+             if not p.startswith(("template", "muse", "google")) and p not in ("status.html", "dashboard.html")]
     broken, schema, affiliate = [], [], []
     for page in pages:
         text = read(page)
@@ -63,6 +63,19 @@ def build_checks():
     except Exception:
         seo.append("sitemap.xml cannot be read")
     add("Sitemap can be read", seo, "Yes", "Broken sitemap")
+    titles, bad_meta = {}, []
+    for page in pages:
+        text = read(page)
+        if 'content="noindex' in text or 'http-equiv="refresh"' in text:
+            continue
+        found = re.search(r"<title>(.*?)</title>", text, re.S)
+        if found:
+            titles.setdefault(found.group(1).strip(), []).append(page)
+        if 'rel="canonical"' not in text or any(" alt=" not in tag for tag in re.findall(r"<img\b[^>]*>", re.sub(r"<script\b.*?</script>", "", text, flags=re.S))):
+            bad_meta.append(page)
+    doubled = [v for v in titles.values() if len(v) > 1]
+    add("Every page has its own title", doubled, "Yes", f"Same title on {doubled[:2]}")
+    add("Main address and picture text", bad_meta, "All set", f"Missing on {len(bad_meta)} pages, e.g. {bad_meta[:3]}")
     from seofix import pages as seo_pages, indexable, fix_page
     open_loops = [p for p in seo_pages() if fix_page(p, read(p)) != read(p)]
     out.append(("Search problems left open", "yellow" if open_loops else "green",

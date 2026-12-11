@@ -59,6 +59,8 @@ def question(head):
     if m: return f"What are the {'' if NOT_BEST.search(m.group(1)) else 'best '}{m.group(1)}?"
     return h + "?"
 
+from priority import META
+
 def meta_for(g):
     """Search-result title (<=60 chars) and description (<=155 chars, whole sentences)."""
     cat = CAT_LABEL.get(g["cat"], g["cat"].title())
@@ -440,7 +442,7 @@ def write_all(guides, site, pinterest):
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
         upd = g.get("updated") or g["added"]
         upd_long = datetime.date.fromisoformat(upd).strftime("%-d %B %Y")
-        meta_title, desc = meta_for(g)
+        meta_title, desc = META.get(g["slug"]) or meta_for(g)
         # the next 6 in the same category (wrapping round), so every guide gets links from 6 others
         same = [r for r in guides if r["cat"] == g["cat"]]
         k = next(n for n, r in enumerate(same) if r is g)
