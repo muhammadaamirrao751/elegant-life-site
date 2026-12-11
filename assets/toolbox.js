@@ -1,0 +1,159 @@
+/* Elegant Life calculators. Everything runs on the visitor's device. */
+var DAY = 864e5;
+function num(x, dp) {
+  if (!isFinite(x)) return '–';
+  return x.toLocaleString(undefined, { maximumFractionDigits: dp == null ? 2 : dp });
+}
+function money(x) {
+  return isFinite(x) ? x.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '–';
+}
+/* Equal payment on a loan: r is the rate per period, n the number of periods. */
+function pmt(amount, r, n) { return r ? amount * r / (1 - Math.pow(1 + r, -n)) : amount / n; }
+/* Starting sum plus a payment at the end of each period. */
+function grow(start, pay, r, n) { var f = Math.pow(1 + r, n); return start * f + (r ? pay * (f - 1) / r : pay * n); }
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+function hms(s) {
+  s = Math.round(s);
+  var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x;
+}
+function today() { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
+function date(t) {
+  return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+/* Whole years, months and days from a to b. */
+function ymd(a, b) {
+  var x = new Date(a), months = 0;
+  var add = function (n) {
+    var y = x.getUTCFullYear(), m = x.getUTCMonth() + n;
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return Date.UTC(y, m, Math.min(x.getUTCDate(), last));
+  };
+  while (add(months + 1) <= b) months++;
+  return [Math.floor(months / 12), months % 12, Math.round((b - add(months)) / DAY)];
+}
+function lines(text) {
+  return String(text).split(/\n/).map(function (l) { return l.trim().split(/[\s,;]+/); }).filter(function (r) { return r[0]; });
+}
+/* Fair random whole number from 0 to n - 1. */
+function rand(n) {
+  var buf = new Uint32Array(1), limit = 4294967296 - 4294967296 % n;
+  do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+  return buf[0] % n;
+}
+
+/* Scientific calculator: a small parser, so typed text is never run as code. */
+function science(text, degrees) {
+  var s = String(text).replace(/\s+/g, '').toLowerCase().replace(/×/g, '*').replace(/÷/g, '/').replace(/π/g, 'pi');
+  var i = 0, bad = 'Check your sum';
+  var turn = degrees ? Math.PI / 180 : 1;
+  var F = {
+    sin: function (x) { return Math.sin(x * turn); }, cos: function (x) { return Math.cos(x * turn); },
+    tan: function (x) { return Math.tan(x * turn); }, sqrt: Math.sqrt, log: Math.log10, ln: Math.log
+  };
+  function eat(c) { if (s[i] === c) { i++; return true; } return false; }
+  function sum() { var v = product(); for (;;) { if (eat('+')) v += product(); else if (eat('-')) v -= product(); else return v; } }
+  function product() {
+    var v = signed();
+    for (;;) {
+      if (eat('*')) v *= signed(); else if (eat('/')) v /= signed(); else if (eat('%')) v %= signed(); else return v;
+    }
+  }
+  function signed() { if (eat('-')) return -signed(); if (eat('+')) return signed(); return power(); }
+  function power() { var v = factorial(); return eat('^') ? Math.pow(v, signed()) : v; }
+  function factorial() {
+    var v = atom();
+    while (eat('!')) {
+      if (v < 0 || v % 1 || v > 170) throw 0;
+      var r = 1; for (var k = 2; k <= v; k++) r *= k; v = r;
+    }
+    return v;
+  }
+  function atom() {
+    if (eat('(')) { var v = sum(); eat(')'); return v; }
+    var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+    if (m) { i += m[0].length; return +m[0]; }
+    m = /^(sin|cos|tan|sqrt|log|ln|pi|e)/.exec(s.slice(i));
+    if (!m) throw 0;
+    i += m[0].length;
+    if (m[0] === 'pi') return Math.PI;
+    if (m[0] === 'e') return Math.E;
+    if (!eat('(')) throw 0;
+    var a = sum(); eat(')'); return F[m[0]](a);
+  }
+  try {
+    var out = sum();
+    return i === s.length && isFinite(out) ? String(+out.toPrecision(12)) : bad;
+  } catch (e) { return bad; }
+}
+
+/* Units: size of one unit in the base unit of its kind. Temperature is handled apart. */
+var UNITS = {
+  Length: { millimetre: 0.001, centimetre: 0.01, metre: 1, kilometre: 1000, inch: 0.0254, foot: 0.3048, yard: 0.9144, mile: 1609.344 },
+  Weight: { gram: 0.001, kilogram: 1, tonne: 1000, ounce: 0.028349523125, pound: 0.45359237, stone: 6.35029318 },
+  Temperature: { Celsius: 1, Fahrenheit: 1, Kelvin: 1 },
+  Area: { 'square metre': 1, 'square foot': 0.09290304, 'square yard': 0.83612736, acre: 4046.8564224, hectare: 10000 },
+  Volume: { millilitre: 0.001, litre: 1, 'US cup': 0.2365882365, 'US pint': 0.473176473, 'US gallon': 3.785411784, 'cubic metre': 1000 },
+  Speed: { 'km per hour': 1, 'miles per hour': 1.609344, 'metres per second': 3.6, knot: 1.852 },
+  Data: { byte: 1, kilobyte: 1e3, megabyte: 1e6, gigabyte: 1e9, terabyte: 1e12 }
+};
+function convert(x, from, to) {
+  var a = from.split('|'), b = to.split('|');
+  if (a[0] !== b[0]) return 'Choose two units of the same kind';
+  if (a[0] === 'Temperature') {
+    var c = a[1] === 'Celsius' ? x : a[1] === 'Kelvin' ? x - 273.15 : (x - 32) * 5 / 9;
+    return num(b[1] === 'Celsius' ? c : b[1] === 'Kelvin' ? c + 273.15 : c * 9 / 5 + 32, 4) + ' ' + b[1];
+  }
+  var r = x * UNITS[a[0]][a[1]] / UNITS[b[0]][b[1]];
+  return (Math.abs(r) >= 1e-4 && Math.abs(r) < 1e15 ? num(r, 6) : r.toPrecision(6)) + ' ' + b[1];
+}
+
+function tool(calculate) {
+  var form = document.getElementById('calc'), out = document.getElementById('out');
+  var from = document.getElementById('from'), to = document.getElementById('to');
+  if (from && to) {
+    [from, to].forEach(function (sel, n) {
+      Object.keys(UNITS).forEach(function (kind) {
+        var g = document.createElement('optgroup'); g.label = kind;
+        Object.keys(UNITS[kind]).forEach(function (u) { g.appendChild(new Option(u, kind + '|' + u)); });
+        sel.appendChild(g);
+      });
+      sel.value = n ? 'Length|foot' : 'Length|metre';
+    });
+  }
+  function values() {
+    var v = {};
+    [].forEach.call(form.querySelectorAll('input,select,textarea'), function (e) {
+      if (e.type === 'checkbox') v[e.id] = e.checked;
+      else if (e.type === 'number') v[e.id] = e.value === '' ? NaN : +e.value;
+      else if (e.type === 'date') v[e.id] = e.value ? Date.parse(e.value + 'T00:00:00Z') : NaN;
+      else v[e.id] = e.value;
+    });
+    return v;
+  }
+  function run() {
+    var rows;
+    var empty = [].some.call(form.querySelectorAll('input[type=number]'), function (e) { return e.value === ''; });
+    try { rows = empty ? [['Fill in every box', 'A number is missing']] : calculate(values()); }
+    catch (e) { rows = [['Check your numbers', 'This cannot be worked out']]; }
+    out.textContent = '';
+    rows.forEach(function (r) {
+      var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = r[0];
+      dd.textContent = /(^|[^a-z])(NaN|Infinity)/.test(r[1]) ? 'Check your numbers' : r[1];
+      d.appendChild(dt); d.appendChild(dd); out.appendChild(d);
+    });
+  }
+  form.addEventListener('input', run);
+  form.addEventListener('change', run);
+  form.addEventListener('click', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-k');
+    if (!k) return;
+    var x = document.getElementById('x');
+    if (k === 'clear') x.value = '';
+    else if (k === 'back') x.value = x.value.slice(0, -1);
+    else if (k !== 'again') x.value += k;
+    run();
+  });
+  run();
+}

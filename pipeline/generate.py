@@ -148,6 +148,7 @@ def seo_block(pins, guides=(), question=None, answer_text=None):
     return feed + "\n".join('    <script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in data) + "\n"
 
 def write_sitemap(pins, guides=()):
+    import toolbox
     today = datetime.date.today().isoformat()
     imgs = "".join(f"\n    <image:image><image:loc>{SITE}/{p['image']}</image:loc><image:title>{html.escape(p['title'])}</image:title></image:image>" for p in pins)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
@@ -159,7 +160,8 @@ def write_sitemap(pins, guides=()):
         f"  <url>\n    <loc>{SITE}/privacy.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         + "".join(f"  <url>\n    <loc>{SITE}/{n}.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for n in ("terms", "cookies"))
         + f"  <url>\n    <loc>{SITE}/calculators/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
-        f"  <url>\n    <loc>{SITE}/wellness/calorie-calculator.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        + "".join(f"  <url>\n    <loc>{SITE}/calculators/{c}.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for c in toolbox.slugs())
+        + f"  <url>\n    <loc>{SITE}/wellness/calorie-calculator.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/wellness/what-is-a-calorie-deficit.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/wellness/tdee-explained.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
