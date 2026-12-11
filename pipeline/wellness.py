@@ -27,8 +27,12 @@ EXPLAIN = [
       "This tool will not suggest a loss target below 1200 calories a day for women or 1500 for men, or if your BMI is under 18.5."]),
     ("How much protein do I need?",
      ["A common baseline for a sedentary adult is 0.8 grams per kilogram of body weight a day. Active people often aim for about 1.2 to 2 grams per kilogram.",
+      "In Australia, the recommended dietary intake for adults aged 19 to 70 is 0.75 grams per kilogram for women and 0.84 for men. It is higher after 70.",
       "For a BMI over 30, this tool bases protein on the weight at BMI 30, so the figure does not become very high.",
       "If you have kidney disease or another medical condition, ask your doctor before changing your protein intake."]),
+    ("How many calories do I need to build muscle?",
+     ["Muscle building usually pairs strength training with a small calorie surplus. The gym chart tab adds about 250 calories a day above your estimated maintenance.",
+      "A 2019 research review on bodybuilders suggests beginner and intermediate lifters aim to gain about 0.25 to 0.5 per cent of body weight a week, and experienced lifters go slower."]),
     ("How do I make a gym calorie chart?",
      ["Start with your maintenance calories (TDEE). To lose fat, eat below it. To build muscle, eat a little above it, about 250 calories a day. To keep your weight, eat about the same.",
       "Set protein next. Sports nutrition guidance says 1.4 to 2 grams per kilogram a day is enough for most people who exercise. Then set fat, and give the rest to carbs.",
@@ -43,7 +47,9 @@ SOURCES = [("National Library of Medicine: Mifflin-St Jeor equation", "https://w
            ("California State University: estimating protein needs", "https://pressbooks.calstate.edu/nutritionandfitness/chapter/7-5-estimating-protein-needs/"),
            ("International Society of Sports Nutrition: protein and exercise", "https://pubmed.ncbi.nlm.nih.gov/28642676/"),
            ("CDC: adult BMI categories", "https://www.cdc.gov/bmi/adult-calculator/"),
-           ("National Institutes of Health (NIDDK): Body Weight Planner", "https://www.niddk.nih.gov/bwp")]
+           ("National Institutes of Health (NIDDK): Body Weight Planner", "https://www.niddk.nih.gov/bwp"),
+           ("Australian Government and NHMRC: protein reference values", "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/protein"),
+           ("Iraki and others, 2019: nutrition for bodybuilders in the off-season", "https://pubmed.ncbi.nlm.nih.gov/31247944/")]
 
 EXTRA = """<style>
 .kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font:600 .75rem Archivo,sans-serif;margin:0}
