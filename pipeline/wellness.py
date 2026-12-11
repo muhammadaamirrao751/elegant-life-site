@@ -270,7 +270,7 @@ $("save").onclick=function(){
     x.fillStyle="rgba(255,240,200,.055)";x.fill();x.strokeStyle="rgba(243,221,143,.3)";x.lineWidth=1.5;x.stroke()}
   function head(cx,py,fs){text("E L E G A N T   L I F E",cx,py,"600 "+Math.round(fs*.35)+"px "+SANS,SOFT);text("My Daily Calories",cx,py+fs*1.03,"600 "+fs+"px "+SERIF,GOLD)}
   function ball(cx,cy,d){if(orb.draw)x.drawImage(orb.canvas,cx-d/2,cy-d/2,d,d);x.shadowColor="#000";x.shadowBlur=26;
-    text(card.kcal,cx,cy+d*.045,"600 "+Math.round(d*.27)+"px "+SERIF,"#fff");text("KCAL A DAY (ESTIMATE)",cx,cy+d*.145,"600 "+Math.round(d*.046)+"px "+SANS,"#fff");x.shadowBlur=0}
+    text(card.kcal,cx,cy+d*.045,"600 "+Math.round(d*.27)+"px "+SERIF,"#fff");text("KCAL A DAY (ESTIMATE)",cx,cy+d*.175,"600 "+Math.round(d*.046)+"px "+SANS,"#fff");x.shadowBlur=0}
   function note(cx,py,max,fs){x.font=fs+"px "+SANS;x.fillStyle="#e8dfcc";wrap($("note").textContent,cx,py,max,Math.round(fs*1.2))}
   var macros=[["Protein",$("protein").textContent],["Carbs",$("carbs").textContent],["Fat",$("fat").textContent]];
   var stats=[["Maintenance",r.res[0][1]],["At rest (BMR)",r.res[1][1]],["BMI",$("bmi").textContent+"  "+$("bmicat").textContent.replace("BMI: ","").replace(" range","")],["Healthy weight",r.res[3][1]]];
@@ -309,6 +309,53 @@ try{var s=JSON.parse(sessionStorage.getItem("elBody"));if(s&&s.cm>=120&&s.cm<=23
 run()})();</script>"""
 
 
+CARE = ("<p><em>Written with AI help. Not reviewed by a doctor or dietitian.</em></p>")
+
+ARTICLES = [
+    ("what-is-a-calorie-deficit", "What Is a Calorie Deficit? A Gentle Beginner Guide | Elegant Life",
+     "A calorie deficit means eating less energy than you use. How big it should be, how to begin and how to stay safe.",
+     "What is a calorie deficit? A gentle guide for beginners",
+     "<p>A calorie deficit means eating less energy than your body uses. Your starting point is your maintenance calories: roughly what keeps your weight steady.</p>"
+     "<h2>How big should it be?</h2><p>Start modestly. Our calculator offers two choices:</p>"
+     "<ul><li><strong>Gentle:</strong> about 250 calories a day below maintenance</li><li><strong>Steady:</strong> about 500 calories a day below maintenance</li></ul>"
+     "<p>For example, if your maintenance is 2,200 calories, a gentle target is about 1,950 and a steady one about 1,700. These are estimates, and your results may differ.</p>"
+     '<h2>How to begin</h2><ol><li><a href="calorie-calculator.html">Work out your daily calories</a>.</li><li>Pick the gentle or steady option.</li>'
+     "<li>Plan meals you enjoy and can repeat. Including protein may help you feel satisfied.</li><li>Review after a few weeks and adjust if needed.</li></ol>"
+     '<h2>Stay safe</h2><p>Bigger is not better. <a href="https://www.nutrition.org.uk/health-conditions/obesity-healthy-weight-loss-and-nutrition/" target="_blank" rel="noopener">The British Nutrition Foundation</a> '
+     "advises gradual loss and says rapid weight loss needs medical supervision. Our calculator sets no loss target below 1,200 calories a day for women or 1,500 for men, and none if BMI is under 18.5.</p>"
+     "<p>This is general information for healthy adults, not medical advice. Check with a doctor or dietitian first if you are pregnant, breastfeeding, have a medical condition or have had an eating disorder. "
+     'In Australia, the Butterfly National Helpline is <a href="tel:1800334673">1800 33 4673</a>.</p>'),
+    ("tdee-explained", "TDEE Explained in Plain Words | Elegant Life",
+     "TDEE is the energy you use in a whole day. What goes into it, how it is estimated and what to do with the number.",
+     "TDEE explained in plain words",
+     "<p>TDEE means total daily energy expenditure: the calories you use in a whole day. It is also called your maintenance calories.</p>"
+     "<h2>What goes into it</h2><ul><li>Energy your body uses at rest (breathing, circulation, keeping warm)</li><li>Daily movement, such as walking and housework</li><li>Exercise</li><li>Digesting food</li></ul>"
+     "<h2>How it is estimated</h2><p>Our calculator first estimates your resting energy from sex, age, height and weight, using the Mifflin-St Jeor equation. It then multiplies that by your activity level.</p>"
+     "<p>Pick your activity level honestly. Choosing a level that is too high makes the number too big.</p>"
+     '<h2>What to do with the number</h2><table class="plan"><tr><th>Your goal</th><th>Starting point</th></tr><tr><td>Keep your weight</td><td>About your TDEE</td></tr>'
+     "<tr><td>Lose weight gently</td><td>About 250 to 500 calories below</td></tr><tr><td>Build muscle</td><td>About 250 calories above, with strength training</td></tr></table>"
+     "<p>Treat it as an estimate, not a rule. Watch your weight over a few weeks and adjust.</p>"
+     '<p><a href="calorie-calculator.html">Check your TDEE and protein</a> with our free tool.</p>'
+     "<p>This is general information for healthy adults, not medical advice. Ask a doctor or dietitian before changing your diet if you have a medical condition.</p>"),
+]
+
+RELATED = ('<h2>Related guides</h2><ul><li><a href="what-is-a-calorie-deficit.html">New to this? Read what a calorie deficit is</a></li>'
+           '<li><a href="tdee-explained.html">What does TDEE mean?</a></li></ul>')
+
+
+def write_articles(site):
+    for i, (slug, title, desc, h1, text) in enumerate(ARTICLES):
+        url = f"{site}/wellness/{slug}.html"
+        other = ARTICLES[1 - i]
+        body = (STYLE + EXTRA + '<p class="crumbs"><a href="../">Home</a> › <a href="calorie-calculator.html">Calorie calculator</a></p>'
+                f'<p class="kicker">Elegant Life Wellness</p><h1>{h1}</h1>{text}{CARE}'
+                f'<p>Read next: <a href="{other[0]}.html">{other[3]}</a></p>')
+        ld = [{"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "url": url,
+               "datePublished": "2026-12-11", "author": {"@type": "Organization", "name": "Elegant Life"}}]
+        doc = guides.page(title, desc, url, body, ld, prefix="../")
+        open(os.path.join(ROOT, "wellness", slug + ".html"), "w", encoding="utf-8").write(doc)
+
+
 def write(site):
     guides.SITE = guides.SITE or site
     guides.PINTEREST = guides.PINTEREST or "https://www.pinterest.com/raotraders429/"
@@ -324,7 +371,7 @@ def write(site):
               "Talk to a health professional before changing your diet, especially if you have a medical condition.</p>"
               "<p>If food, weight or body image is worrying you, support is available. In Australia, call the Butterfly National Helpline on "
               '<a href="tel:1800334673">1800 33 4673</a>.</p>'
-            + f"<h2>Sources</h2><ul>{sources}</ul>"
+            + RELATED + f"<h2>Sources</h2><ul>{sources}</ul>"
             + '<p><a href="../calculators/">See all our free calculators</a></p>'
             + ORB_SCRIPT + SCRIPT)
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Elegant Life Calorie Calculator", "url": url,
@@ -336,3 +383,4 @@ def write(site):
                       url, body, ld, prefix="../")
     os.makedirs(os.path.join(ROOT, "wellness"), exist_ok=True)
     open(os.path.join(ROOT, PATH), "w", encoding="utf-8").write(doc)
+    write_articles(site)

@@ -48,7 +48,7 @@ def write_llms(guides, answer_text):
     lines = ["# Elegant Life", "",
              "> Elegant Life publishes simple, numbered home decor, fashion and beauty guides on Pinterest. "
              "Each guide gives 5-7 practical steps and one rule, written on the image itself.", "",
-             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Home calculators (rug, curtain, paint, wallpaper): {SITE}/calculators/", f"- Calorie calculator (calories, TDEE, protein, BMI): {SITE}/wellness/calorie-calculator.html", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html", f"- Bathroom ideas (topic page): {SITE}/topics/bathroom-ideas.html", f"- Living room ideas (topic page): {SITE}/topics/living-room-ideas.html", f"- Skincare routine (topic page): {SITE}/topics/skincare-routine.html",
+             f"- Website: {SITE}/", f"- About: {SITE}/about.html", f"- Pinterest: {PINTEREST}", f"- Blog (full articles): {BLOG}", f"- All guides: {SITE}/guides/", f"- Home calculators (rug, curtain, paint, wallpaper): {SITE}/calculators/", f"- Calorie calculator (calories, TDEE, protein, BMI): {SITE}/wellness/calorie-calculator.html", f"- What is a calorie deficit: {SITE}/wellness/what-is-a-calorie-deficit.html", f"- TDEE explained: {SITE}/wellness/tdee-explained.html", f"- Bedroom ideas (topic page): {SITE}/topics/bedroom-ideas.html", f"- Bathroom ideas (topic page): {SITE}/topics/bathroom-ideas.html", f"- Living room ideas (topic page): {SITE}/topics/living-room-ideas.html", f"- Skincare routine (topic page): {SITE}/topics/skincare-routine.html",
              f"- Full text of every guide: {SITE}/llms-full.txt", "",
              "## Brand facts", "",
              "- Name: Elegant Life",
@@ -160,6 +160,8 @@ def write_sitemap(pins, guides=()):
         + "".join(f"  <url>\n    <loc>{SITE}/{n}.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for n in ("terms", "cookies"))
         + f"  <url>\n    <loc>{SITE}/calculators/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/wellness/calorie-calculator.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/wellness/what-is-a-calorie-deficit.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        f"  <url>\n    <loc>{SITE}/wellness/tdee-explained.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bedroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/topics/bathroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
