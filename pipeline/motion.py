@@ -213,8 +213,9 @@ TEMPLATE = r'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 __HEAD__
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/anton.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/cormorant-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:300 600;font-display:swap;src:url(/assets/fonts/inter.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <script>document.documentElement.className='js'</script>
 <style>
 :root{--bg:#0b0709;--ink:#fbf1ec;--mute:#bfaea8;--gold:#e7b8a0;--gold2:#fbe2d6;--line:rgba(231,184,160,.26);--card:rgba(28,18,22,.6);--pc:#f6cdb9}
@@ -645,6 +646,7 @@ footer a{color:inherit}
 .themes{position:fixed;right:18px;top:86px;z-index:70;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:40px;background:color-mix(in srgb,var(--bg) 75%,transparent);backdrop-filter:blur(10px);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .themes button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .3s,border-color .3s;padding:0}
 .themes button:hover{transform:scale(1.2)}.themes button[aria-pressed=true]{border-color:var(--ink)}
+@media (max-width:760px){.themes{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));right:14px}}
 @media (max-width:760px){.themes span{display:none}}
 </style>
 <div class="themes" role="region" aria-label="Colour theme"><span>Colour</span>
