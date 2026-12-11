@@ -17,6 +17,10 @@ EXPLAIN = [
      ["Choose Female in your details. The Mifflin-St Jeor equation works out women's and men's resting energy a little differently.",
       "Pick Keep my weight to see your estimated maintenance calories, or Lose gently or Lose steadily for a weight loss estimate.",
       "If you are pregnant or breastfeeding, this tool does not give you calorie targets. Please ask your doctor or midwife."]),
+    ("Calorie calculator for weight loss",
+     ["Your body uses energy even at rest. This is your BMR. Add daily movement and exercise and you get your TDEE, also called maintenance calories.",
+      "To lose weight, you eat less than your TDEE. Enter your details, then choose Lose gently (about 250 calories a day less) or Lose steadily (about 500 less).",
+      "This calculator is free to use and its figures are estimates. For a plan with a goal date, adults can try the Body Weight Planner from the US National Institutes of Health, linked under Sources."]),
     ("What is a calorie deficit?",
      ["A calorie deficit means eating less energy than you use. A gentle deficit of about 250 calories a day, or a steady one of about 500, is shown here.",
       "Weight change is not exact or even, so treat any weekly figure as a rough guide.",
@@ -38,7 +42,8 @@ EXPLAIN = [
 SOURCES = [("National Library of Medicine: Mifflin-St Jeor equation", "https://www.ncbi.nlm.nih.gov/books/NBK278991/table/diet-treatment-obes.table12est/"),
            ("California State University: estimating protein needs", "https://pressbooks.calstate.edu/nutritionandfitness/chapter/7-5-estimating-protein-needs/"),
            ("International Society of Sports Nutrition: protein and exercise", "https://pubmed.ncbi.nlm.nih.gov/28642676/"),
-           ("CDC: adult BMI categories", "https://www.cdc.gov/bmi/adult-calculator/")]
+           ("CDC: adult BMI categories", "https://www.cdc.gov/bmi/adult-calculator/"),
+           ("National Institutes of Health (NIDDK): Body Weight Planner", "https://www.niddk.nih.gov/bwp")]
 
 EXTRA = """<style>
 .kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font:600 .75rem Archivo,sans-serif;margin:0}
