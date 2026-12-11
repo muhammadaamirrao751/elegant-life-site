@@ -172,13 +172,20 @@ function gym(){
 function tab(isGym){if(isGym)gymSeen=true;$("gym").hidden=!isGym;$("tab-cal").hidden=isGym;$("t-gym").setAttribute("aria-selected",isGym);$("t-cal").setAttribute("aria-selected",!isGym)}
 $("t-cal").onclick=function(){tab(false)};$("t-gym").onclick=function(){tab(true)};
 if(location.hash==="#gym-chart")tab(true);
+function show(url){var o=document.createElement("div");o.id="elshow";o.setAttribute("role","dialog");o.setAttribute("aria-label","Your picture");
+  o.style.cssText="position:fixed;inset:0;z-index:2147483647;background:rgba(5,4,8,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center";
+  var p=document.createElement("p");p.textContent="Press and hold the picture, then choose Save.";p.style.cssText="margin:0;color:#fbeab0;font:600 1rem Archivo,sans-serif";
+  var i=document.createElement("img");i.src=url;i.alt="Your result picture";i.style.cssText="max-width:100%;max-height:72vh;-webkit-touch-callout:default";
+  var c=document.createElement("button");c.type="button";c.className="save";c.textContent="Close";c.onclick=function(){o.remove()};
+  o.appendChild(p);o.appendChild(i);o.appendChild(c);document.body.appendChild(o)}
 function keep(k,name,b){var url=k.toDataURL("image/png"),old=b.dataset.label||(b.dataset.label=b.textContent);
   function say(m){b.textContent=m;clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=old},4000)}
-  function down(){var a=document.createElement("a");a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();say("Saved: check your Downloads")}
-  if(navigator.canShare&&matchMedia("(pointer: coarse)").matches){var s=atob(url.split(",")[1]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
-    var f=new File([u],name,{type:"image/png"});
-    if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(e.name!=="AbortError")down()});return}}
-  down()}
+  if(matchMedia("(pointer: coarse)").matches){
+    if(navigator.canShare){var s=atob(url.split(",")[1]),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+      var f=new File([u],name,{type:"image/png"});
+      if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(e.name!=="AbortError")show(url)});return}}
+    return show(url)}
+  var a=document.createElement("a");a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();say("Saved: check your Downloads")}
 $("gsave").onclick=function(){
   if(!chart)return;
   var k=document.createElement("canvas"),x=k.getContext("2d");k.width=1000;k.height=1000;
