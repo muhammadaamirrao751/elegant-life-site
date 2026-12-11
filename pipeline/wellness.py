@@ -188,12 +188,43 @@ function keep(k,name,b){var url=k.toDataURL("image/png"),old=b.dataset.label||(b
   var a=document.createElement("a");a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();say("Saved: check your Downloads")}
 $("gsave").onclick=function(){
   if(!chart)return;
-  var k=document.createElement("canvas"),x=k.getContext("2d");k.width=1000;k.height=1000;
-  x.fillStyle="#0b0910";x.fillRect(0,0,1000,1000);x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 52px Georgia,serif";x.fillText("My gym calorie chart",500,120);
-  x.fillStyle="#bdb3a0";x.font="28px sans-serif";x.fillText(chart.goal+" · "+chart.days+" training days · "+chart.meals+" meals",500,175);
-  [["","kcal","Protein","Carbs","Fat"]].concat(chart.rows).forEach(function(r,i){var y=300+i*105;r.forEach(function(v,j){x.textAlign=j?"right":"left";x.fillStyle=i?(j?"#fff":"#bdb3a0"):"#f3dd8f";x.font=(i%2?"600 ":"")+"30px sans-serif";x.fillText(v,j?400+j*140:70,y)});x.fillStyle="rgba(243,221,143,.22)";x.fillRect(70,y+34,890,2)});
-  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 32px sans-serif";x.fillText("elegantlifeguides.com",500,900);x.fillStyle="#8d8576";x.font="22px sans-serif";x.fillText("A general estimate for healthy adults, not medical advice",500,945);
-  keep(k,"my-gym-chart.png",$("gsave"))};
+  var tall=matchMedia("(pointer: coarse)").matches||innerWidth<800,W=tall?1080:1920,H=tall?1920:1080;
+  var k=document.createElement("canvas"),x=k.getContext("2d");k.width=W;k.height=H;
+  var SERIF="'Cormorant Garamond',Georgia,serif",SANS="Archivo,Helvetica,Arial,sans-serif",GOLD="#f3dd8f",SOFT="#bdb3a0",BLUE="#9cc7ff",mid=W/2;
+  var g=x.createRadialGradient(mid,200,60,mid,200,Math.max(W,H));g.addColorStop(0,"#2e220f");g.addColorStop(.5,"#100c15");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(243,221,143,.6)";x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);x.textAlign="center";
+  function text(s,px,py,font,color,max){x.font=font;x.fillStyle=color;x.fillText(s,px,py,max)}
+  function box(px,py,w,h,q,fill,line){x.beginPath();x.moveTo(px+q,py);x.arcTo(px+w,py,px+w,py+h,q);x.arcTo(px+w,py+h,px,py+h,q);x.arcTo(px,py+h,px,py,q);x.arcTo(px,py,px+w,py,q);x.closePath();
+    x.fillStyle=fill;x.fill();if(line){x.strokeStyle=line;x.lineWidth=3;x.stroke()}}
+  text("My Gym Food Plan",mid,tall?150:120,"600 "+(tall?88:80)+"px "+SERIF,GOLD);
+  text(/not suggested/.test($("gnote").textContent)?"Fat-loss target not suggested, so this is maintenance. Ask a dietitian or doctor.":"Goal: "+chart.goal+"  ·  "+chart.meals+" meals a day",mid,tall?212:170,"34px "+SANS,"#e8dfcc",W-140);
+  var dy=tall?300:250;
+  for(var i=0;i<7;i++){var cx=mid+(i-3)*128,gym=i<chart.days;x.beginPath();x.arc(cx,dy,52,0,7);x.fillStyle=gym?GOLD:"rgba(156,199,255,.14)";x.fill();x.strokeStyle=gym?GOLD:BLUE;x.lineWidth=3;x.stroke();
+    text(gym?"GYM":"REST",cx,dy+9,"600 26px "+SANS,gym?"#150f05":BLUE)}
+  var rest=7-chart.days;
+  text("Your week: "+chart.days+" gym days, "+rest+(rest===1?" rest day":" rest days"),mid,dy+(tall?96:88),"30px "+SANS,SOFT);
+  function day(px,py,w,h,title,count,row,meal,color,tint){
+    var c=px+w/2;box(px,py,w,h,34,tint,color);
+    text(title,c,py+66,"600 48px "+SANS,color);text(count+(count===1?" day":" days")+" a week",c,py+104,"28px "+SANS,SOFT);
+    text(row[1],c,py+224,"600 124px "+SANS,"#fff");text("calories for the whole day",c,py+268,"30px "+SANS,"#e8dfcc");
+    var tw=(w-80)/3;[["Protein",row[2],"#ff9f8a"],["Carbs",row[3],"#f3dd8f"],["Fat",row[4],"#8fe0b8"]].forEach(function(m,j){var tx=px+30+j*(tw+10);
+      box(tx,py+292,tw,108,20,"rgba(255,255,255,.06)");text(m[0],tx+tw/2,py+332,"600 26px "+SANS,m[2]);text(m[1],tx+tw/2,py+381,"600 42px "+SANS,"#fff",tw-16)});
+    var by=py+418,bh=h-440;box(px+30,by,w-60,bh,22,color);
+    text("EACH MEAL ("+chart.meals+" meals)",c,by+bh*.27,"600 24px "+SANS,"#150f05");
+    text(meal[1]+" calories  ·  "+meal[2]+" protein",c,by+bh*.58,"600 36px "+SANS,"#150f05",w-90);text(meal[3]+" carbs  ·  "+meal[4]+" fat",c,by+bh*.86,"600 28px "+SANS,"#150f05",w-90)}
+  var R=chart.rows;
+  if(tall){day(90,424,900,566,"GYM DAY",chart.days,R[0],R[1],GOLD,"rgba(243,221,143,.09)");day(90,1010,900,566,"REST DAY",rest,R[2],R[3],BLUE,"rgba(156,199,255,.09)")}
+  else{day(90,360,850,566,"GYM DAY",chart.days,R[0],R[1],GOLD,"rgba(243,221,143,.09)");day(980,360,850,566,"REST DAY",rest,R[2],R[3],BLUE,"rgba(156,199,255,.09)")}
+  var y=report().you,who=y[0][1]+"  ·  Age "+y[1][1]+"  ·  "+y[2][1]+"  ·  "+y[3][1],act="Activity: "+y[4][1];
+  if(tall){box(90,1594,900,112,22,"rgba(255,240,200,.055)","rgba(243,221,143,.3)");text(who,mid,1640,"28px "+SANS,"#fff",860);text(act,mid,1682,"26px "+SANS,SOFT,860)}
+  else text(who+"  ·  "+act,mid,962,"26px "+SANS,"#fff",W-160);
+  var fy=tall?1742:996;
+  if(tall){text("A general estimate for healthy adults, not medical advice.",mid,fy,"24px "+SANS,SOFT);
+    text("Made with AI help, not reviewed by a dietitian.",mid,fy+30,"24px "+SANS,SOFT);
+    text("elegantlifeguides.com",mid,fy+112,"600 46px "+SERIF,GOLD)}
+  else{text("A general estimate for healthy adults, not medical advice. Made with AI help, not reviewed by a dietitian.",mid,fy,"22px "+SANS,SOFT);
+    text("elegantlifeguides.com",mid,fy+38,"600 32px "+SERIF,GOLD)}
+  keep(k,"my-gym-plan.png",$("gsave"))};
 [].forEach.call(document.querySelectorAll(".units button"),function(btn){btn.onclick=function(){
   var m=btn.dataset.u=="m";if(m==metric)return;
   var w=num("wt");
