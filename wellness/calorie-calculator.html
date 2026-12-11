@@ -123,7 +123,7 @@ table.plan{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
 .meal{margin:.6rem 0 0;padding:.6rem;border-radius:12px;background:rgba(255,255,255,.06);font-size:.85rem}
 #gym{margin-top:1.2rem}#gym h2{margin-top:0}.gymwrap{overflow-x:auto}#gym table.plan{font-size:.85rem}
 </style><p class="crumbs"><a href="../">Home</a> › Wellness</p><p class="kicker">Elegant Life Wellness</p><h1 id="calorie-calculator">Calorie Calculator</h1><p>Daily calories, calorie deficit, TDEE, protein, macros and BMI in one place. Free, for adults, and your numbers stay on your device.</p><noscript><p>Please turn on JavaScript to use the calculator.</p></noscript><div class="tabs" role="tablist" aria-label="Choose a tool"><button type="button" role="tab" id="t-cal" aria-selected="true">My calories</button><button type="button" role="tab" id="t-gym" aria-selected="false">Gym chart</button></div><div id="tab-cal"><div class="stage"><div class="orb" id="orb"><canvas aria-hidden="true"></canvas><div class="num"><span id="orbtop">Daily</span><b id="orbnum"></b><span id="orbsub">calories</span></div></div>
-<div class="quick"><div><b id="qp">–</b>Protein</div><div><b id="qc">–</b>Carbs</div><div><b id="qf">–</b>Fat</div></div><button type="button" class="save" id="save">Save my result card</button></div><p class="step"><i>1</i> Enter your details</p>
+<div class="quick"><div><b id="qp">–</b>Protein</div><div><b id="qc">–</b>Carbs</div><div><b id="qf">–</b>Fat</div></div><button type="button" class="save" id="save">Save my poster</button></div><p class="step"><i>1</i> Enter your details</p>
 <div class="units" role="group" aria-label="Units"><button type="button" data-u="m" aria-pressed="true">Metric</button><button type="button" data-u="i" aria-pressed="false">Pounds and feet</button></div>
 <section class="panel" id="calc" aria-label="Calorie calculator">
 <div class="fields">
@@ -318,18 +318,34 @@ $("copy").onclick=function(){var b=$("copy"),t=fullText();
   navigator.clipboard.writeText(t).then(function(){done("Copied: now paste it")},function(){done("Copy not available")})};
 $("save").onclick=function(){
   if(!card)return;if(orb.draw)orb.draw();
-  var r=report(),k=document.createElement("canvas"),x=k.getContext("2d");k.width=1000;k.height=2000;
-  var g=x.createRadialGradient(500,400,60,500,400,1200);g.addColorStop(0,"#3a2a10");g.addColorStop(.6,"#0d0a12");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,1000,2000);
-  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 34px sans-serif";x.fillText("MY DAILY CALORIES (ESTIMATE)",500,90);
-  if(orb.draw)x.drawImage(orb.canvas,220,100,560,560);
-  x.shadowColor="#000";x.shadowBlur=24;x.fillStyle="#fff";x.font="600 130px Georgia,serif";x.fillText(card.kcal,500,415);x.font="600 28px sans-serif";x.fillText("KCAL A DAY",500,470);x.shadowBlur=0;
-  var y=720;
-  function head(h){x.textAlign="left";x.fillStyle="#f3dd8f";x.font="600 34px sans-serif";x.fillText(h,100,y);y+=58}
-  function rows(list){list.forEach(function(v){x.font="29px sans-serif";x.textAlign="left";x.fillStyle="#bdb3a0";x.fillText(v[0],100,y);x.textAlign="right";x.fillStyle="#fff";x.fillText(v[1],900,y,540);x.fillStyle="rgba(243,221,143,.2)";x.fillRect(100,y+18,800,1);y+=54});y+=36}
-  head("Your details");rows(r.you);head("Your results");rows(r.res);head("Please remember");
-  x.fillStyle="#d8cfbd";x.font="27px sans-serif";r.care.forEach(function(s){x.fillText(s,100,y);y+=40});
-  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 36px sans-serif";x.fillText("elegantlifeguides.com",500,1960);
-  keep(k,"my-calorie-card.png",$("save"))};
+  var r=report(),k=document.createElement("canvas"),x=k.getContext("2d"),W=1080,H=1920;k.width=W;k.height=H;
+  var SERIF="'Cormorant Garamond',Georgia,serif",SANS="Archivo,Helvetica,Arial,sans-serif",GOLD="#f3dd8f",SOFT="#bdb3a0";
+  var g=x.createRadialGradient(540,460,60,540,460,1300);g.addColorStop(0,"#3d2b10");g.addColorStop(.55,"#100c15");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(243,221,143,.75)";x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);x.strokeStyle="rgba(243,221,143,.28)";x.lineWidth=1;x.strokeRect(48,48,W-96,H-96);
+  function text(s,px,py,font,color,max){x.font=font;x.fillStyle=color;x.fillText(s,px,py,max)}
+  function wrap(s,px,py,max,lh){var words=s.split(" "),line="";words.forEach(function(w){var t=line?line+" "+w:w;if(line&&x.measureText(t).width>max){x.fillText(line,px,py);py+=lh;line=w}else line=t});x.fillText(line,px,py);return py}
+  function panel(px,py,w,h){x.beginPath();var q=22;x.moveTo(px+q,py);x.arcTo(px+w,py,px+w,py+h,q);x.arcTo(px+w,py+h,px,py+h,q);x.arcTo(px,py+h,px,py,q);x.arcTo(px,py,px+w,py,q);x.closePath();
+    x.fillStyle="rgba(255,240,200,.055)";x.fill();x.strokeStyle="rgba(243,221,143,.3)";x.lineWidth=1.5;x.stroke()}
+  x.textAlign="center";
+  text("E L E G A N T   L I F E",540,112,"600 26px "+SANS,SOFT);
+  text("My Daily Calories",540,188,"600 74px "+SERIF,GOLD);
+  if(orb.draw)x.drawImage(orb.canvas,260,185,560,560);
+  x.shadowColor="#000";x.shadowBlur=26;text(card.kcal,540,490,"600 150px "+SERIF,"#fff");text("KCAL A DAY (ESTIMATE)",540,546,"600 26px "+SANS,"#fff");x.shadowBlur=0;
+  x.font="26px "+SANS;x.fillStyle="#e8dfcc";wrap($("note").textContent,540,732,940,31);
+  [["Protein",$("protein").textContent],["Carbs",$("carbs").textContent],["Fat",$("fat").textContent]].forEach(function(v,i){var px=90+i*308;panel(px,805,284,140);
+    text(v[0].toUpperCase(),px+142,855,"600 23px "+SANS,GOLD);text(v[1].replace("about ","~ "),px+142,911,"600 36px "+SANS,"#fff",260)});
+  var tiles=[["Maintenance",r.res[0][1]],["At rest (BMR)",r.res[1][1]],["BMI",$("bmi").textContent+"  "+$("bmicat").textContent.replace("BMI: ","").replace(" range","")],["Healthy weight",r.res[3][1]]];
+  tiles.forEach(function(v,i){var px=90+(i%2)*462,py=965+Math.floor(i/2)*130;panel(px,py,438,114);
+    text(v[0],px+219,py+42,"24px "+SANS,SOFT);text(v[1],px+219,py+87,"600 34px "+SANS,"#fff",400)});
+  panel(90,1238,900,270);
+  text("Your details",540,1288,"600 38px "+SERIF,GOLD);
+  [r.you.slice(0,2),r.you.slice(2,4)].forEach(function(pair,row){pair.forEach(function(v,i){var px=315+i*450,py=1334+row*44;text(v[0]+": "+v[1],px,py,"28px "+SANS,"#fff",420)})});
+  text("Goal: "+r.you[5][1],540,1422,"28px "+SANS,"#fff",840);
+  text("Activity: "+r.you[4][1],540,1466,"28px "+SANS,"#fff",840);
+  text("Please remember",540,1580,"600 38px "+SERIF,GOLD);
+  r.care.forEach(function(s,i){text(s,540,1622+i*30,"23px "+SANS,SOFT,900)});
+  text("elegantlifeguides.com",540,1848,"600 44px "+SERIF,GOLD);
+  keep(k,"my-calorie-poster.png",$("save"))};
 try{var s=JSON.parse(sessionStorage.getItem("elBody"));if(s&&s.cm>=120&&s.cm<=230&&s.kg>=35&&s.kg<=300){$("hcm").value=Math.round(s.cm);$("wt").value=Math.round(s.kg);if(s.m===false)document.querySelector('.units button[data-u="i"]').click()}}catch(e){}
 run()})();</script></main>
 <footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="../guides/">All guides</a> · <a href=".././">Home</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../cookies.html">Cookies</a> · <a href="../contact.html">Contact</a></footer>
