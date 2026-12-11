@@ -71,7 +71,7 @@ table.plan{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
 TABS = """<div class="tabs" role="tablist" aria-label="Choose a tool"><button type="button" role="tab" id="t-cal" aria-selected="true">My calories</button><button type="button" role="tab" id="t-gym" aria-selected="false">Gym chart</button></div>"""
 
 STAGE = """<div class="stage"><div class="orb" id="orb"><canvas aria-hidden="true"></canvas><div class="num"><span id="orbtop">Daily</span><b id="orbnum"></b><span id="orbsub">calories</span></div></div>
-<div class="quick"><div><b id="qp">–</b>Protein</div><div><b id="qc">–</b>Carbs</div><div><b id="qf">–</b>Fat</div></div><button type="button" class="save" id="save">Save my poster</button></div>"""
+<div class="quick"><div><b id="qp">–</b>Protein</div><div><b id="qc">–</b>Carbs</div><div><b id="qf">–</b>Fat</div></div><div class="pick" id="psize"><span>Poster size</span><div role="group" aria-label="Poster size"><button type="button" data-v="phone" aria-pressed="true">Phone</button><button type="button" data-v="laptop" aria-pressed="false">Laptop</button><button type="button" data-v="square" aria-pressed="false">Square</button></div></div><button type="button" class="save" id="save">Save my poster</button></div>"""
 
 GYM = """<section class="panel" id="gym" aria-labelledby="gym-title" hidden>
 <h2 id="gym-title">Gym calorie chart</h2>
@@ -214,36 +214,57 @@ $("copy").onclick=function(){var b=$("copy"),t=fullText();
   function done(m){b.textContent=m;setTimeout(function(){b.textContent="Copy result"},1800)}
   if(!navigator.clipboard)return done("Copy not available");
   navigator.clipboard.writeText(t).then(function(){done("Copied: now paste it")},function(){done("Copy not available")})};
+(function(){var phone=matchMedia("(pointer: coarse)").matches||innerWidth<800;[].forEach.call($("psize").querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===(phone?"phone":"laptop"))})})();
 $("save").onclick=function(){
   if(!card)return;if(orb.draw)orb.draw();
-  var r=report(),k=document.createElement("canvas"),x=k.getContext("2d"),W=1080,H=1920;k.width=W;k.height=H;
+  var size=picked("psize").dataset.v,W={phone:1080,laptop:1920,square:1080}[size],H={phone:1920,laptop:1080,square:1080}[size];
+  var r=report(),k=document.createElement("canvas"),x=k.getContext("2d");k.width=W;k.height=H;
   var SERIF="'Cormorant Garamond',Georgia,serif",SANS="Archivo,Helvetica,Arial,sans-serif",GOLD="#f3dd8f",SOFT="#bdb3a0";
-  var g=x.createRadialGradient(540,460,60,540,460,1300);g.addColorStop(0,"#3d2b10");g.addColorStop(.55,"#100c15");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,W,H);
+  var gx=size==="laptop"?440:W/2,gy=size==="phone"?460:size==="laptop"?500:300;
+  var g=x.createRadialGradient(gx,gy,60,gx,gy,Math.max(W,H)*.7);g.addColorStop(0,"#3d2b10");g.addColorStop(.55,"#100c15");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,W,H);
   x.strokeStyle="rgba(243,221,143,.75)";x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);x.strokeStyle="rgba(243,221,143,.28)";x.lineWidth=1;x.strokeRect(48,48,W-96,H-96);
+  x.textAlign="center";
   function text(s,px,py,font,color,max){x.font=font;x.fillStyle=color;x.fillText(s,px,py,max)}
-  function wrap(s,px,py,max,lh){var words=s.split(" "),line="";words.forEach(function(w){var t=line?line+" "+w:w;if(line&&x.measureText(t).width>max){x.fillText(line,px,py);py+=lh;line=w}else line=t});x.fillText(line,px,py);return py}
+  function wrap(s,px,py,max,lh){var words=s.split(" "),line="";words.forEach(function(w){var t=line?line+" "+w:w;if(line&&x.measureText(t).width>max){x.fillText(line,px,py);py+=lh;line=w}else line=t});x.fillText(line,px,py)}
   function panel(px,py,w,h){x.beginPath();var q=22;x.moveTo(px+q,py);x.arcTo(px+w,py,px+w,py+h,q);x.arcTo(px+w,py+h,px,py+h,q);x.arcTo(px,py+h,px,py,q);x.arcTo(px,py,px+w,py,q);x.closePath();
     x.fillStyle="rgba(255,240,200,.055)";x.fill();x.strokeStyle="rgba(243,221,143,.3)";x.lineWidth=1.5;x.stroke()}
-  x.textAlign="center";
-  text("E L E G A N T   L I F E",540,112,"600 26px "+SANS,SOFT);
-  text("My Daily Calories",540,188,"600 74px "+SERIF,GOLD);
-  if(orb.draw)x.drawImage(orb.canvas,260,185,560,560);
-  x.shadowColor="#000";x.shadowBlur=26;text(card.kcal,540,490,"600 150px "+SERIF,"#fff");text("KCAL A DAY (ESTIMATE)",540,546,"600 26px "+SANS,"#fff");x.shadowBlur=0;
-  x.font="26px "+SANS;x.fillStyle="#e8dfcc";wrap($("note").textContent,540,732,940,31);
-  [["Protein",$("protein").textContent],["Carbs",$("carbs").textContent],["Fat",$("fat").textContent]].forEach(function(v,i){var px=90+i*308;panel(px,805,284,140);
-    text(v[0].toUpperCase(),px+142,855,"600 23px "+SANS,GOLD);text(v[1].replace("about ","~ "),px+142,911,"600 36px "+SANS,"#fff",260)});
-  var tiles=[["Maintenance",r.res[0][1]],["At rest (BMR)",r.res[1][1]],["BMI",$("bmi").textContent+"  "+$("bmicat").textContent.replace("BMI: ","").replace(" range","")],["Healthy weight",r.res[3][1]]];
-  tiles.forEach(function(v,i){var px=90+(i%2)*462,py=965+Math.floor(i/2)*130;panel(px,py,438,114);
-    text(v[0],px+219,py+42,"24px "+SANS,SOFT);text(v[1],px+219,py+87,"600 34px "+SANS,"#fff",400)});
-  panel(90,1238,900,270);
-  text("Your details",540,1288,"600 38px "+SERIF,GOLD);
-  [r.you.slice(0,2),r.you.slice(2,4)].forEach(function(pair,row){pair.forEach(function(v,i){var px=315+i*450,py=1334+row*44;text(v[0]+": "+v[1],px,py,"28px "+SANS,"#fff",420)})});
-  text("Goal: "+r.you[5][1],540,1422,"28px "+SANS,"#fff",840);
-  text("Activity: "+r.you[4][1],540,1466,"28px "+SANS,"#fff",840);
-  text("Please remember",540,1580,"600 38px "+SERIF,GOLD);
-  r.care.forEach(function(s,i){text(s,540,1622+i*30,"23px "+SANS,SOFT,900)});
-  text("elegantlifeguides.com",540,1848,"600 44px "+SERIF,GOLD);
-  keep(k,"my-calorie-poster.png",$("save"))};
+  function head(cx,py,fs){text("E L E G A N T   L I F E",cx,py,"600 "+Math.round(fs*.35)+"px "+SANS,SOFT);text("My Daily Calories",cx,py+fs*1.03,"600 "+fs+"px "+SERIF,GOLD)}
+  function ball(cx,cy,d){if(orb.draw)x.drawImage(orb.canvas,cx-d/2,cy-d/2,d,d);x.shadowColor="#000";x.shadowBlur=26;
+    text(card.kcal,cx,cy+d*.045,"600 "+Math.round(d*.27)+"px "+SERIF,"#fff");text("KCAL A DAY (ESTIMATE)",cx,cy+d*.145,"600 "+Math.round(d*.046)+"px "+SANS,"#fff");x.shadowBlur=0}
+  function note(cx,py,max,fs){x.font=fs+"px "+SANS;x.fillStyle="#e8dfcc";wrap($("note").textContent,cx,py,max,Math.round(fs*1.2))}
+  var macros=[["Protein",$("protein").textContent],["Carbs",$("carbs").textContent],["Fat",$("fat").textContent]];
+  var stats=[["Maintenance",r.res[0][1]],["At rest (BMR)",r.res[1][1]],["BMI",$("bmi").textContent+"  "+$("bmicat").textContent.replace("BMI: ","").replace(" range","")],["Healthy weight",r.res[3][1]]];
+  function macro(v,px,py,w,h){panel(px,py,w,h);text(v[0].toUpperCase(),px+w/2,py+h*.36,"600 23px "+SANS,GOLD);text(v[1].replace("about ","~ "),px+w/2,py+h*.76,"600 36px "+SANS,"#fff",w-24)}
+  function stat(v,px,py,w,h,fs){panel(px,py,w,h);text(v[0],px+w/2,py+h*.37,Math.round(fs*.7)+"px "+SANS,SOFT,w-20);text(v[1],px+w/2,py+h*.77,"600 "+fs+"px "+SANS,"#fff",w-24)}
+  function details(px,py,w){var cx=px+w/2;panel(px,py,w,270);text("Your details",cx,py+50,"600 38px "+SERIF,GOLD);
+    [r.you.slice(0,2),r.you.slice(2,4)].forEach(function(pair,row){pair.forEach(function(v,i){text(v[0]+": "+v[1],cx+(i?1:-1)*w/4,py+96+row*44,"28px "+SANS,"#fff",w/2-30)})});
+    text("Goal: "+r.you[5][1],cx,py+184,"28px "+SANS,"#fff",w-60);text("Activity: "+r.you[4][1],cx,py+228,"28px "+SANS,"#fff",w-60)}
+  var c=r.care,three=[c[0]+" "+c[1],c[2]+" "+c[3],c[4]+" "+c[5]];
+  if(size==="phone"){
+    head(540,112,74);ball(540,465,560);note(540,732,940,26);
+    macros.forEach(function(v,i){macro(v,90+i*308,805,284,140)});
+    stats.forEach(function(v,i){stat(v,90+(i%2)*462,965+Math.floor(i/2)*130,438,114,34)});
+    details(90,1238,900);
+    text("Please remember",540,1580,"600 38px "+SERIF,GOLD);c.forEach(function(s,i){text(s,540,1622+i*30,"23px "+SANS,SOFT,900)});
+    text("elegantlifeguides.com",540,1848,"600 44px "+SERIF,GOLD)
+  }else if(size==="laptop"){
+    head(440,128,78);ball(440,500,620);note(440,860,700,30);
+    text("elegantlifeguides.com",440,1000,"600 46px "+SERIF,GOLD);
+    macros.forEach(function(v,i){macro(v,890+i*318,96,294,140)});
+    stats.forEach(function(v,i){stat(v,890+(i%2)*477,256+Math.floor(i/2)*130,453,114,34)});
+    details(890,528,930);
+    text("Please remember",1355,860,"600 38px "+SERIF,GOLD);three.forEach(function(s,i){text(s,1355,906+i*36,"24px "+SANS,SOFT,920)})
+  }else{
+    head(540,92,58);ball(300,355,450);
+    macros.forEach(function(v,i){macro(v,570,185+i*122,420,106)});
+    note(540,596,940,24);
+    stats.forEach(function(v,i){stat(v,90+i*228,650,216,104,26)});
+    panel(90,770,900,126);text(r.you.slice(0,4).map(function(v){return v[0]+": "+v[1]}).join("   "),540,818,"26px "+SANS,"#fff",860);
+    text("Goal: "+r.you[5][1]+"   Activity: "+r.you[4][1],540,866,"26px "+SANS,"#fff",860);
+    three.forEach(function(s,i){text(s,540,928+i*26,"19px "+SANS,SOFT,920)});
+    text("elegantlifeguides.com",540,1020,"600 34px "+SERIF,GOLD)
+  }
+  keep(k,"my-calorie-poster-"+size+".png",$("save"))};
 try{var s=JSON.parse(sessionStorage.getItem("elBody"));if(s&&s.cm>=120&&s.cm<=230&&s.kg>=35&&s.kg<=300){$("hcm").value=Math.round(s.cm);$("wt").value=Math.round(s.kg);if(s.m===false)document.querySelector('.units button[data-u="i"]').click()}}catch(e){}
 run()})();</script>"""
 
