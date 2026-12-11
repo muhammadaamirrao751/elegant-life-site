@@ -211,7 +211,7 @@ def build():
     from motion import build_motion
     build_motion(guides, PINTEREST, st, out_name="index.html", indexable=True, extra_head=extra, qa=(question, answer_text, snippet_answer))
     build_motion(guides, PINTEREST, st)
-    open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(heading_ids(out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1)))
+    open(os.path.join(ROOT, "classic.html"), "w", encoding="utf-8").write(heading_ids(re.sub(r'<link rel="canonical"[^>]*>', '', out.replace('<meta name="robots" content="index', '<meta name="robots" content="noindex', 1))))
     write_sitemap(pins, guides)
     from calculators import write as write_calculators
     write_calculators(SITE)

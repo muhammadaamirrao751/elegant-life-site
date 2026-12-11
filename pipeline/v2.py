@@ -63,7 +63,7 @@ def build_v2(guides, site, pinterest, stats, out_name="v2.html", indexable=False
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>Elegant Life — Timeless Style, a Beautiful Home, Simple Beauty</title>
 <meta name="description" content="Free step-by-step guides for timeless fashion, an elegant home and simple beauty. {len(guides)} guides, each with one rule to remember."/>
-<meta name="robots" content="{robots}"/><link rel="canonical" href="{site}/"/><meta name="theme-color" content="#07090d"/>
+<meta name="robots" content="{robots}"/>{f'<link rel="canonical" href="{site}/"/>' if indexable else ""}<meta name="theme-color" content="#07090d"/>
 <meta name="p:domain_verify" content="6f856f8da50b688f5aa8cbb4a08f1652"/>
 <meta property="og:title" content="Elegant Life"/><meta property="og:description" content="Timeless style, a beautiful home and simple beauty — step by step."/>
 <meta property="og:image" content="{site}/assets/og.jpg"/><meta property="og:url" content="{site}/"/><meta name="twitter:card" content="summary_large_image"/>
