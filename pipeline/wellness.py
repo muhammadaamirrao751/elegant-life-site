@@ -145,7 +145,7 @@ function run(){
   var rows=[["Keep weight",0,"none"],["Lose gently",-250,metric?"about 0.25 kg":"about 0.5 lb"],["Lose steadily",-500,metric?"about 0.5 kg":"about 1 lb"],["Gain slowly",250,metric?"about +0.25 kg":"about +0.5 lb"]];
   $("plan").innerHTML=rows.map(function(r){var ok=allowed(r[1]);return"<tr><td>"+r[0]+"</td><td>"+(ok?fmt(tdee+r[1]):"not suggested")+"</td><td>"+(ok?r[2]:"")+"</td></tr>"}).join("");
 }
-var chart=null;
+var chart=null,gymSeen=false;
 function picked(i){return $(i).querySelector('[aria-pressed="true"]')}
 function gym(){
   if(!G)return;$("gsave").hidden=false;
@@ -169,7 +169,7 @@ function gym(){
     requestAnimationFrame(function step(t){if(!e.isConnected)return;t0=t0||t;var k=Math.min(1,(t-t0)/500);e.textContent=(Math.round((from+(to-from)*(1-Math.pow(1-k,3)))/10)*10).toLocaleString("en");if(k<1)requestAnimationFrame(step)})});
 }
 [].forEach.call(document.querySelectorAll(".pick button"),function(btn){btn.onclick=function(){[].forEach.call(btn.parentNode.children,function(x){x.setAttribute("aria-pressed",x===btn)});gym()}});
-function tab(isGym){$("gym").hidden=!isGym;$("tab-cal").hidden=isGym;$("t-gym").setAttribute("aria-selected",isGym);$("t-cal").setAttribute("aria-selected",!isGym)}
+function tab(isGym){if(isGym)gymSeen=true;$("gym").hidden=!isGym;$("tab-cal").hidden=isGym;$("t-gym").setAttribute("aria-selected",isGym);$("t-cal").setAttribute("aria-selected",!isGym)}
 $("t-cal").onclick=function(){tab(false)};$("t-gym").onclick=function(){tab(true)};
 if(location.hash==="#gym-chart")tab(true);
 function keep(k,name,b){var url=k.toDataURL("image/png"),old=b.dataset.label||(b.dataset.label=b.textContent);
@@ -196,19 +196,37 @@ $("gsave").onclick=function(){
   [].forEach.call(document.querySelectorAll(".units button"),function(x){x.setAttribute("aria-pressed",(x.dataset.u=="m")==m)});
   $("cm").hidden=!m;[].forEach.call(document.querySelectorAll(".ft"),function(x){x.hidden=m});$("wu").textContent=m?"kg":"lb";run()}});
 $("calc").oninput=$("calc").onchange=run;
-$("copy").onclick=function(){var b=$("copy"),t=$("big").textContent+". "+$("note").textContent+(card?"\n"+card.rows.map(function(r){return r[0]+": "+r[1]}).join("\n"):"")+"\nelegantlifeguides.com/wellness/calorie-calculator.html";
+function report(){
+  var pick=function(i){var s=$(i);return s.options[s.selectedIndex].text},t=function(i){return $(i).textContent};
+  return {
+    you:[["Sex",pick("sex")],["Age",$("age").value],["Height",metric?$("hcm").value+" cm":$("hft").value+" ft "+($("hin").value||0)+" in"],["Weight",$("wt").value+(metric?" kg":" lb")],["Activity",pick("act")],["Goal",pick("goal")]],
+    res:[["Maintenance",t("tdee")],["At rest (BMR)",t("bmr")],["BMI",t("bmi")+" ("+t("bmicat").replace("BMI: ","")+")"],["Healthy weight",t("range")],["Protein",t("protein")],["Fat",t("fat")],["Carbs",t("carbs")]],
+    care:["A general estimate for healthy adults,","not medical or diet advice. Made with AI help,","not reviewed by a doctor or dietitian.","Ask a health professional before changing your diet.","Worried about food or weight? In Australia call","Butterfly National Helpline: 1800 33 4673"]}}
+function fullText(){
+  var head=$("big").textContent+". "+$("note").textContent,link="elegantlifeguides.com/wellness/calorie-calculator.html";
+  if(!card)return head+"\n"+link;
+  var r=report(),line=function(x){return x[0]+": "+x[1]},o=["MY CALORIE RESULT (Elegant Life)","",head,"","YOUR DETAILS"].concat(r.you.map(line),["","YOUR RESULTS","Daily calories: "+$("big").textContent],r.res.map(line),["","CALORIE OPTIONS"]);
+  [].forEach.call($("plan").querySelectorAll("tr"),function(tr){var c=[].map.call(tr.cells,function(d){return d.textContent});o.push(c[0]+": "+c[1]+(c[2]&&c[2]!=="none"?" ("+c[2]+" a week)":""))});
+  if(gymSeen&&chart){o.push("","GYM CHART: "+chart.goal+", "+chart.days+" training days, "+chart.meals+" meals");
+    [0,2].forEach(function(i){var d=chart.rows[i],m=chart.rows[i+1];o.push(d[0]+": "+d[1]+" calories, protein "+d[2]+", carbs "+d[3]+", fat "+d[4]+" (each meal "+m[1]+" calories, "+m[2]+" protein)")})}
+  return o.concat(["","PLEASE REMEMBER",r.care.join(" "),"",link]).join("\n")}
+$("copy").onclick=function(){var b=$("copy"),t=fullText();
   function done(m){b.textContent=m;setTimeout(function(){b.textContent="Copy result"},1800)}
   if(!navigator.clipboard)return done("Copy not available");
   navigator.clipboard.writeText(t).then(function(){done("Copied: now paste it")},function(){done("Copy not available")})};
 $("save").onclick=function(){
   if(!card)return;if(orb.draw)orb.draw();
-  var k=document.createElement("canvas"),x=k.getContext("2d");k.width=1000;k.height=1500;
-  var g=x.createRadialGradient(500,520,60,500,520,900);g.addColorStop(0,"#3a2a10");g.addColorStop(.6,"#0d0a12");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,1000,1500);
-  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 34px sans-serif";x.fillText("MY DAILY CALORIES (ESTIMATE)",500,130);
-  if(orb.draw)x.drawImage(orb.canvas,130,170,740,740);
-  x.shadowColor="#000";x.shadowBlur=24;x.fillStyle="#fff";x.font="600 170px Georgia,serif";x.fillText(card.kcal,500,590);x.font="600 36px sans-serif";x.fillText("KCAL A DAY",500,660);x.shadowBlur=0;
-  card.rows.forEach(function(r,i){var y=990+i*90;x.font="32px sans-serif";x.textAlign="left";x.fillStyle="#bdb3a0";x.fillText(r[0],130,y);x.textAlign="right";x.fillStyle="#fff";x.fillText(r[1],870,y);x.fillStyle="rgba(243,221,143,.25)";x.fillRect(130,y+28,740,2)});
-  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 36px sans-serif";x.fillText("elegantlifeguides.com",500,1400);x.fillStyle="#8d8576";x.font="24px sans-serif";x.fillText("A general estimate, not medical advice",500,1445);
+  var r=report(),k=document.createElement("canvas"),x=k.getContext("2d");k.width=1000;k.height=2000;
+  var g=x.createRadialGradient(500,400,60,500,400,1200);g.addColorStop(0,"#3a2a10");g.addColorStop(.6,"#0d0a12");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,1000,2000);
+  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 34px sans-serif";x.fillText("MY DAILY CALORIES (ESTIMATE)",500,90);
+  if(orb.draw)x.drawImage(orb.canvas,220,100,560,560);
+  x.shadowColor="#000";x.shadowBlur=24;x.fillStyle="#fff";x.font="600 130px Georgia,serif";x.fillText(card.kcal,500,415);x.font="600 28px sans-serif";x.fillText("KCAL A DAY",500,470);x.shadowBlur=0;
+  var y=720;
+  function head(h){x.textAlign="left";x.fillStyle="#f3dd8f";x.font="600 34px sans-serif";x.fillText(h,100,y);y+=58}
+  function rows(list){list.forEach(function(v){x.font="29px sans-serif";x.textAlign="left";x.fillStyle="#bdb3a0";x.fillText(v[0],100,y);x.textAlign="right";x.fillStyle="#fff";x.fillText(v[1],900,y,540);x.fillStyle="rgba(243,221,143,.2)";x.fillRect(100,y+18,800,1);y+=54});y+=36}
+  head("Your details");rows(r.you);head("Your results");rows(r.res);head("Please remember");
+  x.fillStyle="#d8cfbd";x.font="27px sans-serif";r.care.forEach(function(s){x.fillText(s,100,y);y+=40});
+  x.textAlign="center";x.fillStyle="#f3dd8f";x.font="600 36px sans-serif";x.fillText("elegantlifeguides.com",500,1960);
   keep(k,"my-calorie-card.png",$("save"))};
 try{var s=JSON.parse(sessionStorage.getItem("elBody"));if(s&&s.cm>=120&&s.cm<=230&&s.kg>=35&&s.kg<=300){$("hcm").value=Math.round(s.cm);$("wt").value=Math.round(s.kg);if(s.m===false)document.querySelector('.units button[data-u="i"]').click()}}catch(e){}
 run()})();</script>"""
