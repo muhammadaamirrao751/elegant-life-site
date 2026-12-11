@@ -223,7 +223,7 @@ def write(site):
               "<p>If food, weight or body image is worrying you, support is available. In Australia, call the Butterfly National Helpline on "
               '<a href="tel:1800334673">1800 33 4673</a>.</p>'
             + f"<h2>Sources</h2><ul>{sources}</ul>"
-            + '<p><a href="../calculators/">Home calculators: rug, curtain, paint and wallpaper</a></p>'
+            + '<p><a href="../calculators/">See all our free calculators</a></p>'
             + ORB_SCRIPT + SCRIPT)
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Elegant Life Calorie Calculator", "url": url,
            "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
