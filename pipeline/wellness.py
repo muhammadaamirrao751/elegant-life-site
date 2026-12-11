@@ -25,6 +25,10 @@ EXPLAIN = [
      ["A calorie deficit means eating less energy than you use. A gentle deficit of about 250 calories a day, or a steady one of about 500, is shown here.",
       "Weight change is not exact or even, so treat any weekly figure as a rough guide.",
       "This tool will not suggest a loss target below 1200 calories a day for women or 1500 for men, or if your BMI is under 18.5."]),
+    ("How do I calculate macros for beginners?",
+     ["Macros are protein, carbohydrate and fat. Protein and carbohydrate give about 4 calories a gram, and fat about 9.",
+      "Start with your daily calories. Set protein, then fat, and give the rest to carbohydrate. The My calories tab sets fat at about 30 per cent of calories, and the gym chart at about 25.",
+      "Australia's reference ranges for adults are 15 to 25 per cent of energy from protein, 20 to 35 from fat and 45 to 65 from carbohydrate. A result from this tool can fall outside these ranges."]),
     ("How much protein do I need?",
      ["A common baseline for a sedentary adult is 0.8 grams per kilogram of body weight a day. Active people often aim for about 1.2 to 2 grams per kilogram.",
       "In Australia, the recommended dietary intake for adults aged 19 to 70 is 0.75 grams per kilogram for women and 0.84 for men. It is higher after 70.",
@@ -49,7 +53,8 @@ SOURCES = [("National Library of Medicine: Mifflin-St Jeor equation", "https://w
            ("CDC: adult BMI categories", "https://www.cdc.gov/bmi/adult-calculator/"),
            ("National Institutes of Health (NIDDK): Body Weight Planner", "https://www.niddk.nih.gov/bwp"),
            ("Australian Government and NHMRC: protein reference values", "https://www.eatforhealth.gov.au/nutrient-reference-values/nutrients/protein"),
-           ("Iraki and others, 2019: nutrition for bodybuilders in the off-season", "https://pubmed.ncbi.nlm.nih.gov/31247944/")]
+           ("Iraki and others, 2019: nutrition for bodybuilders in the off-season", "https://pubmed.ncbi.nlm.nih.gov/31247944/"),
+           ("Australian Government and NHMRC: macronutrient ranges", "https://www.eatforhealth.gov.au/nutrient-reference-values/chronic-disease/summary")]
 
 EXTRA = """<style>
 .kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font:600 .75rem Archivo,sans-serif;margin:0}
