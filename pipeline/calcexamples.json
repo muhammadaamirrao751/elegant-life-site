@@ -1,0 +1,1068 @@
+{
+ "mortgage-calculator": {
+  "ins": [
+   [
+    "Home price",
+    "600000"
+   ],
+   [
+    "Deposit",
+    "120000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "6"
+   ],
+   [
+    "Loan term (years)",
+    "30"
+   ]
+  ],
+  "outs": [
+   [
+    "Monthly repayment",
+    "2,877.84"
+   ],
+   [
+    "Loan amount",
+    "480,000.00"
+   ],
+   [
+    "Total interest",
+    "556,023.31"
+   ],
+   [
+    "Total paid on the loan",
+    "1,036,023.31"
+   ]
+  ]
+ },
+ "loan-calculator": {
+  "ins": [
+   [
+    "Loan amount",
+    "20000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "9"
+   ],
+   [
+    "Months",
+    "60"
+   ]
+  ],
+  "outs": [
+   [
+    "Monthly payment",
+    "415.17"
+   ],
+   [
+    "Total interest",
+    "4,910.03"
+   ],
+   [
+    "Total paid",
+    "24,910.03"
+   ]
+  ]
+ },
+ "auto-loan-calculator": {
+  "ins": [
+   [
+    "Car price",
+    "35000"
+   ],
+   [
+    "Deposit",
+    "5000"
+   ],
+   [
+    "Trade-in value",
+    "0"
+   ],
+   [
+    "Sales tax (%)",
+    "0"
+   ],
+   [
+    "Interest rate (% a year)",
+    "8"
+   ],
+   [
+    "Months",
+    "60"
+   ]
+  ],
+  "outs": [
+   [
+    "Monthly payment",
+    "608.29"
+   ],
+   [
+    "Amount borrowed",
+    "30,000.00"
+   ],
+   [
+    "Total interest",
+    "6,497.51"
+   ]
+  ]
+ },
+ "interest-calculator": {
+  "ins": [
+   [
+    "Amount",
+    "10000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "5"
+   ],
+   [
+    "Years",
+    "3"
+   ]
+  ],
+  "outs": [
+   [
+    "Interest",
+    "1,500.00"
+   ],
+   [
+    "Total",
+    "11,500.00"
+   ]
+  ]
+ },
+ "payment-calculator": {
+  "ins": [
+   [
+    "Balance owed",
+    "8000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "18"
+   ],
+   [
+    "Monthly payment",
+    "250"
+   ]
+  ],
+  "outs": [
+   [
+    "Time to pay off",
+    "3 years 8 months"
+   ],
+   [
+    "Total interest",
+    "2,980.45"
+   ],
+   [
+    "Total paid",
+    "10,980.45"
+   ]
+  ]
+ },
+ "retirement-calculator": {
+  "ins": [
+   [
+    "Your age",
+    "30"
+   ],
+   [
+    "Retire at age",
+    "65"
+   ],
+   [
+    "Saved so far",
+    "20000"
+   ],
+   [
+    "Added each month",
+    "500"
+   ],
+   [
+    "Return (% a year)",
+    "6"
+   ],
+   [
+    "Years in retirement",
+    "25"
+   ]
+  ],
+  "outs": [
+   [
+    "Savings at retirement",
+    "874,826.18"
+   ],
+   [
+    "You put in",
+    "230,000.00"
+   ],
+   [
+    "Monthly income for 25 years",
+    "5,636.52"
+   ]
+  ]
+ },
+ "amortization-calculator": {
+  "ins": [
+   [
+    "Loan amount",
+    "300000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "6"
+   ],
+   [
+    "Years",
+    "5"
+   ]
+  ],
+  "outs": [
+   [
+    "Monthly payment",
+    "5,799.84"
+   ],
+   [
+    "Year 1",
+    "Principal 53,040.95 · Interest 16,557.14 · Left 246,959.05"
+   ],
+   [
+    "Year 2",
+    "Principal 56,312.40 · Interest 13,285.69 · Left 190,646.65"
+   ],
+   [
+    "Year 3",
+    "Principal 59,785.63 · Interest 9,812.46 · Left 130,861.02"
+   ],
+   [
+    "Year 4",
+    "Principal 63,473.07 · Interest 6,125.01 · Left 67,387.95"
+   ],
+   [
+    "Year 5",
+    "Principal 67,387.95 · Interest 2,210.13 · Left 0.00"
+   ]
+  ]
+ },
+ "investment-calculator": {
+  "ins": [
+   [
+    "Starting amount",
+    "5000"
+   ],
+   [
+    "Added each month",
+    "300"
+   ],
+   [
+    "Return (% a year)",
+    "7"
+   ],
+   [
+    "Years",
+    "15"
+   ]
+  ],
+  "outs": [
+   [
+    "Future value",
+    "109,333.42"
+   ],
+   [
+    "You put in",
+    "59,000.00"
+   ],
+   [
+    "Growth",
+    "50,333.42"
+   ]
+  ]
+ },
+ "inflation-calculator": {
+  "ins": [
+   [
+    "Amount today",
+    "1000"
+   ],
+   [
+    "Inflation (% a year)",
+    "3"
+   ],
+   [
+    "Years",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Cost in the future",
+    "1,343.92"
+   ],
+   [
+    "Buying power of this amount then",
+    "744.09"
+   ]
+  ]
+ },
+ "finance-calculator": {
+  "ins": [
+   [
+    "Present value",
+    "1000"
+   ],
+   [
+    "Payment each period",
+    "100"
+   ],
+   [
+    "Rate per period (%)",
+    "0.5"
+   ],
+   [
+    "Number of periods",
+    "120"
+   ]
+  ],
+  "outs": [
+   [
+    "Future value",
+    "18,207.33"
+   ],
+   [
+    "Total payments",
+    "12,000.00"
+   ],
+   [
+    "Interest",
+    "5,207.33"
+   ]
+  ]
+ },
+ "income-tax-calculator": {
+  "ins": [
+   [
+    "Yearly taxable income",
+    "70000"
+   ],
+   [
+    "Brackets: starts at, rate %",
+    "0 0 / 20000 15 / 50000 30 / 120000 40"
+   ]
+  ],
+  "outs": [
+   [
+    "Tax",
+    "10,500.00"
+   ],
+   [
+    "Income after tax",
+    "59,500.00"
+   ],
+   [
+    "Average rate",
+    "15%"
+   ],
+   [
+    "Top rate reached",
+    "30%"
+   ]
+  ]
+ },
+ "compound-interest-calculator": {
+  "ins": [
+   [
+    "Starting amount",
+    "10000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "5"
+   ],
+   [
+    "Years",
+    "10"
+   ],
+   [
+    "Interest added",
+    "Monthly"
+   ]
+  ],
+  "outs": [
+   [
+    "Total",
+    "16,470.09"
+   ],
+   [
+    "Interest earned",
+    "6,470.09"
+   ],
+   [
+    "Effective yearly rate",
+    "5.12%"
+   ]
+  ]
+ },
+ "salary-calculator": {
+  "ins": [
+   [
+    "Pay",
+    "30"
+   ],
+   [
+    "Per",
+    "Hour"
+   ],
+   [
+    "Hours a week",
+    "38"
+   ],
+   [
+    "Days a week",
+    "5"
+   ]
+  ],
+  "outs": [
+   [
+    "Yearly",
+    "59,280.00"
+   ],
+   [
+    "Monthly",
+    "4,940.00"
+   ],
+   [
+    "Fortnightly",
+    "2,280.00"
+   ],
+   [
+    "Weekly",
+    "1,140.00"
+   ],
+   [
+    "Daily",
+    "228.00"
+   ],
+   [
+    "Hourly",
+    "30.00"
+   ]
+  ]
+ },
+ "interest-rate-calculator": {
+  "ins": [
+   [
+    "Amount borrowed",
+    "20000"
+   ],
+   [
+    "Monthly payment",
+    "415"
+   ],
+   [
+    "Months",
+    "60"
+   ]
+  ],
+  "outs": [
+   [
+    "Interest rate a year",
+    "8.98%"
+   ],
+   [
+    "Total interest",
+    "4,900.00"
+   ]
+  ]
+ },
+ "sales-tax-calculator": {
+  "ins": [
+   [
+    "Price",
+    "110"
+   ],
+   [
+    "Tax rate (%)",
+    "10"
+   ],
+   [
+    "The price",
+    "Already includes tax"
+   ]
+  ],
+  "outs": [
+   [
+    "Price with tax",
+    "110.00"
+   ],
+   [
+    "Price without tax",
+    "100.00"
+   ],
+   [
+    "Tax",
+    "10.00"
+   ]
+  ]
+ },
+ "bmi-calculator": {
+  "ins": [
+   [
+    "Height (cm)",
+    "170"
+   ],
+   [
+    "Weight (kg)",
+    "68"
+   ]
+  ],
+  "outs": [
+   [
+    "Your BMI",
+    "23.53"
+   ],
+   [
+    "Adult category",
+    "Healthy range"
+   ],
+   [
+    "Healthy weight for your height",
+    "53.46 to 71.96 kg"
+   ]
+  ]
+ },
+ "body-fat-calculator": {
+  "ins": [
+   [
+    "Sex",
+    "Female"
+   ],
+   [
+    "Height (cm)",
+    "170"
+   ],
+   [
+    "Neck (cm)",
+    "34"
+   ],
+   [
+    "Waist (cm)",
+    "75"
+   ],
+   [
+    "Hip (cm, women)",
+    "98"
+   ]
+  ],
+  "outs": [
+   [
+    "Estimated body fat",
+    "26.61%"
+   ]
+  ]
+ },
+ "bmr-calculator": {
+  "ins": [
+   [
+    "Sex",
+    "Female"
+   ],
+   [
+    "Age",
+    "30"
+   ],
+   [
+    "Height (cm)",
+    "170"
+   ],
+   [
+    "Weight (kg)",
+    "68"
+   ]
+  ],
+  "outs": [
+   [
+    "BMR",
+    "1,432 kcal a day"
+   ],
+   [
+    "In kilojoules",
+    "5,989 kJ a day"
+   ],
+   [
+    "Lightly active day (about)",
+    "1,968 kcal"
+   ]
+  ]
+ },
+ "ideal-weight-calculator": {
+  "ins": [
+   [
+    "Sex",
+    "Female"
+   ],
+   [
+    "Height (cm)",
+    "170"
+   ]
+  ],
+  "outs": [
+   [
+    "Healthy BMI range",
+    "53.46 to 71.96 kg"
+   ],
+   [
+    "Devine formula",
+    "61.44 kg"
+   ],
+   [
+    "Robinson formula",
+    "60.78 kg"
+   ]
+  ]
+ },
+ "pace-calculator": {
+  "ins": [
+   [
+    "Distance (km)",
+    "5"
+   ],
+   [
+    "Hours",
+    "0"
+   ],
+   [
+    "Minutes",
+    "30"
+   ],
+   [
+    "Seconds",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Pace per km",
+    "6:00"
+   ],
+   [
+    "Pace per mile",
+    "9:39"
+   ],
+   [
+    "Speed",
+    "10 km/h"
+   ]
+  ]
+ },
+ "scientific-calculator": {
+  "ins": [
+   [
+    "Your sum",
+    "(2+3)*4^2"
+   ],
+   [
+    "Angles",
+    "Degrees"
+   ]
+  ],
+  "outs": [
+   [
+    "Result",
+    "80"
+   ]
+  ]
+ },
+ "fraction-calculator": {
+  "ins": [
+   [
+    "First: top",
+    "1"
+   ],
+   [
+    "First: bottom",
+    "2"
+   ],
+   [
+    "Do",
+    "Add"
+   ],
+   [
+    "Second: top",
+    "1"
+   ],
+   [
+    "Second: bottom",
+    "3"
+   ]
+  ],
+  "outs": [
+   [
+    "Answer",
+    "5/6"
+   ],
+   [
+    "Mixed number",
+    "5/6"
+   ],
+   [
+    "Decimal",
+    "0.833333"
+   ]
+  ]
+ },
+ "percentage-calculator": {
+  "ins": [
+   [
+    "Number A",
+    "20"
+   ],
+   [
+    "Number B",
+    "80"
+   ]
+  ],
+  "outs": [
+   [
+    "20% of 80",
+    "16"
+   ],
+   [
+    "20 is this share of 80",
+    "25%"
+   ],
+   [
+    "Change from 20 to 80",
+    "300%"
+   ],
+   [
+    "80 plus 20%",
+    "96"
+   ],
+   [
+    "80 minus 20%",
+    "64"
+   ]
+  ]
+ },
+ "triangle-calculator": {
+  "ins": [
+   [
+    "Side a",
+    "3"
+   ],
+   [
+    "Side b",
+    "4"
+   ],
+   [
+    "Side c",
+    "5"
+   ]
+  ],
+  "outs": [
+   [
+    "Area",
+    "6"
+   ],
+   [
+    "Perimeter",
+    "12"
+   ],
+   [
+    "Angles A, B, C",
+    "36.87°, 53.13°, 90°"
+   ],
+   [
+    "Type",
+    "Scalene, right angled"
+   ]
+  ]
+ },
+ "standard-deviation-calculator": {
+  "ins": [
+   [
+    "Numbers (spaces, commas or new lines)",
+    "4 8 15 16 23 42"
+   ]
+  ],
+  "outs": [
+   [
+    "Sample standard deviation",
+    "13.4907"
+   ],
+   [
+    "Population standard deviation",
+    "12.3153"
+   ],
+   [
+    "Mean",
+    "18"
+   ],
+   [
+    "Median",
+    "15.5"
+   ],
+   [
+    "Sample variance",
+    "182"
+   ],
+   [
+    "Count and sum",
+    "6 numbers, sum 108"
+   ]
+  ]
+ },
+ "age-calculator": {
+  "ins": [
+   [
+    "Date of birth",
+    "1995-06-15"
+   ],
+   [
+    "Age on (leave for today)",
+    "2026-12-12"
+   ]
+  ],
+  "outs": [
+   [
+    "Age",
+    "31 years 5 months 27 days"
+   ],
+   [
+    "Total days",
+    "11,503"
+   ],
+   [
+    "Days to next birthday",
+    "185"
+   ]
+  ]
+ },
+ "date-calculator": {
+  "ins": [
+   [
+    "Start date",
+    "2026-01-01"
+   ],
+   [
+    "End date",
+    "2026-12-31"
+   ],
+   [
+    "Days to add to the start (use minus to subtract)",
+    "90"
+   ]
+  ],
+  "outs": [
+   [
+    "Days between",
+    "364"
+   ],
+   [
+    "Weeks",
+    "52 weeks 0 days"
+   ],
+   [
+    "Weekdays",
+    "260"
+   ],
+   [
+    "Start date plus 90 days",
+    "April 1, 2026"
+   ]
+  ]
+ },
+ "time-calculator": {
+  "ins": [
+   [
+    "First: hours",
+    "2"
+   ],
+   [
+    "First: minutes",
+    "45"
+   ],
+   [
+    "First: seconds",
+    "0"
+   ],
+   [
+    "Do",
+    "Add"
+   ],
+   [
+    "Second: hours",
+    "1"
+   ],
+   [
+    "Second: minutes",
+    "30"
+   ],
+   [
+    "Second: seconds",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Answer",
+    "4:15:00"
+   ],
+   [
+    "In hours",
+    "4.25"
+   ],
+   [
+    "In minutes",
+    "255"
+   ]
+  ]
+ },
+ "hours-calculator": {
+  "ins": [
+   [
+    "Start time",
+    "09:00"
+   ],
+   [
+    "Finish time",
+    "17:30"
+   ],
+   [
+    "Unpaid break (minutes)",
+    "30"
+   ],
+   [
+    "Hourly pay (optional)",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Hours worked",
+    "8 h 0 min"
+   ],
+   [
+    "As a decimal",
+    "8"
+   ]
+  ]
+ },
+ "gpa-calculator": {
+  "ins": [
+   [
+    "One course per line: grade, credits",
+    "A 4 / B+ 3 / A- 3 / C 2"
+   ]
+  ],
+  "outs": [
+   [
+    "GPA",
+    "3.42"
+   ],
+   [
+    "Total credits",
+    "12"
+   ]
+  ]
+ },
+ "grade-calculator": {
+  "ins": [
+   [
+    "One task per line: score %, weight %",
+    "78 20 / 85 30"
+   ],
+   [
+    "Target final mark (%)",
+    "80"
+   ]
+  ],
+  "outs": [
+   [
+    "Mark so far",
+    "82.2%"
+   ],
+   [
+    "Weight done",
+    "50%"
+   ],
+   [
+    "Needed on the remaining 50%",
+    "77.8%"
+   ]
+  ]
+ },
+ "concrete-calculator": {
+  "ins": [
+   [
+    "Length (m)",
+    "3"
+   ],
+   [
+    "Width (m)",
+    "2"
+   ],
+   [
+    "Thickness (cm)",
+    "10"
+   ],
+   [
+    "One bag makes (litres)",
+    "10"
+   ],
+   [
+    "Spare (%)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Concrete needed",
+    "0.66 m³"
+   ],
+   [
+    "Premix bags",
+    "66"
+   ]
+  ]
+ },
+ "subnet-calculator": {
+  "ins": [
+   [
+    "IP address",
+    "192.168.1.10"
+   ],
+   [
+    "Prefix length (0 to 32)",
+    "24"
+   ]
+  ],
+  "outs": [
+   [
+    "Network",
+    "192.168.1.0/24"
+   ],
+   [
+    "Subnet mask",
+    "255.255.255.0"
+   ],
+   [
+    "Broadcast",
+    "192.168.1.255"
+   ],
+   [
+    "Usable range",
+    "192.168.1.1 to 192.168.1.254"
+   ],
+   [
+    "Usable hosts",
+    "254"
+   ]
+  ]
+ }
+}
