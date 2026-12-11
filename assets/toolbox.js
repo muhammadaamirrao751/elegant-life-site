@@ -131,12 +131,66 @@ function tool(calculate) {
     });
     return v;
   }
+  var last = [];
+  function inputRows() {
+    var r = [];
+    [].forEach.call(form.querySelectorAll('input,select,textarea'), function (e) {
+      var l = e.closest('label'), name = e.id, val;
+      if (l) [].some.call(l.childNodes, function (n) { if (n.nodeType === 3 && n.textContent.trim()) { name = n.textContent.trim(); return true; } });
+      if (e.type === 'checkbox') val = e.checked ? 'Yes' : 'No';
+      else if (e.tagName === 'SELECT') val = e.options[e.selectedIndex].text;
+      else val = e.value.replace(/\n/g, ' / ');
+      r.push([name, val]);
+    });
+    return r;
+  }
+  function report() {
+    var h1 = document.querySelector('h1').textContent, when = new Date().toISOString().slice(0, 10);
+    return { title: h1, when: when, ins: inputRows(), outs: last };
+  }
+  function save(name, type, text) {
+    var blob = new Blob(['\ufeff' + text], { type: type + ';charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function csvCell(x) { x = String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+  var bar = document.getElementById('savebar');
+  if (bar) {
+    var slug = location.pathname.split('/').pop().replace(/\.html$/, '') || 'result';
+    var act = {
+      txt: function () {
+        var r = report(), t = r.title + ' (Elegant Life)\r\n' + r.when + '\r\n\r\nYOU ENTERED\r\n';
+        r.ins.forEach(function (x) { t += x[0] + ': ' + x[1] + '\r\n'; });
+        t += '\r\nRESULT\r\n';
+        r.outs.forEach(function (x) { t += x[0] + ': ' + x[1] + '\r\n'; });
+        save(slug + '-result.txt', 'text/plain', t + '\r\n' + location.href.split('#')[0] + '\r\nEstimate only.\r\n');
+      },
+      csv: function () {
+        var r = report(), t = 'Section,Item,Value\r\n';
+        r.ins.forEach(function (x) { t += ['Input', x[0], x[1]].map(csvCell).join(',') + '\r\n'; });
+        r.outs.forEach(function (x) { t += ['Result', x[0], x[1]].map(csvCell).join(',') + '\r\n'; });
+        save(slug + '-result.csv', 'text/csv', t);
+      },
+      print: function () { window.print(); },
+      copy: function (btn) {
+        var r = report(), t = r.title + '\n';
+        r.outs.forEach(function (x) { t += x[0] + ': ' + x[1] + '\n'; });
+        var done = function () { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () {});
+      }
+    };
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-save]') : null;
+      if (b) act[b.getAttribute('data-save')](b);
+    });
+  }
   function run() {
     var rows;
     var empty = [].some.call(form.querySelectorAll('input[type=number]'), function (e) { return e.value === ''; });
     try { rows = empty ? [['Fill in every box', 'A number is missing']] : calculate(values()); }
     catch (e) { rows = [['Check your numbers', 'This cannot be worked out']]; }
     out.textContent = '';
+    last = rows.map(function (r) { return [r[0], /(^|[^a-z])(NaN|Infinity)/.test(r[1]) ? 'Check your numbers' : String(r[1])]; });
     rows.forEach(function (r) {
       var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = r[0];
