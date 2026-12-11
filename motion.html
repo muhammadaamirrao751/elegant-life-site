@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/anton.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/cormorant-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:300 600;font-display:swap;src:url(/assets/fonts/inter.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script>document.documentElement.className='js'</script>
+<script>document.documentElement.className='js';(function(d,h){function s(){h.classList.add('fonts')}setTimeout(s,1500);if(d.fonts)Promise.all(['1em Anton','italic 500 1em "Cormorant Garamond"','300 1em Inter'].map(function(f){return d.fonts.load(f)})).then(s,s);else s()})(document,document.documentElement)</script>
 <style>
 :root{--bg:#0b0709;--ink:#fbf1ec;--mute:#bfaea8;--gold:#e7b8a0;--gold2:#fbe2d6;--line:rgba(231,184,160,.26);--card:rgba(28,18,22,.6);--pc:#f6cdb9}
 [data-theme=gold]{--bg:#08070c;--ink:#f6eedd;--mute:#b4aa97;--gold:#d4af6a;--gold2:#f3dca6;--line:rgba(212,175,106,.24);--card:rgba(20,17,28,.6);--pc:#ffe2a8}
@@ -68,6 +68,8 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
 .hin{position:relative;z-index:3;max-width:1100px}
 .hero h1{font-size:clamp(4.2rem,14vw,13rem)}
 @media (min-width:761px){.hero h1{font-size:clamp(4.2rem,min(14vw,19svh),13rem)}}
+@media (min-width:761px){.hero h1 .r{white-space:nowrap}}
+@media (min-width:761px){.js .hin{visibility:hidden}.js.fonts .hin{visibility:visible}}
 .hero h1 .r{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.18em}
 .hero h1 .scr{font-size:.62em;display:inline-block;transform:rotate(-6deg);margin-left:.2em}
 .ch{display:inline-block;transform-origin:50% 100%}
