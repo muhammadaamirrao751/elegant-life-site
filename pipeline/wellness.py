@@ -13,6 +13,10 @@ EXPLAIN = [
      ["This calculator first estimates the energy your body uses at rest (BMR) with the Mifflin-St Jeor equation, using your sex, age, height and weight.",
       "It then multiplies that by an activity level to estimate your total daily energy use, often called TDEE or maintenance calories.",
       "It is an estimate. Your real needs can be higher or lower."]),
+    ("Calorie calculator for women",
+     ["Choose Female in your details. The Mifflin-St Jeor equation works out women's and men's resting energy a little differently.",
+      "Pick Keep my weight to see your estimated maintenance calories, or Lose gently or Lose steadily for a weight loss estimate.",
+      "If you are pregnant or breastfeeding, this tool does not give you calorie targets. Please ask your doctor or midwife."]),
     ("What is a calorie deficit?",
      ["A calorie deficit means eating less energy than you use. A gentle deficit of about 250 calories a day, or a steady one of about 500, is shown here.",
       "Weight change is not exact or even, so treat any weekly figure as a rough guide.",
@@ -371,7 +375,7 @@ def write(site):
               "Talk to a health professional before changing your diet, especially if you have a medical condition.</p>"
               "<p>If food, weight or body image is worrying you, support is available. In Australia, call the Butterfly National Helpline on "
               '<a href="tel:1800334673">1800 33 4673</a>.</p>'
-            + RELATED + f"<h2>Sources</h2><ul>{sources}</ul>"
+            + RELATED + f"<h2>Sources</h2><ul>{sources}</ul><p>Last updated December 2026.</p>"
             + '<p><a href="../calculators/">See all our free calculators</a></p>'
             + ORB_SCRIPT + SCRIPT)
     ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Elegant Life Calorie Calculator", "url": url,
