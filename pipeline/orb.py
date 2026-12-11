@@ -87,7 +87,7 @@ window.ELOrb=window.ELOrb||function(box){
     gl.viewport(0,0,w,w);gl.uniform2f(ur,w,w);gl.uniform1f(ut,still?2:(Date.now()-t0)/1000);gl.uniform1f(ul,level);gl.uniform1f(us,slosh);
     gl.drawArrays(gl.TRIANGLES,0,3)}
   function loop(){raf=0;if(!seen)return;level+=(target-level)*.05;slosh*=.975;frame();raf=requestAnimationFrame(loop)}
-  api.draw=frame;
+  api.draw=frame;api.snap=function(v){level=v;slosh=0;frame()};
   if(still){frame();return api}
   if("IntersectionObserver" in window){seen=false;new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen&&!raf)loop()}).observe(box)}else loop();
   return api};

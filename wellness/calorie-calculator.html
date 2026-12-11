@@ -207,7 +207,7 @@ window.ELOrb=window.ELOrb||function(box){
     gl.viewport(0,0,w,w);gl.uniform2f(ur,w,w);gl.uniform1f(ut,still?2:(Date.now()-t0)/1000);gl.uniform1f(ul,level);gl.uniform1f(us,slosh);
     gl.drawArrays(gl.TRIANGLES,0,3)}
   function loop(){raf=0;if(!seen)return;level+=(target-level)*.05;slosh*=.975;frame();raf=requestAnimationFrame(loop)}
-  api.draw=frame;
+  api.draw=frame;api.snap=function(v){level=v;slosh=0;frame()};
   if(still){frame();return api}
   if("IntersectionObserver" in window){seen=false;new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen&&!raf)loop()}).observe(box)}else loop();
   return api};
@@ -288,44 +288,46 @@ function keep(k,name,b){var url=k.toDataURL("image/png"),old=b.dataset.label||(b
       if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(e.name!=="AbortError")show(url)});return}}
     return show(url)}
   var a=document.createElement("a");a.download=name;a.href=url;document.body.appendChild(a);a.click();a.remove();say("Saved: check your Downloads")}
+var gorb=null;
+function gymBall(level){
+  if(gorb===null){var d=document.createElement("div");d.style.cssText="position:fixed;left:-2000px;top:0;width:700px;height:700px";var c=document.createElement("canvas");c.style.cssText="width:700px;height:700px";d.appendChild(c);document.body.appendChild(d);gorb=ELOrb(d)}
+  if(!gorb.snap)return null;gorb.snap(level);return gorb.canvas}
 $("gsave").onclick=function(){
   if(!chart)return;
   var tall=matchMedia("(pointer: coarse)").matches||innerWidth<800,W=tall?1080:1920,H=tall?1920:1080;
   var k=document.createElement("canvas"),x=k.getContext("2d");k.width=W;k.height=H;
-  var SERIF="'Cormorant Garamond',Georgia,serif",SANS="Archivo,Helvetica,Arial,sans-serif",GOLD="#f3dd8f",SOFT="#bdb3a0",BLUE="#9cc7ff",mid=W/2;
-  var g=x.createRadialGradient(mid,200,60,mid,200,Math.max(W,H));g.addColorStop(0,"#2e220f");g.addColorStop(.5,"#100c15");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.strokeStyle="rgba(243,221,143,.6)";x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);x.textAlign="center";
+  var SERIF="'Cormorant Garamond',Georgia,serif",SANS="Archivo,Helvetica,Arial,sans-serif",GOLD="#f3dd8f",SOFT="#bdb3a0";
+  var gx=tall?540:440,gy=tall?460:500;
+  var g=x.createRadialGradient(gx,gy,60,gx,gy,Math.max(W,H)*.7);g.addColorStop(0,"#3d2b10");g.addColorStop(.55,"#100c15");g.addColorStop(1,"#06050a");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(243,221,143,.75)";x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);x.strokeStyle="rgba(243,221,143,.28)";x.lineWidth=1;x.strokeRect(48,48,W-96,H-96);x.textAlign="center";
   function text(s,px,py,font,color,max){x.font=font;x.fillStyle=color;x.fillText(s,px,py,max)}
-  function box(px,py,w,h,q,fill,line){x.beginPath();x.moveTo(px+q,py);x.arcTo(px+w,py,px+w,py+h,q);x.arcTo(px+w,py+h,px,py+h,q);x.arcTo(px,py+h,px,py,q);x.arcTo(px,py,px+w,py,q);x.closePath();
-    x.fillStyle=fill;x.fill();if(line){x.strokeStyle=line;x.lineWidth=3;x.stroke()}}
-  text("My Gym Food Plan",mid,tall?150:120,"600 "+(tall?88:80)+"px "+SERIF,GOLD);
-  text(/not suggested/.test($("gnote").textContent)?"Fat-loss target not suggested, so this is maintenance. Ask a dietitian or doctor.":"Goal: "+chart.goal+"  ·  "+chart.meals+" meals a day",mid,tall?212:170,"34px "+SANS,"#e8dfcc",W-140);
-  var dy=tall?300:250;
-  for(var i=0;i<7;i++){var cx=mid+(i-3)*128,gym=i<chart.days;x.beginPath();x.arc(cx,dy,52,0,7);x.fillStyle=gym?GOLD:"rgba(156,199,255,.14)";x.fill();x.strokeStyle=gym?GOLD:BLUE;x.lineWidth=3;x.stroke();
-    text(gym?"GYM":"REST",cx,dy+9,"600 26px "+SANS,gym?"#150f05":BLUE)}
-  var rest=7-chart.days;
-  text("Your week: "+chart.days+" gym days, "+rest+(rest===1?" rest day":" rest days"),mid,dy+(tall?96:88),"30px "+SANS,SOFT);
-  function day(px,py,w,h,title,count,row,meal,color,tint){
-    var c=px+w/2;box(px,py,w,h,34,tint,color);
-    text(title,c,py+66,"600 48px "+SANS,color);text(count+(count===1?" day":" days")+" a week",c,py+104,"28px "+SANS,SOFT);
-    text(row[1],c,py+224,"600 124px "+SANS,"#fff");text("calories for the whole day",c,py+268,"30px "+SANS,"#e8dfcc");
-    var tw=(w-80)/3;[["Protein",row[2],"#ff9f8a"],["Carbs",row[3],"#f3dd8f"],["Fat",row[4],"#8fe0b8"]].forEach(function(m,j){var tx=px+30+j*(tw+10);
-      box(tx,py+292,tw,108,20,"rgba(255,255,255,.06)");text(m[0],tx+tw/2,py+332,"600 26px "+SANS,m[2]);text(m[1],tx+tw/2,py+381,"600 42px "+SANS,"#fff",tw-16)});
-    var by=py+418,bh=h-440;box(px+30,by,w-60,bh,22,color);
-    text("EACH MEAL ("+chart.meals+" meals)",c,by+bh*.27,"600 24px "+SANS,"#150f05");
-    text(meal[1]+" calories  ·  "+meal[2]+" protein",c,by+bh*.58,"600 36px "+SANS,"#150f05",w-90);text(meal[3]+" carbs  ·  "+meal[4]+" fat",c,by+bh*.86,"600 28px "+SANS,"#150f05",w-90)}
-  var R=chart.rows;
-  if(tall){day(90,424,900,566,"GYM DAY",chart.days,R[0],R[1],GOLD,"rgba(243,221,143,.09)");day(90,1010,900,566,"REST DAY",rest,R[2],R[3],BLUE,"rgba(156,199,255,.09)")}
-  else{day(90,360,850,566,"GYM DAY",chart.days,R[0],R[1],GOLD,"rgba(243,221,143,.09)");day(980,360,850,566,"REST DAY",rest,R[2],R[3],BLUE,"rgba(156,199,255,.09)")}
-  var y=report().you,who=y[0][1]+"  ·  Age "+y[1][1]+"  ·  "+y[2][1]+"  ·  "+y[3][1],act="Activity: "+y[4][1];
-  if(tall){box(90,1594,900,112,22,"rgba(255,240,200,.055)","rgba(243,221,143,.3)");text(who,mid,1640,"28px "+SANS,"#fff",860);text(act,mid,1682,"26px "+SANS,SOFT,860)}
-  else text(who+"  ·  "+act,mid,962,"26px "+SANS,"#fff",W-160);
-  var fy=tall?1742:996;
-  if(tall){text("A general estimate for healthy adults, not medical advice.",mid,fy,"24px "+SANS,SOFT);
-    text("Made with AI help, not reviewed by a dietitian.",mid,fy+30,"24px "+SANS,SOFT);
-    text("elegantlifeguides.com",mid,fy+112,"600 46px "+SERIF,GOLD)}
-  else{text("A general estimate for healthy adults, not medical advice. Made with AI help, not reviewed by a dietitian.",mid,fy,"22px "+SANS,SOFT);
-    text("elegantlifeguides.com",mid,fy+38,"600 32px "+SERIF,GOLD)}
+  function panel(px,py,w,h){x.beginPath();var q=22;x.moveTo(px+q,py);x.arcTo(px+w,py,px+w,py+h,q);x.arcTo(px+w,py+h,px,py+h,q);x.arcTo(px,py+h,px,py,q);x.arcTo(px,py,px+w,py,q);x.closePath();
+    x.fillStyle="rgba(255,240,200,.055)";x.fill();x.strokeStyle="rgba(243,221,143,.3)";x.lineWidth=1.5;x.stroke()}
+  var R=chart.rows,rest=7-chart.days,r=report(),you=r.you;
+  function head(cx,py,fs){text("E L E G A N T   L I F E",cx,py,"600 "+Math.round(fs*.35)+"px "+SANS,SOFT);text("My Gym Food Plan",cx,py+fs*1.03,"600 "+fs+"px "+SERIF,GOLD)}
+  function ball(cx,cy,d){var b=gymBall(.6);if(b)x.drawImage(b,cx-d/2,cy-d/2,d,d);x.shadowColor="#000";x.shadowBlur=26;
+    text(R[0][1],cx,cy+d*.03,"600 "+Math.round(d*.27)+"px "+SERIF,"#fff",d*.66);text("KCAL ON A GYM DAY",cx,cy+d*.175,"600 "+Math.round(d*.044)+"px "+SANS,"#fff");x.shadowBlur=0}
+  function note(cx,py,max,fs){var low=/not suggested/.test($("gnote").textContent);
+    text(low?"Fat-loss target not suggested, so this is maintenance.":"Goal: "+chart.goal+". "+chart.days+" gym days and "+rest+(rest===1?" rest day":" rest days")+" a week.",cx,py,fs+"px "+SANS,"#e8dfcc",max);
+    if(low)text("Ask a dietitian or doctor.",cx,py+fs*1.25,fs+"px "+SANS,"#e8dfcc",max)}
+  function day(title,count,row,px,py,w,ph){text(title+", "+count+(count===1?" day":" days")+" a week: "+row[1]+" kcal",px+w/2,py,"600 40px "+SERIF,GOLD,w);
+    var pw=(w-48)/3;[["PROTEIN",row[2]],["CARBS",row[3]],["FAT",row[4]]].forEach(function(m,i){var mx=px+i*(pw+24);panel(mx,py+20,pw,ph);
+      text(m[0],mx+pw/2,py+20+ph*.36,"600 23px "+SANS,GOLD);text(m[1],mx+pw/2,py+20+ph*.76,"600 36px "+SANS,"#fff",pw-24)})}
+  function meals(px,py,w,h){var pw=(w-24)/2;[["Each meal, gym day",R[1]],["Each meal, rest day",R[3]]].forEach(function(m,i){var mx=px+i*(pw+24);panel(mx,py,pw,h);
+      text(m[0],mx+pw/2,py+h*.25,"24px "+SANS,SOFT);text(m[1][1]+" kcal",mx+pw/2,py+h*.57,"600 38px "+SANS,"#fff",pw-24);
+      text(m[1][2]+" protein, "+m[1][3]+" carbs, "+m[1][4]+" fat",mx+pw/2,py+h*.84,"22px "+SANS,"#e8dfcc",pw-24)})}
+  function details(px,py,w,h){var cx=px+w/2;panel(px,py,w,h);text("Your details",cx,py+50,"600 38px "+SERIF,GOLD);
+    text(you[0][1]+", age "+you[1][1]+", "+you[2][1]+", "+you[3][1]+", "+chart.meals+" meals a day",cx,py+h*.57,"28px "+SANS,"#fff",w-50);text("Activity: "+you[4][1],cx,py+h*.8,"28px "+SANS,"#fff",w-50)}
+  var c=r.care,three=[c[0]+" "+c[1],c[2]+" "+c[3],c[4]+" "+c[5]];
+  if(tall){head(540,112,74);ball(540,465,560);note(540,732,940,26);
+    day("Gym day",chart.days,R[0],90,820,900,130);day("Rest day",rest,R[2],90,1022,900,130);
+    meals(90,1200,900,140);details(90,1364,900,180);
+    text("Please remember",540,1602,"600 38px "+SERIF,GOLD);c.forEach(function(s,i){text(s,540,1644+i*30,"23px "+SANS,SOFT,900)});
+    text("elegantlifeguides.com",540,1848,"600 44px "+SERIF,GOLD)}
+  else{head(440,128,78);ball(440,500,620);note(440,860,700,28);text("elegantlifeguides.com",440,1000,"600 46px "+SERIF,GOLD);
+    day("Gym day",chart.days,R[0],890,128,930,135);day("Rest day",rest,R[2],890,342,930,135);
+    meals(890,528,930,140);details(890,692,930,180);
+    text("Please remember",1355,924,"600 36px "+SERIF,GOLD);three.forEach(function(s,i){text(s,1355,964+i*30,"22px "+SANS,SOFT,920)})}
   keep(k,"my-gym-plan.png",$("gsave"))};
 [].forEach.call(document.querySelectorAll(".units button"),function(btn){btn.onclick=function(){
   var m=btn.dataset.u=="m";if(m==metric)return;
