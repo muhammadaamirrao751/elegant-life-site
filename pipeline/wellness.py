@@ -21,6 +21,11 @@ EXPLAIN = [
      ["Your body uses energy even at rest. This is your BMR. Add daily movement and exercise and you get your TDEE, also called maintenance calories.",
       "To lose weight, you eat less than your TDEE. Enter your details, then choose Lose gently (about 250 calories a day less) or Lose steadily (about 500 less).",
       "This calculator is free to use and its figures are estimates. For a plan with a goal date, adults can try the Body Weight Planner from the US National Institutes of Health, linked under Sources."]),
+    ("Calorie calculator to gain weight",
+     ["Choose Gain slowly in the Goal box. It adds about 250 calories a day to your estimated maintenance, a rough gain of about 0.25 kg or half a pound a week.",
+      "Pair it with strength training if your aim is muscle. If you have lost weight without trying or have a medical condition, see a doctor first."]),
+    ("How many kilojoules is a calorie?",
+     ["One food calorie (kcal) is about 4.184 kilojoules (kJ). Your daily result is shown in both, so you can use whichever your food labels show."]),
     ("What is a calorie deficit?",
      ["A calorie deficit means eating less energy than you use. A gentle deficit of about 250 calories a day, or a steady one of about 500, is shown here.",
       "Weight change is not exact or even, so treat any weekly figure as a rough guide.",
@@ -64,6 +69,7 @@ EXTRA = """<style>
 .bar3{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:1rem 0 .4rem;background:#07090f}.bar3 i{display:block;transition:width .4s}
 table.plan{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}table.plan th,table.plan td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line)}
 #extra[hidden],#cm[hidden],.ft[hidden]{display:none}
+#kj{display:block;margin-bottom:.4rem;font-weight:600}
 .stage{margin:1rem 0;padding:1rem .5rem 1.2rem;border-radius:24px;border:1px solid var(--line);text-align:center;background:radial-gradient(70% 55% at 50% 42%,rgba(232,176,70,.24),transparent 72%),#07060c;}
 .stage .orb{width:min(100%,260px)}.stage p{margin:.2rem auto 0;max-width:40ch;font-size:.9rem}
 .save{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;margin-top:.8rem;border:0;border-radius:50px;background:linear-gradient(100deg,#d4a847,#fbeab0,#d4a847);color:#150f05;font:600 .95rem Archivo,sans-serif;cursor:pointer}
@@ -119,7 +125,7 @@ FORM = """<p class="step"><i>1</i> Enter your details</p>
 </div>
 <label class="check"><input type="checkbox" id="preg"/> I am pregnant or breastfeeding</label>
 <p class="step"><i>2</i> Your result</p>
-<div class="out" aria-live="polite"><strong id="big"></strong><span id="note"></span></div>
+<div class="out" aria-live="polite"><strong id="big"></strong><span id="kj"></span><span id="note"></span></div>
 <div id="extra">
 <div class="cards"><div><b id="tdee"></b>Maintenance (TDEE)</div><div><b id="bmr"></b>At rest (BMR)</div><div><b id="bmi"></b><span id="bmicat"></span></div><div><b id="range"></b>Weight range for BMI 18.5 to 24.9</div></div>
 <div class="bar3" role="img" id="bar" aria-label="Macro split"><i style="background:#f3dd8f"></i><i style="background:#8a6d1f"></i><i style="background:#3f6191"></i></div>
@@ -134,10 +140,11 @@ var metric=true,$=function(i){return document.getElementById(i)},LB=0.45359237,A
 function num(i){return parseFloat($(i).value)}
 function cal(v){return Math.round(v/10)*10}
 function fmt(v){return cal(v).toLocaleString("en")+" kcal"}
+function kj(v){return(Math.round(cal(v)*4.184/10)*10).toLocaleString("en")}
 function wt(kg){return metric?Math.round(kg):Math.round(kg/LB)}
 var G=null,orb=ELOrb($("orb")),shown=0,goalN=0,anim=0,card=null;
 function count(){shown+=(goalN-shown)*.14;if(Math.abs(goalN-shown)<4)shown=goalN;$("orbnum").textContent=Math.round(shown).toLocaleString("en");anim=shown===goalN?0:requestAnimationFrame(count)}
-function stop(a,b){G=null;chart=null;$("gdaycards").innerHTML="";$("gsave").hidden=true;$("gnote").textContent=a+". "+b;$("qp").textContent=$("qc").textContent=$("qf").textContent="–";$("big").textContent=a;$("note").textContent=b;$("extra").hidden=true;card=null;$("save").hidden=true;cancelAnimationFrame(anim);anim=0;shown=goalN=0;$("orbnum").textContent="–";orb.set(.12)}
+function stop(a,b){G=null;chart=null;$("gdaycards").innerHTML="";$("gsave").hidden=true;$("gnote").textContent=a+". "+b;$("qp").textContent=$("qc").textContent=$("qf").textContent="–";$("big").textContent=a;$("kj").textContent="";$("note").textContent=b;$("extra").hidden=true;card=null;$("save").hidden=true;cancelAnimationFrame(anim);anim=0;shown=goalN=0;$("orbnum").textContent="–";orb.set(.12)}
 function run(){
   var age=num("age"),h=metric?num("hcm"):(num("hft")*12+num("hin"))*2.54,w=metric?num("wt"):num("wt")*LB,male=$("sex").value=="m",a=+$("act").value,g=+$("goal").value;
   if(age<18)return stop("For adults only","This calculator is for people aged 18 and over. Please ask a doctor about a young person's needs.");
@@ -147,7 +154,7 @@ function run(){
   function allowed(d){return d>=0||(bmi>=18.5&&cal(tdee+d)>=floor)}
   var d=allowed(g)?g:0,target=tdee+d;
   $("extra").hidden=false;
-  $("big").textContent=fmt(target)+" a day";
+  $("big").textContent=fmt(target)+" a day";$("kj").textContent="About "+kj(target)+" kJ a day";
   $("note").textContent=d!==g?(bmi<18.5?"A weight-loss target is not shown because your BMI is under 18.5. This is your maintenance estimate. Please talk to a health professional.":"That loss target would be very low, so this shows your maintenance estimate instead. Please talk to a dietitian or doctor."):(d===0?"Estimated calories to keep your current weight.":d<0?"Estimated calories to lose weight at this pace.":"Estimated calories to gain weight slowly.");
   goalN=cal(target);if(!anim)count();orb.set((target-800)/3200);$("save").hidden=false;
   $("tdee").textContent=fmt(tdee);$("bmr").textContent=fmt(bmr);
@@ -157,13 +164,13 @@ function run(){
   var pw=Math.min(w,30*m2),lo=PRO[a][0],hi=PRO[a][1];if(d<0){lo=Math.max(lo,1.2);hi=Math.max(hi,1.6)}
   var p=pw*(lo+hi)/2,f=target*0.3/9,c=Math.max(0,(target-p*4-f*9)/4);
   $("protein").textContent=Math.round(pw*lo)+" to "+Math.round(pw*hi)+" g";$("fat").textContent="about "+Math.round(f)+" g";$("carbs").textContent="about "+Math.round(c)+" g";
-  card={kcal:cal(target).toLocaleString("en"),rows:[["Maintenance",fmt(tdee)],["Protein",$("protein").textContent],["Fat",$("fat").textContent],["Carbs",$("carbs").textContent]]};
+  card={kcal:cal(target).toLocaleString("en"),kj:kj(target),rows:[["Maintenance",fmt(tdee)],["Protein",$("protein").textContent],["Fat",$("fat").textContent],["Carbs",$("carbs").textContent]]};
   G={tdee:tdee,pw:pw,floor:floor,bmi:bmi};gym();
   $("qp").textContent=Math.round(p)+" g";$("qc").textContent=Math.round(c)+" g";$("qf").textContent=Math.round(f)+" g";
   var bars=$("bar").children,parts=[p*4,f*9,c*4],sum=parts[0]+parts[1]+parts[2];
   parts.forEach(function(x,i){bars[i].style.width=(x/sum*100)+"%"});
   var rows=[["Keep weight",0,"none"],["Lose gently",-250,metric?"about 0.25 kg":"about 0.5 lb"],["Lose steadily",-500,metric?"about 0.5 kg":"about 1 lb"],["Gain slowly",250,metric?"about +0.25 kg":"about +0.5 lb"]];
-  $("plan").innerHTML=rows.map(function(r){var ok=allowed(r[1]);return"<tr><td>"+r[0]+"</td><td>"+(ok?fmt(tdee+r[1]):"not suggested")+"</td><td>"+(ok?r[2]:"")+"</td></tr>"}).join("");
+  $("plan").innerHTML=rows.map(function(r){var ok=allowed(r[1]);return"<tr><td>"+r[0]+"</td><td>"+(ok?fmt(tdee+r[1])+" <br><small>("+kj(tdee+r[1])+" kJ)</small>":"not suggested")+"</td><td>"+(ok?r[2]:"")+"</td></tr>"}).join("");
 }
 var chart=null,gymSeen=false;
 function picked(i){return $(i).querySelector('[aria-pressed="true"]')}
@@ -265,7 +272,7 @@ function report(){
 function fullText(){
   var head=$("big").textContent+". "+$("note").textContent,link="elegantlifeguides.com/wellness/calorie-calculator.html";
   if(!card)return head+"\n"+link;
-  var r=report(),line=function(x){return x[0]+": "+x[1]},o=["MY CALORIE RESULT (Elegant Life)","",head,"","YOUR DETAILS"].concat(r.you.map(line),["","YOUR RESULTS","Daily calories: "+$("big").textContent],r.res.map(line),["","CALORIE OPTIONS"]);
+  var r=report(),line=function(x){return x[0]+": "+x[1]},o=["MY CALORIE RESULT (Elegant Life)","",head,"","YOUR DETAILS"].concat(r.you.map(line),["","YOUR RESULTS","Daily calories: "+$("big").textContent+" ("+card.kj+" kJ)"],r.res.map(line),["","CALORIE OPTIONS"]);
   [].forEach.call($("plan").querySelectorAll("tr"),function(tr){var c=[].map.call(tr.cells,function(d){return d.textContent});o.push(c[0]+": "+c[1]+(c[2]&&c[2]!=="none"?" ("+c[2]+" a week)":""))});
   if(gymSeen&&chart){o.push("","GYM CHART: "+chart.goal+", "+chart.days+" training days, "+chart.meals+" meals");
     [0,2].forEach(function(i){var d=chart.rows[i],m=chart.rows[i+1];o.push(d[0]+": "+d[1]+" calories, protein "+d[2]+", carbs "+d[3]+", fat "+d[4]+" (each meal "+m[1]+" calories, "+m[2]+" protein)")})}
@@ -290,7 +297,7 @@ $("save").onclick=function(){
     x.fillStyle="rgba(255,240,200,.055)";x.fill();x.strokeStyle="rgba(243,221,143,.3)";x.lineWidth=1.5;x.stroke()}
   function head(cx,py,fs){text("E L E G A N T   L I F E",cx,py,"600 "+Math.round(fs*.35)+"px "+SANS,SOFT);text("My Daily Calories",cx,py+fs*1.03,"600 "+fs+"px "+SERIF,GOLD)}
   function ball(cx,cy,d){if(orb.draw)x.drawImage(orb.canvas,cx-d/2,cy-d/2,d,d);x.shadowColor="#000";x.shadowBlur=26;
-    text(card.kcal,cx,cy+d*.045,"600 "+Math.round(d*.27)+"px "+SERIF,"#fff");text("KCAL A DAY (ESTIMATE)",cx,cy+d*.175,"600 "+Math.round(d*.046)+"px "+SANS,"#fff");x.shadowBlur=0}
+    text(card.kcal,cx,cy+d*.045,"600 "+Math.round(d*.27)+"px "+SERIF,"#fff");text("KCAL OR "+card.kj+" KJ A DAY",cx,cy+d*.175,"600 "+Math.round(d*.046)+"px "+SANS,"#fff");x.shadowBlur=0}
   function note(cx,py,max,fs){x.font=fs+"px "+SANS;x.fillStyle="#e8dfcc";wrap($("note").textContent,cx,py,max,Math.round(fs*1.2))}
   var macros=[["Protein",$("protein").textContent],["Carbs",$("carbs").textContent],["Fat",$("fat").textContent]];
   var stats=[["Maintenance",r.res[0][1]],["At rest (BMR)",r.res[1][1]],["BMI",$("bmi").textContent+"  "+$("bmicat").textContent.replace("BMI: ","").replace(" range","")],["Healthy weight",r.res[3][1]]];
@@ -400,8 +407,8 @@ def write(site):
            "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(ps)}} for q, ps in EXPLAIN]}]
-    doc = guides.page("Calorie Calculator: Deficit, TDEE, Protein & BMI | Elegant Life",
-                      "Free calorie calculator for adults: daily calories, calorie deficit, TDEE, protein, macros and BMI. Metric or pounds and feet.",
+    doc = guides.page("Free Daily Calorie Calculator (kJ), TDEE & Macros | Elegant Life",
+                      "Free daily calorie calculator for adults, in kcal and kJ: lose, keep or gain weight, with TDEE, protein, macros and BMI.",
                       url, body, ld, prefix="../")
     os.makedirs(os.path.join(ROOT, "wellness"), exist_ok=True)
     open(os.path.join(ROOT, PATH), "w", encoding="utf-8").write(doc)
