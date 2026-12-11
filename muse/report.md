@@ -3,6 +3,13 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-11
+- Added inbox/7-steps-to-style-a-duvet-cover-like-a-luxury-hotel.json (369 words) and inbox/7-ways-to-make-your-bathroom-look-expensive.json (322 words). Both are home guides, bedroom and bathroom first as asked.
+- Read muse/board.md, muse/seo-report.md and status.html. No rejected inbox files. SEO guard has no blog jobs and no serious issues; 42 thin guides remain, worked through 2 a day.
+- Pin link moves start 12 December, so none done today.
+- Still open from board.md: new picture for the guide 7-ways-to-make-your-hair-grow-faster (page title is now 7 Ways to Care for Hair as It Grows). No new picture made yet; nothing replaced on Pinterest.
+
+
 ## 2026-12-10
 - Added inbox/7-ways-to-make-a-small-living-room-look-bigger.json (421 words) and inbox/5-fashion-myths-that-make-you-look-older-and-the-truth.json (378 words). Commit 4d90055.
 - GitHub connected as muhammadaamirrao751. Daily website routine set for about 08:29 AEDT, Monday report set for about 10:00 AEDT.
