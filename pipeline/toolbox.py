@@ -1,0 +1,362 @@
+"""Single-purpose calculators: /calculators/<slug>.html. All maths runs in the browser (assets/toolbox.js).
+
+One entry per calculator: slug, name, search description (110-155 characters), what it does,
+how it is worked out, fields, and the body of a JavaScript function that gets the field
+values `v` and returns rows of [label, result] (first row is the headline).
+"""
+import html, json, os
+
+import guides
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def n(i, label, value):
+    return (i, label, "number", value)
+
+
+def d(i, label, value=""):
+    return (i, label, "date", value)
+
+
+def t(i, label, value):
+    return (i, label, "text", value)
+
+
+def s(i, label, *options):
+    return (i, label, "select", options)
+
+
+def a(i, label, value):
+    return (i, label, "area", value)
+
+
+def c(i, label, value=True):
+    return (i, label, "check", value)
+
+
+SEX = s("sex", "Sex", ("f", "Female"), ("m", "Male"))
+
+MONEY = [
+    ("mortgage-calculator", "Mortgage Calculator",
+     "Free mortgage calculator: enter the price, deposit, interest rate and years to see the monthly repayment and the total interest you would pay.",
+     "Estimate the monthly repayment on a home loan.",
+     "The loan is the price minus your deposit. It uses the standard repayment formula with interest charged monthly. Fees, taxes and insurance are not included.",
+     [n("price", "Home price", 600000), n("dep", "Deposit", 120000), n("rate", "Interest rate (% a year)", 6), n("years", "Loan term (years)", 30)],
+     "var L=v.price-v.dep,m=v.years*12,p=pmt(L,v.rate/1200,m);return [['Monthly repayment',money(p)],['Loan amount',money(L)],['Total interest',money(p*m-L)],['Total paid on the loan',money(p*m)]]"),
+    ("loan-calculator", "Loan Calculator",
+     "Free loan calculator: see the monthly payment, total interest and total cost of a personal loan from the amount, rate and number of months.",
+     "Work out the payments on any fixed-rate loan.",
+     "Each month you pay the same amount. Part covers the interest on what you still owe and the rest reduces the loan. Fees are not included.",
+     [n("amt", "Loan amount", 20000), n("rate", "Interest rate (% a year)", 9), n("m", "Months", 60)],
+     "var p=pmt(v.amt,v.rate/1200,v.m);return [['Monthly payment',money(p)],['Total interest',money(p*v.m-v.amt)],['Total paid',money(p*v.m)]]"),
+    ("auto-loan-calculator", "Auto Loan Calculator",
+     "Free car loan calculator: add the car price, deposit, trade-in, tax and rate to estimate your monthly car payment and the total interest.",
+     "Estimate the monthly payment on a car.",
+     "Sales tax is added to the price, then your deposit and trade-in are taken off. The rest is repaid in equal monthly payments. Registration and insurance are not included.",
+     [n("price", "Car price", 35000), n("down", "Deposit", 5000), n("trade", "Trade-in value", 0), n("tax", "Sales tax (%)", 0), n("rate", "Interest rate (% a year)", 8), n("m", "Months", 60)],
+     "var L=v.price*(1+v.tax/100)-v.down-v.trade,p=pmt(L,v.rate/1200,v.m);return [['Monthly payment',money(p)],['Amount borrowed',money(L)],['Total interest',money(p*v.m-L)]]"),
+    ("interest-calculator", "Interest Calculator",
+     "Free simple interest calculator: enter the amount, yearly rate and time to see the interest earned or charged and the final total.",
+     "Work out simple interest.",
+     "Simple interest = amount × rate × years. Interest is not added back to the amount. For interest on interest, use the compound interest calculator.",
+     [n("p", "Amount", 10000), n("rate", "Interest rate (% a year)", 5), n("years", "Years", 3)],
+     "var i=v.p*v.rate/100*v.years;return [['Interest',money(i)],['Total',money(v.p+i)]]"),
+    ("payment-calculator", "Payment Calculator",
+     "Free payment calculator: find how long it takes to clear a debt with a fixed monthly payment, and how much interest you pay along the way.",
+     "How long will it take to pay off a balance?",
+     "Each month interest is added to the balance and your payment is taken off. If the payment is not more than the monthly interest, the debt never ends.",
+     [n("amt", "Balance owed", 8000), n("rate", "Interest rate (% a year)", 18), n("pay", "Monthly payment", 250)],
+     "var r=v.rate/1200;if(v.pay<=v.amt*r)return [['This payment is too small','It does not cover the monthly interest of '+money(v.amt*r)]];var b=v.amt,m=0,paid=0;while(b>0.005&&m<2400){var x=Math.min(v.pay,b*(1+r));b=b*(1+r)-x;paid+=x;m++}return [['Time to pay off',Math.floor(m/12)+' years '+m%12+' months'],['Total interest',money(paid-v.amt)],['Total paid',money(paid)]]"),
+    ("retirement-calculator", "Retirement Calculator",
+     "Free retirement calculator: project your savings at retirement from what you have now, your monthly contributions and an assumed return.",
+     "See what your savings could grow to by retirement.",
+     "Savings grow monthly at the return you choose. The monthly income figure spreads the balance over your years in retirement at the same return. Returns are never certain, and tax and inflation are not included.",
+     [n("age", "Your age", 30), n("ret", "Retire at age", 65), n("have", "Saved so far", 20000), n("add", "Added each month", 500), n("rate", "Return (% a year)", 6), n("last", "Years in retirement", 25)],
+     "var r=v.rate/1200,m=(v.ret-v.age)*12;if(m<=0)return [['Check your ages','Retirement age must be higher than your age']];var f=grow(v.have,v.add,r,m);return [['Savings at retirement',money(f)],['You put in',money(v.have+v.add*m)],['Monthly income for '+v.last+' years',money(pmt(f,r,v.last*12))]]"),
+    ("amortization-calculator", "Amortization Calculator",
+     "Free amortization calculator: see a year-by-year schedule of how each loan payment splits into interest and principal until it is paid off.",
+     "See your loan balance year by year.",
+     "Early payments are mostly interest. Later payments reduce more of the balance. The schedule assumes a fixed rate and no extra payments.",
+     [n("amt", "Loan amount", 300000), n("rate", "Interest rate (% a year)", 6), n("years", "Years", 25)],
+     "var r=v.rate/1200,m=Math.round(v.years*12),p=pmt(v.amt,r,m),b=v.amt,rows=[['Monthly payment',money(p)]],yi=0,yp=0;for(var k=1;k<=m&&k<=1200;k++){var i=b*r;yi+=i;yp+=p-i;b-=p-i;if(k%12==0||k==m){rows.push(['Year '+Math.ceil(k/12),'Principal '+money(yp)+' · Interest '+money(yi)+' · Left '+money(Math.max(b,0))]);yi=yp=0}}return rows"),
+    ("investment-calculator", "Investment Calculator",
+     "Free investment calculator: estimate the future value of a starting sum plus monthly additions at the yearly return you choose.",
+     "Estimate how an investment could grow.",
+     "Returns are added monthly. Real investments go up and down, and fees and tax reduce the result.",
+     [n("have", "Starting amount", 5000), n("add", "Added each month", 300), n("rate", "Return (% a year)", 7), n("years", "Years", 15)],
+     "var m=v.years*12,f=grow(v.have,v.add,v.rate/1200,m),put=v.have+v.add*m;return [['Future value',money(f)],['You put in',money(put)],['Growth',money(f-put)]]"),
+    ("inflation-calculator", "Inflation Calculator",
+     "Free inflation calculator: see what something could cost in future and what today's money would be worth at the inflation rate you choose.",
+     "See how rising prices change the value of money.",
+     "You choose the average yearly inflation rate. This tool does not use official price data, so check your national statistics office for past rates.",
+     [n("amt", "Amount today", 1000), n("rate", "Inflation (% a year)", 3), n("years", "Years", 10)],
+     "var f=Math.pow(1+v.rate/100,v.years);return [['Cost in the future',money(v.amt*f)],['Buying power of this amount then',money(v.amt/f)]]"),
+    ("finance-calculator", "Finance Calculator",
+     "Free time value of money calculator: find the future value from a present value, regular payment, rate per period and number of periods.",
+     "A time value of money tool for future value.",
+     "The present value grows at the rate for each period, and each payment is added at the end of its period.",
+     [n("pv", "Present value", 1000), n("pay", "Payment each period", 100), n("rate", "Rate per period (%)", 0.5), n("k", "Number of periods", 120)],
+     "var f=grow(v.pv,v.pay,v.rate/100,v.k);return [['Future value',money(f)],['Total payments',money(v.pay*v.k)],['Interest',money(f-v.pv-v.pay*v.k)]]"),
+    ("income-tax-calculator", "Income Tax Calculator",
+     "Free income tax calculator: enter your own tax brackets to see the tax, take-home income, average rate and top rate for any country.",
+     "Work out tax from the brackets of your country.",
+     "Tax rules change and differ between countries, so type in the current brackets from your tax office. Each line is the income where a rate starts, then the rate. The brackets filled in are only an example. Levies, credits and deductions are not included.",
+     [n("inc", "Yearly taxable income", 70000), a("br", "Brackets: starts at, rate %", "0 0\n20000 15\n50000 30\n120000 40")],
+     "var b=lines(v.br).map(function(x){return x.map(Number)}).sort(function(x,y){return x[0]-y[0]}),tax=0,top=0;b.forEach(function(x,i){var end=b[i+1]?b[i+1][0]:Infinity;if(v.inc>x[0]){tax+=(Math.min(v.inc,end)-x[0])*x[1]/100;top=x[1]}});return [['Tax',money(tax)],['Income after tax',money(v.inc-tax)],['Average rate',num(tax/v.inc*100)+'%'],['Top rate reached',top+'%']]"),
+    ("compound-interest-calculator", "Compound Interest Calculator",
+     "Free compound interest calculator: see how savings grow when interest is added yearly, quarterly, monthly or daily over the years.",
+     "See interest earning interest.",
+     "Total = amount × (1 + rate ÷ n) raised to n × years, where n is how often interest is added each year.",
+     [n("p", "Starting amount", 10000), n("rate", "Interest rate (% a year)", 5), n("years", "Years", 10), s("k", "Interest added", ("12", "Monthly"), ("1", "Yearly"), ("4", "Quarterly"), ("365", "Daily"))],
+     "var k=+v.k,f=v.p*Math.pow(1+v.rate/100/k,k*v.years);return [['Total',money(f)],['Interest earned',money(f-v.p)],['Effective yearly rate',num((Math.pow(1+v.rate/100/k,k)-1)*100)+'%']]"),
+    ("salary-calculator", "Salary Calculator",
+     "Free salary converter: turn an hourly, weekly, monthly or yearly wage into every other pay period using your own hours and days.",
+     "Convert pay between hourly, weekly, monthly and yearly.",
+     "It uses 52 weeks a year and 12 months a year, before tax. Unpaid leave is not taken off.",
+     [n("amt", "Pay", 30), s("per", "Per", ("h", "Hour"), ("d", "Day"), ("w", "Week"), ("f", "Fortnight"), ("m", "Month"), ("y", "Year")), n("hw", "Hours a week", 38), n("dw", "Days a week", 5)],
+     "var y={h:v.amt*v.hw*52,d:v.amt*v.dw*52,w:v.amt*52,f:v.amt*26,m:v.amt*12,y:v.amt}[v.per];return [['Yearly',money(y)],['Monthly',money(y/12)],['Fortnightly',money(y/26)],['Weekly',money(y/52)],['Daily',money(y/52/v.dw)],['Hourly',money(y/52/v.hw)]]"),
+    ("interest-rate-calculator", "Interest Rate Calculator",
+     "Free interest rate calculator: find the yearly rate hidden in a loan from the amount borrowed, the monthly payment and the term.",
+     "Find the rate you are really paying.",
+     "The tool tries rates until the monthly payment matches yours. Fees paid separately are not counted.",
+     [n("amt", "Amount borrowed", 20000), n("pay", "Monthly payment", 415), n("m", "Months", 60)],
+     "if(v.pay*v.m<v.amt)return [['Check your numbers','The payments add up to less than the amount borrowed']];var lo=0,hi=1;for(var i=0;i<100;i++){var mid=(lo+hi)/2;if(pmt(v.amt,mid,v.m)>v.pay)hi=mid;else lo=mid}return [['Interest rate a year',num(lo*1200)+'%'],['Total interest',money(v.pay*v.m-v.amt)]]"),
+    ("sales-tax-calculator", "Sales Tax Calculator",
+     "Free sales tax and GST calculator: add tax to a price or remove it from a tax-inclusive price using any rate, such as 10% GST or VAT.",
+     "Add or remove sales tax, GST or VAT.",
+     "To add tax, multiply the price by 1 plus the rate. To remove it, divide by 1 plus the rate. Use the rate that applies where you live.",
+     [n("p", "Price", 100), n("rate", "Tax rate (%)", 10), s("mode", "The price", ("add", "Does not include tax"), ("rem", "Already includes tax"))],
+     "var net=v.mode=='add'?v.p:v.p/(1+v.rate/100),tax=net*v.rate/100;return [['Price with tax',money(net+tax)],['Price without tax',money(net)],['Tax',money(tax)]]"),
+]
+
+HEALTH = [
+    ("bmi-calculator", "BMI Calculator",
+     "Free BMI calculator for adults: enter height and weight to see your body mass index and the healthy weight range for your height.",
+     "Body mass index for adults.",
+     "BMI = weight in kilograms ÷ height in metres squared. It is a rough screening number: it does not separate muscle from fat and is not meant for children or during pregnancy.",
+     [n("h", "Height (cm)", 170), n("w", "Weight (kg)", 68)],
+     "var m=v.h/100,b=v.w/m/m;return [['Your BMI',num(b)],['Adult category',b<18.5?'Underweight':b<25?'Healthy range':b<30?'Overweight':'Obesity range'],['Healthy weight for your height',num(18.5*m*m)+' to '+num(24.9*m*m)+' kg']]"),
+    ("body-fat-calculator", "Body Fat Calculator",
+     "Free body fat calculator using the US Navy tape measure method: enter height, neck, waist and hip measurements to get an estimate.",
+     "Estimate body fat with a tape measure.",
+     "This is the US Navy circumference method. Measure the waist at the navel for men and at the narrowest point for women. It can be several percent out either way.",
+     [SEX, n("h", "Height (cm)", 170), n("neck", "Neck (cm)", 34), n("waist", "Waist (cm)", 75), n("hip", "Hip (cm, women)", 98)],
+     "var L=Math.log10,x=v.sex=='m'?495/(1.0324-.19077*L(v.waist-v.neck)+.15456*L(v.h))-450:495/(1.29579-.35004*L(v.waist+v.hip-v.neck)+.221*L(v.h))-450;return [['Estimated body fat',num(x)+'%']]"),
+    ("bmr-calculator", "BMR Calculator",
+     "Free BMR calculator: estimate the energy your body uses at rest with the Mifflin-St Jeor formula, in calories and kilojoules a day.",
+     "Basal metabolic rate: energy used at rest.",
+     "Mifflin-St Jeor: 10 × weight + 6.25 × height − 5 × age, then +5 for men or −161 for women. It is an estimate for adults.",
+     [SEX, n("age", "Age", 30), n("h", "Height (cm)", 170), n("w", "Weight (kg)", 68)],
+     "var b=10*v.w+6.25*v.h-5*v.age+(v.sex=='m'?5:-161);return [['BMR',num(b,0)+' kcal a day'],['In kilojoules',num(b*4.184,0)+' kJ a day'],['Lightly active day (about)',num(b*1.375,0)+' kcal']]"),
+    ("ideal-weight-calculator", "Ideal Weight Calculator",
+     "Free ideal weight calculator: compare common height-based formulas with the healthy BMI weight range for adults, shown in kilograms.",
+     "Compare common ideal weight formulas.",
+     "The Devine and Robinson formulas were made for medical dosing, not as goals. A healthy weight is a range and depends on your build.",
+     [SEX, n("h", "Height (cm)", 170)],
+     "var o=Math.max(v.h/2.54-60,0),m=v.sex=='m',x=v.h/100;return [['Healthy BMI range',num(18.5*x*x)+' to '+num(24.9*x*x)+' kg'],['Devine formula',num((m?50:45.5)+2.3*o)+' kg'],['Robinson formula',num((m?52:49)+(m?1.9:1.7)*o)+' kg']]"),
+    ("pace-calculator", "Pace Calculator",
+     "Free running pace calculator: enter distance and finish time to get your pace per kilometre and per mile, plus your average speed.",
+     "Running and walking pace from distance and time.",
+     "Pace is total time divided by distance. One mile is 1.609344 kilometres.",
+     [n("km", "Distance (km)", 5), n("h", "Hours", 0), n("mi", "Minutes", 30), n("sec", "Seconds", 0)],
+     "var s=v.h*3600+v.mi*60+v.sec,p=s/v.km;return [['Pace per km',hms(p)],['Pace per mile',hms(p*1.609344)],['Speed',num(v.km/s*3600)+' km/h']]"),
+    ("pregnancy-calculator", "Pregnancy Calculator",
+     "Free pregnancy week calculator: from the first day of your last period, see how many weeks along you may be and your estimated due date.",
+     "How many weeks pregnant could you be?",
+     "It counts 280 days from the first day of the last period and adjusts for your cycle length. A scan and your midwife or doctor give better dates.",
+     [d("lmp", "First day of last period"), n("cyc", "Cycle length (days)", 28)],
+     "if(isNaN(v.lmp))return [['Pick a date','Choose the first day of your last period']];var due=v.lmp+(280+v.cyc-28)*DAY,g=Math.floor((today()-(due-280*DAY))/DAY);if(g<0||g>301)return [['Estimated due date',date(due)]];return [['You may be',Math.floor(g/7)+' weeks '+g%7+' days'],['Estimated due date',date(due)],['Trimester',g<98?'First':g<196?'Second':'Third']]"),
+    ("pregnancy-conception-calculator", "Pregnancy Conception Calculator",
+     "Free conception date calculator: work back from your due date to estimate when conception most likely happened, with a likely window.",
+     "Estimate when conception happened.",
+     "Conception is usually about 266 days before the due date. Timing varies between people, so this cannot settle questions about paternity.",
+     [d("due", "Due date")],
+     "if(isNaN(v.due))return [['Pick a date','Choose your due date']];var x=v.due-266*DAY;return [['Likely conception date',date(x)],['Likely window',date(x-5*DAY)+' to '+date(x+2*DAY)],['Estimated first day of last period',date(v.due-280*DAY)]]"),
+    ("due-date-calculator", "Due Date Calculator",
+     "Free due date calculator: estimate a baby's due date from your last period, the conception date or an IVF embryo transfer date.",
+     "Estimate a due date in several ways.",
+     "Last period + 280 days, conception + 266 days, day 3 transfer + 263 days, day 5 transfer + 261 days. Only a small share of babies arrive on the exact date.",
+     [s("m", "Work from", ("280", "First day of last period"), ("266", "Conception date"), ("263", "IVF day 3 transfer"), ("261", "IVF day 5 transfer")), d("x", "Date")],
+     "if(isNaN(v.x))return [['Pick a date','Choose a date']];var due=v.x+(+v.m)*DAY;return [['Estimated due date',date(due)],['Full term from',date(due-21*DAY)+' (37 weeks)']]"),
+]
+
+MATHS = [
+    ("scientific-calculator", "Scientific Calculator",
+     "Free online scientific calculator with brackets, powers, roots, logarithms, trigonometry, factorials, pi and e. Works on any phone.",
+     "A scientific calculator in your browser.",
+     "Type a sum or use the buttons. Use ^ for powers and ! for factorials. Brackets are worked out first. log is base 10 and ln is natural.",
+     [t("x", "Your sum", "(2+3)*4^2"), s("deg", "Angles", ("deg", "Degrees"), ("rad", "Radians"))],
+     "return [['Result',science(v.x,v.deg=='deg')]]"),
+    ("fraction-calculator", "Fraction Calculator",
+     "Free fraction calculator: add, subtract, multiply or divide two fractions and see the simplified answer, mixed number and decimal.",
+     "Add, subtract, multiply and divide fractions.",
+     "To add or subtract, both fractions are given the same bottom number. The answer is simplified with the greatest common divisor.",
+     [n("a", "First: top", 1), n("b", "First: bottom", 2), s("op", "Do", ("+", "Add"), ("-", "Subtract"), ("*", "Multiply"), ("/", "Divide")), n("c", "Second: top", 1), n("d", "Second: bottom", 3)],
+     "var x,y;if(v.op=='*'){x=v.a*v.c;y=v.b*v.d}else if(v.op=='/'){x=v.a*v.d;y=v.b*v.c}else{x=v.a*v.d+(v.op=='+'?1:-1)*v.c*v.b;y=v.b*v.d}if(!y||!v.b||!v.d)return [['Check','The bottom number cannot be zero']];var g=gcd(x,y)*(y<0?-1:1);x/=g;y/=g;var w=Math.trunc(x/y),rest=Math.abs(x%y);return [['Answer',y==1?String(x):x+'/'+y],['Mixed number',rest&&w?w+' '+rest+'/'+y:(y==1?String(x):x+'/'+y)],['Decimal',num(x/y,6)]]"),
+    ("percentage-calculator", "Percentage Calculator",
+     "Free percentage calculator: find a percent of a number, what percent one number is of another, and the percentage change between two.",
+     "The percentage sums you use most.",
+     "A percent is a part out of 100. Change is the difference divided by the starting number.",
+     [n("a", "Number A", 20), n("b", "Number B", 80)],
+     "return [[v.a+'% of '+v.b,num(v.a*v.b/100,4)],[v.a+' is this share of '+v.b,num(v.a/v.b*100,4)+'%'],['Change from '+v.a+' to '+v.b,num((v.b-v.a)/Math.abs(v.a)*100,4)+'%'],[v.b+' plus '+v.a+'%',num(v.b*(1+v.a/100),4)],[v.b+' minus '+v.a+'%',num(v.b*(1-v.a/100),4)]]"),
+    ("random-number-generator", "Random Number Generator",
+     "Free random number generator: pick one or many whole numbers between any two values, with or without repeats, for draws and games.",
+     "Pick random whole numbers.",
+     "Numbers come from your browser's secure random source. Nothing is saved or sent anywhere.",
+     [n("lo", "Lowest", 1), n("hi", "Highest", 100), n("k", "How many", 1), c("uni", "No repeats", False)],
+     "var lo=Math.ceil(v.lo),hi=Math.floor(v.hi),span=hi-lo+1,k=Math.min(Math.max(1,Math.floor(v.k)),1000);if(span<1)return [['Check','Highest must be at least the lowest']];if(v.uni)k=Math.min(k,span);var out=[],seen={};while(out.length<k){var x=lo+rand(span);if(v.uni&&seen[x])continue;seen[x]=1;out.push(x)}return [['Your numbers',out.join(', ')]]"),
+    ("triangle-calculator", "Triangle Calculator",
+     "Free triangle calculator: enter three sides to find the area, perimeter and all three angles, and see what kind of triangle it is.",
+     "Area and angles from three sides.",
+     "Area uses Heron's formula and the angles use the law of cosines. Any two sides must add up to more than the third.",
+     [n("a", "Side a", 3), n("b", "Side b", 4), n("c", "Side c", 5)],
+     "var a=v.a,b=v.b,c=v.c;if(!(a+b>c&&a+c>b&&b+c>a))return [['Not a triangle','Two sides must add up to more than the third']];var p=a+b+c,h=p/2,ang=function(x,y,z){return Math.acos((y*y+z*z-x*x)/(2*y*z))*180/Math.PI},A=ang(a,b,c),B=ang(b,a,c),C=180-A-B,mx=Math.max(A,B,C);return [['Area',num(Math.sqrt(h*(h-a)*(h-b)*(h-c)),4)],['Perimeter',num(p,4)],['Angles A, B, C',num(A)+'°, '+num(B)+'°, '+num(C)+'°'],['Type',(a==b&&b==c?'Equilateral':a==b||b==c||a==c?'Isosceles':'Scalene')+(Math.abs(mx-90)<.01?', right angled':mx>90?', obtuse':', acute')]]"),
+    ("standard-deviation-calculator", "Standard Deviation Calculator",
+     "Free standard deviation calculator: paste a list of numbers to get the mean, median, variance and sample and population deviation.",
+     "Mean and spread of a list of numbers.",
+     "Variance is the average squared distance from the mean. Use the sample figure when your numbers are only part of a larger group.",
+     [a("x", "Numbers (spaces, commas or new lines)", "4 8 15 16 23 42")],
+     "var x=v.x.split(/[\\s,;]+/).filter(Boolean).map(Number);if(x.length<2||x.some(isNaN))return [['Check','Enter at least two numbers']];var k=x.length,sum=x.reduce(function(p,q){return p+q}),m=sum/k,ss=x.reduce(function(p,q){return p+(q-m)*(q-m)},0),o=x.slice().sort(function(p,q){return p-q}),h=k>>1;return [['Sample standard deviation',num(Math.sqrt(ss/(k-1)),4)],['Population standard deviation',num(Math.sqrt(ss/k),4)],['Mean',num(m,4)],['Median',num(k%2?o[h]:(o[h-1]+o[h])/2,4)],['Sample variance',num(ss/(k-1),4)],['Count and sum',k+' numbers, sum '+num(sum,4)]]"),
+]
+
+EVERYDAY = [
+    ("age-calculator", "Age Calculator",
+     "Free age calculator: find an exact age in years, months and days from a date of birth, the total days lived and the next birthday.",
+     "Exact age from a date of birth.",
+     "It counts whole years, then whole months, then the days left over.",
+     [d("b", "Date of birth", "1995-06-15"), d("on", "Age on (leave for today)")],
+     "var on=isNaN(v.on)?today():v.on;if(!(v.b<=on))return [['Check','Choose a birth date before the other date']];var A=ymd(v.b,on),B=new Date(v.b),y=new Date(on).getUTCFullYear(),next=Date.UTC(y,B.getUTCMonth(),B.getUTCDate());if(next<on)next=Date.UTC(y+1,B.getUTCMonth(),B.getUTCDate());return [['Age',A[0]+' years '+A[1]+' months '+A[2]+' days'],['Total days',num((on-v.b)/DAY,0)],['Days to next birthday',num((next-on)/DAY,0)]]"),
+    ("date-calculator", "Date Calculator",
+     "Free date calculator: count the days, weeks and weekdays between two dates, or add and subtract days from any starting date.",
+     "Days between dates, or a date plus days.",
+     "Weekdays are Monday to Friday and do not allow for public holidays. The end date is not counted.",
+     [d("a", "Start date", "2026-01-01"), d("b", "End date", "2026-12-31"), n("add", "Days to add to the start (use minus to subtract)", 90)],
+     "if(isNaN(v.a))return [['Pick a date','Choose a start date']];var out=[];if(!isNaN(v.b)){var lo=Math.min(v.a,v.b),hi=Math.max(v.a,v.b),k=(hi-lo)/DAY,w=0;for(var i=0;i<k&&i<200000;i++){var g=new Date(lo+i*DAY).getUTCDay();if(g&&g<6)w++}out.push(['Days between',num(k,0)],['Weeks',Math.floor(k/7)+' weeks '+k%7+' days'],['Weekdays',num(w,0)])}out.push(['Start date plus '+v.add+' days',date(v.a+v.add*DAY)]);return out"),
+    ("time-calculator", "Time Calculator",
+     "Free time calculator: add or subtract hours, minutes and seconds and see the answer as a duration and as total hours or minutes.",
+     "Add or subtract amounts of time.",
+     "Everything is turned into seconds, added or subtracted, then turned back into hours, minutes and seconds.",
+     [n("h1", "First: hours", 2), n("m1", "First: minutes", 45), n("s1", "First: seconds", 0), s("op", "Do", ("1", "Add"), ("-1", "Subtract")), n("h2", "Second: hours", 1), n("m2", "Second: minutes", 30), n("s2", "Second: seconds", 0)],
+     "var x=v.h1*3600+v.m1*60+v.s1+(+v.op)*(v.h2*3600+v.m2*60+v.s2);return [['Answer',(x<0?'minus ':'')+hms(Math.abs(x))],['In hours',num(x/3600,4)],['In minutes',num(x/60,2)]]"),
+    ("hours-calculator", "Hours Calculator",
+     "Free work hours calculator: enter start time, finish time and unpaid break to get hours worked and the pay before tax for the shift.",
+     "Hours worked in a shift.",
+     "If the finish time is earlier than the start, the shift is treated as running past midnight.",
+     [("in", "Start time", "time", "09:00"), ("out", "Finish time", "time", "17:30"), n("br", "Unpaid break (minutes)", 30), n("rate", "Hourly pay (optional)", 0)],
+     "var mm=function(x){var p=String(x).split(':');return +p[0]*60+ +p[1]},k=mm(v['out'])-mm(v['in']);if(k<0)k+=1440;k=Math.max(0,k-v.br);var o=[['Hours worked',Math.floor(k/60)+' h '+k%60+' min'],['As a decimal',num(k/60)]];if(v.rate)o.push(['Pay before tax',money(k/60*v.rate)]);return o"),
+    ("gpa-calculator", "GPA Calculator",
+     "Free GPA calculator: enter each course grade and its credit points to get your grade point average on the common 4.0 scale.",
+     "Grade point average on a 4.0 scale.",
+     "Each grade is turned into points (A = 4, B = 3 and so on), multiplied by credits, then divided by total credits. Schools differ, so check your own scale.",
+     [a("x", "One course per line: grade, credits", "A 4\nB+ 3\nA- 3\nC 2")],
+     "var P={'A+':4,A:4,'A-':3.7,'B+':3.3,B:3,'B-':2.7,'C+':2.3,C:2,'C-':1.7,'D+':1.3,D:1,F:0},s=0,k=0,bad=0;lines(v.x).forEach(function(r){var g=P[r[0].toUpperCase()],cr=+(r[1]||1);if(g==null||isNaN(cr))bad++;else{s+=g*cr;k+=cr}});if(!k)return [['Check','Write lines like: A 3']];return [['GPA',num(s/k)],['Total credits',num(k)]].concat(bad?[['Lines not understood',String(bad)]]:[])"),
+    ("grade-calculator", "Grade Calculator",
+     "Free grade calculator: find your weighted course mark so far and the score you need on the rest to reach the final grade you want.",
+     "Weighted mark and what you still need.",
+     "Each score is multiplied by its weight. The needed score is what the remaining weight must average to reach your target.",
+     [a("x", "One task per line: score %, weight %", "78 20\n85 30"), n("goal", "Target final mark (%)", 80)],
+     "var s=0,w=0;lines(v.x).forEach(function(r){var a=+r[0],b=+r[1];if(!isNaN(a)&&!isNaN(b)){s+=a*b;w+=b}});if(!w)return [['Check','Write lines like: 78 20']];var o=[['Mark so far',num(s/w)+'%'],['Weight done',num(w)+'%']];if(w<100)o.push(['Needed on the remaining '+num(100-w)+'%',num((v.goal*100-s)/(100-w))+'%']);return o"),
+    ("concrete-calculator", "Concrete Calculator",
+     "Free concrete calculator: work out cubic metres and the number of premix bags for a slab, path or footing, with a spare allowance.",
+     "Concrete for a slab, path or footing.",
+     "Volume is length × width × thickness. Bag yield differs between brands, so use the litres printed on the bag.",
+     [n("l", "Length (m)", 3), n("w", "Width (m)", 2), n("th", "Thickness (cm)", 10), n("y", "One bag makes (litres)", 10), n("spare", "Spare (%)", 10)],
+     "var m3=v.l*v.w*v.th/100*(1+v.spare/100);return [['Concrete needed',num(m3,3)+' m³'],['Premix bags',String(Math.ceil(m3*1000/v.y))]]"),
+    ("subnet-calculator", "Subnet Calculator",
+     "Free IPv4 subnet calculator: enter an address and prefix to get the network, broadcast, subnet mask and usable host range.",
+     "IPv4 network details from a CIDR prefix.",
+     "The prefix says how many bits belong to the network. The first and last addresses are kept for the network and broadcast, except on /31 and /32.",
+     [t("ip", "IP address", "192.168.1.10"), n("p", "Prefix length (0 to 32)", 24)],
+     "var q=String(v.ip).trim().split('.');if(q.length!=4||q.some(function(x){return !/^\\d{1,3}$/.test(x)||x>255})||v.p<0||v.p>32||v.p%1)return [['Check','Enter an address like 192.168.1.10 and a prefix from 0 to 32']];var ip=q.reduce(function(x,y){return x*256+ +y},0),size=Math.pow(2,32-v.p),net=Math.floor(ip/size)*size,end=net+size-1,f=function(x){return [x/16777216>>>0,(x/65536>>>0)%256,(x/256>>>0)%256,x%256].join('.')};return [['Network',f(net)+'/'+v.p],['Subnet mask',f(4294967296-size)],['Broadcast',f(end)],['Usable range',v.p>30?f(net)+' to '+f(end):f(net+1)+' to '+f(end-1)],['Usable hosts',num(v.p>30?size:size-2,0)]]"),
+    ("password-generator", "Password Generator",
+     "Free password generator: make long random passwords with letters, numbers and symbols. Created on your device and never sent anywhere.",
+     "Make a strong random password.",
+     "Longer is stronger. Use a different password for every account and keep them in a password manager. Nothing here is saved or sent.",
+     [n("k", "Length", 18), c("lo", "Small letters"), c("up", "Capital letters"), c("di", "Numbers"), c("sy", "Symbols")],
+     "var set=(v.lo?'abcdefghijkmnopqrstuvwxyz':'')+(v.up?'ABCDEFGHJKLMNPQRSTUVWXYZ':'')+(v.di?'23456789':'')+(v.sy?'!@#$%^&*()-_=+?':'');if(!set)return [['Check','Tick at least one box']];var k=Math.min(Math.max(8,Math.floor(v.k)),128),o='';for(var i=0;i<k;i++)o+=set[rand(set.length)];var bits=k*Math.log2(set.length);return [['Password',o],['Strength',bits>=100?'Very strong':bits>=75?'Strong':'Fair: make it longer']]"),
+    ("conversion-calculator", "Conversion Calculator",
+     "Free unit converter for length, weight, temperature, area, volume, speed and data: type a value and choose the units to convert.",
+     "Convert common units.",
+     "Metric and US or imperial units use their exact definitions. Cups, gallons and pints are US sizes.",
+     [n("x", "Value", 1), s("from", "From"), s("to", "To")],
+     "return [['Result',convert(v.x,v.from,v.to)]]"),
+]
+
+GROUPS = [("money", "Money calculators", MONEY), ("health", "Health and fitness calculators", HEALTH),
+          ("maths", "Maths calculators", MATHS), ("everyday", "Everyday calculators", EVERYDAY)]
+
+HEALTH_NOTE = "This is a general estimate, not medical advice. Speak to a health professional about your own situation."
+NOTE = "Results are estimates for planning. Check important figures with the provider or a professional."
+
+SCI_KEYS = ["7", "8", "9", "/", "(", "4", "5", "6", "*", ")", "1", "2", "3", "-", "^", "0", ".", "pi", "+", "!",
+            "sin(", "cos(", "tan(", "sqrt(", "e", "log(", "ln(", "back", "clear"]
+
+STYLE = """<style>.tool{margin:1.4rem 0;padding:1.2rem;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tool label{display:grid;gap:.3rem;font-size:.85rem;color:var(--muted);align-content:start}.tool input,.tool select,.tool textarea{width:100%;font:inherit;color:var(--ink);background:#05070c;border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;min-height:2.8rem;color-scheme:dark}
+.tool label.wide,.tool .keys,.tool .again{grid-column:1/-1}.tool label.ck{display:flex;gap:.6rem;align-items:center}.tool label.ck input{width:1.2rem;min-height:1.2rem}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}.keys button,.again button{font:600 1rem Archivo,sans-serif;min-height:2.8rem;border-radius:10px;border:1px solid var(--line);background:#05070c;color:var(--ink);cursor:pointer}
+.out{margin:0 0 1.4rem;border-left:3px solid var(--gold);background:rgba(212,175,55,.07);border-radius:0 12px 12px 0;padding:.4rem 1.2rem}.out div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.out div:last-child{border:0}.out dt{color:var(--muted)}.out dd{margin:0;font-weight:600;overflow-wrap:anywhere;text-align:right}.out div:first-child dd{font:600 1.7rem "Cormorant Garamond",Georgia,serif;color:var(--gold-hi)}
+.list{columns:2 240px;padding-left:1.1rem}.list li{margin:.25rem 0;break-inside:avoid}</style>"""
+
+
+def slugs():
+    return [x[0] for _, _, items in GROUPS for x in items]
+
+
+def directory(prefix=""):
+    """The list of every calculator, grouped. `prefix` leads from the page to /calculators/."""
+    out = STYLE
+    for key, name, items in GROUPS:
+        links = [f'<li><a href="{prefix}{x[0]}.html">{html.escape(x[1])}</a></li>' for x in items]
+        if key == "health":
+            links.insert(1, '<li><a href="../wellness/calorie-calculator.html">Calorie Calculator</a></li>')
+        out += f'<h2 id="{key}">{name}</h2><ul class="list">{"".join(links)}</ul>'
+    return out
+
+
+def _field(f):
+    i, label, kind, value = f
+    if kind == "check":
+        return f'<label class="ck"><input type="checkbox" id="{i}"{" checked" if value else ""}>{html.escape(label)}</label>'
+    if kind == "select":
+        ctl = f'<select id="{i}">' + "".join(f'<option value="{html.escape(v)}">{html.escape(x)}</option>' for v, x in value) + "</select>"
+    elif kind == "area":
+        ctl = f'<textarea id="{i}" rows="5">{html.escape(value)}</textarea>'
+    else:
+        extra = ' step="any" inputmode="decimal"' if kind == "number" else ""
+        ctl = f'<input type="{kind}" id="{i}" value="{html.escape(str(value))}"{extra}>'
+    return f'<label{" class=wide" if kind == "area" else ""}>{html.escape(label)}{ctl}</label>'
+
+
+def write(site):
+    out = os.path.join(ROOT, "calculators")
+    os.makedirs(out, exist_ok=True)
+    for key, group, items in GROUPS:
+        for slug, name, desc, what, how, fields, code in items:
+            url = f"{site}/calculators/{slug}.html"
+            keys = ""
+            if slug == "scientific-calculator":
+                keys = '<div class="keys">' + "".join(f'<button type="button" data-k="{k}">{k}</button>' for k in SCI_KEYS) + "</div>"
+            if slug in ("password-generator", "random-number-generator"):
+                keys = '<div class="again"><button type="button" data-k="again">Make a new one</button></div>'
+            others = "".join(f'<li><a href="{x[0]}.html">{html.escape(x[1])}</a></li>' for x in items if x[0] != slug)
+            body = (STYLE + f'<p class="crumbs"><a href="../">Home</a> › <a href="./">Calculators</a> › {html.escape(name)}</p>'
+                    f'<p class="k">{group}</p><h1>{html.escape(name)}</h1><p>{html.escape(what)}</p>'
+                    f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f) for f in fields)}{keys}</form>'
+                    '<noscript><p>Please turn on JavaScript to use this calculator.</p></noscript>'
+                    '<dl class="out" id="out" aria-live="polite"></dl>'
+                    f'<h2>How it works</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
+                    f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
+                    f'<script src="../assets/toolbox.js"></script><script>tool(function(v){{{code}}})</script>')
+            ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,
+                   "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
+                  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                      {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": site + "/"},
+                      {"@type": "ListItem", "position": 2, "name": "Calculators", "item": site + "/calculators/"},
+                      {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
+            title = f"{name} | Elegant Life"
+            doc = guides.page(title if len(title) <= 60 else name, desc, url, body, ld, prefix="../")
+            open(os.path.join(out, slug + ".html"), "w", encoding="utf-8").write(doc)
+    print("wrote", len(slugs()), "calculators")

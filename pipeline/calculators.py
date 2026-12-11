@@ -2,6 +2,7 @@
 import html, os
 
 import guides
+import toolbox
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AWIN = "https://www.awin1.com/cread.php?awinaffid=3177781&awinmid="
@@ -187,7 +188,7 @@ def write(site):
     tabs = "".join(f'<button type="button" role="tab" data-t="{t}" aria-selected="{"false" if i else "true"}" aria-controls="p-{t}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[t]}</svg>{n}</button>'
                    for i, (t, n) in enumerate(TABS))
     explain = "".join(f"<h2>{q}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for _, q, ps in EXPLAIN)
-    body = (STYLE + '<p class="crumbs"><a href="../">Home</a> › Calculators</p><h1>Home Calculators</h1>'
+    body = (STYLE + '<p class="crumbs"><a href="../">Home</a> › Calculators</p><h1>Calculators</h1><p>Free calculators for money, health, maths and everyday jobs. Your numbers stay on your device.</p><p><a href="#home-tools">Home</a> · <a href="#money">Money</a> · <a href="#health">Health and fitness</a> · <a href="#maths">Maths</a> · <a href="#everyday">Everyday</a></p><h2 id="home-tools">Home calculators</h2>'
             "<p>Work out your rug size, curtain size, paint and wallpaper before you shop. Free, and your numbers stay on your device.</p>"
             '<div class="units" role="group" aria-label="Units"><button type="button" data-u="m" aria-pressed="true">Metric</button>'
             '<button type="button" data-u="i" aria-pressed="false">Feet and inches</button></div>'
@@ -195,6 +196,7 @@ def write(site):
             "<noscript><p>Please turn on JavaScript to use the calculators.</p></noscript>"
             + "".join(panel(i, t, n) for i, (t, n) in enumerate(TABS))
             + explain
+            + toolbox.directory()
             + '<p><a href="../wellness/calorie-calculator.html">Wellness: calorie calculator</a></p>'
             + '<p class="muted">Results are estimates. Check your measurements and the product label before buying.</p>'
             + SCRIPT)
@@ -202,8 +204,9 @@ def write(site):
            "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(ps)}} for _, q, ps in EXPLAIN]}]
-    doc = guides.page("Rug, Curtain, Paint & Wallpaper Calculators | Elegant Life",
-                      "Free home calculators: find your rug size, curtain width and length, litres of paint and rolls of wallpaper. Metric or feet.",
+    doc = guides.page("Free Calculators: Home, Money, Health & Maths | Elegant Life",
+                      "Free online calculators: rug, curtain and paint sizes, mortgage and loans, BMI and due dates, percentages, unit conversion and more.",
                       url, body, ld, prefix="../")
     os.makedirs(os.path.join(ROOT, "calculators"), exist_ok=True)
     open(os.path.join(ROOT, "calculators/index.html"), "w", encoding="utf-8").write(doc)
+    toolbox.write(site)

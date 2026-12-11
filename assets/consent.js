@@ -40,7 +40,7 @@
     if (!/^\/(calculators\/|wellness\/calorie-calculator)/.test(location.pathname)) return;
     var c = e.target.closest && e.target.closest('main input, main select, main .pick button');
     if (!c) return;
-    var s = c.closest('section[id]'), name = s ? s.id : 'calories';
+    var s = c.closest('section[id]'), name = s ? s.id : location.pathname.split('/').pop().replace('.html', '') || 'calories';
     if (used[name]) return;
     used[name] = 1;
     window.gtag('event', 'calculator_use', { calculator: name });
