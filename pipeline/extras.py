@@ -161,6 +161,9 @@ def _add_inbox():
         EXTRA.setdefault(slug, x)
 
 
+from priority import EXTRA as _PRIORITY
+for _s, _x in _PRIORITY.items():
+    EXTRA.setdefault(_s, _x)
 _add_inbox()
 
 

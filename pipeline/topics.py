@@ -123,7 +123,33 @@ SKINCARE = {
             "See [skincare for long flights](6-travel-skincare-tips-for-long-flights) and how to [use a jade roller](7-ways-to-use-a-jade-roller)."]),
     ],
 }
-TOPICS = [BEDROOM, BATHROOM, LIVING, SKINCARE]
+FASHION = {
+    "slug": "fashion-style",
+    "name": "Fashion ideas",
+    "kind": "Fashion",
+    "title": "Elegant Outfit Ideas and Style Basics",
+    "h1": "Elegant outfit ideas: basics, layers, bags and travel",
+    "desc": "Build elegant outfits that repeat well: wardrobe basics, blazers and coats, denim and shoes, bags that finish a look and easy travel outfits.",
+    "intro": "Elegant dressing starts with a few pieces that fit well and work together. Choose the base, add one layer, then finish with shoes and a bag. Each part below links to a short guide.",
+    "sections": [
+        ("Start with the wardrobe", [
+            "Keep what you wear often and note what is missing before buying anything. A small set in two or three colours that match makes mornings easier.",
+            "See [building a capsule wardrobe](7-steps-to-build-a-capsule-wardrobe-in-a-week) and [getting dressed in 10 minutes](6-steps-to-get-dressed-in-10-minutes)."]),
+        ("Layers that pull it together", [
+            "A blazer or a coat changes the same base outfit. Check the shoulders first, because they are the hardest part to alter.",
+            "Try [wearing a blazer casually](7-ways-to-wear-a-blazer-casually), [blazer rules](7-blazer-rules-for-a-polished-look), [trench coat details](6-details-of-a-perfect-trench-coat) and [winter coat styles](7-coat-styles-for-every-winter)."]),
+        ("Denim and shoes", [
+            "A clean, well fitted pair of jeans and one comfortable shoe cover many days.",
+            "Read [denim rules](7-denim-rules-for-great-jeans) and [ways to style ankle boots](6-ways-to-style-ankle-boots)."]),
+        ("Finish with a bag", [
+            "Pick the bag for what you carry, then for the colour.",
+            "Start with [bags every wardrobe needs](7-bags-every-elegant-wardrobe-needs) and [work totes](7-elegant-work-totes-for-the-office)."]),
+        ("Dressing for travel", [
+            "Choose soft fabrics, layers and shoes you can walk in.",
+            "See [airport outfits](7-airport-outfits-that-look-effortless) and [packing light for winter](6-ways-to-pack-light-for-a-winter-trip)."]),
+    ],
+}
+TOPICS = [BEDROOM, BATHROOM, LIVING, SKINCARE, FASHION]
 LINK = re.compile(r"\[([^\]]+)\]\(([a-z0-9-]+)\)")
 
 
@@ -163,5 +189,5 @@ def write(guides, site):
 <h2>All {t['name'].lower().replace(' ideas', '')} guides</h2><div class="cards">{cards}</div>"""
         image = f"{site}/{have[0]['image']}" if have else None
         open(os.path.join(out, t["slug"] + ".html"), "w", encoding="utf-8").write(
-            page(f"{t['title']} | Elegant Life", t["desc"], url, body, ld, image, prefix="../"))
+            page(f"{t['title']} | Elegant Life" if len(t["title"]) <= 45 else t["title"], t["desc"], url, body, ld, image, prefix="../"))
     print("wrote", len(TOPICS), "topic pages")

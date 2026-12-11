@@ -339,7 +339,7 @@ run()})();</script>"""
 CARE = ("<p><em>Written with AI help. Not reviewed by a doctor or dietitian.</em></p>")
 
 ARTICLES = [
-    ("what-is-a-calorie-deficit", "What Is a Calorie Deficit? A Gentle Beginner Guide | Elegant Life",
+    ("what-is-a-calorie-deficit", "What Is a Calorie Deficit? A Beginner Guide | Elegant Life",
      "A calorie deficit means eating less energy than you use. How big it should be, how to begin and how to stay safe.",
      "What is a calorie deficit? A gentle guide for beginners",
      "<p>A calorie deficit means eating less energy than your body uses. Your starting point is your maintenance calories: roughly what keeps your weight steady.</p>"
@@ -407,7 +407,7 @@ def write(site):
            "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": " ".join(ps)}} for q, ps in EXPLAIN]}]
-    doc = guides.page("Free Daily Calorie Calculator (kJ), TDEE & Macros | Elegant Life",
+    doc = guides.page("Daily Calorie Calculator (kJ), TDEE & Macros",
                       "Free daily calorie calculator for adults, in kcal and kJ: lose, keep or gain weight, with TDEE, protein, macros and BMI.",
                       url, body, ld, prefix="../")
     os.makedirs(os.path.join(ROOT, "wellness"), exist_ok=True)

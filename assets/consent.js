@@ -25,6 +25,29 @@
   document.head.appendChild(g);
   gtag('config', GA);
 
+  /* Events GA4 does not record by itself. Consent Mode above still applies. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a && /(^|\.)(awin1\.com|tidd\.ly|sovrn\.co)$/.test(a.hostname))
+      window.gtag('event', 'affiliate_click', { link_domain: a.hostname, link_url: a.href });
+  }, true);
+  document.addEventListener('submit', function (e) {
+    if (e.target.action && e.target.action.indexOf('app.kit.com/forms/') !== -1)
+      window.gtag('event', 'email_signup_submit', { page_path: location.pathname });
+  }, true);
+  var used = {};
+  function calculatorUse(e) {
+    if (!/^\/(calculators\/|wellness\/calorie-calculator)/.test(location.pathname)) return;
+    var c = e.target.closest && e.target.closest('main input, main select, main .pick button');
+    if (!c) return;
+    var s = c.closest('section[id]'), name = s ? s.id : 'calories';
+    if (used[name]) return;
+    used[name] = 1;
+    window.gtag('event', 'calculator_use', { calculator: name });
+  }
+  document.addEventListener('input', calculatorUse, true);
+  document.addEventListener('click', calculatorUse, true);
+
   function set(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
