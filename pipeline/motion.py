@@ -242,6 +242,7 @@ a{color:inherit;text-decoration:none}
 #cur.big{width:80px;height:80px;background:rgba(212,175,106,.12)}
 @media (hover:hover) and (pointer:fine){#cur{display:block}}
 main,footer{position:relative;z-index:2}
+main>section~section,body>section~section{content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
