@@ -107,7 +107,7 @@ def render(x, names, name, note):
                  '<p class="muted">These answers were produced by this same calculator, so you can type the numbers in and check.</p>')
     h.append("<h2>Common mistakes to avoid</h2><ul>" + "".join(f"<li>{t}</li>" for t in x["mistakes"]) + "</ul>")
     h.append("<h2>Frequently asked questions</h2>" + "".join(f"<h3>{e(q)}</h3><p>{a}</p>" for q, a in x["faq"]))
-    rel = "".join(f'<li><a href="{'../#bodycheck' if r == 'bmi-calculator' else r + '.html'}">{e(names[r])}</a></li>' for r in x["related"] if r in names)
+    rel = "".join(f'<li><a href="{"../#bodycheck" if r == "bmi-calculator" else r + ".html"}">{e(names[r])}</a></li>' for r in x["related"] if r in names)
     extra = "".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in x.get("links", []))
     h.append(f'<h2>Related calculators</h2><ul class="list">{rel}{extra}</ul>')
     if x["sources"]:
