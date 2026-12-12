@@ -229,7 +229,9 @@ addEventListener("scroll",function(){{if(t)return;t=requestAnimationFrame(functi
 if(document.readyState!="loading")go();else document.addEventListener("DOMContentLoaded",go)}})();</script></body></html>"""
     return heading_ids(doc)
 
-SITE = PINTEREST = ""
+# Defaults, so a page built on its own (not through generate.py) never gets empty links.
+SITE = "https://elegantlifeguides.com"
+PINTEREST = "https://www.pinterest.com/raotraders429/"
 # One trusted source per guide where it counts (checked 10 Dec 2026). Each note says only what that page says.
 _AAD = "American Academy of Dermatology"
 _SF = "Sleep Foundation"

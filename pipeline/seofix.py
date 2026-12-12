@@ -7,6 +7,7 @@ import datetime, glob, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://elegantlifeguides.com"
+PINTEREST = "https://www.pinterest.com/raotraders429/"
 TAILS = (" A free step-by-step guide from Elegant Life.",
          " Elegant Life shares free home, fashion and beauty guides.",
          " Easy to read.")
@@ -70,6 +71,9 @@ def fix_page(page, text):
     for old, new in link_fixes().items():
         text = text.replace(f'href="{html.escape(old)}"', f'href="{html.escape(new)}"')
     text = drop_dead_links(page, text)
+    # A page built without the site settings gets an empty profile link and a half share-picture address.
+    text = text.replace('<a href="" target="_blank" rel="noopener">Pinterest', f'<a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest')
+    text = re.sub(r'(<meta property="og:image" content=")(/(?!/))', lambda m: m.group(1) + SITE + m.group(2), text)
     text = re.sub(r'(<meta name="description" content=")([^"]*)(")',
                   lambda m: m.group(1) + (longer(m.group(2)) if len(html.unescape(m.group(2))) < 110 else m.group(2)) + m.group(3), text, count=1)
     # Cloudflare hides email addresses behind a link that search crawlers see as broken.
