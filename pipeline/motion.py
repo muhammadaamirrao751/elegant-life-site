@@ -258,11 +258,10 @@ nav .links{display:flex;gap:28px;font-size:.78rem;letter-spacing:.2em;text-trans
 nav .pill{border:1px solid var(--gold);border-radius:40px;padding:11px 20px;min-height:44px;display:inline-flex;align-items:center}
 nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}nav .pill{padding:11px 12px;letter-spacing:.1em}nav .br{font-size:.9rem;letter-spacing:.1em;white-space:nowrap}}
 @media (max-width:760px){nav .links a:not(.pill){display:none}}
-@media (max-width:1279px){nav .links a[href="calculators/"]{display:none}}
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <style>.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--gold);color:var(--bg);padding:12px 18px}.skip:focus{left:8px;top:8px}.hero h1 .kw{display:block;font:600 .75rem/1.6 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}</style>
-<nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a href="calculators/">Calculators</a><a href="subscribe.html">Weekly email</a><a href="/about.html">About</a><a class="pill mag" href="guides/">All guides</a></div></nav>
+<nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a class="pill shopnav" href="#shop">Shop</a><a href="#reel">Guides</a><a href="#studio">Room Studio</a><a href="#boards">Boards</a><a class="pill calcnav" href="calculators/">Calculators</a><a href="subscribe.html">Weekly email</a><a href="/about.html">About</a><a class="pill mag" href="guides/">All guides</a></div></nav>
 
 <main id="main">
 <style>

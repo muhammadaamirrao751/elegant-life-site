@@ -298,9 +298,11 @@ STYLE = """<style>.tool{margin:1.4rem 0;padding:1.2rem;border:1px solid var(--li
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}.keys button,.again button{font:600 1rem Archivo,sans-serif;min-height:2.8rem;border-radius:10px;border:1px solid var(--line);background:#05070c;color:var(--ink);cursor:pointer}
 .out{margin:0 0 1.4rem;border-left:3px solid var(--gold);background:rgba(212,175,55,.07);border-radius:0 12px 12px 0;padding:.4rem 1.2rem}.out div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
 .out div:last-child{border:0}.out dt{color:var(--muted)}.out dd{margin:0;font-weight:600;overflow-wrap:anywhere;text-align:right}.out div:first-child dd{font:600 1.7rem "Cormorant Garamond",Georgia,serif;color:var(--gold-hi)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:var(--panel)}.chips a:hover{border-color:var(--gold)}
 .savebar{display:flex;flex-wrap:wrap;gap:.5rem;margin:-.6rem 0 1.4rem}.savebar button{font:600 .9rem Archivo,sans-serif;min-height:2.6rem;padding:0 1rem;border-radius:10px;border:1px solid var(--line);background:#05070c;color:var(--ink);cursor:pointer}.savebar button:hover{border-color:var(--gold)}
 .guide h2{margin-top:2rem}.guide ol.how{padding-left:1.2rem}.guide ol.how li{margin:.4rem 0}.exwrap{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:1rem 0}table.ex{width:100%;border-collapse:collapse;font-size:.92rem}table.ex caption{text-align:left;font-weight:600;color:var(--gold-hi);padding:.3rem 0}table.ex th,table.ex td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}table.ex th{color:var(--muted);font-weight:400}
 @media print{header.top,footer,.savebar,.tool,.list,.btn,.bar,.skip{display:none!important}body{background:#fff!important;color:#000!important}.out{border-color:#000;background:none}.out dt,.out dd{color:#000!important}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem;margin:.8rem 0 1.6rem}.cg{display:grid;gap:.25rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink);align-content:start}.cg b{font:600 1.1rem/1.25 "Cormorant Garamond",Georgia,serif;color:var(--gold-hi)}.cg span{font-size:.85rem;color:var(--muted)}.cg:hover{border-color:var(--gold)}
 .list{columns:2 240px;padding-left:1.1rem}.list li{margin:.25rem 0;break-inside:avoid}</style>"""
 
 
@@ -312,10 +314,16 @@ def slugs():
     return [x[0] for _, _, items in GROUPS for x in items]
 
 
-def directory(prefix=""):
-    """The list of every calculator, grouped. `prefix` leads from the page to /calculators/."""
+def directory(prefix="", cards=False):
+    """The list of every calculator, grouped. `prefix` leads from the page to /calculators/. `cards` shows a card grid."""
     out = STYLE
     for key, name, items in GROUPS:
+        if cards:
+            links = [f'<a class="cg" href="{prefix}{x[0]}.html"><b>{html.escape(x[1])}</b><span>{html.escape(x[3])}</span></a>' for x in items]
+            if key == "health":
+                links.insert(1, '<a class="cg" href="../wellness/calorie-calculator.html"><b>Calorie Calculator</b><span>Daily calories, TDEE, protein and macros.</span></a>')
+            out += f'<h2 id="{key}">{name} ({len(links)})</h2><div class="cgrid">{"".join(links)}</div>'
+            continue
         links = [f'<li><a href="{prefix}{x[0]}.html">{html.escape(x[1])}</a></li>' for x in items]
         if key == "health":
             links.insert(1, '<li><a href="../wellness/calorie-calculator.html">Calorie Calculator</a></li>')
@@ -358,7 +366,7 @@ def write(site):
                     '<noscript><p>Please turn on JavaScript to use this calculator.</p></noscript>'
                     '<dl class="out" id="out" aria-live="polite"></dl>'
                     '<div class="savebar" id="savebar" role="group" aria-label="Save your result"><button type="button" data-save="txt">Save as text file</button>'
-                    '<button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
+                    '<button type="button" data-save="png">Save as picture</button><button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
                     '<button type="button" data-save="copy">Copy result</button></div>'
                     f'<h2>How it works</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
                     f'{guide_html}'

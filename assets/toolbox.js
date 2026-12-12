@@ -171,6 +171,46 @@ function tool(calculate) {
         r.outs.forEach(function (x) { t += ['Result', x[0], x[1]].map(csvCell).join(',') + '\r\n'; });
         save(slug + '-result.csv', 'text/csv', t);
       },
+      png: function () {
+        var r = report(), W = 1080, pad = 60, c = document.createElement('canvas'), x = c.getContext('2d');
+        var SERIF = '"Cormorant Garamond", Georgia, serif', SANS = 'Archivo, Arial, sans-serif';
+        function wrap(text, font, width) {
+          x.font = font; var words = String(text).split(' '), lines = [], cur = '';
+          words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > width && cur) { lines.push(cur); cur = w; } else cur = t; });
+          if (cur) lines.push(cur); return lines;
+        }
+        var blocks = [], y = 150;
+        blocks.push(['h', r.title, 64, SERIF, '#d4af37']);
+        blocks.push(['t', 'You entered', 30, SANS, '#9aa3b2']);
+        r.ins.forEach(function (i) { blocks.push(['row', i[0], i[1], 32]); });
+        blocks.push(['t', 'Result', 30, SANS, '#9aa3b2']);
+        r.outs.forEach(function (o, n) { blocks.push(['row', o[0], o[1], n ? 32 : 44]); });
+        var H = 0; var plan = [];
+        blocks.forEach(function (b) {
+          if (b[0] === 'row') {
+            var l = wrap(b[1] + ': ' + b[2], (b[3] > 40 ? '600 ' : '') + b[3] + 'px ' + SANS, W - pad * 2);
+            plan.push([b, l, b[3] + 12]); H += l.length * (b[3] + 12) + 8;
+          } else { plan.push([b, [b[1]], b[2] + 18]); H += b[2] + 30; }
+        });
+        c.width = W; c.height = Math.max(700, 150 + H + 150);
+        x.fillStyle = '#05070c'; x.fillRect(0, 0, W, c.height);
+        x.fillStyle = '#d4af37'; x.fillRect(0, 0, W, 10);
+        y = 110; x.textBaseline = 'alphabetic';
+        plan.forEach(function (p) {
+          var b = p[0], lines = p[1];
+          if (b[0] === 'row') x.font = (b[3] > 40 ? '600 ' : '') + b[3] + 'px ' + SANS, x.fillStyle = b[3] > 40 ? '#f0d77a' : '#f3efe6';
+          else x.font = (b[0] === 'h' ? '600 ' : '') + b[2] + 'px ' + b[3], x.fillStyle = b[4];
+          lines.forEach(function (ln) { x.fillText(ln, pad, y); y += p[2]; });
+          y += b[0] === 'row' ? 8 : 12;
+        });
+        x.font = '600 30px ' + SERIF; x.fillStyle = '#d4af37'; x.fillText('elegantlifeguides.com', pad, c.height - 70);
+        x.font = '22px ' + SANS; x.fillStyle = '#9aa3b2'; x.fillText('Estimate only. ' + r.when, pad, c.height - 34);
+        var done = function (blob) {
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = slug + '-result.png';
+          document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        };
+        if (c.toBlob) c.toBlob(function (b) { if (b) done(b); }, 'image/png');
+      },
       print: function () { window.print(); },
       copy: function (btn) {
         var r = report(), t = r.title + '\n';
