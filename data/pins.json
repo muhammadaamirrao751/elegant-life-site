@@ -1,330 +1,387 @@
 {
  "featured": [
   {
-   "id": "e1_AfqPShzd8GOteVo-tfzPFYH1bYhkI7YkMqzqUvePlwLsQigtWYB9",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShzd8GOteVo-tfzPFYH1bYhkI7YkMqzqUvePlwLsQigtWYB9/",
-   "image": "assets/pins/13840cfd2b57/cover.webp",
-   "alt": "Which Work Tote Would Make Your Mornings Easier? \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 037",
-   "title": "Which Work Tote Would Make Your Mornings Easier?",
-   "raw": "Which work tote would make your mornings easier? You'll see a cognac tote with a cream blazer, a black tote with a navy suit, and a burgundy tote with a camel coat. Save this for later, then tell us which you'd choose: 1, 2, or 3?",
-   "meta_html": "You&#x27;ll see a cognac tote with a cream blazer, a black tote with a navy suit, and a burgundy tote with a camel coat.",
-   "plate": "assets/pins/13840cfd2b57/plate.webp",
+   "id": "e1_AfqPShz96TwgN5KCDwQUmTpS5Yayqt1zB-A-Yefra4_b4fTbUh5i",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShz96TwgN5KCDwQUmTpS5Yayqt1zB-A-Yefra4_b4fTbUh5i/",
+   "image": "assets/pins/7678343ee6c2/cover.webp",
+   "alt": "Makeup Vanity Ideas 2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 030",
+   "title": "Makeup Vanity Ideas 2026",
+   "raw": "Makeup Vanity Ideas 2026. Look at the colours first. That's the part most people get wrong. Save this for later and tell me your pick: 1, 2 or 3?",
+   "meta_html": "Look at the colours first.",
+   "plate": "assets/pins/7678343ee6c2/plate.webp",
    "items": [
     {
      "r": [
-      0,
-      252,
-      724,
-      937
-     ],
-     "src": "assets/pins/13840cfd2b57/cut0.webp",
-     "ox": -45,
-     "oy": 762,
-     "rot": -0.58,
-     "s": 1.56,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShzCTWCVBQMYSEnjajjHP0KziraBCIHtAEst1A0wV1VaGRCK",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShzCTWCVBQMYSEnjajjHP0KziraBCIHtAEst1A0wV1VaGRCK/",
-   "image": "assets/pins/02860a133ef2/cover.webp",
-   "alt": "Tired of a Full Closet and Nothing to Wear? \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 038",
-   "title": "Tired of a Full Closet and Nothing to Wear?",
-   "raw": "Tired of a full closet and nothing to wear? These three capsule looks do the hard work for you, from an ivory blazer with navy trousers to a camel coat over a black knit dress and a soft sage cardigan with cream wide-leg trousers. You don't need more clothes, you need pieces that mix and match. Save this for later, then tell us: which would you choose, 1, 2, or 3?",
-   "meta_html": "These three capsule looks do the hard work for you, from an ivory blazer with navy trousers to a camel coat over a black knit dress and a soft sage cardigan with cream wide-leg trousers.",
-   "plate": "assets/pins/02860a133ef2/plate.webp",
-   "items": [
-    {
-     "r": [
-      42,
-      60,
-      606,
-      743
-     ],
-     "src": "assets/pins/02860a133ef2/cut0.webp",
-     "ox": -2,
-     "oy": -689,
-     "rot": -0.73,
-     "s": 1.26,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      429,
-      392,
-      701,
-      836
-     ],
-     "src": "assets/pins/02860a133ef2/cut1.webp",
-     "ox": 755,
-     "oy": -173,
-     "rot": 0.1,
-     "s": 1.48,
-     "delay": 0.16,
-     "k": 0.013,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      583,
-      384,
-      727,
-      843
-     ],
-     "src": "assets/pins/02860a133ef2/cut2.webp",
-     "ox": 616,
-     "oy": 89,
-     "rot": 0.79,
-     "s": 1.39,
-     "delay": 0.32,
-     "k": 0.0153,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      485,
-      303,
-      751,
-      857
-     ],
-     "src": "assets/pins/02860a133ef2/cut3.webp",
-     "ox": 615,
-     "oy": 168,
-     "rot": -0.11,
-     "s": 1.51,
-     "delay": 0.48,
-     "k": 0.0119,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      550,
-      257,
-      760,
-      860
-     ],
-     "src": "assets/pins/02860a133ef2/cut4.webp",
-     "ox": 644,
-     "oy": -298,
-     "rot": 0.4,
-     "s": 1.51,
-     "delay": 0.64,
-     "k": 0.0127,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      224,
-      771,
-      459,
-      1079
-     ],
-     "src": "assets/pins/02860a133ef2/cut5.webp",
-     "ox": -154,
-     "oy": 624,
-     "rot": 0.68,
-     "s": 1.35,
-     "delay": 0.8,
-     "k": 0.015,
-     "c": 0.12,
-     "sway": 0
-    },
-    [
-     238,
-     770,
-     389,
-     898
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShyLyi7flWGWSkhTGKm7NLgvT1cfKZZbulOnvsiB-R7uumO_",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShyLyi7flWGWSkhTGKm7NLgvT1cfKZZbulOnvsiB-R7uumO_/",
-   "image": "assets/pins/5c6e85066b39/cover.webp",
-   "alt": "Can't Find a Calm Spot for Towels and Bottles? \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 047",
-   "title": "Can't Find a Calm Spot for Towels and Bottles?",
-   "raw": "Can't find a calm spot for towels and bottles? These bathroom storage ideas hide the clutter while keeping mornings easy, from oak shelves and woven baskets to brass trays and a rattan cabinet. Save this for later, then tell us which you'd pick: 1, 2, or 3?",
-   "meta_html": "These bathroom storage ideas hide the clutter while keeping mornings easy, from oak shelves and woven baskets to brass trays and a rattan cabinet.",
-   "plate": "assets/pins/5c6e85066b39/plate.webp",
-   "items": [
-    [
-     412,
-     647,
-     487,
-     705
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShxzxmgjjcZJEWkJlDE1WoS3sOsDYTHIPe3eC8xt5JyitA30",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShxzxmgjjcZJEWkJlDE1WoS3sOsDYTHIPe3eC8xt5JyitA30/",
-   "image": "assets/pins/955949ffa681/cover.webp",
-   "alt": "Which Bedding Colors Would You Pick for a Calmer Bedroom? \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 048",
-   "title": "Which Bedding Colors Would You Pick for a Calmer Bedroom?",
-   "raw": "Which bedding colors would you pick for a calmer bedroom? You'll see soft blue and white on oak, deep green and cream with black lamps, and terracotta and sand with rattan. Save this for later, then tell us: which would you choose, 1, 2, or 3?",
-   "meta_html": "You&#x27;ll see soft blue and white on oak, deep green and cream with black lamps, and terracotta and sand with rattan.",
-   "plate": "assets/pins/955949ffa681/plate.webp",
-   "items": [
-    {
-     "r": [
-      0,
-      406,
-      523,
-      972
-     ],
-     "src": "assets/pins/955949ffa681/cut0.webp",
-     "ox": -440,
-     "oy": 446,
-     "rot": 0.06,
-     "s": 1.6,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      11,
+      50,
+      113,
       470,
-      760,
-      1116
+      583
      ],
-     "src": "assets/pins/955949ffa681/cut1.webp",
-     "ox": 374,
-     "oy": 649,
-     "rot": -0.29,
+     "src": "assets/pins/7678343ee6c2/cut0.webp",
+     "ox": -447,
+     "oy": -364,
+     "rot": 0.75,
      "s": 1.41,
-     "delay": 0.16,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShxM0cw_cvc6zpHiaIRXFIZ5IFyaQYXYgxMsikld2HhdFEBx",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShxM0cw_cvc6zpHiaIRXFIZ5IFyaQYXYgxMsikld2HhdFEBx/",
-   "image": "assets/pins/9591f33da656/cover.webp",
-   "alt": "Can't Decide How to Wear Your White Shirt? \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 039",
-   "title": "Can't Decide How to Wear Your White Shirt?",
-   "raw": "Can't decide how to wear your white shirt? You'll love these three looks: navy trousers and loafers for work, a burgundy slip skirt with a gold belt for evening, and light denim with a silk scarf for a sunny day. Save this for later, then tell us which you'd pick: 1, 2, or 3?",
-   "meta_html": "You&#x27;ll love these three looks: navy trousers and loafers for work, a burgundy slip skirt with a gold belt for evening, and light denim with a silk scarf for a sunny day.",
-   "plate": "assets/pins/9591f33da656/plate.webp",
-   "items": [
-    {
-     "r": [
-      0,
-      731,
-      99,
-      875
-     ],
-     "src": "assets/pins/9591f33da656/cut0.webp",
-     "ox": -673,
-     "oy": 232,
-     "rot": 0.27,
-     "s": 1.4,
      "delay": 0.0,
-     "k": 0.0174,
+     "k": 0.0098,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      497,
-      500,
-      760,
-      970
+      234,
+      768,
+      705,
+      1140
      ],
-     "src": "assets/pins/9591f33da656/cut1.webp",
-     "ox": 519,
-     "oy": 235,
-     "rot": -0.53,
-     "s": 1.31,
+     "src": "assets/pins/7678343ee6c2/cut1.webp",
+     "ox": 315,
+     "oy": 445,
+     "rot": 0.03,
+     "s": 1.33,
      "delay": 0.16,
-     "k": 0.0129,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      221,
-      0,
-      557,
-      1124
-     ],
-     "src": "assets/pins/9591f33da656/cut2.webp",
-     "ox": 623,
-     "oy": -403,
-     "rot": 0.56,
-     "s": 1.53,
-     "delay": 0.32,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShxgJiaKMGsJAuWmXUI6i0vI09RW1zzWPv1X8il-A-95PTzV",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShxgJiaKMGsJAuWmXUI6i0vI09RW1zzWPv1X8il-A-95PTzV/",
-   "image": "assets/pins/4e2d2baeea99/cover.webp",
-   "alt": "Want a Home That Feels Fresh By Saturday Morning? \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 044",
-   "title": "Want a Home That Feels Fresh By Saturday Morning?",
-   "raw": "Want a home that feels fresh by Saturday morning? You'll see a sunlit living room with cream throws and fresh flowers, a deep blue bedroom with layered bedding and art, and a warm kitchen with herbs, linen towels and copper accents. It's simple, calm and easy to copy. Save this for later. Which would you choose: 1, 2, or 3? #WeekendHomeRefresh #LivingRoomIdeas #BedroomDecor #KitchenDecor #HomeDecorIdeas",
-   "meta_html": "You&#x27;ll see a sunlit living room with cream throws and fresh flowers, a deep blue bedroom with layered bedding and art, and a warm kitchen with herbs, linen towels and copper accents.",
-   "plate": "assets/pins/4e2d2baeea99/plate.webp",
-   "items": [
-    {
-     "r": [
-      277,
-      550,
-      598,
-      771
-     ],
-     "src": "assets/pins/4e2d2baeea99/cut0.webp",
-     "ox": 127,
-     "oy": 749,
-     "rot": 0.59,
-     "s": 1.29,
-     "delay": 0.0,
-     "k": 0.0151,
+     "k": 0.0107,
      "c": 0.12,
      "sway": 0
     },
     [
-     15,
-     575,
-     102,
-     609
+     326,
+     534,
+     459,
+     629
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShzre_6D5ah1pXwYz_bDtU-ZoezA1L_yZ5dREVJ3dyHSbIZB",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzre_6D5ah1pXwYz_bDtU-ZoezA1L_yZ5dREVJ3dyHSbIZB/",
+   "image": "assets/pins/609d85f9063f/cover.webp",
+   "alt": "Curly Hair Ideas 2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 031",
+   "title": "Curly Hair Ideas 2026",
+   "raw": "Curly Hair Ideas 2026. You don't need a full redo for this to work. One change carries most of it. Save this for later, then pick your favourite: 1, 2 or 3?",
+   "meta_html": "You don&#x27;t need a full redo for this to work.",
+   "plate": "assets/pins/609d85f9063f/plate.webp",
+   "items": [
+    [
+     0,
+     0,
+     253,
+     285
+    ],
+    [
+     253,
+     0,
+     506,
+     285
+    ],
+    [
+     506,
+     0,
+     760,
+     285
+    ],
+    [
+     0,
+     285,
+     253,
+     570
+    ],
+    [
+     253,
+     285,
+     506,
+     570
+    ],
+    [
+     506,
+     285,
+     760,
+     570
+    ],
+    [
+     0,
+     570,
+     253,
+     855
+    ],
+    [
+     253,
+     570,
+     506,
+     855
+    ],
+    [
+     506,
+     570,
+     760,
+     855
+    ],
+    [
+     0,
+     855,
+     253,
+     1140
+    ],
+    [
+     253,
+     855,
+     506,
+     1140
+    ],
+    [
+     506,
+     855,
+     760,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShxKXaNrxvctvK6tBOoEAtS_7d95ma-Z93lhonZNHBg3Ygea",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShxKXaNrxvctvK6tBOoEAtS_7d95ma-Z93lhonZNHBg3Ygea/",
+   "image": "assets/pins/b8a93d5cf3e3/cover.webp",
+   "alt": "Morning Beauty Routine 2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 032",
+   "title": "Morning Beauty Routine 2026",
+   "raw": "Morning Beauty Routine 2026. Start with the light in the room, because that changes everything else. Save this for later and tell me which one you'd copy first: 1, 2 or 3?",
+   "meta_html": "Start with the light in the room, because that changes everything else.",
+   "plate": "assets/pins/b8a93d5cf3e3/plate.webp",
+   "items": [
+    [
+     0,
+     0,
+     253,
+     285
+    ],
+    [
+     253,
+     0,
+     506,
+     285
+    ],
+    [
+     506,
+     0,
+     760,
+     285
+    ],
+    [
+     0,
+     285,
+     253,
+     570
+    ],
+    [
+     253,
+     285,
+     506,
+     570
+    ],
+    [
+     506,
+     285,
+     760,
+     570
+    ],
+    [
+     0,
+     570,
+     253,
+     855
+    ],
+    [
+     253,
+     570,
+     506,
+     855
+    ],
+    [
+     506,
+     570,
+     760,
+     855
+    ],
+    [
+     0,
+     855,
+     253,
+     1140
+    ],
+    [
+     253,
+     855,
+     506,
+     1140
+    ],
+    [
+     506,
+     855,
+     760,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShzbYvWSAhJvvIom-sdrZI6yfF7lVtWQUoa3Q2-NW9RfdniV",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzbYvWSAhJvvIom-sdrZI6yfF7lVtWQUoa3Q2-NW9RfdniV/",
+   "image": "assets/pins/8344ba951dec/cover.webp",
+   "alt": "Perfume Tray Ideas 2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 033",
+   "title": "Perfume Tray Ideas 2026",
+   "raw": "Perfume Tray Ideas 2026. Small detail, big difference. You'll see it in the second image. Save this for later and tell me: 1, 2 or 3?",
+   "meta_html": "Small detail, big difference.",
+   "plate": "assets/pins/8344ba951dec/plate.webp",
+   "items": [
+    {
+     "r": [
+      292,
+      427,
+      443,
+      766
+     ],
+     "src": "assets/pins/8344ba951dec/cut0.webp",
+     "ox": -516,
+     "oy": 366,
+     "rot": 0.45,
+     "s": 1.39,
+     "delay": 0.0,
+     "k": 0.0159,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      67,
+      345,
+      729,
+      963
+     ],
+     "src": "assets/pins/8344ba951dec/cut1.webp",
+     "ox": -254,
+     "oy": 743,
+     "rot": -0.36,
+     "s": 1.55,
+     "delay": 0.16,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    }
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShwbh0hLctNNMeKvTHBjfFMwDTdFrVc85mURdZVkp7zXJB6p",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwbh0hLctNNMeKvTHBjfFMwDTdFrVc85mURdZVkp7zXJB6p/",
+   "image": "assets/pins/337121470d19/cover.webp",
+   "alt": "Sleek Ponytail Ideas 2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 034",
+   "title": "Sleek Ponytail Ideas 2026",
+   "raw": "Sleek Ponytail Ideas 2026. This works in a real home, not just a showroom. Save this for later. Which would you choose: 1, 2 or 3?",
+   "meta_html": "This works in a real home, not just a showroom.",
+   "plate": "assets/pins/337121470d19/plate.webp",
+   "items": [
+    [
+     0,
+     0,
+     253,
+     285
+    ],
+    [
+     253,
+     0,
+     506,
+     285
+    ],
+    [
+     506,
+     0,
+     760,
+     285
+    ],
+    [
+     0,
+     285,
+     253,
+     570
+    ],
+    [
+     253,
+     285,
+     506,
+     570
+    ],
+    [
+     506,
+     285,
+     760,
+     570
+    ],
+    [
+     0,
+     570,
+     253,
+     855
+    ],
+    [
+     253,
+     570,
+     506,
+     855
+    ],
+    [
+     506,
+     570,
+     760,
+     855
+    ],
+    [
+     0,
+     855,
+     253,
+     1140
+    ],
+    [
+     253,
+     855,
+     506,
+     1140
+    ],
+    [
+     506,
+     855,
+     760,
+     1140
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShzfGUXr7pt5OimgH81JQFMMMkCyfbSfRPH7wh4U4rD-gr6R",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzfGUXr7pt5OimgH81JQFMMMkCyfbSfRPH7wh4U4rD-gr6R/",
+   "image": "assets/pins/387f7c415962/cover.webp",
+   "alt": "Red Lipstick Ideas 2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 035",
+   "title": "Red Lipstick Ideas 2026",
+   "raw": "Red Lipstick Ideas 2026. Look at the colours first. That's the part most people get wrong. Save this for later and tell me your pick: 1, 2 or 3?",
+   "meta_html": "Look at the colours first.",
+   "plate": "assets/pins/387f7c415962/plate.webp",
+   "items": [
+    [
+     605,
+     779,
+     690,
+     816
     ]
    ],
    "source": "auto"
