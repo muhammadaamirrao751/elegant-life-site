@@ -49,10 +49,10 @@ fs.writeFileSync(process.argv[4],JSON.stringify(out,null,1));
 """
     with tempfile.TemporaryDirectory() as d:
         r, j, o = (os.path.join(d, n) for n in ("run.js", "jobs.json", "out.json"))
-        open(r, "w").write(runner)
-        json.dump(jobs, open(j, "w"))
+        open(r, "w", encoding="utf-8").write(runner)
+        json.dump(jobs, open(j, "w", encoding="utf-8"))
         subprocess.run(["node", r, JS, j, o], check=True)
-        res = json.load(open(o))
+        res = json.load(open(o, encoding="utf-8"))
     json.dump(res, open(calcguides.EXAMPLES, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print("examples:", len(res))
 

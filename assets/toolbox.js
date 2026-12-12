@@ -115,6 +115,21 @@ function convert(x, from, to) {
   return (Math.abs(r) >= 1e-4 && Math.abs(r) < 1e15 ? num(r, 6) : r.toPrecision(6)) + ' ' + b[1];
 }
 
+/* Binary and hex arithmetic on whole numbers of any length. */
+function baseMath(v, base, ok, name, help) {
+  var x = String(v.x).trim(), y = String(v.y).trim();
+  if (!ok.test(x) || !ok.test(y)) return [['Check your numbers', help]];
+  var read = function (t) { return BigInt((base === 2 ? '0b' : '0x') + t); };
+  var a = read(x), b = read(y), zero = BigInt(0);
+  if (v.op === '/' && b === zero) return [['Check your numbers', 'Cannot divide by zero']];
+  var r = v.op === '+' ? a + b : v.op === '-' ? a - b : v.op === '*' ? a * b : a / b;
+  var sign = r < zero ? '-' : '', m = r < zero ? -r : r;
+  var rows = [[name, sign + m.toString(base).toUpperCase()], ['Decimal', r.toString()]];
+  rows.push(base === 2 ? ['Hex', sign + m.toString(16).toUpperCase()] : ['Binary', sign + m.toString(2)]);
+  if (v.op === '/') rows.push(['Remainder (decimal)', (a % b).toString()]);
+  return rows;
+}
+
 /* Why a number cannot be used, or '' when it can. f holds the field's label and rules. */
 function problem(f, x) {
   var say = function (t) { return f.label.replace(/\s*\(.*\)$/, '') + ' ' + t; };

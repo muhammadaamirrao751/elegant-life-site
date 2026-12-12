@@ -1324,6 +1324,327 @@
     "Feet and inches": "5 ft 10.9 in",
     "Inches": "70.87"
    }
+  },
+  {
+   "slug": "fence-calculator",
+   "in": {
+    "l": 20,
+    "bay": 2.4,
+    "rails": 3,
+    "pw": 100,
+    "gap": 10
+   },
+   "out": {
+    "Posts": "10",
+    "Rails": "27",
+    "Palings": "182"
+   }
+  },
+  {
+   "slug": "plasterboard-calculator",
+   "in": {
+    "l": 4,
+    "w": 3,
+    "h": 2.4,
+    "open": 3.6,
+    "ceil": "no",
+    "sheet": "2.4x1.2",
+    "waste": 0
+   },
+   "out": {
+    "Sheets to buy": "11"
+   }
+  },
+  {
+   "slug": "skirting-calculator",
+   "in": {
+    "l": 4,
+    "w": 3,
+    "doors": 1.8,
+    "len": 2.4,
+    "waste": 0
+   },
+   "out": {
+    "Lengths to buy": "6",
+    "Metres needed": "12.2 m"
+   }
+  },
+  {
+   "slug": "roofing-calculator",
+   "in": {
+    "l": 10,
+    "w": 8,
+    "pitch": 45,
+    "waste": 0
+   },
+   "out": {
+    "Roof area": "113.14 m²"
+   }
+  },
+  {
+   "slug": "turf-calculator",
+   "in": {
+    "l": 10,
+    "w": 5,
+    "waste": 10,
+    "price": 12
+   },
+   "out": {
+    "Turf to order": "55 m²",
+    "Cost": "660.00"
+   }
+  },
+  {
+   "slug": "pool-volume-calculator",
+   "in": {
+    "shape": "rect",
+    "a": 8,
+    "b": 4,
+    "d1": 1,
+    "d2": 2
+   },
+   "out": {
+    "Litres": "48,000 L"
+   }
+  },
+  {
+   "slug": "right-triangle-calculator",
+   "in": {
+    "a": 3,
+    "b": 4
+   },
+   "out": {
+    "Hypotenuse": "5",
+    "Angle A": "36.87°",
+    "Angle B": "53.13°"
+   }
+  },
+  {
+   "slug": "slope-calculator",
+   "in": {
+    "x1": 1,
+    "y1": 2,
+    "x2": 3,
+    "y2": 6
+   },
+   "out": {
+    "Slope": "2",
+    "Line equation": "y = 2x",
+    "Distance": "4.4721"
+   }
+  },
+  {
+   "slug": "slope-calculator",
+   "in": {
+    "x1": 2,
+    "y1": 1,
+    "x2": 2,
+    "y2": 5
+   },
+   "out": {
+    "Slope": "Undefined (vertical line)"
+   }
+  },
+  {
+   "slug": "distance-calculator",
+   "in": {
+    "x1": 0,
+    "y1": 0,
+    "x2": 3,
+    "y2": 4
+   },
+   "out": {
+    "Distance": "5",
+    "Midpoint": "(1.5, 2)"
+   }
+  },
+  {
+   "slug": "exponent-calculator",
+   "in": {
+    "b": 2,
+    "e": 10
+   },
+   "out": {
+    "Result": "1,024"
+   }
+  },
+  {
+   "slug": "root-calculator",
+   "in": {
+    "x": -27,
+    "k": 3
+   },
+   "out": {
+    "Root": "-3"
+   }
+  },
+  {
+   "slug": "logarithm-calculator",
+   "in": {
+    "x": 1000,
+    "b": 10
+   },
+   "out": {
+    "Logarithm": "3",
+    "Natural log (ln)": "6.90775528"
+   }
+  },
+  {
+   "slug": "scientific-notation-calculator",
+   "in": {
+    "x": "0.00045"
+   },
+   "out": {
+    "Scientific notation": "4.5 × 10^-4",
+    "E notation": "4.5e-4"
+   }
+  },
+  {
+   "slug": "prime-factorization-calculator",
+   "in": {
+    "x": 360
+   },
+   "out": {
+    "Prime factors": "2^3 × 3^2 × 5"
+   }
+  },
+  {
+   "slug": "prime-factorization-calculator",
+   "in": {
+    "x": 97
+   },
+   "out": {
+    "Prime factors": "97",
+    "Is it prime?": "Yes"
+   }
+  },
+  {
+   "slug": "factor-calculator",
+   "in": {
+    "x": 36
+   },
+   "out": {
+    "Factors": "1, 2, 3, 4, 6, 9, 12, 18, 36",
+    "Number of factors": "9"
+   }
+  },
+  {
+   "slug": "long-division-calculator",
+   "in": {
+    "a": 1234,
+    "b": 7
+   },
+   "out": {
+    "Quotient": "176",
+    "Remainder": "2"
+   }
+  },
+  {
+   "slug": "percent-error-calculator",
+   "in": {
+    "m": 9.5,
+    "t": 10
+   },
+   "out": {
+    "Percent error": "5%"
+   }
+  },
+  {
+   "slug": "binary-calculator",
+   "in": {
+    "x": "1010",
+    "op": "+",
+    "y": "11"
+   },
+   "out": {
+    "Binary": "1101",
+    "Decimal": "13"
+   }
+  },
+  {
+   "slug": "hex-calculator",
+   "in": {
+    "x": "FF",
+    "op": "+",
+    "y": "1"
+   },
+   "out": {
+    "Hex": "100",
+    "Decimal": "256"
+   }
+  },
+  {
+   "slug": "permutation-combination-calculator",
+   "in": {
+    "n": 10,
+    "r": 3
+   },
+   "out": {
+    "Permutations (nPr)": "720",
+    "Combinations (nCr)": "120"
+   }
+  },
+  {
+   "slug": "z-score-calculator",
+   "in": {
+    "x": 130,
+    "mean": 100,
+    "sd": 15
+   },
+   "out": {
+    "Z-score": "2",
+    "Share below (normal curve)": "97.72%"
+   }
+  },
+  {
+   "slug": "surface-area-calculator",
+   "in": {
+    "shape": "box",
+    "a": 2,
+    "b": 3,
+    "h": 4
+   },
+   "out": {
+    "Surface area": "52"
+   }
+  },
+  {
+   "slug": "sequence-calculator",
+   "in": {
+    "type": "ar",
+    "a": 2,
+    "d": 3,
+    "n": 5
+   },
+   "out": {
+    "Term n": "14",
+    "Sum of n terms": "40"
+   }
+  },
+  {
+   "slug": "sequence-calculator",
+   "in": {
+    "type": "geo",
+    "a": 2,
+    "d": 3,
+    "n": 4
+   },
+   "out": {
+    "Term n": "54",
+    "Sum of n terms": "80"
+   }
+  },
+  {
+   "slug": "probability-calculator",
+   "in": {
+    "a": 50,
+    "b": 50
+   },
+   "out": {
+    "Both happen": "25%",
+    "At least one happens": "75%",
+    "Neither happens": "25%"
+   }
   }
  ],
  "refused": [
@@ -1859,6 +2180,154 @@
    "slug": "cm-to-feet-converter",
    "in": {
     "cm": 0
+   }
+  },
+  {
+   "slug": "fence-calculator",
+   "in": {
+    "bay": 0
+   }
+  },
+  {
+   "slug": "plasterboard-calculator",
+   "in": {
+    "open": 500
+   }
+  },
+  {
+   "slug": "skirting-calculator",
+   "in": {
+    "doors": 50
+   }
+  },
+  {
+   "slug": "roofing-calculator",
+   "in": {
+    "pitch": 90
+   }
+  },
+  {
+   "slug": "turf-calculator",
+   "in": {
+    "l": 0
+   }
+  },
+  {
+   "slug": "pool-volume-calculator",
+   "in": {
+    "d1": 0
+   }
+  },
+  {
+   "slug": "right-triangle-calculator",
+   "in": {
+    "a": 0
+   }
+  },
+  {
+   "slug": "exponent-calculator",
+   "in": {
+    "b": -8,
+    "e": 0.5
+   }
+  },
+  {
+   "slug": "root-calculator",
+   "in": {
+    "x": -4,
+    "k": 2
+   }
+  },
+  {
+   "slug": "logarithm-calculator",
+   "in": {
+    "x": 0
+   }
+  },
+  {
+   "slug": "logarithm-calculator",
+   "in": {
+    "b": 1
+   }
+  },
+  {
+   "slug": "scientific-notation-calculator",
+   "in": {
+    "x": "abc"
+   }
+  },
+  {
+   "slug": "prime-factorization-calculator",
+   "in": {
+    "x": 1
+   }
+  },
+  {
+   "slug": "factor-calculator",
+   "in": {
+    "x": 2.5
+   }
+  },
+  {
+   "slug": "long-division-calculator",
+   "in": {
+    "b": 0
+   }
+  },
+  {
+   "slug": "percent-error-calculator",
+   "in": {
+    "t": 0
+   }
+  },
+  {
+   "slug": "binary-calculator",
+   "in": {
+    "x": "102"
+   }
+  },
+  {
+   "slug": "binary-calculator",
+   "in": {
+    "op": "/",
+    "y": "0"
+   }
+  },
+  {
+   "slug": "hex-calculator",
+   "in": {
+    "x": "XYZ"
+   }
+  },
+  {
+   "slug": "permutation-combination-calculator",
+   "in": {
+    "n": 3,
+    "r": 5
+   }
+  },
+  {
+   "slug": "z-score-calculator",
+   "in": {
+    "sd": 0
+   }
+  },
+  {
+   "slug": "surface-area-calculator",
+   "in": {
+    "a": 0
+   }
+  },
+  {
+   "slug": "sequence-calculator",
+   "in": {
+    "n": 0
+   }
+  },
+  {
+   "slug": "probability-calculator",
+   "in": {
+    "a": 101
    }
   }
  ]

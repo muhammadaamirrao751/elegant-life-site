@@ -113,9 +113,9 @@ EXAMPLES_EXTRA = {
 
 
 def load():
-    import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2
+    import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2, calcguides_batch3
     out = {}
-    for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2):
+    for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2, calcguides_batch3):
         for x in mod.G:
             out[x["slug"]] = x
     for slug, x in out.items():

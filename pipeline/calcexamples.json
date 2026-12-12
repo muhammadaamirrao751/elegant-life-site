@@ -229,23 +229,23 @@
    ],
    [
     "Year 1",
-    "Principal 53,040.95 Â· Interest 16,557.14 Â· Left 246,959.05"
+    "Principal 53,040.95 · Interest 16,557.14 · Left 246,959.05"
    ],
    [
     "Year 2",
-    "Principal 56,312.40 Â· Interest 13,285.69 Â· Left 190,646.65"
+    "Principal 56,312.40 · Interest 13,285.69 · Left 190,646.65"
    ],
    [
     "Year 3",
-    "Principal 59,785.63 Â· Interest 9,812.46 Â· Left 130,861.02"
+    "Principal 59,785.63 · Interest 9,812.46 · Left 130,861.02"
    ],
    [
     "Year 4",
-    "Principal 63,473.07 Â· Interest 6,125.01 Â· Left 67,387.95"
+    "Principal 63,473.07 · Interest 6,125.01 · Left 67,387.95"
    ],
    [
     "Year 5",
-    "Principal 67,387.95 Â· Interest 2,210.13 Â· Left 0.00"
+    "Principal 67,387.95 · Interest 2,210.13 · Left 0.00"
    ]
   ]
  },
@@ -1625,7 +1625,7 @@
    ],
    [
     "Angles A, B, C",
-    "36.87Â°, 53.13Â°, 90Â°"
+    "36.87°, 53.13°, 90°"
    ],
    [
     "Type",
@@ -1753,7 +1753,7 @@
   "outs": [
    [
     "Volume",
-    "6,000 cmÂ³"
+    "6,000 cm³"
    ],
    [
     "In litres",
@@ -1761,7 +1761,7 @@
    ],
    [
     "In cubic metres",
-    "0.006 mÂ³"
+    "0.006 m³"
    ]
   ]
  },
@@ -1790,7 +1790,7 @@
     "16 : 9"
    ],
    [
-    "A Ã· B",
+    "A ÷ B",
     "1.7778"
    ]
   ]
@@ -1902,7 +1902,7 @@
  "quadratic-formula-calculator": {
   "ins": [
    [
-    "a (the xÂ² number)",
+    "a (the x² number)",
     "1"
    ],
    [
@@ -1944,6 +1944,518 @@
    [
     "Roman numeral",
     "MMXXVI"
+   ]
+  ]
+ },
+ "right-triangle-calculator": {
+  "ins": [
+   [
+    "Leg a",
+    "3"
+   ],
+   [
+    "Leg b",
+    "4"
+   ]
+  ],
+  "outs": [
+   [
+    "Hypotenuse",
+    "5"
+   ],
+   [
+    "Angle A",
+    "36.87°"
+   ],
+   [
+    "Angle B",
+    "53.13°"
+   ],
+   [
+    "Area",
+    "6"
+   ],
+   [
+    "Perimeter",
+    "12"
+   ]
+  ]
+ },
+ "slope-calculator": {
+  "ins": [
+   [
+    "x₁",
+    "1"
+   ],
+   [
+    "y₁",
+    "2"
+   ],
+   [
+    "x₂",
+    "3"
+   ],
+   [
+    "y₂",
+    "6"
+   ]
+  ],
+  "outs": [
+   [
+    "Slope",
+    "2"
+   ],
+   [
+    "Line equation",
+    "y = 2x"
+   ],
+   [
+    "Angle",
+    "63.43°"
+   ],
+   [
+    "Distance",
+    "4.4721"
+   ]
+  ]
+ },
+ "distance-calculator": {
+  "ins": [
+   [
+    "x₁",
+    "0"
+   ],
+   [
+    "y₁",
+    "0"
+   ],
+   [
+    "x₂",
+    "3"
+   ],
+   [
+    "y₂",
+    "4"
+   ]
+  ],
+  "outs": [
+   [
+    "Distance",
+    "5"
+   ],
+   [
+    "Midpoint",
+    "(1.5, 2)"
+   ]
+  ]
+ },
+ "exponent-calculator": {
+  "ins": [
+   [
+    "Base",
+    "2"
+   ],
+   [
+    "Exponent",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Result",
+    "1,024"
+   ],
+   [
+    "Reciprocal (1 ÷ result)",
+    "0.00097656"
+   ]
+  ]
+ },
+ "root-calculator": {
+  "ins": [
+   [
+    "Number",
+    "144"
+   ],
+   [
+    "Root (2 = square root)",
+    "2"
+   ]
+  ],
+  "outs": [
+   [
+    "Root",
+    "12"
+   ],
+   [
+    "Check: root to the power",
+    "144"
+   ]
+  ]
+ },
+ "logarithm-calculator": {
+  "ins": [
+   [
+    "Number",
+    "1000"
+   ],
+   [
+    "Base",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Logarithm",
+    "3"
+   ],
+   [
+    "Natural log (ln)",
+    "6.90775528"
+   ],
+   [
+    "Log base 10",
+    "3"
+   ],
+   [
+    "Log base 2",
+    "9.96578428"
+   ]
+  ]
+ },
+ "scientific-notation-calculator": {
+  "ins": [
+   [
+    "Number (such as 45000 or 4.5e-4)",
+    "0.00045"
+   ]
+  ],
+  "outs": [
+   [
+    "Scientific notation",
+    "4.5 × 10^-4"
+   ],
+   [
+    "E notation",
+    "4.5e-4"
+   ],
+   [
+    "Engineering notation",
+    "450 × 10^-6"
+   ],
+   [
+    "Decimal",
+    "0.00045"
+   ]
+  ]
+ },
+ "prime-factorization-calculator": {
+  "ins": [
+   [
+    "Whole number",
+    "360"
+   ]
+  ],
+  "outs": [
+   [
+    "Prime factors",
+    "2^3 × 3^2 × 5"
+   ],
+   [
+    "Is it prime?",
+    "No"
+   ]
+  ]
+ },
+ "factor-calculator": {
+  "ins": [
+   [
+    "Whole number",
+    "36"
+   ]
+  ],
+  "outs": [
+   [
+    "Factors",
+    "1, 2, 3, 4, 6, 9, 12, 18, 36"
+   ],
+   [
+    "Number of factors",
+    "9"
+   ],
+   [
+    "Factor pairs",
+    "1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6"
+   ],
+   [
+    "Sum of factors",
+    "91"
+   ]
+  ]
+ },
+ "long-division-calculator": {
+  "ins": [
+   [
+    "Number to divide",
+    "1234"
+   ],
+   [
+    "Divide by",
+    "7"
+   ]
+  ],
+  "outs": [
+   [
+    "Quotient",
+    "176"
+   ],
+   [
+    "Remainder",
+    "2"
+   ],
+   [
+    "As a decimal",
+    "176.28571429"
+   ],
+   [
+    "Step 1",
+    "1 ÷ 7 = 0 remainder 1"
+   ],
+   [
+    "Step 2",
+    "12 ÷ 7 = 1 remainder 5"
+   ],
+   [
+    "Step 3",
+    "53 ÷ 7 = 7 remainder 4"
+   ],
+   [
+    "Step 4",
+    "44 ÷ 7 = 6 remainder 2"
+   ]
+  ]
+ },
+ "percent-error-calculator": {
+  "ins": [
+   [
+    "Measured value",
+    "9.5"
+   ],
+   [
+    "True or accepted value",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Percent error",
+    "5%"
+   ],
+   [
+    "Absolute difference",
+    "0.5"
+   ]
+  ]
+ },
+ "binary-calculator": {
+  "ins": [
+   [
+    "First binary number",
+    "1010"
+   ],
+   [
+    "Operation",
+    "Add"
+   ],
+   [
+    "Second binary number",
+    "11"
+   ]
+  ],
+  "outs": [
+   [
+    "Binary",
+    "1101"
+   ],
+   [
+    "Decimal",
+    "13"
+   ],
+   [
+    "Hex",
+    "D"
+   ]
+  ]
+ },
+ "hex-calculator": {
+  "ins": [
+   [
+    "First hex number",
+    "1F"
+   ],
+   [
+    "Operation",
+    "Add"
+   ],
+   [
+    "Second hex number",
+    "A"
+   ]
+  ],
+  "outs": [
+   [
+    "Hex",
+    "29"
+   ],
+   [
+    "Decimal",
+    "41"
+   ],
+   [
+    "Binary",
+    "101001"
+   ]
+  ]
+ },
+ "permutation-combination-calculator": {
+  "ins": [
+   [
+    "Items to choose from (n)",
+    "10"
+   ],
+   [
+    "Items chosen (r)",
+    "3"
+   ]
+  ],
+  "outs": [
+   [
+    "Permutations (nPr)",
+    "720"
+   ],
+   [
+    "Combinations (nCr)",
+    "120"
+   ]
+  ]
+ },
+ "z-score-calculator": {
+  "ins": [
+   [
+    "Value",
+    "130"
+   ],
+   [
+    "Mean",
+    "100"
+   ],
+   [
+    "Standard deviation",
+    "15"
+   ]
+  ],
+  "outs": [
+   [
+    "Z-score",
+    "2"
+   ],
+   [
+    "Share below (normal curve)",
+    "97.72%"
+   ],
+   [
+    "Share above",
+    "2.28%"
+   ]
+  ]
+ },
+ "surface-area-calculator": {
+  "ins": [
+   [
+    "Shape",
+    "Box or cube"
+   ],
+   [
+    "a: length or radius",
+    "2"
+   ],
+   [
+    "b: width (box only)",
+    "3"
+   ],
+   [
+    "Height",
+    "4"
+   ]
+  ],
+  "outs": [
+   [
+    "Surface area",
+    "52"
+   ]
+  ]
+ },
+ "sequence-calculator": {
+  "ins": [
+   [
+    "Type",
+    "Arithmetic (add each time)"
+   ],
+   [
+    "First term",
+    "2"
+   ],
+   [
+    "Difference or ratio",
+    "3"
+   ],
+   [
+    "Which term (n)",
+    "5"
+   ]
+  ],
+  "outs": [
+   [
+    "Term n",
+    "14"
+   ],
+   [
+    "Sum of n terms",
+    "40"
+   ],
+   [
+    "First terms",
+    "2, 5, 8, 11, 14"
+   ]
+  ]
+ },
+ "probability-calculator": {
+  "ins": [
+   [
+    "Chance of event A (%)",
+    "50"
+   ],
+   [
+    "Chance of event B (%)",
+    "50"
+   ]
+  ],
+  "outs": [
+   [
+    "Both happen",
+    "25%"
+   ],
+   [
+    "At least one happens",
+    "75%"
+   ],
+   [
+    "Neither happens",
+    "25%"
+   ],
+   [
+    "Exactly one happens",
+    "50%"
    ]
   ]
  },
@@ -2363,7 +2875,7 @@
   "outs": [
    [
     "Resistance",
-    "6 Î©"
+    "6 Ω"
    ],
    [
     "Power",
@@ -2575,7 +3087,7 @@
   "outs": [
    [
     "Celsius (conventional)",
-    "180 Â°C"
+    "180 °C"
    ],
    [
     "Fahrenheit",
@@ -2583,7 +3095,7 @@
    ],
    [
     "Fan oven (about)",
-    "160 Â°C"
+    "160 °C"
    ],
    [
     "Gas mark (nearest)",
@@ -2836,7 +3348,7 @@
     "4"
    ],
    [
-    "Area one box covers (mÂ²)",
+    "Area one box covers (m²)",
     "2.2"
    ],
    [
@@ -2855,11 +3367,11 @@
    ],
    [
     "Room area",
-    "20 mÂ²"
+    "20 m²"
    ],
    [
     "Area with waste",
-    "22 mÂ²"
+    "22 m²"
    ],
    [
     "Cost",
@@ -2893,7 +3405,7 @@
    ],
    [
     "Volume",
-    "0.6 mÂ³"
+    "0.6 m³"
    ],
    [
     "In litres",
@@ -2931,7 +3443,7 @@
    ],
    [
     "Area",
-    "12 mÂ²"
+    "12 m²"
    ]
   ]
  },
@@ -2946,7 +3458,7 @@
     "2.4"
    ],
    [
-    "Doors and windows (mÂ²)",
+    "Doors and windows (m²)",
     "0"
    ],
    [
@@ -2973,10 +3485,10 @@
    ],
    [
     "Wall area",
-    "24 mÂ²"
+    "24 m²"
    ],
    [
-    "Bricks per mÂ²",
+    "Bricks per m²",
     "48.4"
    ]
   ]
@@ -3049,7 +3561,7 @@
   "outs": [
    [
     "Concrete needed",
-    "0.66 mÂ³"
+    "0.66 m³"
    ],
    [
     "Premix bags",
@@ -3121,7 +3633,7 @@
    ],
    [
     "Area",
-    "12 mÂ²"
+    "12 m²"
    ]
   ]
  },
@@ -3151,7 +3663,7 @@
    ],
    [
     "Volume",
-    "0.75 mÂ³"
+    "0.75 m³"
    ],
    [
     "In litres",
@@ -3174,7 +3686,7 @@
     "5"
    ],
    [
-    "Density (tonnes per mÂ³)",
+    "Density (tonnes per m³)",
     "1.6"
    ]
   ],
@@ -3185,7 +3697,231 @@
    ],
    [
     "Volume",
-    "0.5 mÂ³"
+    "0.5 m³"
+   ]
+  ]
+ },
+ "fence-calculator": {
+  "ins": [
+   [
+    "Fence length (m)",
+    "20"
+   ],
+   [
+    "Post spacing (m)",
+    "2.4"
+   ],
+   [
+    "Rails per bay",
+    "3"
+   ],
+   [
+    "Paling width (mm)",
+    "100"
+   ],
+   [
+    "Gap between palings (mm)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Posts",
+    "10"
+   ],
+   [
+    "Rails",
+    "27"
+   ],
+   [
+    "Palings",
+    "182"
+   ],
+   [
+    "Bays",
+    "9"
+   ]
+  ]
+ },
+ "plasterboard-calculator": {
+  "ins": [
+   [
+    "Room length (m)",
+    "4"
+   ],
+   [
+    "Room width (m)",
+    "3"
+   ],
+   [
+    "Wall height (m)",
+    "2.4"
+   ],
+   [
+    "Doors and windows (m²)",
+    "3.6"
+   ],
+   [
+    "Include ceiling?",
+    "Walls only"
+   ],
+   [
+    "Sheet size",
+    "2.4 × 1.2 m"
+   ],
+   [
+    "Waste (%)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Sheets to buy",
+    "12"
+   ],
+   [
+    "Area to cover",
+    "30 m²"
+   ]
+  ]
+ },
+ "skirting-calculator": {
+  "ins": [
+   [
+    "Room length (m)",
+    "4"
+   ],
+   [
+    "Room width (m)",
+    "3"
+   ],
+   [
+    "Total door openings (m)",
+    "0.9"
+   ],
+   [
+    "Length you can buy (m)",
+    "2.4"
+   ],
+   [
+    "Waste (%)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Lengths to buy",
+    "7"
+   ],
+   [
+    "Metres needed",
+    "13.1 m"
+   ]
+  ]
+ },
+ "roofing-calculator": {
+  "ins": [
+   [
+    "Footprint length with eaves (m)",
+    "10"
+   ],
+   [
+    "Footprint width with eaves (m)",
+    "8"
+   ],
+   [
+    "Roof pitch (degrees)",
+    "22.5"
+   ],
+   [
+    "Waste (%)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Roof area",
+    "86.59 m²"
+   ],
+   [
+    "With waste",
+    "95.25 m²"
+   ],
+   [
+    "Footprint",
+    "80 m²"
+   ]
+  ]
+ },
+ "turf-calculator": {
+  "ins": [
+   [
+    "Lawn length (m)",
+    "10"
+   ],
+   [
+    "Lawn width (m)",
+    "5"
+   ],
+   [
+    "Waste (%)",
+    "5"
+   ],
+   [
+    "Price per m² (optional)",
+    "12"
+   ]
+  ],
+  "outs": [
+   [
+    "Turf to order",
+    "53 m²"
+   ],
+   [
+    "Lawn area",
+    "50 m²"
+   ],
+   [
+    "Cost",
+    "636.00"
+   ]
+  ]
+ },
+ "pool-volume-calculator": {
+  "ins": [
+   [
+    "Shape",
+    "Rectangle"
+   ],
+   [
+    "Length or diameter (m)",
+    "8"
+   ],
+   [
+    "Width (m, not for round)",
+    "4"
+   ],
+   [
+    "Shallow depth (m)",
+    "1"
+   ],
+   [
+    "Deep depth (m)",
+    "1.8"
+   ]
+  ],
+  "outs": [
+   [
+    "Litres",
+    "44,800 L"
+   ],
+   [
+    "Cubic metres",
+    "44.8 m³"
+   ],
+   [
+    "Surface area",
+    "32 m²"
    ]
   ]
  }
