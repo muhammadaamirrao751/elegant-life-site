@@ -39,7 +39,8 @@ SEX = s("sex", "Sex", ("f", "Female"), ("m", "Male"))
 UNIT = s("units", "Units", ("m", "cm / kg"), ("i", "feet / pounds"))
 # Fields that change with the unit switch (assets/toolbox.js converts them back to metric).
 MEASURE = {"h": "height", "w": "weight", "neck": "length", "waist": "length", "hip": "length"}
-SWITCHED = ("body-fat-calculator", "bmr-calculator", "ideal-weight-calculator")
+SWITCHED = ("body-fat-calculator", "bmr-calculator", "ideal-weight-calculator", "tdee-calculator",
+            "protein-calculator", "calories-burned-calculator")
 
 MONEY = [
     ("mortgage-calculator", "Mortgage Calculator",
@@ -225,6 +226,50 @@ HEALTH = [
      "Last period + 280 days, conception + 266 days, day 3 transfer + 263 days, day 5 transfer + 261 days. Only a small share of babies arrive on the exact date.",
      [s("m", "Work from", ("280", "First day of last period"), ("266", "Conception date"), ("263", "IVF day 3 transfer"), ("261", "IVF day 5 transfer")), d("x", "Date")],
      "if(isNaN(v.x))return [['Pick a date','Choose a date']];var due=v.x+(+v.m)*DAY;return [['Estimated due date',date(due)],['Full term from',date(due-21*DAY)+' (37 weeks)']]"),
+    ("tdee-calculator", "TDEE Calculator",
+     "Free TDEE calculator: estimate the calories you use in a day from your age, height, weight and activity, in calories and kilojoules.",
+     "Total daily energy use, or maintenance calories.",
+     "First BMR with the Mifflin-St Jeor formula, then multiplied by an activity factor. It is an estimate for adults, not for pregnancy or breastfeeding.",
+     [UNIT, SEX, n("age", "Age", 30), n("h", "Height (cm)", 170), n("w", "Weight (kg)", 68),
+      s("act", "Activity", ("1.375", "Light: exercise 1 to 3 days a week"), ("1.2", "Sitting most of the day"), ("1.55", "Moderate: 3 to 5 days a week"), ("1.725", "Very active: 6 to 7 days a week"), ("1.9", "Extra active: hard physical job or training"))],
+     "if(v.age<18)return [['Adults only','This estimate is for people 18 and over']];var b=10*v.w+6.25*v.h-5*v.age+(v.sex=='m'?5:-161),t=b*+v.act;return [['Calories a day to stay the same',num(t,0)+' kcal'],['In kilojoules',num(t*4.184,0)+' kJ'],['At rest (BMR)',num(b,0)+' kcal']]"),
+    ("macro-calculator", "Macro Calculator",
+     "Free macro calculator: turn your daily calories into grams of protein, fat and carbohydrate using a split that suits the way you eat.",
+     "Protein, fat and carbs from your calories.",
+     "Protein and carbohydrate count as 4 calories a gram and fat as 9. Every split here stays inside Australia's reference ranges for adults.",
+     [n("cal", "Calories a day", 2000), s("split", "Split (protein / fat / carbs)", ("20-30-50", "Balanced: 20 / 30 / 50"), ("25-30-45", "More protein: 25 / 30 / 45"), ("20-20-60", "More carbs: 20 / 20 / 60"), ("20-35-45", "More fat: 20 / 35 / 45"))],
+     "if(v.cal<=0)return [['Check your numbers','Calories must be more than zero']];var p=v.split.split('-').map(Number),g=function(i,k){return num(v.cal*p[i]/100/k,0)+' g'};return [['Protein',g(0,4)],['Fat',g(1,9)],['Carbohydrate',g(2,4)]]"),
+    ("protein-calculator", "Protein Calculator",
+     "Free protein calculator: estimate how many grams of protein a day suit an adult, from body weight, sex and how often you exercise.",
+     "Grams of protein a day for adults.",
+     "For general health it uses Australia's recommended intake of 0.75 g per kg for women and 0.84 g for men aged 19 to 70. For regular exercise it uses 1.4 to 2 g per kg.",
+     [UNIT, SEX, n("w", "Weight (kg)", 68), s("use", "Your activity", ("base", "General health"), ("ex", "I exercise regularly"))],
+     "if(v.w<=0)return [['Check your numbers','Weight must be more than zero']];if(v.use=='ex')return [['Protein a day',num(v.w*1.4,0)+' to '+num(v.w*2,0)+' g'],['Per kilogram','1.4 to 2 g']];var k=v.sex=='m'?0.84:0.75;return [['Protein a day',num(v.w*k,0)+' g'],['Per kilogram',k+' g']]"),
+    ("calories-burned-calculator", "Calories Burned Calculator",
+     "Free calories burned calculator: pick an activity, your weight and the minutes to estimate the energy used, in calories and kilojoules.",
+     "Energy used by walking, running, sport and more.",
+     "Calories = MET × weight in kg × hours. MET values are from the 2024 Adult Compendium of Physical Activities. Real energy use differs from person to person.",
+     [UNIT, s("met", "Activity", ("3.8", "Walking, moderate pace (4.5 to 5.5 km/h)"), ("3.5", "Walking for pleasure"), ("7.5", "Jogging, own pace"), ("8.5", "Running, about 8 km/h (5 mph)"), ("9.3", "Running, about 10 km/h (6 mph)"), ("4.0", "Cycling, easy (under 16 km/h)"), ("7.0", "Cycling, general"), ("6.0", "Swimming, leisurely"), ("8.0", "Swimming, freestyle, medium"), ("3.5", "Weight training"), ("6.0", "Circuit training, body weight"), ("11.0", "Skipping rope"), ("7.0", "Soccer, casual"), ("6.8", "Tennis, general"), ("7.5", "Basketball, general")),
+      n("w", "Weight (kg)", 68), n("min", "Minutes", 30)],
+     "if(v.w<=0||v.min<0)return [['Check your numbers','Enter a weight and a time']];var k=+v.met*v.w*v.min/60;return [['Calories used',num(k,0)+' kcal'],['In kilojoules',num(k*4.184,0)+' kJ'],['MET value',num(+v.met,1)]]"),
+    ("target-heart-rate-calculator", "Target Heart Rate Calculator",
+     "Free target heart rate calculator: see your estimated maximum heart rate and the zones for moderate and vigorous exercise by age.",
+     "Heart rate zones for exercise, by age.",
+     "Maximum heart rate is estimated as 220 minus your age. Moderate exercise is 50 to 70% of that and vigorous is 70 to 85%. Some medicines change heart rate.",
+     [n("age", "Age", 35)],
+     "if(v.age<10||v.age>100)return [['Check your age','Enter an age from 10 to 100']];var m=220-v.age,z=function(a,b){return num(m*a,0)+' to '+num(m*b,0)+' beats a minute'};return [['Moderate zone',z(.5,.7)],['Vigorous zone',z(.7,.85)],['Estimated maximum',num(m,0)+' beats a minute']]"),
+    ("ovulation-calculator", "Ovulation Calculator",
+     "Free ovulation calculator: estimate your ovulation day and fertile window from the first day of your last period and your cycle length.",
+     "Estimate ovulation and fertile days.",
+     "Ovulation usually happens about 10 to 16 days before the next period, and sperm can live for up to 7 days. It is a guess from dates, not a test, and must not be used to avoid pregnancy.",
+     [d("lmp", "First day of last period"), n("cyc", "Cycle length (days)", 28)],
+     "if(isNaN(v.lmp))return [['Pick a date','Choose the first day of your last period']];if(v.cyc<21||v.cyc>45)return [['Check your cycle','This tool works for cycles of 21 to 45 days']];var nx=v.lmp+v.cyc*DAY;return [['Estimated ovulation',date(nx-14*DAY)],['Ovulation likely between',date(nx-16*DAY)+' and '+date(nx-10*DAY)],['Possible fertile days',date(Math.max(nx-23*DAY,v.lmp))+' to '+date(nx-10*DAY)],['Next period expected',date(nx)]]"),
+    ("period-calculator", "Period Calculator",
+     "Free period calculator: estimate the dates of your next three periods from your last period, cycle length and how long it lasts.",
+     "When your next periods may start.",
+     "Each period is counted one cycle length after the last. Cycles often vary by a few days, so treat the dates as a guide.",
+     [d("lmp", "First day of last period"), n("cyc", "Cycle length (days)", 28), n("len", "Period lasts (days)", 5)],
+     "if(isNaN(v.lmp))return [['Pick a date','Choose the first day of your last period']];if(v.cyc<15||v.cyc>90||v.len<1||v.len>15)return [['Check your numbers','Enter a cycle of 15 to 90 days and a period of 1 to 15 days']];return [1,2,3].map(function(k){var a=v.lmp+k*v.cyc*DAY;return [['Next period','Period after that','Third period'][k-1],date(a)+' to '+date(a+(v.len-1)*DAY)]})"),
 ]
 
 MATHS = [
