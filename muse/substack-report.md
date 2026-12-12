@@ -1,8 +1,8 @@
 # Substack article check
 
-Date: 2026-12-11. PASS means the basic rules are met. A person must still read it before publishing.
+Date: 2026-12-12. PASS means the basic rules are met. A person must still read it before publishing.
 
-## PASS: 2026-12-11-living-room-lighting.md (751 words, draft)
+## PASS: 2026-12-11-living-room-lighting.md (751 words, published)
 
 ## PASS: 2026-12-12-party-outfit-from-your-wardrobe.md (959 words, draft)
 
