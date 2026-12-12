@@ -1,6 +1,7 @@
 Title: Why Your Living Room Feels Flat at Night, and How to Fix It
 Subtitle: A simple three-layer lighting plan you can build with lamps, without rewiring.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/why-your-living-room-feels-flat-at
 
 The room looks fine all afternoon. Then the sun goes down, you switch on the ceiling light, and everything turns flat. Faces look tired, the corners disappear and the sofa you like looks like any other sofa.
 
