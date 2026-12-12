@@ -8,7 +8,7 @@ This file is a triage index, not a replacement for `muse/board.md`. Owner-to-Mus
 
 ### Content and editorial
 - [ ] Create a new matching image for the guide currently titled **7 Ways to Care for Hair as It Grows**. The existing Pinterest pin/image must not be replaced or deleted without owner approval. Source: `muse/board.md` (10 Dec note); `muse/report.md` (12 Dec report).
-- [ ] Continue thin home and fashion guide improvements under Muse's daily limit and instructions. The 12 Dec report says 40 thin guides remain. Source: `muse/report.md`.
+- [x] Every guide has extra sections and questions (12 Dec). Muse's "thin guides" list needs a fresh count before it adds more.
 - [ ] Continue the Pinterest destination-link checks from the next item recorded in `muse/board.md`. The 12 Dec report says the first five listed IDs already pointed to their live site pages; next listed ID is `727963`. Follow the current board instructions and rate limits.
 
 ### Technical and governance
@@ -21,6 +21,11 @@ This file is a triage index, not a replacement for `muse/board.md`. Owner-to-Mus
 - [ ] Find why the 12 Dec beauty pins have no new guide pages.
 - [ ] Complete a formula-by-formula review of calculator logic against authoritative references where needed. Use `CALCULATOR_FORMULA_REFERENCE.md` to record source, assumptions, units, rounding and edge cases.
 - [ ] Review whether calculator pages with health, tax, legal or financial implications have appropriate jurisdiction, date, limitation and safety wording. Do not add unsupported professional claims.
+- [ ] Owner to approve the monitoring plan in `PROJECT_CONTEXT.md` before anything is built.
+- [ ] Around 26 Dec to 2 Jan: compare Google numbers after the guide changes.
+- [ ] Check bulk-written guides for accuracy, starting with skin, hair and food ones.
+- [ ] Decide what to do with the 104 short "look" pages (mostly pictures).
+- [ ] Fazier badge: use the listing link if the owner provides one.
 
 ## Working rules
 - New work should have an owner, scope, acceptance criteria and target branch.

@@ -53,5 +53,9 @@ This log records changes to the shared documentation layer. It is not a replacem
 - General advice written in bulk: not checked against outside sources. Titles unchanged. Look pages not changed.
 - Checked: `tests/test_site.py` passed, internal link scan, one phone-width preview. Not checked: effect on ranking.
 
+## 2026-12-12: Badges and handover (Claude, owner approved)
+- Added websitelaunches.com and Fazier badges to the home page footer (`pipeline/motion.py`, `index.html`). Checked live.
+- Updated the start-here notes and task list for the next session.
+
 ## Update convention
 For each future entry include date, concise change summary, files affected, validation performed and any known limitation. Link to the pull request or commit when available.

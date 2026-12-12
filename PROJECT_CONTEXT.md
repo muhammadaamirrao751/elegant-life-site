@@ -5,17 +5,28 @@ Repository: https://github.com/muhammadaamirrao751/elegant-life-site
 Production domain: https://elegantlifeguides.com  
 Default branch: `main`
 
-## Next session: start here (12 December 2026, Claude)
-- **Done:** 157 calculators are live. EV charging and time zone calculators were fixed.
-- **Done:** robot runs were green by push, button and the outside timer. Full list of 12 December work: `CHANGELOG.md`. Open tasks: `TASKS.md`.
-- **Done:** the timer now offers a slot every half hour; `pipeline/gate.py` runs the work when the last run is over 5.5 hours old.
-- **Robot timer:** a Cloudflare Worker `site-timer` presses Run workflow every 6 hours (`0 */6 * * *`, UTC; code in `timer/`). It started run 41 on 12 December. The owner then changed it from the 5-minute test to 6 hours.
-- **Check first:** the timer should now run only near 00, 06, 12 and 18 UTC. A run at 13:00 UTC on 12 December was still from the 5-minute test; if runs keep coming every 5 minutes, the owner must fix the cron in Cloudflare. Its key (`GH_TOKEN`, a Cloudflare secret) expires 12 December 2027.
-- **GitHub's own timer:** none of its runs were seen after 07:12 UTC on 12 December. It stays as a backup; `pipeline/gate.py` stops it doubling up. The robot also starts on any push under `muse/`.
-- **Watch:** the status page said a shop deal ends on 14 December.
-- **Check:** the 6 beauty pins added on 12 December showed no new guide pages (newest was 9 December). Cause not looked into.
-- **Not checked:** a real phone, Search Console, formulas against every cited source.
-- **Owner:** short, simple English. Ask before spending, sending, accepting terms or deleting.
+## Next session: start here (updated 12 December 2026, 14:20 UTC, Claude)
+**Done on 12 December (all published):**
+- 157 calculators live; EV charging and time zone calculators fixed.
+- All 150 guides have extra sections and common questions. 15 of them were written around real searches (with new titles); 117 were written in bulk as general advice, not checked against outside sources.
+- Two launch badges in the home page footer (source `pipeline/motion.py`): websitelaunches.com and fazier.com. The Fazier one links to fazier.com; the owner may bring a listing link to use instead.
+- Broken-link and SEO check: no broken internal links found.
+
+**Waiting on the owner:**
+- Monitoring plan (proposed, not approved, nothing built): Sunday scripts for broken links and mobile speed; one AI report on the 1st and 15th (Google clicks, views, position); a weekly AI review of Muse's writing and backlinks that only reports. Open question: may the checker fix our own broken links by itself?
+- Fazier verification.
+
+**Check next:**
+- Compare Google Search Console numbers around 26 December to 2 January.
+- First 6-hour run from the outside timer was due 18:00 UTC on 12 December: not yet seen. The 5-minute test runs stopped after run 42 (13:00 UTC).
+- Shop deal ending 14 December: check it is hidden afterwards.
+- 6 beauty pins added on 12 December showed no new guide pages; cause not looked into.
+
+**How things work:**
+- Robot timer: Cloudflare Worker `site-timer` (`0 */6 * * *` UTC, code in `timer/`). Its key (`GH_TOKEN`, a Cloudflare secret) expires 12 December 2027. `pipeline/gate.py` stops double runs. The robot also starts on pushes under `muse/`.
+- Guide extra text: `pipeline/extras.py` and `pipeline/priority.py` (titles). Text there wins over Muse's `inbox/` file for the same guide, so tell Muse not to rewrite guides already listed there.
+- Not checked: a real phone, formulas against every cited source, total pages indexed by Google.
+- **Owner:** reply in short, simple English. Ask before publishing, spending, sending, accepting terms or deleting.
 
 ## Shared rules for Claude, Muse, ChatGPT and the robot
 | Who | Job | How to save work |
