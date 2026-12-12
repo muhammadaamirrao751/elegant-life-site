@@ -48,7 +48,7 @@ MONEY = [
      "Estimate the monthly repayment on a home loan.",
      "The loan is the price minus your deposit. It uses the standard repayment formula with interest charged monthly. Fees, taxes and insurance are not included.",
      [n("price", "Home price", 600000), n("dep", "Deposit", 120000), n("rate", "Interest rate (% a year)", 6), n("years", "Loan term (years)", 30)],
-     "var L=v.price-v.dep,m=v.years*12,p=pmt(L,v.rate/1200,m);return [['Monthly repayment',money(p)],['Loan amount',money(L)],['Total interest',money(p*m-L)],['Total paid on the loan',money(p*m)]]"),
+     "if(v.dep>v.price)return [['Check your numbers','The deposit cannot be more than the price']];var L=v.price-v.dep,m=v.years*12,p=pmt(L,v.rate/1200,m);return [['Monthly repayment',money(p)],['Loan amount',money(L)],['Total interest',money(p*m-L)],['Total paid on the loan',money(p*m)]]"),
     ("loan-calculator", "Loan Calculator",
      "Free loan calculator: see the monthly payment, total interest and total cost of a personal loan from the amount, rate and number of months.",
      "Work out the payments on any fixed-rate loan.",
@@ -60,7 +60,7 @@ MONEY = [
      "Estimate the monthly payment on a car.",
      "Sales tax is added to the price, then your deposit and trade-in are taken off. The rest is repaid in equal monthly payments. Registration and insurance are not included.",
      [n("price", "Car price", 35000), n("down", "Deposit", 5000), n("trade", "Trade-in value", 0), n("tax", "Sales tax (%)", 0), n("rate", "Interest rate (% a year)", 8), n("m", "Months", 60)],
-     "var L=v.price*(1+v.tax/100)-v.down-v.trade,p=pmt(L,v.rate/1200,v.m);return [['Monthly payment',money(p)],['Amount borrowed',money(L)],['Total interest',money(p*v.m-L)]]"),
+     "if(v.down+v.trade>v.price*(1+v.tax/100))return [['Check your numbers','Deposit and trade-in are more than the car costs']];var L=v.price*(1+v.tax/100)-v.down-v.trade,p=pmt(L,v.rate/1200,v.m);return [['Monthly payment',money(p)],['Amount borrowed',money(L)],['Total interest',money(p*v.m-L)]]"),
     ("interest-calculator", "Interest Calculator",
      "Free simple interest calculator: enter the amount, yearly rate and time to see the interest earned or charged and the final total.",
      "Work out simple interest.",
@@ -108,7 +108,7 @@ MONEY = [
      "Work out tax from the brackets of your country.",
      "Tax rules change and differ between countries, so type in the current brackets from your tax office. Each line is the income where a rate starts, then the rate. The brackets filled in are only an example. Levies, credits and deductions are not included.",
      [n("inc", "Yearly taxable income", 70000), a("br", "Brackets: starts at, rate %", "0 0\n20000 15\n50000 30\n120000 40")],
-     "var b=lines(v.br).map(function(x){return x.map(Number)}).sort(function(x,y){return x[0]-y[0]}),tax=0,top=0;b.forEach(function(x,i){var end=b[i+1]?b[i+1][0]:Infinity;if(v.inc>x[0]){tax+=(Math.min(v.inc,end)-x[0])*x[1]/100;top=x[1]}});return [['Tax',money(tax)],['Income after tax',money(v.inc-tax)],['Average rate',num(tax/v.inc*100)+'%'],['Top rate reached',top+'%']]"),
+     "if(lines(v.br).some(function(x){return x.length<2||!(+x[0]>=0)||!(+x[1]>=0&&+x[1]<=100)}))return [['Check your brackets','Each line needs a starting income and a rate from 0 to 100']];var b=lines(v.br).map(function(x){return x.map(Number)}).sort(function(x,y){return x[0]-y[0]}),tax=0,top=0;b.forEach(function(x,i){var end=b[i+1]?b[i+1][0]:Infinity;if(v.inc>x[0]){tax+=(Math.min(v.inc,end)-x[0])*x[1]/100;top=x[1]}});return [['Tax',money(tax)],['Income after tax',money(v.inc-tax)],['Average rate',num(v.inc?tax/v.inc*100:0)+'%'],['Top rate reached',top+'%']]"),
     ("compound-interest-calculator", "Compound Interest Calculator",
      "Free compound interest calculator: see how savings grow when interest is added yearly, quarterly, monthly or daily over the years.",
      "See interest earning interest.",
@@ -189,7 +189,7 @@ HEALTH = [
      "Estimate body fat with a tape measure.",
      "This is the US Navy circumference method. Measure the waist at the navel for men and at the narrowest point for women. It can be several percent out either way.",
      [UNIT, SEX, n("h", "Height (cm)", 170), n("neck", "Neck (cm)", 34), n("waist", "Waist (cm)", 75), n("hip", "Hip (cm, women)", 98)],
-     "var L=Math.log10,x=v.sex=='m'?495/(1.0324-.19077*L(v.waist-v.neck)+.15456*L(v.h))-450:495/(1.29579-.35004*L(v.waist+v.hip-v.neck)+.221*L(v.h))-450;return [['Estimated body fat',num(x)+'%']]"),
+     "var L=Math.log10,x=v.sex=='m'?495/(1.0324-.19077*L(v.waist-v.neck)+.15456*L(v.h))-450:495/(1.29579-.35004*L(v.waist+v.hip-v.neck)+.221*L(v.h))-450;if((v.sex=='m'?v.waist-v.neck:v.waist+v.hip-v.neck)<=0||!(x>=2&&x<=75))return [['Check your measurements','These do not give a believable result']];return [['Estimated body fat',num(x)+'%']]"),
     ("bmr-calculator", "BMR Calculator",
      "Free BMR calculator: estimate the energy your body uses at rest with the Mifflin-St Jeor formula, in calories and kilojoules a day.",
      "Basal metabolic rate: energy used at rest.",
@@ -207,7 +207,7 @@ HEALTH = [
      "Running and walking pace from distance and time.",
      "Pace is total time divided by distance. One mile is 1.609344 kilometres.",
      [n("km", "Distance (km)", 5), n("h", "Hours", 0), n("mi", "Minutes", 30), n("sec", "Seconds", 0)],
-     "var s=v.h*3600+v.mi*60+v.sec,p=s/v.km;return [['Pace per km',hms(p)],['Pace per mile',hms(p*1.609344)],['Speed',num(v.km/s*3600)+' km/h']]"),
+     "var s=v.h*3600+v.mi*60+v.sec,p=s/v.km;if(s<=0)return [['Check your numbers','Enter a finish time']];return [['Pace per km',hms(p)],['Pace per mile',hms(p*1.609344)],['Speed',num(v.km/s*3600)+' km/h']]"),
     ("pregnancy-calculator", "Pregnancy Calculator",
      "Free pregnancy week calculator: from the first day of your last period, see how many weeks along you may be and your estimated due date.",
      "How many weeks pregnant could you be?",
@@ -296,7 +296,7 @@ MATHS = [
      "Pick random whole numbers.",
      "Numbers come from your browser's secure random source. Nothing is saved or sent anywhere.",
      [n("lo", "Lowest", 1), n("hi", "Highest", 100), n("k", "How many", 1), c("uni", "No repeats", False)],
-     "var lo=Math.ceil(v.lo),hi=Math.floor(v.hi),span=hi-lo+1,k=Math.min(Math.max(1,Math.floor(v.k)),1000);if(span<1)return [['Check','Highest must be at least the lowest']];if(v.uni)k=Math.min(k,span);var out=[],seen={};while(out.length<k){var x=lo+rand(span);if(v.uni&&seen[x])continue;seen[x]=1;out.push(x)}return [['Your numbers',out.join(', ')]]"),
+     "var lo=Math.ceil(v.lo),hi=Math.floor(v.hi),span=hi-lo+1,k=Math.min(Math.max(1,Math.floor(v.k)),1000);if(span<1)return [['Check','Highest must be at least the lowest']];if(span>4294967296)return [['Check','That range is too big']];if(v.uni)k=Math.min(k,span);var out=[],seen={};while(out.length<k){var x=lo+rand(span);if(v.uni&&seen[x])continue;seen[x]=1;out.push(x)}return [['Your numbers',out.join(', ')]]"),
     ("triangle-calculator", "Triangle Calculator",
      "Free triangle calculator: enter three sides to find the area, perimeter and all three angles, and see what kind of triangle it is.",
      "Area and angles from three sides.",
@@ -317,7 +317,7 @@ EVERYDAY = [
      "Exact age from a date of birth.",
      "It counts whole years, then whole months, then the days left over.",
      [d("b", "Date of birth", "1995-06-15"), d("on", "Age on (leave for today)")],
-     "var on=isNaN(v.on)?today():v.on;if(!(v.b<=on))return [['Check','Choose a birth date before the other date']];var A=ymd(v.b,on),B=new Date(v.b),y=new Date(on).getUTCFullYear(),next=Date.UTC(y,B.getUTCMonth(),B.getUTCDate());if(next<on)next=Date.UTC(y+1,B.getUTCMonth(),B.getUTCDate());return [['Age',A[0]+' years '+A[1]+' months '+A[2]+' days'],['Total days',num((on-v.b)/DAY,0)],['Days to next birthday',num((next-on)/DAY,0)]]"),
+     "var on=isNaN(v.on)?today():v.on;if(!(v.b<=on))return [['Check','Choose a birth date before the other date']];var A=ymd(v.b,on),B=new Date(v.b),y=new Date(on).getUTCFullYear(),bday=function(y){var m=B.getUTCMonth();return Date.UTC(y,m,Math.min(B.getUTCDate(),new Date(Date.UTC(y,m+1,0)).getUTCDate()))},next=bday(y);if(next<on)next=bday(y+1);return [['Age',A[0]+' years '+A[1]+' months '+A[2]+' days'],['Total days',num((on-v.b)/DAY,0)],['Days to next birthday',num((next-on)/DAY,0)]]"),
     ("date-calculator", "Date Calculator",
      "Free date calculator: count the days, weeks and weekdays between two dates, or add and subtract days from any starting date.",
      "Days between dates, or a date plus days.",
@@ -334,20 +334,20 @@ EVERYDAY = [
      "Free work hours calculator: enter start time, finish time and unpaid break to get hours worked and the pay before tax for the shift.",
      "Hours worked in a shift.",
      "If the finish time is earlier than the start, the shift is treated as running past midnight.",
-     [("in", "Start time", "time", "09:00"), ("out", "Finish time", "time", "17:30"), n("br", "Unpaid break (minutes)", 30), n("rate", "Hourly pay (optional)", 0)],
-     "var mm=function(x){var p=String(x).split(':');return +p[0]*60+ +p[1]},k=mm(v['out'])-mm(v['in']);if(k<0)k+=1440;k=Math.max(0,k-v.br);var o=[['Hours worked',Math.floor(k/60)+' h '+k%60+' min'],['As a decimal',num(k/60)]];if(v.rate)o.push(['Pay before tax',money(k/60*v.rate)]);return o"),
+     [("in", "Start time", "time", "09:00"), ("finish", "Finish time", "time", "17:30"), n("br", "Unpaid break (minutes)", 30), n("rate", "Hourly pay (optional)", 0)],
+     "var mm=function(x){var p=String(x).split(':');return +p[0]*60+ +p[1]},k=mm(v.finish)-mm(v['in']);if(k<0)k+=1440;k=Math.max(0,k-v.br);var o=[['Hours worked',Math.floor(k/60)+' h '+k%60+' min'],['As a decimal',num(k/60)]];if(v.rate)o.push(['Pay before tax',money(k/60*v.rate)]);return o"),
     ("gpa-calculator", "GPA Calculator",
      "Free GPA calculator: enter each course grade and its credit points to get your grade point average on the common 4.0 scale.",
      "Grade point average on a 4.0 scale.",
      "Each grade is turned into points (A = 4, B = 3 and so on), multiplied by credits, then divided by total credits. Schools differ, so check your own scale.",
      [a("x", "One course per line: grade, credits", "A 4\nB+ 3\nA- 3\nC 2")],
-     "var P={'A+':4,A:4,'A-':3.7,'B+':3.3,B:3,'B-':2.7,'C+':2.3,C:2,'C-':1.7,'D+':1.3,D:1,F:0},s=0,k=0,bad=0;lines(v.x).forEach(function(r){var g=P[r[0].toUpperCase()],cr=+(r[1]||1);if(g==null||isNaN(cr))bad++;else{s+=g*cr;k+=cr}});if(!k)return [['Check','Write lines like: A 3']];return [['GPA',num(s/k)],['Total credits',num(k)]].concat(bad?[['Lines not understood',String(bad)]]:[])"),
+     "var P={'A+':4,A:4,'A-':3.7,'B+':3.3,B:3,'B-':2.7,'C+':2.3,C:2,'C-':1.7,'D+':1.3,D:1,F:0},s=0,k=0,bad=0;lines(v.x).forEach(function(r){var g=P[r[0].toUpperCase()],cr=+(r[1]||1);if(g==null||!(cr>=0))bad++;else{s+=g*cr;k+=cr}});if(!k)return [['Check','Write lines like: A 3']];return [['GPA',num(s/k)],['Total credits',num(k)]].concat(bad?[['Lines not understood',String(bad)]]:[])"),
     ("grade-calculator", "Grade Calculator",
      "Free grade calculator: find your weighted course mark so far and the score you need on the rest to reach the final grade you want.",
      "Weighted mark and what you still need.",
      "Each score is multiplied by its weight. The needed score is what the remaining weight must average to reach your target.",
      [a("x", "One task per line: score %, weight %", "78 20\n85 30"), n("goal", "Target final mark (%)", 80)],
-     "var s=0,w=0;lines(v.x).forEach(function(r){var a=+r[0],b=+r[1];if(!isNaN(a)&&!isNaN(b)){s+=a*b;w+=b}});if(!w)return [['Check','Write lines like: 78 20']];var o=[['Mark so far',num(s/w)+'%'],['Weight done',num(w)+'%']];if(w<100)o.push(['Needed on the remaining '+num(100-w)+'%',num((v.goal*100-s)/(100-w))+'%']);return o"),
+     "var s=0,w=0;lines(v.x).forEach(function(r){var a=+r[0],b=+r[1];if(a>=0&&b>=0){s+=a*b;w+=b}});if(!w)return [['Check','Write lines like: 78 20']];var o=[['Mark so far',num(s/w)+'%'],['Weight done',num(w)+'%']];if(w<100)o.push(['Needed on the remaining '+num(100-w)+'%',num((v.goal*100-s)/(100-w))+'%']);return o"),
     ("concrete-calculator", "Concrete Calculator",
      "Free concrete calculator: work out cubic metres and the number of premix bags for a slab, path or footing, with a spare allowance.",
      "Concrete for a slab, path or footing.",
@@ -378,6 +378,57 @@ GROUPS = [("money", "Money calculators", MONEY), ("health", "Health and fitness 
           ("maths", "Maths calculators", MATHS), ("everyday", "Everyday calculators", EVERYDAY)]
 
 HEALTH_NOTE = "This is a general estimate, not medical advice. Speak to a health professional about your own situation."
+# What each number box accepts. Every box is "0 or more" unless it is listed here.
+ANY = {}                                  # negative numbers make sense
+MORE = {"gt": 0}                          # must be above zero
+RATE = {"min": 0, "max": 100}
+RETURN = {"min": -99, "max": 100}         # prices and investments can fall
+YEARS = {"gt": 0, "max": 100}
+MONTHS = {"gt": 0, "max": 1200, "int": True}
+ADULT = {"min": 18, "max": 120}
+WHOLE = {"int": True}
+LIMITS = {
+    "mortgage-calculator": {"price": MORE, "rate": RATE, "years": YEARS},
+    "loan-calculator": {"amt": MORE, "rate": RATE, "m": MONTHS},
+    "auto-loan-calculator": {"price": MORE, "tax": RATE, "rate": RATE, "m": MONTHS},
+    "interest-calculator": {"rate": RATE, "years": {"min": 0, "max": 100}},
+    "payment-calculator": {"amt": MORE, "rate": RATE, "pay": MORE},
+    "retirement-calculator": {"age": {"min": 0, "max": 120}, "ret": {"min": 0, "max": 120}, "rate": RETURN, "last": YEARS},
+    "amortization-calculator": {"amt": MORE, "rate": RATE, "years": YEARS},
+    "investment-calculator": {"rate": RETURN, "years": YEARS},
+    "inflation-calculator": {"rate": RETURN, "years": {"min": 0, "max": 200}},
+    "finance-calculator": {"rate": RETURN, "k": {"min": 0, "max": 10000, "int": True}},
+    "compound-interest-calculator": {"rate": RATE, "years": {"min": 0, "max": 100}},
+    "salary-calculator": {"amt": {"min": 0}, "hw": {"gt": 0, "max": 168}, "dw": {"gt": 0, "max": 7}},
+    "interest-rate-calculator": {"amt": MORE, "pay": MORE, "m": MONTHS},
+    "sales-tax-calculator": {"rate": RATE},
+    "savings-calculator": {"rate": RATE, "years": YEARS},
+    "credit-card-payoff-calculator": {"bal": MORE, "rate": RATE, "m": MONTHS},
+    "body-fat-calculator": {"h": MORE, "neck": MORE, "waist": MORE, "hip": MORE},
+    "bmr-calculator": {"age": ADULT, "h": MORE, "w": MORE},
+    "ideal-weight-calculator": {"h": MORE},
+    "pace-calculator": {"km": MORE},
+    "pregnancy-calculator": {"cyc": {"min": 21, "max": 45}},
+    "tdee-calculator": {"age": {"min": 0, "max": 120}, "h": MORE, "w": MORE},
+    "protein-calculator": {"w": MORE},
+    "calories-burned-calculator": {"w": MORE},
+    "fraction-calculator": {k: WHOLE for k in "abcd"},
+    "percentage-calculator": {"a": ANY, "b": ANY},
+    "random-number-generator": {"lo": {"min": -1e9, "max": 1e9}, "hi": {"min": -1e9, "max": 1e9}, "k": {"min": 1, "max": 1000}},
+    "triangle-calculator": {k: MORE for k in "abc"},
+    "date-calculator": {"add": {"min": -100000, "max": 100000, "int": True}},
+    "password-generator": {"k": MORE},
+    "concrete-calculator": {"l": MORE, "w": MORE, "th": MORE, "y": MORE},
+    "subnet-calculator": {"p": {"min": 0, "max": 32, "int": True}},
+    "conversion-calculator": {"x": ANY},
+    "rounding-calculator": {"x": ANY},
+}
+
+
+def rules(slug, field):
+    return LIMITS.get(slug, {}).get(field, {"min": 0})
+
+
 NOTE = "Results are estimates for planning. Check important figures with the provider or a professional."
 
 SCI_KEYS = ["7", "8", "9", "/", "(", "4", "5", "6", "*", ")", "1", "2", "3", "-", "^", "0", ".", "pi", "+", "!",
@@ -431,14 +482,18 @@ def directory(prefix="", cards=False):
     return out
 
 
-def _field(f, switched=False):
+def _rules(slug, i):
+    return "".join(f" data-{k}" if v is True else f' data-{k}="{v}"' for k, v in rules(slug, i).items())
+
+
+def _field(f, switched=False, slug=""):
     i, label, kind, value = f
     q = MEASURE.get(i) if switched else None
     if q:
-        box = f'<input type="number" id="{i}" data-q="{q}" value="{value}" step="any" inputmode="decimal">'
+        box = f'<input type="number" id="{i}" data-q="{q}" value="{value}" step="any" inputmode="decimal"{_rules(slug, i)}>'
         out = f'<label{" data-metric" if q == "height" else ""}>{html.escape(label)}{box}</label>'
         if q == "height":
-            out += ''.join(f'<label data-imperial hidden>{t}<input type="number" id="{x}" value="{v}" step="any" inputmode="decimal"></label>'
+            out += ''.join(f'<label data-imperial hidden>{t}<input type="number" id="{x}" value="{v}" step="any" inputmode="decimal" data-min="0"></label>'
                            for x, t, v in (("ft", "Height (feet)", 5), ("inch", "Height (inches)", 7)))
         return out
     if kind == "check":
@@ -448,7 +503,7 @@ def _field(f, switched=False):
     elif kind == "area":
         ctl = f'<textarea id="{i}" rows="5">{html.escape(value)}</textarea>'
     else:
-        extra = ' step="any" inputmode="decimal"' if kind == "number" else ""
+        extra = ' step="any" inputmode="decimal"' + _rules(slug, i) if kind == "number" else ""
         ctl = f'<input type="{kind}" id="{i}" value="{html.escape(str(value))}"{extra}>'
     return f'<label{" class=wide" if kind == "area" else ""}>{html.escape(label)}{ctl}</label>'
 
@@ -471,7 +526,7 @@ def write(site):
             body = (STYLE + f'<p class="crumbs"><a href="../">Home</a> › <a href="./">Calculators</a> › {html.escape(name)}</p>'
                     f'<p class="k">{group}</p><h1>{html.escape(name)}</h1><p>{lead}</p>'
                     + (BMI_CTA if slug == "bmi-calculator" else
-                       f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f, slug in SWITCHED) for f in fields)}{keys}</form>'
+                       f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f, slug in SWITCHED, slug) for f in fields)}{keys}<div class="again"><button type="reset">Reset</button></div></form>'
                        '<noscript><p>Please turn on JavaScript to use this calculator.</p></noscript>'
                        '<dl class="out" id="out" aria-live="polite"></dl>'
                        '<div class="savebar" id="savebar" role="group" aria-label="Save your result"><button type="button" data-save="txt">Save as text file</button>'
@@ -480,7 +535,7 @@ def write(site):
                     f'<h2>How it works</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
                     f'{guide_html}'
                     f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
-                    + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=2"></script><script>tool(function(v){{{code}}})</script>'))
+                    + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=3"></script><script>tool(function(v){{{code}}})</script>'))
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,
                    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

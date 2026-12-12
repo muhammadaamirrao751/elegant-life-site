@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from generate import build, ROOT
+import buildstate
 
 USER = os.environ.get("PINTEREST_USER", "raotraders429")
 BOARDS = {  # board slug on Pinterest -> (category on the site, label)
@@ -260,6 +261,7 @@ def main():
     lib_changed = sync_looks() or lib_changed
     from inbox import changed as inbox_changed
     lib_changed = inbox_changed() or lib_changed
+    lib_changed = buildstate.changed() or lib_changed  # new or fixed code must reach the site
     by_slug = {re.sub(r"[^a-z0-9]+", "-", x["title"].lower()).strip("-"): x["href"] for x in lib}
     newest = found[:HOW_MANY]
     if all(p["id"] in known for p in newest) and [known[p["id"]]["id"] for p in newest] == [p["id"] for p in current]:

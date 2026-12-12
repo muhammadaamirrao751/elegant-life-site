@@ -8,11 +8,15 @@ It writes status.html. It never opens shop links, so it creates no fake clicks.
 import datetime, glob, html, json, os, re, subprocess, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+import toolbox
+
 SITE = "https://elegantlifeguides.com"
 AFFID = "3177781"
 KEY_PAGES = ["index.html", "about.html", "contact.html", "subscribe.html", "sitemap.xml", "robots.txt",
              "guides/index.html", "topics/bedroom-ideas.html", "topics/bathroom-ideas.html", "topics/living-room-ideas.html", "topics/skincare-routine.html",
              "calculators/index.html", "wellness/calorie-calculator.html", "privacy.html", "terms.html", "cookies.html"]
+KEY_PAGES += [f"calculators/{slug}.html" for slug in toolbox.slugs()]
 
 
 def read(path):
