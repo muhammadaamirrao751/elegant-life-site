@@ -242,6 +242,12 @@ _TIPS = (_AAD, "10 skin care secrets for healthier-looking skin", _AAD_URL + "ev
          "Wash gently with warm water, a mild cleanser and your fingertips, then pat dry. Do not scrub. Outdoors, use broad-spectrum, water-resistant sunscreen of SPF 30 or higher.")
 _BED = (_SF, "Bedroom environment", "https://www.sleepfoundation.org/bedroom-environment",
         "Around 18.3\u00b0C (65\u00b0F) is generally considered ideal for sleep. Keep light low, block noise, and keep screens, including a TV, out of the bedroom.")
+_HAIR = (_AAD, "Tips for healthy hair", _AAD_URL + "everyday-care/hair-scalp-care/hair/healthy-hair-tips",
+    "Wash your hair based on how often it gets dirty or oily, and apply shampoo to the scalp rather than the whole length.")
+_FACE = (_AAD, "Face washing 101", _AAD_URL + "everyday-care/skin-care-basics/care/face-washing-101",
+    "Wash your face in the morning, at night and after heavy sweating, using your fingertips rather than a cloth or sponge.")
+_PATCH = (_AAD, "How to test skin care products", _AAD_URL + "everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products",
+    "Test a new product on a small spot twice a day for seven to 10 days. Stop using it if the skin turns red, itchy or swollen.")
 SOURCES = {
     "7-hair-washing-mistakes-that-damage-your-hair": (_AAD, "10 hair care habits that can damage your hair",
         _AAD_URL + "everyday-care/hair-scalp-care/hair/habits-that-damage-hair",
@@ -263,6 +269,27 @@ SOURCES = {
         "Around 18.3\u00b0C (65\u00b0F) is generally considered ideal for sleep. If you are too warm, remove a layer of bedding or wear lighter sleepwear."),
     "7-ways-to-style-a-bedroom-for-better-sleep": _BED,
     "5-bedroom-mistakes-that-ruin-your-sleep-space": _BED,
+    "7-hair-products-for-every-hair-type": _HAIR,
+    "7-hair-rules-for-healthy-hair": _HAIR,
+    "7-ways-to-make-your-hair-grow-faster": _HAIR,
+    "7-ways-to-style-curly-hair": (_AAD, "6 curly hair care tips from dermatologists",
+        _AAD_URL + "everyday-care/hair-scalp-care/hair/curly-hair-care",
+        "Wash curly hair only when needed, at least every 2 to 3 weeks, and apply a thick conditioner after washing."),
+    "6-hair-color-ideas-for-brunettes": ("NHS", "Hair dye reactions", "https://www.nhs.uk/conditions/hair-dye-reactions/",
+        "Test the dye on a strand of hair at least 48 hours before you use it, follow the packet instructions, and do not use it if you react."),
+    "7-steps-for-a-night-skincare-routine": _FACE,
+    "7-steps-for-the-perfect-night-skincare-routine": _FACE,
+    "7-steps-for-a-relaxing-sunday-skincare-reset": (_AAD, "How to safely exfoliate at home",
+        _AAD_URL + "everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home",
+        "Be gentle, moisturise straight after exfoliating, and exfoliate less often the stronger the method is."),
+    "6-travel-skincare-tips-for-long-flights": (_AAD, "Dermatologists' top tips for relieving dry skin",
+        _AAD_URL + "everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin",
+        "Use a gentle cleanser, and put moisturiser on while skin is still damp and whenever it feels dry."),
+    "7-ways-to-get-glowing-skin-without-makeup": _TIPS,
+    "7-affordable-swaps-for-glowing-skin": _PATCH,
+    "7-ingredients-for-glowing-skin": _PATCH,
+    "6-serum-ingredients-that-matter": _PATCH,
+    "7-ways-to-use-a-vitamin-c-serum": _PATCH,
 }
 
 

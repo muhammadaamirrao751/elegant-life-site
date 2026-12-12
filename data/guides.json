@@ -401,7 +401,7 @@
    "Salmon, omega 3 may help support healthy skin, a 100 g serving 2 times a week",
    "Blueberries, antioxidants may help support healthy skin, a small handful (about 80 g) a day",
    "Avocado, healthy fats may help support healthy skin, half an avocado a day",
-   "Walnuts, zinc may help support healthy skin, a small handful (about 30 g) a day",
+   "Walnuts, plant omega 3 may help support healthy skin, a small handful (about 30 g) a day",
    "Sweet potato, beta carotene may help support healthy skin, one medium sweet potato (about 150 g)",
    "Green tea, may help support healthy skin, 1 to 2 cups a day",
    "Dark chocolate, flavanols may help support healthy skin, 1 to 2 small squares (about 20 g)"
@@ -2579,12 +2579,12 @@
   "image": "assets/guides/eeeded57f747.webp",
   "head": "7 hair products for every hair type",
   "steps": [
-   "Sulfate free shampoo for all hair",
+   "A gentle shampoo that suits your scalp",
    "Deep conditioner for dry hair",
    "Leave in cream for curly hair",
    "Dry shampoo for oily roots",
    "Heat protectant for styled hair",
-   "Hair oil for split ends",
+   "Hair oil to smooth dry ends",
    "Scalp scrub for buildup"
   ],
   "rule": "the right product depends on your hair, not the trend",
@@ -2784,7 +2784,7 @@
    "Do use heat protectant always",
    "Do not tie hair too tight",
    "Do trim the ends regularly",
-   "Do not wash every single day",
+   "Do wash as often as your scalp needs, not on a fixed schedule",
    "Do sleep on a silk pillowcase"
   ],
   "rule": "healthy hair is handled gently and consistently",
@@ -2865,7 +2865,7 @@
   "steps": [
    "Washing with water that is too hot: keep it lukewarm, around 37 °C",
    "Scrubbing the lengths instead of the scalp",
-   "Shampooing every single day: most hair only needs washing 2 to 3 times a week",
+   "Washing on a fixed schedule instead of when your hair is dirty or oily: oily scalps may need it daily, curly or dry hair much less often",
    "Skipping conditioner on the ends: a coin-sized amount is enough",
    "Towel drying roughly with a bath towel",
    "Brushing wet hair with the wrong brush",
