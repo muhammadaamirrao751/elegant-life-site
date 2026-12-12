@@ -1,11 +1,50 @@
-"""Front-page BMI check that sits right under the hero and leads to the full calorie calculator.
+"""Front-page "Free Calculators" list (right under the hero), then the main BMI tool.
 
 Numbers are handed to the calculator through sessionStorage, never through the web address,
 so analytics does not see them.
 """
+import html
+
+import toolbox
 from orb import CSS as ORB_CSS, SCRIPT as ORB_SCRIPT
 
-BLOCK = ORB_CSS + """<style>
+
+def _cards():
+    """Every calculator as a card, grouped. BMI points at the tool below."""
+    out = []
+    for key, name, items in toolbox.GROUPS:
+        links = [("#bodycheck" if x[0] == "bmi-calculator" else f"calculators/{x[0]}.html", x[1]) for x in items]
+        if key == "health":
+            links.insert(1, ("wellness/calorie-calculator.html", "Calorie Calculator"))
+        out.append((name, links))
+    out.append(("Home calculators", [("calculators/#home-tools", n) for n in
+                ("Rug Size Calculator", "Curtain Calculator", "Paint Calculator", "Wallpaper Calculator")]))
+    return "".join(f'<h3>{html.escape(n)}</h3><div class="fc-grid">'
+                   + "".join(f'<a href="{u}">{html.escape(t)}</a>' for u, t in links) + "</div>" for n, links in out)
+
+
+CARDS = """<style>
+#calculators{position:relative;padding:130px 5vw 6vh;background:linear-gradient(180deg,#0a0810,#110c14 60%,#0a0810);color:#f8f1e2;text-align:center;scroll-margin-top:0}
+#calculators h2{font-size:clamp(3rem,10vw,6rem);margin:8px 0 4px}
+#calculators .lead{color:#d9cfbc;max-width:46ch;margin:0 auto}
+.fc-wrap{max-width:1150px;margin:0 auto}
+#calculators h3{font:600 1.7rem "Cormorant Garamond",Georgia,serif;color:#f6e2a4;text-align:left;margin:34px 0 12px;border-bottom:1px solid rgba(231,196,120,.28);padding-bottom:8px}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+@media (max-width:520px){.fc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fc-grid a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:10px 14px;border:1px solid rgba(231,196,120,.3);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.015));color:#f8f1e2;text-decoration:none;text-align:left;font-size:.92rem;line-height:1.25;transition:border-color .2s,transform .2s}
+.fc-grid a::after{content:"→";color:#e6bb55}
+@media (hover:hover){.fc-grid a:hover{border-color:#e6bb55;transform:translateY(-2px)}}
+.fc-grid a:focus-visible{outline:2px solid #f6e2a4;outline-offset:2px}
+</style>
+<section id="calculators" data-shape="1" aria-labelledby="fc-title"><div class="fc-wrap">
+<div class="eb">Free · private · instant</div>
+<h2 class="disp" id="fc-title">Free <span class="scr gold">Calculators</span></h2>
+<p class="lead">Money, health, maths, everyday and home. Pick one.</p>
+""" + _cards() + """
+</div></section>
+"""
+
+BLOCK = CARDS + ORB_CSS + """<style>
 #bodycheck{position:relative;padding:150px 5vw 8vh;scroll-margin-top:0;overflow:hidden;background:radial-gradient(80% 60% at 50% 34%,rgba(232,176,70,.22),transparent 70%),linear-gradient(180deg,#0a0810,#120c14 55%,#0a0810);color:#f8f1e2;text-align:center;border-bottom:1px solid var(--line)}
 #bodycheck h2{font-size:clamp(2.6rem,10vw,6rem);margin:10px 0 6px}
 #bodycheck .lead{color:#d9cfbc;max-width:44ch;margin:0 auto}

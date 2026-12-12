@@ -538,6 +538,10 @@
  "body-fat-calculator": {
   "ins": [
    [
+    "Units",
+    "cm / kg"
+   ],
+   [
     "Sex",
     "Female"
    ],
@@ -567,6 +571,10 @@
  },
  "bmr-calculator": {
   "ins": [
+   [
+    "Units",
+    "cm / kg"
+   ],
    [
     "Sex",
     "Female"
@@ -601,6 +609,10 @@
  },
  "ideal-weight-calculator": {
   "ins": [
+   [
+    "Units",
+    "cm / kg"
+   ],
    [
     "Sex",
     "Female"
