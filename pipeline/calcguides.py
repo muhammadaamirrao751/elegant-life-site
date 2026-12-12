@@ -18,6 +18,21 @@ def g(slug, title, desc, kws, intro, steps, read, mistakes, faq, related, ex=Non
 MS = "https://moneysmart.gov.au/"
 INV = "https://www.investor.gov/"
 SOURCES = {
+    "extra-repayment-calculator": [('Moneysmart (Australian Government): paying off your mortgage faster', 'https://moneysmart.gov.au/home-loans/pay-off-your-mortgage-faster')],
+    "mortgage-payoff-calculator": [('Moneysmart (Australian Government): home loans', 'https://moneysmart.gov.au/home-loans')],
+    "refinance-calculator": [('Moneysmart (Australian Government): switching home loans', 'https://moneysmart.gov.au/home-loans/switching-home-loans')],
+    "debt-payoff-calculator": [('Moneysmart (Australian Government): get debt under control', 'https://moneysmart.gov.au/managing-debt/get-debt-under-control'), ('National Debt Helpline', 'https://ndh.org.au/')],
+    "budget-calculator": [('Moneysmart (Australian Government): budgeting', 'https://moneysmart.gov.au/budgeting')],
+    "waist-to-height-ratio-calculator": [('NICE: identifying overweight and obesity', 'https://www.nice.org.uk/guidance/ng246')],
+    "one-rep-max-calculator": [('Wikipedia: one-repetition maximum', 'https://en.wikipedia.org/wiki/One-repetition_maximum')],
+    "steps-to-distance-calculator": [('Wikipedia: pedometer', 'https://en.wikipedia.org/wiki/Pedometer')],
+    "cooking-converter-calculator": [('Wikipedia: cooking weights and measures', 'https://en.wikipedia.org/wiki/Cooking_weights_and_measures')],
+    "oven-temperature-converter": [('Wikipedia: gas mark', 'https://en.wikipedia.org/wiki/Gas_mark')],
+    "business-days-calculator": [('Fair Work Ombudsman: public holidays', 'https://www.fairwork.gov.au/employment-conditions/public-holidays')],
+    "length-converter": [('NIST: unit conversion', 'https://www.nist.gov/pml/owm/metric-si/unit-conversion')],
+    "weight-converter": [('NIST: unit conversion', 'https://www.nist.gov/pml/owm/metric-si/unit-conversion')],
+    "temperature-converter": [('NIST: SI units, temperature', 'https://www.nist.gov/pml/owm/si-units-temperature')],
+    "cm-to-feet-converter": [('NIST: unit conversion', 'https://www.nist.gov/pml/owm/metric-si/unit-conversion')],
     "flooring-calculator": [("Wikipedia: flooring", "https://en.wikipedia.org/wiki/Flooring")],
     "soil-calculator": [("Wikipedia: soil", "https://en.wikipedia.org/wiki/Soil")],
     "paver-calculator": [("Wikipedia: paving", "https://en.wikipedia.org/wiki/Pavement_(architecture)")],
@@ -98,9 +113,9 @@ EXAMPLES_EXTRA = {
 
 
 def load():
-    import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1
+    import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2
     out = {}
-    for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1):
+    for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2):
         for x in mod.G:
             out[x["slug"]] = x
     for slug, x in out.items():

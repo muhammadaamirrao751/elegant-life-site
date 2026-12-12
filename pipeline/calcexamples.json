@@ -787,6 +787,234 @@
    ]
   ]
  },
+ "extra-repayment-calculator": {
+  "ins": [
+   [
+    "Loan amount",
+    "400000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "6"
+   ],
+   [
+    "Loan term (years)",
+    "30"
+   ],
+   [
+    "Extra each month",
+    "200"
+   ]
+  ],
+  "outs": [
+   [
+    "New payoff time",
+    "24 years 7 months"
+   ],
+   [
+    "Interest saved",
+    "98,276.82"
+   ],
+   [
+    "Normal monthly repayment",
+    "2,398.20"
+   ],
+   [
+    "Total interest with extra",
+    "365,075.94"
+   ]
+  ]
+ },
+ "mortgage-payoff-calculator": {
+  "ins": [
+   [
+    "Loan balance now",
+    "350000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "6"
+   ],
+   [
+    "What you pay each month now",
+    "2200"
+   ],
+   [
+    "Pay it off in (years)",
+    "15"
+   ]
+  ],
+  "outs": [
+   [
+    "Repayment needed",
+    "2,953.50"
+   ],
+   [
+    "Extra each month",
+    "753.50"
+   ],
+   [
+    "Total interest at that pace",
+    "181,629.80"
+   ]
+  ]
+ },
+ "refinance-calculator": {
+  "ins": [
+   [
+    "Loan balance",
+    "400000"
+   ],
+   [
+    "Years left",
+    "25"
+   ],
+   [
+    "Current rate (% a year)",
+    "6.5"
+   ],
+   [
+    "New rate (% a year)",
+    "5.9"
+   ],
+   [
+    "Cost of switching",
+    "1500"
+   ]
+  ],
+  "outs": [
+   [
+    "Monthly saving",
+    "148.02"
+   ],
+   [
+    "Months to recover fees",
+    "11"
+   ],
+   [
+    "New monthly repayment",
+    "2,552.81"
+   ],
+   [
+    "Net saving over the loan",
+    "42,905.63"
+   ]
+  ]
+ },
+ "debt-payoff-calculator": {
+  "ins": [
+   [
+    "One debt per line: name, balance, rate %, minimum payment",
+    "Card 3000 19.9 90 / Car 9000 8 300 / Personal 5000 12 160"
+   ],
+   [
+    "Extra you can pay each month",
+    "200"
+   ],
+   [
+    "Method",
+    "Snowball: smallest balance first"
+   ]
+  ],
+  "outs": [
+   [
+    "Debt free in",
+    "2 years 2 months"
+   ],
+   [
+    "Paid off first",
+    "Card"
+   ],
+   [
+    "Total interest",
+    "1,966.47"
+   ],
+   [
+    "Paid each month",
+    "750.00"
+   ]
+  ]
+ },
+ "budget-calculator": {
+  "ins": [
+   [
+    "Monthly income after tax",
+    "5000"
+   ],
+   [
+    "Rent or mortgage",
+    "1800"
+   ],
+   [
+    "Food",
+    "700"
+   ],
+   [
+    "Transport",
+    "350"
+   ],
+   [
+    "Bills and insurance",
+    "450"
+   ],
+   [
+    "Everything else",
+    "500"
+   ]
+  ],
+  "outs": [
+   [
+    "Left over",
+    "1,200.00"
+   ],
+   [
+    "Share of income left",
+    "24%"
+   ],
+   [
+    "Total spending",
+    "3,800.00"
+   ],
+   [
+    "Housing share",
+    "36%"
+   ]
+  ]
+ },
+ "freelance-rate-calculator": {
+  "ins": [
+   [
+    "Yearly income you want (before tax)",
+    "80000"
+   ],
+   [
+    "Yearly business costs",
+    "10000"
+   ],
+   [
+    "Weeks off a year",
+    "6"
+   ],
+   [
+    "Billable hours a week",
+    "25"
+   ]
+  ],
+  "outs": [
+   [
+    "Hourly rate needed",
+    "78.26"
+   ],
+   [
+    "Billable hours a year",
+    "1,150"
+   ],
+   [
+    "Day rate (8 hours)",
+    "626.09"
+   ]
+  ]
+ },
  "bmi-calculator": {
   "ins": [
    [
@@ -1204,6 +1432,80 @@
    [
     "Third period",
     "March 29, 2027 to April 2, 2027"
+   ]
+  ]
+ },
+ "waist-to-height-ratio-calculator": {
+  "ins": [
+   [
+    "Waist (cm)",
+    "80"
+   ],
+   [
+    "Height (cm)",
+    "170"
+   ]
+  ],
+  "outs": [
+   [
+    "Waist to height ratio",
+    "0.47"
+   ],
+   [
+    "NICE band",
+    "Healthy"
+   ],
+   [
+    "Half your height",
+    "85 cm"
+   ]
+  ]
+ },
+ "one-rep-max-calculator": {
+  "ins": [
+   [
+    "Weight lifted (kg or lb)",
+    "100"
+   ],
+   [
+    "Reps completed (1 to 12)",
+    "5"
+   ]
+  ],
+  "outs": [
+   [
+    "One rep max (Epley)",
+    "116.7"
+   ],
+   [
+    "One rep max (Brzycki)",
+    "112.5"
+   ],
+   [
+    "80% of the Epley figure",
+    "93.3"
+   ]
+  ]
+ },
+ "steps-to-distance-calculator": {
+  "ins": [
+   [
+    "Number of steps",
+    "10000"
+   ],
+   [
+    "Stride length (cm)",
+    "75"
+   ]
+  ],
+  "outs": [
+   [
+    "Kilometres",
+    "7.5"
+   ],
+   [
+    "Miles",
+    "4.66"
    ]
   ]
  },
@@ -2184,6 +2486,342 @@
    [
     "You save per 100",
     "0.10"
+   ]
+  ]
+ },
+ "recipe-scaler-calculator": {
+  "ins": [
+   [
+    "Recipe serves",
+    "4"
+   ],
+   [
+    "You want to serve",
+    "10"
+   ],
+   [
+    "Ingredients, one per line",
+    "2 cups flour / 1 egg / 1/2 tsp salt"
+   ]
+  ],
+  "outs": [
+   [
+    "Multiply by",
+    "2.5"
+   ],
+   [
+    "Ingredient 1",
+    "5 cups flour"
+   ],
+   [
+    "Ingredient 2",
+    "2.5 egg"
+   ],
+   [
+    "Ingredient 3",
+    "1.25 tsp salt"
+   ]
+  ]
+ },
+ "cooking-converter-calculator": {
+  "ins": [
+   [
+    "Amount",
+    "2"
+   ],
+   [
+    "Unit",
+    "Metric cup"
+   ]
+  ],
+  "outs": [
+   [
+    "Millilitres",
+    "500"
+   ],
+   [
+    "Metric cups (250 mL)",
+    "2"
+   ],
+   [
+    "US cups",
+    "2.11"
+   ],
+   [
+    "Australian tablespoons (20 mL)",
+    "25"
+   ],
+   [
+    "US tablespoons",
+    "33.81"
+   ],
+   [
+    "Teaspoons (5 mL)",
+    "100"
+   ]
+  ]
+ },
+ "oven-temperature-converter": {
+  "ins": [
+   [
+    "Temperature",
+    "180"
+   ],
+   [
+    "It is in",
+    "Celsius, conventional oven"
+   ]
+  ],
+  "outs": [
+   [
+    "Celsius (conventional)",
+    "180 Â°C"
+   ],
+   [
+    "Fahrenheit",
+    "356"
+   ],
+   [
+    "Fan oven (about)",
+    "160 Â°C"
+   ],
+   [
+    "Gas mark (nearest)",
+    "4"
+   ]
+  ]
+ },
+ "business-days-calculator": {
+  "ins": [
+   [
+    "Start date",
+    "2026-12-21"
+   ],
+   [
+    "End date",
+    "2026-12-31"
+   ],
+   [
+    "Public holidays, one date per line (YYYY-MM-DD)",
+    "2026-12-25 / 2026-12-28"
+   ]
+  ],
+  "outs": [
+   [
+    "Business days",
+    "7"
+   ],
+   [
+    "Weekdays",
+    "9"
+   ],
+   [
+    "Holidays taken off",
+    "2"
+   ],
+   [
+    "Calendar days",
+    "11"
+   ]
+  ]
+ },
+ "countdown-calculator": {
+  "ins": [
+   [
+    "Count down to",
+    "2027-12-25"
+   ],
+   [
+    "Count from (leave empty for today)",
+    "2027-01-01"
+   ]
+  ],
+  "outs": [
+   [
+    "Days to go",
+    "358"
+   ],
+   [
+    "Weeks",
+    "51 weeks 1 days"
+   ],
+   [
+    "Saturdays to go",
+    "52"
+   ],
+   [
+    "Target date",
+    "December 25, 2027"
+   ]
+  ]
+ },
+ "time-card-calculator": {
+  "ins": [
+   [
+    "One shift per line: day, start, finish, break minutes",
+    "Mon 09:00 17:30 30 / Tue 09:00 17:30 30 / Wed 09:00 17:30 30"
+   ],
+   [
+    "Hourly pay (optional)",
+    "30"
+   ]
+  ],
+  "outs": [
+   [
+    "Total hours",
+    "24 h 0 min"
+   ],
+   [
+    "As a decimal",
+    "24"
+   ],
+   [
+    "Total pay before tax",
+    "720.00"
+   ],
+   [
+    "Mon",
+    "8 h 0 min"
+   ],
+   [
+    "Tue",
+    "8 h 0 min"
+   ],
+   [
+    "Wed",
+    "8 h 0 min"
+   ]
+  ]
+ },
+ "length-converter": {
+  "ins": [
+   [
+    "Value",
+    "1"
+   ],
+   [
+    "Unit",
+    "Metres"
+   ]
+  ],
+  "outs": [
+   [
+    "Metres",
+    "1"
+   ],
+   [
+    "Centimetres",
+    "100"
+   ],
+   [
+    "Millimetres",
+    "1,000"
+   ],
+   [
+    "Kilometres",
+    "0.001"
+   ],
+   [
+    "Inches",
+    "39.37008"
+   ],
+   [
+    "Feet",
+    "3.28084"
+   ],
+   [
+    "Yards",
+    "1.09361"
+   ],
+   [
+    "Miles",
+    "0.00062"
+   ]
+  ]
+ },
+ "weight-converter": {
+  "ins": [
+   [
+    "Value",
+    "1"
+   ],
+   [
+    "Unit",
+    "Kilograms"
+   ]
+  ],
+  "outs": [
+   [
+    "Kilograms",
+    "1"
+   ],
+   [
+    "Grams",
+    "1,000"
+   ],
+   [
+    "Pounds",
+    "2.20462"
+   ],
+   [
+    "Ounces",
+    "35.27396"
+   ],
+   [
+    "Stone",
+    "0.15747"
+   ],
+   [
+    "Tonnes",
+    "0.001"
+   ]
+  ]
+ },
+ "temperature-converter": {
+  "ins": [
+   [
+    "Temperature",
+    "100"
+   ],
+   [
+    "Unit",
+    "Celsius"
+   ]
+  ],
+  "outs": [
+   [
+    "Celsius",
+    "100"
+   ],
+   [
+    "Fahrenheit",
+    "212"
+   ],
+   [
+    "Kelvin",
+    "373.15"
+   ]
+  ]
+ },
+ "cm-to-feet-converter": {
+  "ins": [
+   [
+    "Centimetres",
+    "170"
+   ]
+  ],
+  "outs": [
+   [
+    "Feet and inches",
+    "5 ft 6.9 in"
+   ],
+   [
+    "Inches",
+    "66.93"
+   ],
+   [
+    "Metres",
+    "1.7"
    ]
   ]
  },

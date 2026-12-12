@@ -1080,6 +1080,250 @@
     "Item A per 100": "0.80",
     "Item B per 100": "0.70"
    }
+  },
+  {
+   "slug": "extra-repayment-calculator",
+   "in": {
+    "amt": 100000,
+    "rate": 6,
+    "years": 30,
+    "extra": 100
+   },
+   "out": {
+    "New payoff time": "21 years 0 months",
+    "Interest saved": "39,900.25"
+   }
+  },
+  {
+   "slug": "mortgage-payoff-calculator",
+   "in": {
+    "bal": 12000,
+    "rate": 0,
+    "pay": 100,
+    "years": 5
+   },
+   "out": {
+    "Repayment needed": "200.00",
+    "Extra each month": "100.00"
+   }
+  },
+  {
+   "slug": "refinance-calculator",
+   "in": {
+    "bal": 100000,
+    "years": 30,
+    "old": 7,
+    "new": 6,
+    "fees": 2000
+   },
+   "out": {
+    "Monthly saving": "65.75",
+    "Months to recover fees": "31"
+   }
+  },
+  {
+   "slug": "debt-payoff-calculator",
+   "in": {
+    "x": "Card 1000 0 100\nCar 500 0 50",
+    "extra": 50,
+    "how": "snow"
+   },
+   "out": {
+    "Debt free in": "0 years 8 months",
+    "Paid off first": "Car",
+    "Total interest": "0.00"
+   }
+  },
+  {
+   "slug": "budget-calculator",
+   "in": {
+    "inc": 5000,
+    "home": 1500,
+    "food": 600,
+    "car": 300,
+    "bills": 400,
+    "other": 200
+   },
+   "out": {
+    "Left over": "2,000.00",
+    "Share of income left": "40%"
+   }
+  },
+  {
+   "slug": "freelance-rate-calculator",
+   "in": {
+    "pay": 80000,
+    "cost": 10000,
+    "off": 6,
+    "hrs": 25
+   },
+   "out": {
+    "Hourly rate needed": "78.26",
+    "Billable hours a year": "1,150"
+   }
+  },
+  {
+   "slug": "waist-to-height-ratio-calculator",
+   "in": {
+    "waist": 80,
+    "h": 170
+   },
+   "out": {
+    "Waist to height ratio": "0.47",
+    "NICE band": "Healthy"
+   }
+  },
+  {
+   "slug": "one-rep-max-calculator",
+   "in": {
+    "w": 100,
+    "reps": 5
+   },
+   "out": {
+    "One rep max (Epley)": "116.7",
+    "One rep max (Brzycki)": "112.5"
+   }
+  },
+  {
+   "slug": "one-rep-max-calculator",
+   "in": {
+    "w": 100,
+    "reps": 1
+   },
+   "out": {
+    "One rep max (Epley)": "100",
+    "One rep max (Brzycki)": "100"
+   }
+  },
+  {
+   "slug": "steps-to-distance-calculator",
+   "in": {
+    "steps": 10000,
+    "stride": 75
+   },
+   "out": {
+    "Kilometres": "7.5",
+    "Miles": "4.66"
+   }
+  },
+  {
+   "slug": "recipe-scaler-calculator",
+   "in": {
+    "have": 4,
+    "want": 10,
+    "x": "2 cups flour\n1 egg\n1/2 tsp salt"
+   },
+   "out": {
+    "Multiply by": "2.5",
+    "Ingredient 1": "5 cups flour",
+    "Ingredient 2": "2.5 egg",
+    "Ingredient 3": "1.25 tsp salt"
+   }
+  },
+  {
+   "slug": "cooking-converter-calculator",
+   "in": {
+    "x": 2,
+    "from": "cupm"
+   },
+   "out": {
+    "Millilitres": "500",
+    "Metric cups (250 mL)": "2",
+    "Australian tablespoons (20 mL)": "25",
+    "Teaspoons (5 mL)": "100"
+   }
+  },
+  {
+   "slug": "oven-temperature-converter",
+   "in": {
+    "x": 180,
+    "from": "c"
+   },
+   "out": {
+    "Fahrenheit": "356",
+    "Fan oven (about)": "160 °C",
+    "Gas mark (nearest)": "4"
+   }
+  },
+  {
+   "slug": "business-days-calculator",
+   "in": {
+    "a": "2026-12-21",
+    "b": "2026-12-31",
+    "off": "2026-12-25\n2026-12-28"
+   },
+   "out": {
+    "Business days": "7",
+    "Weekdays": "9",
+    "Holidays taken off": "2"
+   }
+  },
+  {
+   "slug": "countdown-calculator",
+   "in": {
+    "to": "2027-01-01",
+    "on": "2026-12-01"
+   },
+   "out": {
+    "Days to go": "31",
+    "Weeks": "4 weeks 3 days"
+   }
+  },
+  {
+   "slug": "time-card-calculator",
+   "in": {
+    "x": "Mon 09:00 17:30 30\nTue 09:00 17:30 30",
+    "rate": 25
+   },
+   "out": {
+    "Total hours": "16 h 0 min",
+    "Total pay before tax": "400.00"
+   }
+  },
+  {
+   "slug": "length-converter",
+   "in": {
+    "x": 1,
+    "from": "m"
+   },
+   "out": {
+    "Feet": "3.28084",
+    "Inches": "39.37008",
+    "Centimetres": "100"
+   }
+  },
+  {
+   "slug": "weight-converter",
+   "in": {
+    "x": 1,
+    "from": "kg"
+   },
+   "out": {
+    "Pounds": "2.20462",
+    "Ounces": "35.27396",
+    "Grams": "1,000"
+   }
+  },
+  {
+   "slug": "temperature-converter",
+   "in": {
+    "x": 100,
+    "from": "c"
+   },
+   "out": {
+    "Fahrenheit": "212",
+    "Kelvin": "373.15"
+   }
+  },
+  {
+   "slug": "cm-to-feet-converter",
+   "in": {
+    "cm": 180
+   },
+   "out": {
+    "Feet and inches": "5 ft 10.9 in",
+    "Inches": "70.87"
+   }
   }
  ],
  "refused": [
@@ -1496,6 +1740,125 @@
    "slug": "roman-numeral-converter",
    "in": {
     "x": "hello"
+   }
+  },
+  {
+   "slug": "extra-repayment-calculator",
+   "in": {
+    "years": 0
+   }
+  },
+  {
+   "slug": "mortgage-payoff-calculator",
+   "in": {
+    "years": 0
+   }
+  },
+  {
+   "slug": "refinance-calculator",
+   "in": {
+    "new": 8,
+    "old": 6
+   }
+  },
+  {
+   "slug": "debt-payoff-calculator",
+   "in": {
+    "x": "Card 10000 30 10",
+    "extra": 0
+   }
+  },
+  {
+   "slug": "debt-payoff-calculator",
+   "in": {
+    "x": "hello"
+   }
+  },
+  {
+   "slug": "budget-calculator",
+   "in": {
+    "inc": 0
+   }
+  },
+  {
+   "slug": "freelance-rate-calculator",
+   "in": {
+    "off": 52
+   }
+  },
+  {
+   "slug": "waist-to-height-ratio-calculator",
+   "in": {
+    "h": 0
+   }
+  },
+  {
+   "slug": "one-rep-max-calculator",
+   "in": {
+    "reps": 30
+   }
+  },
+  {
+   "slug": "steps-to-distance-calculator",
+   "in": {
+    "stride": 0
+   }
+  },
+  {
+   "slug": "recipe-scaler-calculator",
+   "in": {
+    "have": 0
+   }
+  },
+  {
+   "slug": "cooking-converter-calculator",
+   "in": {
+    "x": -1
+   }
+  },
+  {
+   "slug": "business-days-calculator",
+   "in": {
+    "a": "2026-12-31",
+    "b": "2026-12-01"
+   }
+  },
+  {
+   "slug": "business-days-calculator",
+   "in": {
+    "off": "Christmas"
+   }
+  },
+  {
+   "slug": "countdown-calculator",
+   "in": {
+    "to": "2020-01-01",
+    "on": "2026-01-01"
+   }
+  },
+  {
+   "slug": "time-card-calculator",
+   "in": {
+    "x": "Mon nine five"
+   }
+  },
+  {
+   "slug": "length-converter",
+   "in": {
+    "x": -1
+   }
+  },
+  {
+   "slug": "temperature-converter",
+   "in": {
+    "x": -300,
+    "from": "c"
+   }
+  },
+  {
+   "slug": "cm-to-feet-converter",
+   "in": {
+    "cm": 0
    }
   }
  ]
