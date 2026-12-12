@@ -229,23 +229,23 @@
    ],
    [
     "Year 1",
-    "Principal 53,040.95 · Interest 16,557.14 · Left 246,959.05"
+    "Principal 53,040.95 Â· Interest 16,557.14 Â· Left 246,959.05"
    ],
    [
     "Year 2",
-    "Principal 56,312.40 · Interest 13,285.69 · Left 190,646.65"
+    "Principal 56,312.40 Â· Interest 13,285.69 Â· Left 190,646.65"
    ],
    [
     "Year 3",
-    "Principal 59,785.63 · Interest 9,812.46 · Left 130,861.02"
+    "Principal 59,785.63 Â· Interest 9,812.46 Â· Left 130,861.02"
    ],
    [
     "Year 4",
-    "Principal 63,473.07 · Interest 6,125.01 · Left 67,387.95"
+    "Principal 63,473.07 Â· Interest 6,125.01 Â· Left 67,387.95"
    ],
    [
     "Year 5",
-    "Principal 67,387.95 · Interest 2,210.13 · Left 0.00"
+    "Principal 67,387.95 Â· Interest 2,210.13 Â· Left 0.00"
    ]
   ]
  },
@@ -1267,7 +1267,7 @@
    ],
    [
     "Angles A, B, C",
-    "36.87°, 53.13°, 90°"
+    "36.87Â°, 53.13Â°, 90Â°"
    ],
    [
     "Type",
@@ -1395,7 +1395,7 @@
   "outs": [
    [
     "Volume",
-    "6,000 cm³"
+    "6,000 cmÂ³"
    ],
    [
     "In litres",
@@ -1403,7 +1403,7 @@
    ],
    [
     "In cubic metres",
-    "0.006 m³"
+    "0.006 mÂ³"
    ]
   ]
  },
@@ -1432,7 +1432,7 @@
     "16 : 9"
    ],
    [
-    "A ÷ B",
+    "A Ã· B",
     "1.7778"
    ]
   ]
@@ -1717,7 +1717,7 @@
   "outs": [
    [
     "Concrete needed",
-    "0.66 m³"
+    "0.66 mÂ³"
    ],
    [
     "Premix bags",
@@ -1943,7 +1943,7 @@
    ],
    [
     "Area",
-    "12 m²"
+    "12 mÂ²"
    ]
   ]
  },
@@ -1973,7 +1973,7 @@
    ],
    [
     "Volume",
-    "0.75 m³"
+    "0.75 mÂ³"
    ],
    [
     "In litres",
@@ -1996,7 +1996,7 @@
     "5"
    ],
    [
-    "Density (tonnes per m³)",
+    "Density (tonnes per mÂ³)",
     "1.6"
    ]
   ],
@@ -2007,7 +2007,7 @@
    ],
    [
     "Volume",
-    "0.5 m³"
+    "0.5 mÂ³"
    ]
   ]
  }
