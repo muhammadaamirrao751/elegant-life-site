@@ -35,6 +35,12 @@ META = {
     "7-ways-to-wear-a-blazer-casually": (
         "How to Style a Blazer Casually: 7 Easy Outfits",
         "How to style a blazer casually with jeans, tees, trainers and skirts, plus how it should fit so the look feels relaxed and not like office wear."),
+    "7-ways-to-style-a-white-shirt": ("How to Style a White Shirt: 7 Easy Outfit Ideas", "How to style a white shirt with jeans, for work, under a knit or over a dress, plus what to wear on top and how to keep it bright."),
+    "6-ways-to-style-ankle-boots": ("How to Style Ankle Boots with Jeans and Dresses", "How to style ankle boots with jeans, dresses, skirts and wide trousers, for work or weekends, without cutting your leg line."),
+    "6-winter-bag-colours-that-go-with-everything": ("Winter Bag Colours That Go with Everything", "The best winter bag colours to go with your coats: black, chocolate, camel, burgundy, forest green and navy, and how to pick one."),
+    "7-ways-to-make-your-eyes-look-bigger": ("How to Make Your Eyes Look Bigger: 7 Easy Steps", "How to make your eyes look bigger with makeup or with very little: lashes, brows, eyeliner placement and light eyeshadow."),
+    "7-ways-to-use-a-vitamin-c-serum": ("How to Use Vitamin C Serum: Order and Timing", "How to use a vitamin C serum: when to apply it, what order it goes in, how often to start and what to do if your skin stings."),
+    "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom": ("Linen Bedding Ideas for a Hotel Style Bedroom", "Linen bedding ideas for a hotel style bedroom: how to layer the bed, which colours look elegant and how to care for linen."),
 }
 
 EXTRA = {

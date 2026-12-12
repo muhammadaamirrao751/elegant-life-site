@@ -40,5 +40,9 @@ This log records changes to the shared documentation layer. It is not a replacem
 - Added three sections and one question to "7 Ways to Make Your Makeup Last All Day" (source: `pipeline/extras.py`), based on Search Console searches.
 - Checked: `tests/test_site.py` passed; phone-width preview. Not checked: effect on ranking.
 
+## 2026-12-12: Six guides made fuller (Claude, owner approved)
+- White shirt, ankle boots, winter bag colours, bigger eyes, vitamin C serum, linen bedding: new sections, questions, titles and descriptions (`pipeline/extras.py`, `pipeline/priority.py`), based on Search Console and Google suggestions.
+- Checked: `tests/test_site.py` passed, internal link scan, one phone-width preview. Not checked: effect on ranking.
+
 ## Update convention
 For each future entry include date, concise change summary, files affected, validation performed and any known limitation. Link to the pull request or commit when available.
