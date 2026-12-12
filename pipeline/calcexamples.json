@@ -937,6 +937,220 @@
    ]
   ]
  },
+ "tdee-calculator": {
+  "ins": [
+   [
+    "Units",
+    "cm / kg"
+   ],
+   [
+    "Sex",
+    "Female"
+   ],
+   [
+    "Age",
+    "30"
+   ],
+   [
+    "Height (cm)",
+    "170"
+   ],
+   [
+    "Weight (kg)",
+    "68"
+   ],
+   [
+    "Activity",
+    "Light: exercise 1 to 3 days a week"
+   ]
+  ],
+  "outs": [
+   [
+    "Calories a day to stay the same",
+    "1,968 kcal"
+   ],
+   [
+    "In kilojoules",
+    "8,235 kJ"
+   ],
+   [
+    "At rest (BMR)",
+    "1,432 kcal"
+   ]
+  ]
+ },
+ "macro-calculator": {
+  "ins": [
+   [
+    "Calories a day",
+    "2000"
+   ],
+   [
+    "Split (protein / fat / carbs)",
+    "Balanced: 20 / 30 / 50"
+   ]
+  ],
+  "outs": [
+   [
+    "Protein",
+    "100 g"
+   ],
+   [
+    "Fat",
+    "67 g"
+   ],
+   [
+    "Carbohydrate",
+    "250 g"
+   ]
+  ]
+ },
+ "protein-calculator": {
+  "ins": [
+   [
+    "Units",
+    "cm / kg"
+   ],
+   [
+    "Sex",
+    "Female"
+   ],
+   [
+    "Weight (kg)",
+    "68"
+   ],
+   [
+    "Your activity",
+    "General health"
+   ]
+  ],
+  "outs": [
+   [
+    "Protein a day",
+    "51 g"
+   ],
+   [
+    "Per kilogram",
+    "0.75 g"
+   ]
+  ]
+ },
+ "calories-burned-calculator": {
+  "ins": [
+   [
+    "Units",
+    "cm / kg"
+   ],
+   [
+    "Activity",
+    "Walking, moderate pace (4.5 to 5.5 km/h)"
+   ],
+   [
+    "Weight (kg)",
+    "68"
+   ],
+   [
+    "Minutes",
+    "30"
+   ]
+  ],
+  "outs": [
+   [
+    "Calories used",
+    "129 kcal"
+   ],
+   [
+    "In kilojoules",
+    "541 kJ"
+   ],
+   [
+    "MET value",
+    "3.8"
+   ]
+  ]
+ },
+ "target-heart-rate-calculator": {
+  "ins": [
+   [
+    "Age",
+    "35"
+   ]
+  ],
+  "outs": [
+   [
+    "Moderate zone",
+    "93 to 130 beats a minute"
+   ],
+   [
+    "Vigorous zone",
+    "130 to 157 beats a minute"
+   ],
+   [
+    "Estimated maximum",
+    "185 beats a minute"
+   ]
+  ]
+ },
+ "ovulation-calculator": {
+  "ins": [
+   [
+    "First day of last period",
+    "2027-01-04"
+   ],
+   [
+    "Cycle length (days)",
+    "28"
+   ]
+  ],
+  "outs": [
+   [
+    "Estimated ovulation",
+    "January 18, 2027"
+   ],
+   [
+    "Ovulation likely between",
+    "January 16, 2027 and January 22, 2027"
+   ],
+   [
+    "Possible fertile days",
+    "January 9, 2027 to January 22, 2027"
+   ],
+   [
+    "Next period expected",
+    "February 1, 2027"
+   ]
+  ]
+ },
+ "period-calculator": {
+  "ins": [
+   [
+    "First day of last period",
+    "2027-01-04"
+   ],
+   [
+    "Cycle length (days)",
+    "28"
+   ],
+   [
+    "Period lasts (days)",
+    "5"
+   ]
+  ],
+  "outs": [
+   [
+    "Next period",
+    "February 1, 2027 to February 5, 2027"
+   ],
+   [
+    "Period after that",
+    "March 1, 2027 to March 5, 2027"
+   ],
+   [
+    "Third period",
+    "March 29, 2027 to April 2, 2027"
+   ]
+  ]
+ },
  "scientific-calculator": {
   "ins": [
    [
