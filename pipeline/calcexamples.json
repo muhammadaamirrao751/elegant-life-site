@@ -1309,6 +1309,208 @@
    ]
   ]
  },
+ "average-calculator": {
+  "ins": [
+   [
+    "Numbers (spaces, commas or new lines)",
+    "4 8 8 15 16 23 42"
+   ]
+  ],
+  "outs": [
+   [
+    "Mean (average)",
+    "16.5714"
+   ],
+   [
+    "Median",
+    "15"
+   ],
+   [
+    "Mode",
+    "8"
+   ],
+   [
+    "Range",
+    "38"
+   ],
+   [
+    "Sum",
+    "116"
+   ],
+   [
+    "Count",
+    "7"
+   ]
+  ]
+ },
+ "area-calculator": {
+  "ins": [
+   [
+    "Shape",
+    "Rectangle"
+   ],
+   [
+    "a: length, base or radius",
+    "5"
+   ],
+   [
+    "b: width or height",
+    "3"
+   ],
+   [
+    "c: top side (trapezoid only)",
+    "4"
+   ]
+  ],
+  "outs": [
+   [
+    "Area (square units)",
+    "15"
+   ],
+   [
+    "Perimeter",
+    "16"
+   ]
+  ]
+ },
+ "volume-calculator": {
+  "ins": [
+   [
+    "Shape",
+    "Box"
+   ],
+   [
+    "a: length or radius (cm)",
+    "30"
+   ],
+   [
+    "b: width (box) (cm)",
+    "20"
+   ],
+   [
+    "Height (cm)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Volume",
+    "6,000 cm³"
+   ],
+   [
+    "In litres",
+    "6 L"
+   ],
+   [
+    "In cubic metres",
+    "0.006 m³"
+   ]
+  ]
+ },
+ "ratio-calculator": {
+  "ins": [
+   [
+    "A",
+    "16"
+   ],
+   [
+    "B",
+    "9"
+   ],
+   [
+    "C (the new first value)",
+    "1920"
+   ]
+  ],
+  "outs": [
+   [
+    "D (so that A : B = C : D)",
+    "1,080"
+   ],
+   [
+    "A : B simplified",
+    "16 : 9"
+   ],
+   [
+    "A ÷ B",
+    "1.7778"
+   ]
+  ]
+ },
+ "lcm-gcf-calculator": {
+  "ins": [
+   [
+    "Whole numbers (spaces or commas)",
+    "12, 18, 30"
+   ]
+  ],
+  "outs": [
+   [
+    "Least common multiple (LCM)",
+    "180"
+   ],
+   [
+    "Greatest common factor (GCF)",
+    "6"
+   ]
+  ]
+ },
+ "rounding-calculator": {
+  "ins": [
+   [
+    "Number",
+    "1234.5678"
+   ],
+   [
+    "Round to",
+    "Decimal places"
+   ],
+   [
+    "Places, figures or multiple",
+    "2"
+   ]
+  ],
+  "outs": [
+   [
+    "Rounded",
+    "1234.57"
+   ],
+   [
+    "Difference",
+    "0.0022"
+   ]
+  ]
+ },
+ "square-footage-calculator": {
+  "ins": [
+   [
+    "Measure in",
+    "Feet"
+   ],
+   [
+    "Length",
+    "12"
+   ],
+   [
+    "Width",
+    "10"
+   ],
+   [
+    "Price per square unit (optional)",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Square feet",
+    "120"
+   ],
+   [
+    "Square metres",
+    "11.15"
+   ]
+  ]
+ },
  "age-calculator": {
   "ins": [
    [
