@@ -36,6 +36,10 @@ def c(i, label, value=True):
 
 
 SEX = s("sex", "Sex", ("f", "Female"), ("m", "Male"))
+UNIT = s("units", "Units", ("m", "cm / kg"), ("i", "feet / pounds"))
+# Fields that change with the unit switch (assets/toolbox.js converts them back to metric).
+MEASURE = {"h": "height", "w": "weight", "neck": "length", "waist": "length", "hip": "length"}
+SWITCHED = ("body-fat-calculator", "bmr-calculator", "ideal-weight-calculator")
 
 MONEY = [
     ("mortgage-calculator", "Mortgage Calculator",
@@ -141,20 +145,20 @@ HEALTH = [
      "Free body fat calculator using the US Navy tape measure method: enter height, neck, waist and hip measurements to get an estimate.",
      "Estimate body fat with a tape measure.",
      "This is the US Navy circumference method. Measure the waist at the navel for men and at the narrowest point for women. It can be several percent out either way.",
-     [SEX, n("h", "Height (cm)", 170), n("neck", "Neck (cm)", 34), n("waist", "Waist (cm)", 75), n("hip", "Hip (cm, women)", 98)],
+     [UNIT, SEX, n("h", "Height (cm)", 170), n("neck", "Neck (cm)", 34), n("waist", "Waist (cm)", 75), n("hip", "Hip (cm, women)", 98)],
      "var L=Math.log10,x=v.sex=='m'?495/(1.0324-.19077*L(v.waist-v.neck)+.15456*L(v.h))-450:495/(1.29579-.35004*L(v.waist+v.hip-v.neck)+.221*L(v.h))-450;return [['Estimated body fat',num(x)+'%']]"),
     ("bmr-calculator", "BMR Calculator",
      "Free BMR calculator: estimate the energy your body uses at rest with the Mifflin-St Jeor formula, in calories and kilojoules a day.",
      "Basal metabolic rate: energy used at rest.",
      "Mifflin-St Jeor: 10 × weight + 6.25 × height − 5 × age, then +5 for men or −161 for women. It is an estimate for adults.",
-     [SEX, n("age", "Age", 30), n("h", "Height (cm)", 170), n("w", "Weight (kg)", 68)],
+     [UNIT, SEX, n("age", "Age", 30), n("h", "Height (cm)", 170), n("w", "Weight (kg)", 68)],
      "var b=10*v.w+6.25*v.h-5*v.age+(v.sex=='m'?5:-161);return [['BMR',num(b,0)+' kcal a day'],['In kilojoules',num(b*4.184,0)+' kJ a day'],['Lightly active day (about)',num(b*1.375,0)+' kcal']]"),
     ("ideal-weight-calculator", "Ideal Weight Calculator",
      "Free ideal weight calculator: compare common height-based formulas with the healthy BMI weight range for adults, shown in kilograms.",
      "Compare common ideal weight formulas.",
      "The Devine and Robinson formulas were made for medical dosing, not as goals. A healthy weight is a range and depends on your build.",
-     [SEX, n("h", "Height (cm)", 170)],
-     "var o=Math.max(v.h/2.54-60,0),m=v.sex=='m',x=v.h/100;return [['Healthy BMI range',num(18.5*x*x)+' to '+num(24.9*x*x)+' kg'],['Devine formula',num((m?50:45.5)+2.3*o)+' kg'],['Robinson formula',num((m?52:49)+(m?1.9:1.7)*o)+' kg']]"),
+     [UNIT, SEX, n("h", "Height (cm)", 170)],
+     "var o=Math.max(v.h/2.54-60,0),m=v.sex=='m',x=v.h/100;return [['Healthy BMI range',wt(18.5*x*x,24.9*x*x)],['Devine formula',wt((m?50:45.5)+2.3*o)],['Robinson formula',wt((m?52:49)+(m?1.9:1.7)*o)]]"),
     ("pace-calculator", "Pace Calculator",
      "Free running pace calculator: enter distance and finish time to get your pace per kilometre and per mile, plus your average speed.",
      "Running and walking pace from distance and time.",
@@ -294,7 +298,7 @@ SCI_KEYS = ["7", "8", "9", "/", "(", "4", "5", "6", "*", ")", "1", "2", "3", "-"
 
 STYLE = """<style>.tool{margin:1.4rem 0;padding:1.2rem;border:1px solid var(--line);border-radius:16px;background:var(--panel);display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .tool label{display:grid;gap:.3rem;font-size:.85rem;color:var(--muted);align-content:start}.tool input,.tool select,.tool textarea{width:100%;font:inherit;color:var(--ink);background:#05070c;border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;min-height:2.8rem;color-scheme:dark}
-.tool label.wide,.tool .keys,.tool .again{grid-column:1/-1}.tool label.ck{display:flex;gap:.6rem;align-items:center}.tool label.ck input{width:1.2rem;min-height:1.2rem}
+.tool [hidden]{display:none!important}.tool label.wide,.tool .keys,.tool .again{grid-column:1/-1}.tool label.ck{display:flex;gap:.6rem;align-items:center}.tool label.ck input{width:1.2rem;min-height:1.2rem}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}.keys button,.again button{font:600 1rem Archivo,sans-serif;min-height:2.8rem;border-radius:10px;border:1px solid var(--line);background:#05070c;color:var(--ink);cursor:pointer}
 .out{margin:0 0 1.4rem;border-left:3px solid var(--gold);background:rgba(212,175,55,.07);border-radius:0 12px 12px 0;padding:.4rem 1.2rem}.out div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
 .out div:last-child{border:0}.out dt{color:var(--muted)}.out dd{margin:0;font-weight:600;overflow-wrap:anywhere;text-align:right}.out div:first-child dd{font:600 1.7rem "Cormorant Garamond",Georgia,serif;color:var(--gold-hi)}
@@ -340,8 +344,16 @@ def directory(prefix="", cards=False):
     return out
 
 
-def _field(f):
+def _field(f, switched=False):
     i, label, kind, value = f
+    q = MEASURE.get(i) if switched else None
+    if q:
+        box = f'<input type="number" id="{i}" data-q="{q}" value="{value}" step="any" inputmode="decimal">'
+        out = f'<label{" data-metric" if q == "height" else ""}>{html.escape(label)}{box}</label>'
+        if q == "height":
+            out += ''.join(f'<label data-imperial hidden>{t}<input type="number" id="{x}" value="{v}" step="any" inputmode="decimal"></label>'
+                           for x, t, v in (("ft", "Height (feet)", 5), ("inch", "Height (inches)", 7)))
+        return out
     if kind == "check":
         return f'<label class="ck"><input type="checkbox" id="{i}"{" checked" if value else ""}>{html.escape(label)}</label>'
     if kind == "select":
@@ -372,7 +384,7 @@ def write(site):
             body = (STYLE + f'<p class="crumbs"><a href="../">Home</a> › <a href="./">Calculators</a> › {html.escape(name)}</p>'
                     f'<p class="k">{group}</p><h1>{html.escape(name)}</h1><p>{lead}</p>'
                     + (BMI_CTA if slug == "bmi-calculator" else
-                       f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f) for f in fields)}{keys}</form>'
+                       f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f, slug in SWITCHED) for f in fields)}{keys}</form>'
                        '<noscript><p>Please turn on JavaScript to use this calculator.</p></noscript>'
                        '<dl class="out" id="out" aria-live="polite"></dl>'
                        '<div class="savebar" id="savebar" role="group" aria-label="Save your result"><button type="button" data-save="txt">Save as text file</button>'
@@ -381,7 +393,7 @@ def write(site):
                     f'<h2>How it works</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
                     f'{guide_html}'
                     f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
-                    + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js"></script><script>tool(function(v){{{code}}})</script>'))
+                    + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=2"></script><script>tool(function(v){{{code}}})</script>'))
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,
                    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

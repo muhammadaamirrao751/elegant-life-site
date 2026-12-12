@@ -11,6 +11,12 @@ function money(x) {
 function pmt(amount, r, n) { return r ? amount * r / (1 - Math.pow(1 + r, -n)) : amount / n; }
 /* Starting sum plus a payment at the end of each period. */
 function grow(start, pay, r, n) { var f = Math.pow(1 + r, n); return start * f + (r ? pay * (f - 1) / r : pay * n); }
+var IMP = false, LB = 0.45359237;
+/* A weight, or a weight range, in the chosen unit. */
+function wt(a, b) {
+  var k = IMP ? 1 / LB : 1;
+  return num(a * k) + (b == null ? '' : ' to ' + num(b * k)) + (IMP ? ' lb' : ' kg');
+}
 function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
 function hms(s) {
   s = Math.round(s);
@@ -121,6 +127,25 @@ function tool(calculate) {
       sel.value = n ? 'Length|foot' : 'Length|metre';
     });
   }
+  var units = document.getElementById('units');
+  function switchUnits() {
+    IMP = units.value === 'i';
+    [].forEach.call(form.querySelectorAll('input[data-q]'), function (e) {
+      var q = e.getAttribute('data-q'), text = e.parentNode.firstChild, v = +e.value;
+      if (q === 'height') {
+        var ft = document.getElementById('ft'), inch = document.getElementById('inch');
+        if (IMP) { var t = Math.round(v / 2.54); ft.value = Math.floor(t / 12); inch.value = t % 12; }
+        else e.value = Math.round((+ft.value * 12 + +inch.value) * 2.54);
+        return;
+      }
+      var size = q === 'weight' ? LB : 2.54;
+      e.value = Math.round((IMP ? v / size : v * size) * 10) / 10;
+      text.textContent = text.textContent.replace(/\((cm|kg|inches|lb)/, '(' + (q === 'weight' ? (IMP ? 'lb' : 'kg') : (IMP ? 'inches' : 'cm')));
+    });
+    [].forEach.call(form.querySelectorAll('[data-imperial]'), function (l) { l.hidden = !IMP; });
+    [].forEach.call(form.querySelectorAll('[data-metric]'), function (l) { l.hidden = IMP; });
+  }
+  if (units) units.addEventListener('change', switchUnits);
   function values() {
     var v = {};
     [].forEach.call(form.querySelectorAll('input,select,textarea'), function (e) {
@@ -129,6 +154,12 @@ function tool(calculate) {
       else if (e.type === 'date') v[e.id] = e.value ? Date.parse(e.value + 'T00:00:00Z') : NaN;
       else v[e.id] = e.value;
     });
+    if (IMP) {
+      [].forEach.call(form.querySelectorAll('input[data-q]'), function (e) {
+        var q = e.getAttribute('data-q');
+        v[e.id] = q === 'height' ? (v.ft * 12 + v.inch) * 2.54 : v[e.id] * (q === 'weight' ? LB : 2.54);
+      });
+    }
     return v;
   }
   var last = [];
@@ -136,6 +167,7 @@ function tool(calculate) {
     var r = [];
     [].forEach.call(form.querySelectorAll('input,select,textarea'), function (e) {
       var l = e.closest('label'), name = e.id, val;
+      if (l && l.hidden) return;
       if (l) [].some.call(l.childNodes, function (n) { if (n.nodeType === 3 && n.textContent.trim()) { name = n.textContent.trim(); return true; } });
       if (e.type === 'checkbox') val = e.checked ? 'Yes' : 'No';
       else if (e.tagName === 'SELECT') val = e.options[e.selectedIndex].text;
