@@ -1,0 +1,25 @@
+# Project task register
+
+Last reviewed: 12 December 2026
+
+This file is a triage index, not a replacement for `muse/board.md`. Owner-to-Muse content jobs remain in `muse/board.md`. Muse must continue to follow `muse/autopilot.md` and its explicit file allowlist.
+
+## Open items visible in the current repository notes
+
+### Content and editorial
+- [ ] Create a new matching image for the guide currently titled **7 Ways to Care for Hair as It Grows**. The existing Pinterest pin/image must not be replaced or deleted without owner approval. Source: `muse/board.md` (10 Dec note); `muse/report.md` (12 Dec report).
+- [ ] Continue thin home and fashion guide improvements under Muse's daily limit and instructions. The 12 Dec report says 40 thin guides remain. Source: `muse/report.md`.
+- [ ] Continue the Pinterest destination-link checks from the next item recorded in `muse/board.md`. The 12 Dec report says the first five listed IDs already pointed to their live site pages; next listed ID is `727963`. Follow the current board instructions and rate limits.
+
+### Technical and governance
+- [ ] Confirm the actual production hosting provider and deployment settings. `README.md` says Netlify publishes the site; repository metadata also indicates GitHub Pages is enabled and a `CNAME` file exists. Do not change deployment settings until confirmed.
+- [ ] Run the calculator CI suite on the current `main` branch and record the result with the run URL/commit. This review inspected the test definitions but did not execute the workflow.
+- [ ] Complete a formula-by-formula review of calculator logic against authoritative references where needed. Use `CALCULATOR_FORMULA_REFERENCE.md` to record source, assumptions, units, rounding and edge cases.
+- [ ] Review whether calculator pages with health, tax, legal or financial implications have appropriate jurisdiction, date, limitation and safety wording. Do not add unsupported professional claims.
+
+## Working rules
+- New work should have an owner, scope, acceptance criteria and target branch.
+- Prefer small pull requests; keep generated output separate from source changes.
+- Do not add code, deployment, publishing, spending or account changes to this register as approved work. Approval must be explicit in the conversation.
+- Update this file only when task status genuinely changes. Record completed work in `CHANGELOG.md` or the relevant project report.
+- Do not duplicate or contradict Muse's live task board.
