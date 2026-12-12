@@ -14,7 +14,9 @@ This file is a triage index, not a replacement for `muse/board.md`. Owner-to-Mus
 ### Technical and governance
 - [x] Hosting confirmed: GitHub Pages behind Cloudflare (live headers, 12 Dec).
 - [x] Calculator CI passed on `75b643f`: https://github.com/muhammadaamirrao751/elegant-life-site/actions/runs/48952385973
-- [ ] Confirm the first timed robot run after the timer change (`a211919`).
+- [x] Outside timer set up and seen working (run 41, 12 Dec).
+- [ ] Confirm the first 6-hour run from the outside timer.
+- [ ] Before 12 December 2027: replace the timer's GitHub key.
 - [ ] Shop deal ending 14 December: check it is hidden afterwards.
 - [ ] Find why the 12 Dec beauty pins have no new guide pages.
 - [ ] Complete a formula-by-formula review of calculator logic against authoritative references where needed. Use `CALCULATOR_FORMULA_REFERENCE.md` to record source, assumptions, units, rounding and edge cases.
