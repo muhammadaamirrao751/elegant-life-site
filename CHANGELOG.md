@@ -36,5 +36,9 @@ This log records changes to the shared documentation layer. It is not a replacem
 - Shop deal ending 14 December. Real phone, Search Console, keyword volumes, formulas against every source.
 - Not built: inventory items marked Hold, some P2 (water intake, clothing, shoe and ring sizes) and P3.
 
+## 2026-12-12: Makeup guide made fuller (Claude, owner approved)
+- Added three sections and one question to "7 Ways to Make Your Makeup Last All Day" (source: `pipeline/extras.py`), based on Search Console searches.
+- Checked: `tests/test_site.py` passed; phone-width preview. Not checked: effect on ranking.
+
 ## Update convention
 For each future entry include date, concise change summary, files affected, validation performed and any known limitation. Link to the pull request or commit when available.

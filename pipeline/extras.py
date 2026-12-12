@@ -15,6 +15,14 @@ EXTRA = {
                 "Use a small amount of foundation, press it in with a damp sponge or brush, and add more only where you need it. Press a light dusting of powder into the areas that crease or shine, often the sides of the nose, the forehead and under the eyes."]),
             ("What should you do during the day?", [
                 "Blot shine with a tissue or blotting paper, pressing instead of rubbing. Try not to touch your face. Carry only what you will use, such as your lip colour and a small concealer."]),
+            ("How do you make makeup last without setting spray?", [
+                "Setting spray is optional. Give skincare and sunscreen time to settle, use a thin layer of primer, then press foundation in with a damp sponge instead of sweeping it on.",
+                "Set only the places that usually move, such as the sides of the nose, the chin and under the eyes. Press loose powder in lightly, wait a minute, then brush away the extra. Cream blush lasts longer with a little powder blush of a similar shade over it."]),
+            ("How do you help lips and eyes last longer?", [
+                "For lips, fill them in with lip liner, apply a thin coat of lipstick, blot with a tissue and add a second thin coat.",
+                "For eyes, keep eyelids free of rich cream, use an eyeshadow primer or a touch of concealer, and set it before shadow. Choose waterproof mascara and liner for humid days or watery eyes."]),
+            ("How do you touch up without it looking heavy?", [
+                "Blot first, so you are not adding powder on top of oil. If a patch has worn away, dab on a very small amount of concealer with a fingertip and press the edges until they blend. Add powder only where shine comes back."]),
         ],
         "table": (("Skin or situation", "What may help", "What to ease up on"), [
             ("Oily", "Blotting, powder on the centre of the face", "Heavy creams under makeup"),
@@ -26,6 +34,7 @@ EXTRA = {
             ("How can I make makeup last without setting spray or powder?", "Start with moisturiser that has fully settled, use a primer, and apply very thin layers of long-wear products. Press each layer in with a clean sponge, then blot gently with a tissue."),
             ("Does primer make makeup last longer?", "It can help foundation sit more smoothly and move less, but results differ with skin type and products. Test it on one side of your face for a day and compare."),
             ("Why does my makeup slide off?", "Common reasons are skincare that has not settled, layers that are too thick, oil, heat and touching your face. Change one thing at a time to find yours."),
+            ("Should powder go on before or after foundation?", "Most routines put powder after liquid or cream foundation, to set it. Powder foundation is applied on its own or over primer."),
         ],
         "related": ["vitamin-c-vs-retinol-which-one-wins", "7-summer-skincare-tips-for-healthy-glowing-skin", "6-easy-makeup-steps-for-beginners"],
     },
