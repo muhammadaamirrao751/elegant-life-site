@@ -584,7 +584,7 @@
    "slug": "hours-calculator",
    "in": {
     "in": "22:00",
-    "out": "06:00",
+    "finish": "06:00",
     "br": 30,
     "rate": 20
    },

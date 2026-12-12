@@ -6,6 +6,15 @@ import toolbox
 
 
 class Site(unittest.TestCase):
+    def test_no_input_box_takes_the_name_of_the_form_or_results(self):
+        taken = []
+        for _, _, items in toolbox.GROUPS:
+            for slug, *_, fields, code in items:
+                ids = [f[0] for f in fields]
+                if {"calc", "out"} & set(ids) or len(ids) != len(set(ids)):
+                    taken.append(slug)
+        self.assertEqual(taken, [])
+
     def test_search_engines_are_told_about_every_calculator(self):
         import indexnow
         for slug in toolbox.slugs():
