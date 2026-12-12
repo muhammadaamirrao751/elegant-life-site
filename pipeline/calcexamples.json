@@ -509,6 +509,228 @@
    ]
   ]
  },
+ "discount-calculator": {
+  "ins": [
+   [
+    "Original price",
+    "80"
+   ],
+   [
+    "Discount (%)",
+    "25"
+   ],
+   [
+    "Extra discount (%)",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Sale price",
+    "60.00"
+   ],
+   [
+    "You save",
+    "20.00"
+   ],
+   [
+    "Total discount",
+    "25%"
+   ]
+  ]
+ },
+ "tip-calculator": {
+  "ins": [
+   [
+    "Bill amount",
+    "90"
+   ],
+   [
+    "Tip (%)",
+    "10"
+   ],
+   [
+    "People",
+    "3"
+   ]
+  ],
+  "outs": [
+   [
+    "Each person pays",
+    "33.00"
+   ],
+   [
+    "Tip",
+    "9.00"
+   ],
+   [
+    "Total with tip",
+    "99.00"
+   ],
+   [
+    "Tip per person",
+    "3.00"
+   ]
+  ]
+ },
+ "savings-calculator": {
+  "ins": [
+   [
+    "Savings goal",
+    "20000"
+   ],
+   [
+    "Saved so far",
+    "2000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "4"
+   ],
+   [
+    "Years to reach it",
+    "3"
+   ]
+  ],
+  "outs": [
+   [
+    "Save each month",
+    "464.77"
+   ],
+   [
+    "Months",
+    "36"
+   ],
+   [
+    "You add in total",
+    "16,731.54"
+   ],
+   [
+    "Interest earned",
+    "1,268.46"
+   ]
+  ]
+ },
+ "credit-card-payoff-calculator": {
+  "ins": [
+   [
+    "Card balance",
+    "3000"
+   ],
+   [
+    "Interest rate (% a year)",
+    "20"
+   ],
+   [
+    "Pay it off in (months)",
+    "12"
+   ]
+  ],
+  "outs": [
+   [
+    "Monthly payment",
+    "277.90"
+   ],
+   [
+    "Total interest",
+    "334.84"
+   ],
+   [
+    "Total paid",
+    "3,334.84"
+   ]
+  ]
+ },
+ "down-payment-calculator": {
+  "ins": [
+   [
+    "Home price",
+    "500000"
+   ],
+   [
+    "Down payment (%)",
+    "20"
+   ],
+   [
+    "Buying costs (% of price)",
+    "3"
+   ]
+  ],
+  "outs": [
+   [
+    "Cash needed upfront",
+    "115,000.00"
+   ],
+   [
+    "Down payment",
+    "100,000.00"
+   ],
+   [
+    "Buying costs",
+    "15,000.00"
+   ],
+   [
+    "Loan amount",
+    "400,000.00"
+   ]
+  ]
+ },
+ "roi-calculator": {
+  "ins": [
+   [
+    "Amount invested",
+    "10000"
+   ],
+   [
+    "Final value",
+    "13000"
+   ],
+   [
+    "Years held",
+    "3"
+   ]
+  ],
+  "outs": [
+   [
+    "Return on investment",
+    "30%"
+   ],
+   [
+    "Gain or loss",
+    "3,000.00"
+   ],
+   [
+    "Yearly rate (compound)",
+    "9.14%"
+   ]
+  ]
+ },
+ "margin-calculator": {
+  "ins": [
+   [
+    "Cost",
+    "60"
+   ],
+   [
+    "Selling price",
+    "100"
+   ]
+  ],
+  "outs": [
+   [
+    "Profit margin",
+    "40%"
+   ],
+   [
+    "Profit",
+    "40.00"
+   ],
+   [
+    "Markup",
+    "66.67%"
+   ]
+  ]
+ },
  "bmi-calculator": {
   "ins": [
    [
