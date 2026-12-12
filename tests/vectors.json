@@ -1,0 +1,1130 @@
+{
+ "answers": [
+  {
+   "slug": "mortgage-calculator",
+   "in": {
+    "price": 125000,
+    "dep": 25000,
+    "rate": 6,
+    "years": 30
+   },
+   "out": {
+    "Monthly repayment": "599.55"
+   }
+  },
+  {
+   "slug": "loan-calculator",
+   "in": {
+    "amt": 10000,
+    "rate": 12,
+    "m": 12
+   },
+   "out": {
+    "Monthly payment": "888.49"
+   }
+  },
+  {
+   "slug": "loan-calculator",
+   "in": {
+    "amt": 1200,
+    "rate": 0,
+    "m": 12
+   },
+   "out": {
+    "Monthly payment": "100.00",
+    "Total interest": "0.00"
+   }
+  },
+  {
+   "slug": "auto-loan-calculator",
+   "in": {
+    "price": 13000,
+    "down": 2000,
+    "trade": 1000,
+    "tax": 0,
+    "rate": 0,
+    "m": 50
+   },
+   "out": {
+    "Monthly payment": "200.00",
+    "Amount borrowed": "10,000.00"
+   }
+  },
+  {
+   "slug": "interest-calculator",
+   "in": {
+    "p": 10000,
+    "rate": 5,
+    "years": 3
+   },
+   "out": {
+    "Interest": "1,500.00",
+    "Total": "11,500.00"
+   }
+  },
+  {
+   "slug": "payment-calculator",
+   "in": {
+    "amt": 1000,
+    "rate": 0,
+    "pay": 100
+   },
+   "out": {
+    "Time to pay off": "0 years 10 months",
+    "Total interest": "0.00"
+   }
+  },
+  {
+   "slug": "retirement-calculator",
+   "in": {
+    "age": 30,
+    "ret": 31,
+    "have": 1000,
+    "add": 100,
+    "rate": 0,
+    "last": 10
+   },
+   "out": {
+    "Savings at retirement": "2,200.00",
+    "You put in": "2,200.00"
+   }
+  },
+  {
+   "slug": "amortization-calculator",
+   "in": {
+    "amt": 10000,
+    "rate": 12,
+    "years": 1
+   },
+   "out": {
+    "Monthly payment": "888.49"
+   }
+  },
+  {
+   "slug": "investment-calculator",
+   "in": {
+    "have": 1000,
+    "add": 100,
+    "rate": 0,
+    "years": 1
+   },
+   "out": {
+    "Future value": "2,200.00"
+   }
+  },
+  {
+   "slug": "inflation-calculator",
+   "in": {
+    "amt": 1000,
+    "rate": 10,
+    "years": 2
+   },
+   "out": {
+    "Cost in the future": "1,210.00",
+    "Buying power of this amount then": "826.45"
+   }
+  },
+  {
+   "slug": "finance-calculator",
+   "in": {
+    "pv": 1000,
+    "pay": 100,
+    "rate": 10,
+    "k": 2
+   },
+   "out": {
+    "Future value": "1,420.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 70000,
+    "br": "0 0\n20000 15\n50000 30"
+   },
+   "out": {
+    "Tax": "10,500.00",
+    "Income after tax": "59,500.00",
+    "Average rate": "15%"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 0,
+    "br": "0 0\n20000 15"
+   },
+   "out": {
+    "Tax": "0.00",
+    "Average rate": "0%"
+   }
+  },
+  {
+   "slug": "compound-interest-calculator",
+   "in": {
+    "p": 1000,
+    "rate": 10,
+    "years": 2,
+    "k": "1"
+   },
+   "out": {
+    "Total": "1,210.00"
+   }
+  },
+  {
+   "slug": "salary-calculator",
+   "in": {
+    "amt": 30,
+    "per": "h",
+    "hw": 40,
+    "dw": 5
+   },
+   "out": {
+    "Yearly": "62,400.00",
+    "Monthly": "5,200.00"
+   }
+  },
+  {
+   "slug": "interest-rate-calculator",
+   "in": {
+    "amt": 10000,
+    "pay": 888.49,
+    "m": 12
+   },
+   "out": {
+    "Interest rate a year": "12%"
+   }
+  },
+  {
+   "slug": "sales-tax-calculator",
+   "in": {
+    "p": 110,
+    "rate": 10,
+    "mode": "rem"
+   },
+   "out": {
+    "Price without tax": "100.00",
+    "Tax": "10.00"
+   }
+  },
+  {
+   "slug": "discount-calculator",
+   "in": {
+    "p": 80,
+    "off": 20,
+    "off2": 10
+   },
+   "out": {
+    "Sale price": "57.60",
+    "Total discount": "28%"
+   }
+  },
+  {
+   "slug": "tip-calculator",
+   "in": {
+    "bill": 90,
+    "pc": 10,
+    "who": 3
+   },
+   "out": {
+    "Each person pays": "33.00"
+   }
+  },
+  {
+   "slug": "savings-calculator",
+   "in": {
+    "goal": 1200,
+    "have": 0,
+    "rate": 0,
+    "years": 1
+   },
+   "out": {
+    "Save each month": "100.00"
+   }
+  },
+  {
+   "slug": "credit-card-payoff-calculator",
+   "in": {
+    "bal": 1200,
+    "rate": 0,
+    "m": 12
+   },
+   "out": {
+    "Monthly payment": "100.00"
+   }
+  },
+  {
+   "slug": "down-payment-calculator",
+   "in": {
+    "price": 500000,
+    "pc": 20,
+    "cost": 3
+   },
+   "out": {
+    "Cash needed upfront": "115,000.00"
+   }
+  },
+  {
+   "slug": "roi-calculator",
+   "in": {
+    "cost": 100,
+    "end": 121,
+    "years": 2
+   },
+   "out": {
+    "Return on investment": "21%",
+    "Yearly rate (compound)": "10%"
+   }
+  },
+  {
+   "slug": "margin-calculator",
+   "in": {
+    "cost": 60,
+    "price": 100
+   },
+   "out": {
+    "Profit margin": "40%",
+    "Markup": "66.67%"
+   }
+  },
+  {
+   "slug": "body-fat-calculator",
+   "in": {
+    "sex": "m",
+    "h": 178,
+    "neck": 38,
+    "waist": 86,
+    "hip": 98
+   },
+   "out": {
+    "Estimated body fat": "17.2%"
+   }
+  },
+  {
+   "slug": "bmr-calculator",
+   "in": {
+    "sex": "m",
+    "age": 30,
+    "h": 180,
+    "w": 80
+   },
+   "out": {
+    "BMR": "1,780 kcal a day"
+   }
+  },
+  {
+   "slug": "ideal-weight-calculator",
+   "in": {
+    "sex": "m",
+    "h": 177.8
+   },
+   "out": {
+    "Devine formula": "73 kg",
+    "Robinson formula": "71 kg"
+   }
+  },
+  {
+   "slug": "pace-calculator",
+   "in": {
+    "km": 10,
+    "h": 0,
+    "mi": 50,
+    "sec": 0
+   },
+   "out": {
+    "Pace per km": "5:00",
+    "Speed": "12 km/h"
+   }
+  },
+  {
+   "slug": "pregnancy-calculator",
+   "in": {
+    "lmp": "2026-01-01",
+    "cyc": 28
+   },
+   "out": {
+    "Estimated due date": "2026-10-08"
+   }
+  },
+  {
+   "slug": "pregnancy-conception-calculator",
+   "in": {
+    "due": "2026-10-08"
+   },
+   "out": {
+    "Likely conception date": "2026-01-15"
+   }
+  },
+  {
+   "slug": "due-date-calculator",
+   "in": {
+    "m": "280",
+    "x": "2026-01-01"
+   },
+   "out": {
+    "Estimated due date": "2026-10-08"
+   }
+  },
+  {
+   "slug": "tdee-calculator",
+   "in": {
+    "sex": "m",
+    "age": 30,
+    "h": 180,
+    "w": 80,
+    "act": "1.2"
+   },
+   "out": {
+    "Calories a day to stay the same": "2,136 kcal"
+   }
+  },
+  {
+   "slug": "macro-calculator",
+   "in": {
+    "cal": 2000,
+    "split": "20-30-50"
+   },
+   "out": {
+    "Protein": "100 g",
+    "Fat": "67 g",
+    "Carbohydrate": "250 g"
+   }
+  },
+  {
+   "slug": "protein-calculator",
+   "in": {
+    "sex": "f",
+    "w": 60,
+    "use": "base"
+   },
+   "out": {
+    "Protein a day": "45 g"
+   }
+  },
+  {
+   "slug": "calories-burned-calculator",
+   "in": {
+    "met": "7.0",
+    "w": 70,
+    "min": 60
+   },
+   "out": {
+    "Calories used": "490 kcal"
+   }
+  },
+  {
+   "slug": "target-heart-rate-calculator",
+   "in": {
+    "age": 40
+   },
+   "out": {
+    "Moderate zone": "90 to 126 beats a minute"
+   }
+  },
+  {
+   "slug": "ovulation-calculator",
+   "in": {
+    "lmp": "2026-01-01",
+    "cyc": 28
+   },
+   "out": {
+    "Estimated ovulation": "2026-01-15"
+   }
+  },
+  {
+   "slug": "period-calculator",
+   "in": {
+    "lmp": "2026-01-01",
+    "cyc": 28,
+    "len": 5
+   },
+   "out": {
+    "Next period": "2026-01-29 to 2026-02-02"
+   }
+  },
+  {
+   "slug": "scientific-calculator",
+   "in": {
+    "x": "(2+3)*4^2"
+   },
+   "out": {
+    "Result": "80"
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "a": 1,
+    "b": 2,
+    "op": "+",
+    "c": 1,
+    "d": 3
+   },
+   "out": {
+    "Answer": "5/6"
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "a": -1,
+    "b": 2,
+    "op": "*",
+    "c": 1,
+    "d": 2
+   },
+   "out": {
+    "Answer": "-1/4"
+   }
+  },
+  {
+   "slug": "percentage-calculator",
+   "in": {
+    "a": 20,
+    "b": 80
+   },
+   "out": {
+    "20% of 80": "16"
+   }
+  },
+  {
+   "slug": "random-number-generator",
+   "in": {
+    "lo": 7,
+    "hi": 7,
+    "k": 1
+   },
+   "out": {
+    "Your numbers": "7"
+   }
+  },
+  {
+   "slug": "triangle-calculator",
+   "in": {
+    "a": 3,
+    "b": 4,
+    "c": 5
+   },
+   "out": {
+    "Area": "6",
+    "Perimeter": "12"
+   }
+  },
+  {
+   "slug": "standard-deviation-calculator",
+   "in": {
+    "x": "2 4 4 4 5 5 7 9"
+   },
+   "out": {
+    "Population standard deviation": "2",
+    "Mean": "5"
+   }
+  },
+  {
+   "slug": "age-calculator",
+   "in": {
+    "b": "2000-02-29",
+    "on": "2026-02-27"
+   },
+   "out": {
+    "Days to next birthday": "1"
+   }
+  },
+  {
+   "slug": "age-calculator",
+   "in": {
+    "b": "2000-02-29",
+    "on": "2026-02-28"
+   },
+   "out": {
+    "Age": "26 years 0 months 0 days",
+    "Days to next birthday": "0"
+   }
+  },
+  {
+   "slug": "age-calculator",
+   "in": {
+    "b": "1990-05-10",
+    "on": "2026-05-09"
+   },
+   "out": {
+    "Age": "35 years 11 months 29 days",
+    "Days to next birthday": "1"
+   }
+  },
+  {
+   "slug": "date-calculator",
+   "in": {
+    "a": "2026-01-01",
+    "b": "2026-12-31",
+    "add": -1
+   },
+   "out": {
+    "Days between": "364",
+    "Weekdays": "260",
+    "Start date plus -1 days": "2025-12-31"
+   }
+  },
+  {
+   "slug": "time-calculator",
+   "in": {
+    "h1": 2,
+    "m1": 45,
+    "s1": 0,
+    "op": "1",
+    "h2": 1,
+    "m2": 30,
+    "s2": 0
+   },
+   "out": {
+    "Answer": "4:15:00"
+   }
+  },
+  {
+   "slug": "hours-calculator",
+   "in": {
+    "in": "22:00",
+    "out": "06:00",
+    "br": 30,
+    "rate": 20
+   },
+   "out": {
+    "Hours worked": "7 h 30 min",
+    "Pay before tax": "150.00"
+   }
+  },
+  {
+   "slug": "gpa-calculator",
+   "in": {
+    "x": "A 3\nB 3"
+   },
+   "out": {
+    "GPA": "3.5"
+   }
+  },
+  {
+   "slug": "grade-calculator",
+   "in": {
+    "x": "80 50",
+    "goal": 90
+   },
+   "out": {
+    "Needed on the remaining 50%": "100%"
+   }
+  },
+  {
+   "slug": "concrete-calculator",
+   "in": {
+    "l": 3,
+    "w": 2,
+    "th": 10,
+    "y": 10,
+    "spare": 0
+   },
+   "out": {
+    "Concrete needed": "0.6 m³",
+    "Premix bags": "60"
+   }
+  },
+  {
+   "slug": "subnet-calculator",
+   "in": {
+    "ip": "10.1.2.3",
+    "p": 20
+   },
+   "out": {
+    "Network": "10.1.0.0/20",
+    "Usable hosts": "4,094"
+   }
+  },
+  {
+   "slug": "password-generator",
+   "in": {
+    "k": 12,
+    "lo": true,
+    "up": false,
+    "di": false,
+    "sy": false
+   },
+   "out": {}
+  },
+  {
+   "slug": "conversion-calculator",
+   "in": {
+    "x": -40,
+    "from": "Temperature|Celsius",
+    "to": "Temperature|Fahrenheit"
+   },
+   "out": {
+    "Result": "-40 Fahrenheit"
+   }
+  },
+  {
+   "slug": "average-calculator",
+   "in": {
+    "x": "4 8 8 15"
+   },
+   "out": {
+    "Mean (average)": "8.75",
+    "Median": "8",
+    "Mode": "8"
+   }
+  },
+  {
+   "slug": "area-calculator",
+   "in": {
+    "shape": "tri",
+    "a": 6,
+    "b": 4
+   },
+   "out": {
+    "Area (square units)": "12"
+   }
+  },
+  {
+   "slug": "volume-calculator",
+   "in": {
+    "shape": "box",
+    "a": 10,
+    "b": 10,
+    "h": 10
+   },
+   "out": {
+    "In litres": "1 L"
+   }
+  },
+  {
+   "slug": "ratio-calculator",
+   "in": {
+    "a": 16,
+    "b": 9,
+    "c": 1920
+   },
+   "out": {
+    "D (so that A : B = C : D)": "1,080"
+   }
+  },
+  {
+   "slug": "lcm-gcf-calculator",
+   "in": {
+    "x": "12, 18, 30"
+   },
+   "out": {
+    "Least common multiple (LCM)": "180",
+    "Greatest common factor (GCF)": "6"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": -2.345,
+    "how": "dp",
+    "k": 2
+   },
+   "out": {
+    "Rounded": "-2.35"
+   }
+  },
+  {
+   "slug": "square-footage-calculator",
+   "in": {
+    "u": "ft",
+    "l": 12,
+    "w": 10,
+    "price": 0
+   },
+   "out": {
+    "Square feet": "120"
+   }
+  },
+  {
+   "slug": "fuel-cost-calculator",
+   "in": {
+    "u": "km",
+    "dist": 300,
+    "use": 8,
+    "price": 2,
+    "who": 1
+   },
+   "out": {
+    "Trip fuel cost": "48.00"
+   }
+  },
+  {
+   "slug": "sleep-calculator",
+   "in": {
+    "wake": "07:00",
+    "fall": 15
+   },
+   "out": {
+    "Bedtime for 8 hours": "10:45 pm"
+   }
+  },
+  {
+   "slug": "day-of-the-week-calculator",
+   "in": {
+    "x": "2027-01-01"
+   },
+   "out": {
+    "Day of the week": "Friday"
+   }
+  },
+  {
+   "slug": "speed-calculator",
+   "in": {
+    "dist": 100,
+    "unit": "km",
+    "hr": 1,
+    "min": 15,
+    "sec": 0
+   },
+   "out": {
+    "Kilometres per hour": "80"
+   }
+  },
+  {
+   "slug": "tile-calculator",
+   "in": {
+    "l": 3,
+    "w": 2,
+    "tl": 50,
+    "tw": 50,
+    "spare": 0,
+    "box": 10
+   },
+   "out": {
+    "Tiles to buy": "24",
+    "Boxes": "3"
+   }
+  },
+  {
+   "slug": "mulch-calculator",
+   "in": {
+    "l": 5,
+    "w": 2,
+    "dep": 10,
+    "bag": 50
+   },
+   "out": {
+    "Bags to buy": "20"
+   }
+  },
+  {
+   "slug": "gravel-calculator",
+   "in": {
+    "l": 10,
+    "w": 1,
+    "dep": 5,
+    "den": 1.6
+   },
+   "out": {
+    "Gravel needed": "0.8 tonnes"
+   }
+  }
+ ],
+ "refused": [
+  {
+   "slug": "mortgage-calculator",
+   "in": {
+    "price": 100000,
+    "dep": 200000
+   }
+  },
+  {
+   "slug": "mortgage-calculator",
+   "in": {
+    "years": 0
+   }
+  },
+  {
+   "slug": "mortgage-calculator",
+   "in": {
+    "price": -1
+   }
+  },
+  {
+   "slug": "mortgage-calculator",
+   "in": {
+    "rate": -2
+   }
+  },
+  {
+   "slug": "mortgage-calculator",
+   "in": {
+    "price": ""
+   }
+  },
+  {
+   "slug": "loan-calculator",
+   "in": {
+    "amt": -5000
+   }
+  },
+  {
+   "slug": "loan-calculator",
+   "in": {
+    "rate": -9
+   }
+  },
+  {
+   "slug": "loan-calculator",
+   "in": {
+    "m": 0
+   }
+  },
+  {
+   "slug": "loan-calculator",
+   "in": {
+    "m": 12.5
+   }
+  },
+  {
+   "slug": "auto-loan-calculator",
+   "in": {
+    "price": 1000,
+    "down": 5000
+   }
+  },
+  {
+   "slug": "interest-calculator",
+   "in": {
+    "p": -100
+   }
+  },
+  {
+   "slug": "interest-calculator",
+   "in": {
+    "years": -3
+   }
+  },
+  {
+   "slug": "payment-calculator",
+   "in": {
+    "amt": -1
+   }
+  },
+  {
+   "slug": "payment-calculator",
+   "in": {
+    "amt": 8000,
+    "rate": 18,
+    "pay": 1
+   }
+  },
+  {
+   "slug": "retirement-calculator",
+   "in": {
+    "age": 70,
+    "ret": 65
+   }
+  },
+  {
+   "slug": "amortization-calculator",
+   "in": {
+    "years": 0
+   }
+  },
+  {
+   "slug": "amortization-calculator",
+   "in": {
+    "years": 200
+   }
+  },
+  {
+   "slug": "salary-calculator",
+   "in": {
+    "hw": 0
+   }
+  },
+  {
+   "slug": "salary-calculator",
+   "in": {
+    "dw": 8
+   }
+  },
+  {
+   "slug": "interest-rate-calculator",
+   "in": {
+    "m": 0
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "br": "hello world"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": -1
+   }
+  },
+  {
+   "slug": "body-fat-calculator",
+   "in": {
+    "sex": "m",
+    "neck": 80,
+    "waist": 75
+   }
+  },
+  {
+   "slug": "body-fat-calculator",
+   "in": {
+    "sex": "m",
+    "neck": 34,
+    "waist": 35
+   }
+  },
+  {
+   "slug": "bmr-calculator",
+   "in": {
+    "age": -5
+   }
+  },
+  {
+   "slug": "bmr-calculator",
+   "in": {
+    "h": 0,
+    "w": 0
+   }
+  },
+  {
+   "slug": "ideal-weight-calculator",
+   "in": {
+    "h": 0
+   }
+  },
+  {
+   "slug": "pace-calculator",
+   "in": {
+    "km": 0
+   }
+  },
+  {
+   "slug": "pace-calculator",
+   "in": {
+    "km": -5
+   }
+  },
+  {
+   "slug": "pace-calculator",
+   "in": {
+    "h": 0,
+    "mi": 0,
+    "sec": 0
+   }
+  },
+  {
+   "slug": "pregnancy-calculator",
+   "in": {
+    "lmp": "2026-10-01",
+    "cyc": -100
+   }
+  },
+  {
+   "slug": "tdee-calculator",
+   "in": {
+    "w": 0
+   }
+  },
+  {
+   "slug": "protein-calculator",
+   "in": {
+    "w": -5
+   }
+  },
+  {
+   "slug": "percentage-calculator",
+   "in": {
+    "a": ""
+   }
+  },
+  {
+   "slug": "random-number-generator",
+   "in": {
+    "lo": 1,
+    "hi": 10000000000
+   }
+  },
+  {
+   "slug": "random-number-generator",
+   "in": {
+    "lo": 5,
+    "hi": 1
+   }
+  },
+  {
+   "slug": "random-number-generator",
+   "in": {
+    "k": 0
+   }
+  },
+  {
+   "slug": "triangle-calculator",
+   "in": {
+    "a": -3
+   }
+  },
+  {
+   "slug": "concrete-calculator",
+   "in": {
+    "l": -3
+   }
+  },
+  {
+   "slug": "concrete-calculator",
+   "in": {
+    "y": 0
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "a": 1.5
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "b": 0
+   }
+  },
+  {
+   "slug": "date-calculator",
+   "in": {
+    "add": 1000000000000.0
+   }
+  },
+  {
+   "slug": "time-calculator",
+   "in": {
+    "m1": -90
+   }
+  },
+  {
+   "slug": "hours-calculator",
+   "in": {
+    "br": -30
+   }
+  },
+  {
+   "slug": "subnet-calculator",
+   "in": {
+    "p": 33
+   }
+  },
+  {
+   "slug": "grade-calculator",
+   "in": {
+    "x": "-50 20"
+   }
+  },
+  {
+   "slug": "gpa-calculator",
+   "in": {
+    "x": "A -3"
+   }
+  }
+ ]
+}

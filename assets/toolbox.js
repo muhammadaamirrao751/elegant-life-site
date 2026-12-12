@@ -43,6 +43,7 @@ function lines(text) {
 }
 /* Fair random whole number from 0 to n - 1. */
 function rand(n) {
+  if (!(n >= 1 && n <= 4294967296)) throw 0;
   var buf = new Uint32Array(1), limit = 4294967296 - 4294967296 % n;
   do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
   return buf[0] % n;
@@ -55,7 +56,7 @@ function science(text, degrees) {
   var turn = degrees ? Math.PI / 180 : 1;
   var F = {
     sin: function (x) { return Math.sin(x * turn); }, cos: function (x) { return Math.cos(x * turn); },
-    tan: function (x) { return Math.tan(x * turn); }, sqrt: Math.sqrt, log: Math.log10, ln: Math.log
+    tan: function (x) { return Math.abs(Math.cos(x * turn)) < 1e-12 ? NaN : Math.tan(x * turn); }, sqrt: Math.sqrt, log: Math.log10, ln: Math.log
   };
   function eat(c) { if (s[i] === c) { i++; return true; } return false; }
   function sum() { var v = product(); for (;;) { if (eat('+')) v += product(); else if (eat('-')) v -= product(); else return v; } }
@@ -76,7 +77,7 @@ function science(text, degrees) {
     return v;
   }
   function atom() {
-    if (eat('(')) { var v = sum(); eat(')'); return v; }
+    if (eat('(')) { var v = sum(); if (!eat(')')) throw 0; return v; }
     var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
     if (m) { i += m[0].length; return +m[0]; }
     m = /^(sin|cos|tan|sqrt|log|ln|pi|e)/.exec(s.slice(i));
@@ -85,7 +86,7 @@ function science(text, degrees) {
     if (m[0] === 'pi') return Math.PI;
     if (m[0] === 'e') return Math.E;
     if (!eat('(')) throw 0;
-    var a = sum(); eat(')'); return F[m[0]](a);
+    var a = sum(); if (!eat(')')) throw 0; return F[m[0]](a);
   }
   try {
     var out = sum();
@@ -112,6 +113,33 @@ function convert(x, from, to) {
   }
   var r = x * UNITS[a[0]][a[1]] / UNITS[b[0]][b[1]];
   return (Math.abs(r) >= 1e-4 && Math.abs(r) < 1e15 ? num(r, 6) : r.toPrecision(6)) + ' ' + b[1];
+}
+
+/* Why a number cannot be used, or '' when it can. f holds the field's label and rules. */
+function problem(f, x) {
+  var say = function (t) { return f.label.replace(/\s*\(.*\)$/, '') + ' ' + t; };
+  if (!isFinite(x)) return say('needs a number');
+  if (f.gt != null && !(x > f.gt)) return say('must be more than ' + f.gt);
+  if (f.min != null && x < f.min) return say(f.min === 0 ? 'cannot be less than 0' : 'must be at least ' + f.min);
+  if (f.max != null && x > f.max) return say('must be ' + f.max + ' or less');
+  if (f.int && x % 1) return say('must be a whole number');
+  return '';
+}
+
+/* Check the numbers, then work out the rows. ok is false when the rows are a message, not an answer. */
+function answer(calculate, v, fields) {
+  var no = function (text) { return { ok: false, rows: [['Check your numbers', text]] }; };
+  for (var i = 0; i < fields.length; i++) {
+    var why = problem(fields[i], v[fields[i].id]);
+    if (why) return no(why);
+  }
+  var rows;
+  try { rows = calculate(v); } catch (e) { return no('This cannot be worked out'); }
+  rows = rows.map(function (r) {
+    var x = String(r[1]);
+    return [r[0], /(^|[^a-z])(NaN|Infinity)/.test(x) || /^–/.test(x) ? 'Cannot be worked out' : x];
+  });
+  return { ok: !/^(Check|Not a|Pick a|Fill in|This payment)/.test(rows[0][0]), rows: rows };
 }
 
 function tool(calculate) {
@@ -146,6 +174,14 @@ function tool(calculate) {
     [].forEach.call(form.querySelectorAll('[data-metric]'), function (l) { l.hidden = IMP; });
   }
   if (units) units.addEventListener('change', switchUnits);
+  function rules() {
+    return [].map.call(form.querySelectorAll('input[type=number]'), function (e) {
+      var l = e.closest('label'), f = { id: e.id, label: l ? l.firstChild.textContent.trim() : e.id };
+      ['min', 'max', 'gt'].forEach(function (k) { if (e.hasAttribute('data-' + k)) f[k] = +e.getAttribute('data-' + k); });
+      f.int = e.hasAttribute('data-int');
+      return f;
+    });
+  }
   function values() {
     var v = {};
     [].forEach.call(form.querySelectorAll('input,select,textarea'), function (e) {
@@ -257,19 +293,30 @@ function tool(calculate) {
     });
   }
   function run() {
-    var rows;
     var empty = [].some.call(form.querySelectorAll('input[type=number]'), function (e) { return e.value === ''; });
-    try { rows = empty ? [['Fill in every box', 'A number is missing']] : calculate(values()); }
-    catch (e) { rows = [['Check your numbers', 'This cannot be worked out']]; }
+    var rows = empty ? [['Fill in every box', 'A number is missing']] : answer(calculate, values(), rules()).rows;
     out.textContent = '';
-    last = rows.map(function (r) { return [r[0], /(^|[^a-z])(NaN|Infinity)/.test(r[1]) ? 'Check your numbers' : String(r[1])]; });
-    rows.forEach(function (r) {
+    last = rows.map(function (r) { return [r[0], String(r[1])]; });
+    last.forEach(function (r) {
       var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = r[0];
-      dd.textContent = /(^|[^a-z])(NaN|Infinity)/.test(r[1]) ? 'Check your numbers' : r[1];
+      dd.textContent = r[1];
       d.appendChild(dt); d.appendChild(dd); out.appendChild(d);
     });
   }
+  /* Reset button: the browser restores the typed values, we restore the units, then work it out again. */
+  var names = [].map.call(form.querySelectorAll('input[data-q]'), function (e) { return [e.parentNode.firstChild, e.parentNode.firstChild.textContent]; });
+  form.addEventListener('reset', function () {
+    setTimeout(function () {
+      if (IMP) {
+        IMP = false;
+        names.forEach(function (x) { x[0].textContent = x[1]; });
+        [].forEach.call(form.querySelectorAll('[data-imperial]'), function (l) { l.hidden = true; });
+        [].forEach.call(form.querySelectorAll('[data-metric]'), function (l) { l.hidden = false; });
+      }
+      run();
+    });
+  });
   form.addEventListener('input', run);
   form.addEventListener('change', run);
   form.addEventListener('click', function (e) {

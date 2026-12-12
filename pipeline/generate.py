@@ -227,6 +227,8 @@ def build():
     add_consent()
     from seofix import run as close_seo_gaps
     close_seo_gaps()
+    import buildstate
+    buildstate.save()
     return out
 
 def add_consent():
