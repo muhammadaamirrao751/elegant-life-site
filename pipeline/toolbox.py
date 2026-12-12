@@ -306,6 +306,8 @@ STYLE = """<style>.tool{margin:1.4rem 0;padding:1.2rem;border:1px solid var(--li
 .list{columns:2 240px;padding-left:1.1rem}.list li{margin:.25rem 0;break-inside:avoid}</style>"""
 
 
+BMI_CTA = ('<p><a class="btn" href="../#bodycheck">Open the BMI Calculator</a></p>'
+           '<p class="muted">Our BMI Calculator is on the home page: slide your height and weight and watch your BMI move, then carry on to your daily calories.</p>')
 NAMES = {x[0]: x[1] for _, _, items in GROUPS for x in items}
 GUIDES = calcguides.load()
 
@@ -314,17 +316,24 @@ def slugs():
     return [x[0] for _, _, items in GROUPS for x in items]
 
 
+HOME_BMI = "../#bodycheck"  # the animated BMI calculator on the home page is the main BMI tool
+
+
+def _href(prefix, slug):
+    return HOME_BMI if slug == "bmi-calculator" else f"{prefix}{slug}.html"
+
+
 def directory(prefix="", cards=False):
     """The list of every calculator, grouped. `prefix` leads from the page to /calculators/. `cards` shows a card grid."""
     out = STYLE
     for key, name, items in GROUPS:
         if cards:
-            links = [f'<a class="cg" href="{prefix}{x[0]}.html"><b>{html.escape(x[1])}</b><span>{html.escape(x[3])}</span></a>' for x in items]
+            links = [f'<a class="cg" href="{_href(prefix, x[0])}"><b>{html.escape(x[1])}</b><span>{html.escape(x[3])}</span></a>' for x in items]
             if key == "health":
                 links.insert(1, '<a class="cg" href="../wellness/calorie-calculator.html"><b>Calorie Calculator</b><span>Daily calories, TDEE, protein and macros.</span></a>')
             out += f'<h2 id="{key}">{name} ({len(links)})</h2><div class="cgrid">{"".join(links)}</div>'
             continue
-        links = [f'<li><a href="{prefix}{x[0]}.html">{html.escape(x[1])}</a></li>' for x in items]
+        links = [f'<li><a href="{_href(prefix, x[0])}">{html.escape(x[1])}</a></li>' for x in items]
         if key == "health":
             links.insert(1, '<li><a href="../wellness/calorie-calculator.html">Calorie Calculator</a></li>')
         out += f'<h2 id="{key}">{name}</h2><ul class="list">{"".join(links)}</ul>'
@@ -356,22 +365,23 @@ def write(site):
                 keys = '<div class="keys">' + "".join(f'<button type="button" data-k="{k}">{k}</button>' for k in SCI_KEYS) + "</div>"
             if slug in ("password-generator", "random-number-generator"):
                 keys = '<div class="again"><button type="button" data-k="again">Make a new one</button></div>'
-            others = "".join(f'<li><a href="{x[0]}.html">{html.escape(x[1])}</a></li>' for x in items if x[0] != slug)
+            others = "".join(f'<li><a href="{"../#bodycheck" if x[0] == "bmi-calculator" else x[0] + ".html"}">{html.escape(x[1])}</a></li>' for x in items if x[0] != slug)
             gd = GUIDES.get(slug)
             guide_html, faq_ld = calcguides.render(gd, NAMES, name, NOTE) if gd else ("", None)
             lead = html.escape(what) + (f" {html.escape(gd['kws'][0][0].upper() + gd['kws'][0][1:])}: free, private and instant." if gd else "")
             body = (STYLE + f'<p class="crumbs"><a href="../">Home</a> › <a href="./">Calculators</a> › {html.escape(name)}</p>'
                     f'<p class="k">{group}</p><h1>{html.escape(name)}</h1><p>{lead}</p>'
-                    f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f) for f in fields)}{keys}</form>'
-                    '<noscript><p>Please turn on JavaScript to use this calculator.</p></noscript>'
-                    '<dl class="out" id="out" aria-live="polite"></dl>'
-                    '<div class="savebar" id="savebar" role="group" aria-label="Save your result"><button type="button" data-save="txt">Save as text file</button>'
-                    '<button type="button" data-save="png">Save as picture</button><button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
-                    '<button type="button" data-save="copy">Copy result</button></div>'
+                    + (BMI_CTA if slug == "bmi-calculator" else
+                       f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f) for f in fields)}{keys}</form>'
+                       '<noscript><p>Please turn on JavaScript to use this calculator.</p></noscript>'
+                       '<dl class="out" id="out" aria-live="polite"></dl>'
+                       '<div class="savebar" id="savebar" role="group" aria-label="Save your result"><button type="button" data-save="txt">Save as text file</button>'
+                       '<button type="button" data-save="png">Save as picture</button><button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
+                       '<button type="button" data-save="copy">Copy result</button></div>') +
                     f'<h2>How it works</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
                     f'{guide_html}'
                     f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
-                    f'<script src="../assets/toolbox.js"></script><script>tool(function(v){{{code}}})</script>')
+                    + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js"></script><script>tool(function(v){{{code}}})</script>'))
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,
                    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
