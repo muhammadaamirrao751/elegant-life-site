@@ -1,6 +1,6 @@
 # Elegant Life website
 
-This site updates itself. Every 6 hours a robot (GitHub Actions) checks the
+This site updates itself. About every 6 hours a robot (GitHub Actions) checks the
 Pinterest boards **Elegant Home Decor Ideas**, **Elegant Outfit Ideas & Fashion Tips** and **Elegant Beauty & Skincare Tips**.
 When there are new pins, it:
 
@@ -8,7 +8,7 @@ When there are new pins, it:
 2. finds its text cards and objects automatically and cuts them out,
 3. builds the fly-in animation for it,
 4. rebuilds `index.html` with the newest 6 pins,
-5. saves the change, and Netlify publishes it within a minute.
+5. saves the change, and GitHub Pages publishes it within a few minutes.
 
 Nothing to do by hand. To update right now: **Actions → Update site from Pinterest → Run workflow**.
 

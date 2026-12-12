@@ -5,6 +5,16 @@ Repository: https://github.com/muhammadaamirrao751/elegant-life-site
 Production domain: https://elegantlifeguides.com  
 Default branch: `main`
 
+## Next session: start here (12 December 2026, Claude)
+- **Done:** 157 calculators are live. EV charging and time zone calculators were fixed.
+- **Done:** robot runs 38 (push) and 39 (button) were green and published the site.
+- **Done:** the timer now offers a slot every half hour; `pipeline/gate.py` runs the work when the last run is over 5.5 hours old.
+- **Check first:** has a *timed* run happened since `a211919`? Not seen yet. A healthy skipped slot shows `gate` green and `update` skipped. If `update` runs every half hour, the gate cannot read earlier runs.
+- **Watch:** the status page said a shop deal ends on 14 December.
+- **Check:** the 6 beauty pins added on 12 December showed no new guide pages (newest was 9 December). Cause not looked into.
+- **Not checked:** a real phone, Search Console, formulas against every cited source.
+- **Owner:** short, simple English. Ask before spending, sending, accepting terms or deleting.
+
 ## What this project is
 Elegant Life Guides is a content-led website covering home, fashion and beauty. The repository also contains a large calculator section, content-generation pipelines, automated quality checks, SEO tooling and Muse operating instructions.
 
@@ -17,9 +27,9 @@ Elegant Life Guides is a content-led website covering home, fashion and beauty. 
 6. This documentation layer — orientation, inventory, formula traceability, QA notes and task triage. It does not override the files above.
 
 ## Website publishing and automation
-`README.md` states that Netlify publishes site changes after the GitHub Actions updater commits them. The repository also has a `CNAME` and GitHub Pages metadata, so the exact active hosting configuration should be confirmed in the Netlify and GitHub settings before changing deployment. This inspection did not establish which provider currently serves production.
+GitHub Pages serves the site, behind Cloudflare (confirmed from live response headers, 12 December 2026). Netlify is not what serves it.
 
-The Pinterest updater runs every six hours and can also be started manually. It checks feeds, rebuilds featured pins and guide data, runs a self-check, then commits generated changes to `main`. Other scheduled workflows include the SEO guard and Substack article checks. Several automation workflows have write permission and push directly to `main`.
+The Pinterest updater runs about every six hours (see `pipeline/gate.py`) and can also be started manually. It checks feeds, rebuilds featured pins and guide data, runs a self-check, then commits generated changes to `main`. Other scheduled workflows include the SEO guard and Substack article checks. Several automation workflows have write permission and push directly to `main`.
 
 ## Calculator architecture
 - Calculator pages are HTML files under `calculators/`.

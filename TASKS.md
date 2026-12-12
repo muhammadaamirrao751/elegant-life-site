@@ -12,8 +12,11 @@ This file is a triage index, not a replacement for `muse/board.md`. Owner-to-Mus
 - [ ] Continue the Pinterest destination-link checks from the next item recorded in `muse/board.md`. The 12 Dec report says the first five listed IDs already pointed to their live site pages; next listed ID is `727963`. Follow the current board instructions and rate limits.
 
 ### Technical and governance
-- [ ] Confirm the actual production hosting provider and deployment settings. `README.md` says Netlify publishes the site; repository metadata also indicates GitHub Pages is enabled and a `CNAME` file exists. Do not change deployment settings until confirmed.
-- [ ] Run the calculator CI suite on the current `main` branch and record the result with the run URL/commit. This review inspected the test definitions but did not execute the workflow.
+- [x] Hosting confirmed: GitHub Pages behind Cloudflare (live headers, 12 Dec).
+- [x] Calculator CI passed on `75b643f`: https://github.com/muhammadaamirrao751/elegant-life-site/actions/runs/48952385973
+- [ ] Confirm the first timed robot run after the timer change (`a211919`).
+- [ ] Shop deal ending 14 December: check it is hidden afterwards.
+- [ ] Find why the 12 Dec beauty pins have no new guide pages.
 - [ ] Complete a formula-by-formula review of calculator logic against authoritative references where needed. Use `CALCULATOR_FORMULA_REFERENCE.md` to record source, assumptions, units, rounding and edge cases.
 - [ ] Review whether calculator pages with health, tax, legal or financial implications have appropriate jurisdiction, date, limitation and safety wording. Do not add unsupported professional claims.
 
