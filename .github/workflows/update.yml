@@ -8,7 +8,7 @@ on:
   workflow_dispatch: {}          # "Run workflow" button for an instant update
   push:                          # Muse's work goes live without waiting
     branches: [main]
-    paths: ["inbox/**", "muse/metrics.json"]
+    paths: ["inbox/**", "muse/**"]
 
 permissions:
   contents: write

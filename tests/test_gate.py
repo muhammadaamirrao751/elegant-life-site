@@ -44,5 +44,13 @@ class Gate(unittest.TestCase):
         self.assertIsNone(gate.last_work([job("cancelled", ago(hours=1))], NOW))
 
 
+
+class Triggers(unittest.TestCase):
+    def test_a_push_from_the_daily_helper_starts_the_robot(self):
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "update.yml")
+        with open(path, encoding="utf-8") as f:
+            self.assertIn('"muse/**"', f.read())
+
+
 if __name__ == "__main__":
     unittest.main()

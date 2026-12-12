@@ -10,6 +10,7 @@ Default branch: `main`
 - **Done:** robot runs 38 (push) and 39 (button) were green and published the site.
 - **Done:** the timer now offers a slot every half hour; `pipeline/gate.py` runs the work when the last run is over 5.5 hours old.
 - **Check first:** has a *timed* run happened since `a211919`? Not seen yet. A healthy skipped slot shows `gate` green and `update` skipped. If `update` runs every half hour, the gate cannot read earlier runs.
+- **Timed runs:** none seen 07:12–10:55 UTC on 12 December. The robot now also starts on any push under `muse/`. An outside timer is ready in `timer/` but the owner has not set it up yet.
 - **Watch:** the status page said a shop deal ends on 14 December.
 - **Check:** the 6 beauty pins added on 12 December showed no new guide pages (newest was 9 December). Cause not looked into.
 - **Not checked:** a real phone, Search Console, formulas against every cited source.
