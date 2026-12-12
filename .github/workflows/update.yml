@@ -2,7 +2,9 @@ name: Update site from Pinterest
 
 on:
   schedule:
-    - cron: "17 */6 * * *"     # every 6 hours
+    # GitHub often drops timed runs, so offer a slot every half hour.
+    # pipeline/gate.py lets the work happen about every 6 hours.
+    - cron: "17,47 * * * *"
   workflow_dispatch: {}          # "Run workflow" button for an instant update
   push:                          # Muse's work goes live without waiting
     branches: [main]
@@ -11,12 +13,31 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: site-update
-  cancel-in-progress: false
-
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 pipeline/gate.py
+
   update:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    # On the job, not the workflow: a skipped slot must not push a waiting run out of the queue.
+    concurrency:
+      group: site-update
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

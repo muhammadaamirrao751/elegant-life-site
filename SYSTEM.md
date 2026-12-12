@@ -2,7 +2,8 @@
 
 Public file. Never put passwords, keys or private numbers here.
 
-## Robot (GitHub Actions, every 6 hours, free)
+## Robot (GitHub Actions, about every 6 hours, free)
+The timer offers a slot every half hour; `pipeline/gate.py` runs the work when the last one is over 5.5 hours old.
 | If | Then |
 |---|---|
 | New Pins appear | Build guide pages, sitemap and feed |
