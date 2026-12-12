@@ -15,6 +15,22 @@ Default branch: `main`
 - **Not checked:** a real phone, Search Console, formulas against every cited source.
 - **Owner:** short, simple English. Ask before spending, sending, accepting terms or deleting.
 
+## Shared rules for Claude, Muse, ChatGPT and the robot
+| Who | Job | How to save work |
+|---|---|---|
+| Muse | Daily guides, Pins, blog, reports | Only the files `muse/autopilot.md` allows; commits start with `muse:` |
+| ChatGPT | Notes, reviews, ideas | A separate branch and a pull request; the owner approves it |
+| Claude | Code, calculators, fixes, only when the owner asks | Pulls first; publishes to `main` when the owner has approved the work |
+| Robot (automatic) | New Pins, rebuild, self-check | Commits to `main` by itself |
+
+1. Pull the latest `main` before you start, and again before you push.
+2. One job, one helper at a time. Do not edit a file another helper is working on.
+3. Never force-push. `main` is not protected.
+4. The robot keeps its own version when the same lines clash, so check that your change is still there after a push.
+5. Do not edit built pages by hand; change the source in `pipeline/`.
+6. This repo is public: no passwords, keys, earnings or personal details.
+7. Say what you did and did not check. Never invent numbers.
+
 ## What this project is
 Elegant Life Guides is a content-led website covering home, fashion and beauty. The repository also contains a large calculator section, content-generation pipelines, automated quality checks, SEO tooling and Muse operating instructions.
 
