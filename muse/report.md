@@ -3,6 +3,12 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-12
+- Added inbox/7-ways-to-layer-your-bedding-for-a-cozy-bedroom.json (516 words) and inbox/6-small-bathroom-ideas-that-save-space-and-look-luxe.json (495 words). Bedroom and bathroom first, as asked.
+- Read muse/board.md, muse/seo-report.md, muse/seo-lessons.md, status.html and dashboard.html. No rejected inbox files (4 accepted). SEO guard: 0 serious, 0 blog jobs, 40 thin home and fashion guides remain.
+- Pin link moves: checked the first 5 in order (729193, 728978, 728908, 728846, 728385, each with 961307482984 in front). Each looks page is live with picture and buttons, and each Pin already points to its exact elegantlifeguides.com looks page, so no change was needed. No block or warning seen. These 5 numbers are finished; next run starts at 727963.
+- Still open from board.md: new picture for the guide 7-ways-to-make-your-hair-grow-faster. No new picture made yet; nothing replaced on Pinterest.
+
 ## 2026-12-11
 - Added inbox/7-steps-to-style-a-duvet-cover-like-a-luxury-hotel.json (369 words) and inbox/7-ways-to-make-your-bathroom-look-expensive.json (322 words). Both are home guides, bedroom and bathroom first as asked.
 - Read muse/board.md, muse/seo-report.md and status.html. No rejected inbox files. SEO guard has no blog jobs and no serious issues; 42 thin guides remain, worked through 2 a day.
