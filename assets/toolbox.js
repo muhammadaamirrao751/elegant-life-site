@@ -130,6 +130,33 @@ function baseMath(v, base, ok, name, help) {
   return rows;
 }
 
+/* One value shown in every other unit of a table: id -> [label, size in the base unit]. */
+function scale(v, T) {
+  var base = v.x * T[v.from][1];
+  return Object.keys(T).filter(function (k) { return k !== v.from; }).map(function (k) {
+    return [T[k][0], (base / T[k][1]).toLocaleString(undefined, { maximumSignificantDigits: 8 })];
+  });
+}
+/* A wall-clock date and time in one city, read in another. */
+function zones(v) {
+  var m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(v.time).trim());
+  if (isNaN(v.day)) return [['Pick a date', 'Choose a date']];
+  if (!m) return [['Check your time', 'Write the time like 14:30']];
+  var wall = function (t, z) {
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: z, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+      .formatToParts(new Date(t)).forEach(function (x) { p[x.type] = +x.value; });
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute);
+  };
+  var asked = v.day + m[1] * 36e5 + m[2] * 6e4;
+  var t = asked - (wall(asked, v.from) - asked);
+  t = asked - (wall(t, v.from) - t);
+  var there = wall(t, v.to), hours = (there - asked) / 36e5, d = new Date(there);
+  var two = function (k) { return (k < 10 ? '0' : '') + k; };
+  var diff = hours ? num(Math.abs(hours)) + (Math.abs(hours) === 1 ? ' hour ' : ' hours ') + (hours > 0 ? 'ahead' : 'behind') : 'Same time';
+  return [['Time there', two(d.getUTCHours()) + ':' + two(d.getUTCMinutes())], ['Date there', date(there)], ['Difference', diff]];
+}
+
 /* Why a number cannot be used, or '' when it can. f holds the field's label and rules. */
 function problem(f, x) {
   var say = function (t) { return f.label.replace(/\s*\(.*\)$/, '') + ' ' + t; };

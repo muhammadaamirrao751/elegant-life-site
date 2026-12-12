@@ -18,6 +18,22 @@ def g(slug, title, desc, kws, intro, steps, read, mistakes, faq, related, ex=Non
 MS = "https://moneysmart.gov.au/"
 INV = "https://www.investor.gov/"
 SOURCES = {
+    "debt-consolidation-calculator": [('Moneysmart (Australian Government): debt consolidation', 'https://moneysmart.gov.au/managing-debt/debt-consolidation-and-refinancing')],
+    "emergency-fund-calculator": [('Moneysmart (Australian Government): save for an emergency fund', 'https://moneysmart.gov.au/saving/save-for-an-emergency-fund')],
+    "term-deposit-calculator": [('Moneysmart (Australian Government): term deposits', 'https://moneysmart.gov.au/saving/term-deposits')],
+    "lean-body-mass-calculator": [('Wikipedia: lean body mass', 'https://en.wikipedia.org/wiki/Lean_body_mass')],
+    "waist-to-hip-ratio-calculator": [('Wikipedia: waist to hip ratio', 'https://en.wikipedia.org/wiki/Waist%E2%80%93hip_ratio')],
+    "race-time-calculator": [('Wikipedia: Peter Riegel', 'https://en.wikipedia.org/wiki/Peter_Riegel')],
+    "week-number-calculator": [('Wikipedia: ISO week date', 'https://en.wikipedia.org/wiki/ISO_week_date')],
+    "time-zone-converter": [('Wikipedia: time in Australia', 'https://en.wikipedia.org/wiki/Time_in_Australia')],
+    "area-converter": [('NIST: unit conversion', 'https://www.nist.gov/pml/owm/metric-si/unit-conversion')],
+    "volume-converter": [('NIST: unit conversion', 'https://www.nist.gov/pml/owm/metric-si/unit-conversion')],
+    "speed-converter": [('NIST: unit conversion', 'https://www.nist.gov/pml/owm/metric-si/unit-conversion')],
+    "data-storage-converter": [('NIST: prefixes for binary multiples', 'https://physics.nist.gov/cuu/Units/binary.html')],
+    "kg-to-stone-converter": [('Wikipedia: stone (unit)', 'https://en.wikipedia.org/wiki/Stone_(unit)')],
+    "density-calculator": [('Wikipedia: density', 'https://en.wikipedia.org/wiki/Density')],
+    "half-life-calculator": [('Wikipedia: half-life', 'https://en.wikipedia.org/wiki/Half-life')],
+    "resistor-colour-code-calculator": [('Wikipedia: electronic colour code', 'https://en.wikipedia.org/wiki/Electronic_color_code')],
     "extra-repayment-calculator": [('Moneysmart (Australian Government): paying off your mortgage faster', 'https://moneysmart.gov.au/home-loans/pay-off-your-mortgage-faster')],
     "mortgage-payoff-calculator": [('Moneysmart (Australian Government): home loans', 'https://moneysmart.gov.au/home-loans')],
     "refinance-calculator": [('Moneysmart (Australian Government): switching home loans', 'https://moneysmart.gov.au/home-loans/switching-home-loans')],
@@ -113,9 +129,9 @@ EXAMPLES_EXTRA = {
 
 
 def load():
-    import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2, calcguides_batch3
+    import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2, calcguides_batch3, calcguides_batch4
     out = {}
-    for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2, calcguides_batch3):
+    for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2, calcguides_batch3, calcguides_batch4):
         for x in mod.G:
             out[x["slug"]] = x
     for slug, x in out.items():

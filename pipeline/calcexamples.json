@@ -1015,6 +1015,434 @@
    ]
   ]
  },
+ "rent-affordability-calculator": {
+  "ins": [
+   [
+    "Monthly income before tax",
+    "5200"
+   ],
+   [
+    "Share of income for rent (%)",
+    "30"
+   ]
+  ],
+  "outs": [
+   [
+    "Monthly rent",
+    "1,560.00"
+   ],
+   [
+    "Weekly rent",
+    "360.00"
+   ],
+   [
+    "Left for everything else each month",
+    "3,640.00"
+   ]
+  ]
+ },
+ "debt-consolidation-calculator": {
+  "ins": [
+   [
+    "Debts, one per line: name, balance, rate %",
+    "Card 3000 19.9 / Store 1500 24 / Personal 5000 12"
+   ],
+   [
+    "New loan rate (%)",
+    "11"
+   ],
+   [
+    "New loan term (years)",
+    "3"
+   ]
+  ],
+  "outs": [
+   [
+    "Total debt",
+    "9,500.00"
+   ],
+   [
+    "Average rate now",
+    "16.39%"
+   ],
+   [
+    "New monthly repayment",
+    "311.02"
+   ],
+   [
+    "Interest on the new loan",
+    "1,696.64"
+   ],
+   [
+    "New rate is",
+    "lower than your average"
+   ]
+  ]
+ },
+ "debt-to-income-calculator": {
+  "ins": [
+   [
+    "Monthly debt repayments",
+    "1800"
+   ],
+   [
+    "Monthly income before tax",
+    "7000"
+   ]
+  ],
+  "outs": [
+   [
+    "Debt-to-income ratio",
+    "25.7%"
+   ],
+   [
+    "Income left after repayments",
+    "5,200.00"
+   ]
+  ]
+ },
+ "emergency-fund-calculator": {
+  "ins": [
+   [
+    "Essential costs a month",
+    "3000"
+   ],
+   [
+    "Months to cover",
+    "3"
+   ],
+   [
+    "Saved already",
+    "1000"
+   ],
+   [
+    "You can save a month",
+    "300"
+   ]
+  ],
+  "outs": [
+   [
+    "Target fund",
+    "9,000.00"
+   ],
+   [
+    "Still to save",
+    "8,000.00"
+   ],
+   [
+    "Months to get there",
+    "27"
+   ],
+   [
+    "Months covered now",
+    "0.3"
+   ]
+  ]
+ },
+ "net-worth-calculator": {
+  "ins": [
+   [
+    "Home value",
+    "0"
+   ],
+   [
+    "Cash and savings",
+    "5000"
+   ],
+   [
+    "Investments",
+    "0"
+   ],
+   [
+    "Super or retirement",
+    "20000"
+   ],
+   [
+    "Cars and other assets",
+    "10000"
+   ],
+   [
+    "Home loan owing",
+    "0"
+   ],
+   [
+    "Other loans",
+    "8000"
+   ],
+   [
+    "Card balances",
+    "1000"
+   ]
+  ],
+  "outs": [
+   [
+    "Net worth",
+    "26,000.00"
+   ],
+   [
+    "Total assets",
+    "35,000.00"
+   ],
+   [
+    "Total debts",
+    "9,000.00"
+   ]
+  ]
+ },
+ "present-value-calculator": {
+  "ins": [
+   [
+    "Future amount",
+    "10000"
+   ],
+   [
+    "Rate a year (%)",
+    "5"
+   ],
+   [
+    "Years",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Present value",
+    "6,139.13"
+   ],
+   [
+    "Difference from the future amount",
+    "3,860.87"
+   ]
+  ]
+ },
+ "term-deposit-calculator": {
+  "ins": [
+   [
+    "Deposit",
+    "10000"
+   ],
+   [
+    "Interest rate a year (%)",
+    "4.5"
+   ],
+   [
+    "Term (months)",
+    "12"
+   ],
+   [
+    "Interest",
+    "Paid at the end"
+   ]
+  ],
+  "outs": [
+   [
+    "Interest earned",
+    "450.00"
+   ],
+   [
+    "Value at end",
+    "10,450.00"
+   ]
+  ]
+ },
+ "depreciation-calculator": {
+  "ins": [
+   [
+    "Purchase cost",
+    "10000"
+   ],
+   [
+    "End (salvage) value",
+    "1000"
+   ],
+   [
+    "Useful life (years)",
+    "5"
+   ],
+   [
+    "Method",
+    "Straight line"
+   ]
+  ],
+  "outs": [
+   [
+    "First year",
+    "1,800.00"
+   ],
+   [
+    "Year 1",
+    "1,800.00, value 8,200.00"
+   ],
+   [
+    "Year 2",
+    "1,800.00, value 6,400.00"
+   ],
+   [
+    "Year 3",
+    "1,800.00, value 4,600.00"
+   ],
+   [
+    "Year 4",
+    "1,800.00, value 2,800.00"
+   ],
+   [
+    "Year 5",
+    "1,800.00, value 1,000.00"
+   ]
+  ]
+ },
+ "commission-calculator": {
+  "ins": [
+   [
+    "Sales",
+    "50000"
+   ],
+   [
+    "Commission rate (%)",
+    "5"
+   ],
+   [
+    "Paid on sales above (0 for all)",
+    "0"
+   ],
+   [
+    "Base pay",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Commission",
+    "2,500.00"
+   ],
+   [
+    "Total pay",
+    "2,500.00"
+   ]
+  ]
+ },
+ "overtime-calculator": {
+  "ins": [
+   [
+    "Hourly rate",
+    "30"
+   ],
+   [
+    "Normal hours",
+    "38"
+   ],
+   [
+    "First overtime hours",
+    "3"
+   ],
+   [
+    "First multiplier",
+    "1.5"
+   ],
+   [
+    "Second overtime hours",
+    "0"
+   ],
+   [
+    "Second multiplier",
+    "2"
+   ]
+  ],
+  "outs": [
+   [
+    "Total pay",
+    "1,275.00"
+   ],
+   [
+    "Normal pay",
+    "1,140.00"
+   ],
+   [
+    "First overtime",
+    "135.00"
+   ],
+   [
+    "Second overtime",
+    "0.00"
+   ]
+  ]
+ },
+ "payback-period-calculator": {
+  "ins": [
+   [
+    "Upfront cost",
+    "10000"
+   ],
+   [
+    "Cash gained each year",
+    "2500"
+   ],
+   [
+    "Discount rate (%)",
+    "8"
+   ]
+  ],
+  "outs": [
+   [
+    "Payback period",
+    "4 years"
+   ],
+   [
+    "With discounting",
+    "5.01 years"
+   ]
+  ]
+ },
+ "ad-metrics-calculator": {
+  "ins": [
+   [
+    "Ad spend",
+    "500"
+   ],
+   [
+    "Views (impressions)",
+    "100000"
+   ],
+   [
+    "Clicks",
+    "1000"
+   ],
+   [
+    "Sales or sign-ups",
+    "50"
+   ],
+   [
+    "Revenue from ads",
+    "2000"
+   ]
+  ],
+  "outs": [
+   [
+    "Cost per 1,000 views (CPM)",
+    "5.00"
+   ],
+   [
+    "Cost per click (CPC)",
+    "0.50"
+   ],
+   [
+    "Click rate (CTR)",
+    "1%"
+   ],
+   [
+    "Conversion rate",
+    "5%"
+   ],
+   [
+    "Cost per conversion",
+    "10.00"
+   ],
+   [
+    "Return on ad spend",
+    "4×"
+   ]
+  ]
+ },
  "bmi-calculator": {
   "ins": [
    [
@@ -1506,6 +1934,92 @@
    [
     "Miles",
     "4.66"
+   ]
+  ]
+ },
+ "lean-body-mass-calculator": {
+  "ins": [
+   [
+    "Sex",
+    "Male"
+   ],
+   [
+    "Weight (kg)",
+    "80"
+   ],
+   [
+    "Height (cm)",
+    "180"
+   ]
+  ],
+  "outs": [
+   [
+    "Boer",
+    "61.42 kg"
+   ],
+   [
+    "James",
+    "62.72 kg"
+   ],
+   [
+    "Hume",
+    "57.79 kg"
+   ]
+  ]
+ },
+ "waist-to-hip-ratio-calculator": {
+  "ins": [
+   [
+    "Sex",
+    "Male"
+   ],
+   [
+    "Waist (cm)",
+    "80"
+   ],
+   [
+    "Hips (cm)",
+    "100"
+   ]
+  ],
+  "outs": [
+   [
+    "Waist to hip ratio",
+    "0.8"
+   ],
+   [
+    "Compared with the WHO cut-off of 0.90",
+    "Below the cut-off"
+   ]
+  ]
+ },
+ "race-time-calculator": {
+  "ins": [
+   [
+    "Recent run distance (km)",
+    "5"
+   ],
+   [
+    "Time: minutes",
+    "30"
+   ],
+   [
+    "Time: seconds",
+    "0"
+   ],
+   [
+    "Race to predict",
+    "5 km"
+   ]
+  ],
+  "outs": [
+   [
+    "Predicted time",
+    "30:00"
+   ],
+   [
+    "Pace per km",
+    "6:00"
    ]
   ]
  },
@@ -2459,6 +2973,92 @@
    ]
   ]
  },
+ "density-calculator": {
+  "ins": [
+   [
+    "Mass (kg)",
+    "10"
+   ],
+   [
+    "Volume (m³)",
+    "0.004"
+   ]
+  ],
+  "outs": [
+   [
+    "Density",
+    "2,500 kg/m³"
+   ],
+   [
+    "Grams per cm³",
+    "2.5"
+   ]
+  ]
+ },
+ "half-life-calculator": {
+  "ins": [
+   [
+    "Starting amount",
+    "100"
+   ],
+   [
+    "Half-life",
+    "5"
+   ],
+   [
+    "Time passed",
+    "15"
+   ]
+  ],
+  "outs": [
+   [
+    "Amount left",
+    "12.5"
+   ],
+   [
+    "Share left",
+    "12.5%"
+   ],
+   [
+    "Half-lives passed",
+    "3"
+   ]
+  ]
+ },
+ "resistor-colour-code-calculator": {
+  "ins": [
+   [
+    "Band 1",
+    "Brown (1)"
+   ],
+   [
+    "Band 2",
+    "Black (0)"
+   ],
+   [
+    "Band 3 (multiplier)",
+    "Red (2)"
+   ],
+   [
+    "Band 4 (tolerance)",
+    "Gold ±5%"
+   ]
+  ],
+  "outs": [
+   [
+    "Resistance",
+    "1 kΩ ±5%"
+   ],
+   [
+    "Lowest",
+    "950 Ω"
+   ],
+   [
+    "Highest",
+    "1.05 kΩ"
+   ]
+  ]
+ },
  "age-calculator": {
   "ins": [
    [
@@ -3337,6 +3937,412 @@
    ]
   ]
  },
+ "split-bill-calculator": {
+  "ins": [
+   [
+    "Bill total",
+    "180"
+   ],
+   [
+    "Tip (%)",
+    "10"
+   ],
+   [
+    "People",
+    "4"
+   ]
+  ],
+  "outs": [
+   [
+    "Each person pays",
+    "49.50"
+   ],
+   [
+    "Total with tip",
+    "198.00"
+   ],
+   [
+    "Tip amount",
+    "18.00"
+   ]
+  ]
+ },
+ "week-number-calculator": {
+  "ins": [
+   [
+    "Date",
+    "2026-12-14"
+   ]
+  ],
+  "outs": [
+   [
+    "ISO week",
+    "Week 51 of 2026"
+   ],
+   [
+    "Week starts (Monday)",
+    "December 14, 2026"
+   ],
+   [
+    "Week ends (Sunday)",
+    "December 20, 2026"
+   ]
+  ]
+ },
+ "time-zone-converter": {
+  "ins": [
+   [
+    "Date",
+    "2027-01-15"
+   ],
+   [
+    "Time (24 hour, such as 14:30)",
+    "09:00"
+   ],
+   [
+    "From",
+    "Sydney / Canberra"
+   ],
+   [
+    "To",
+    "London"
+   ]
+  ],
+  "outs": [
+   [
+    "Time there",
+    "22:00"
+   ],
+   [
+    "Date there",
+    "January 14, 2027"
+   ],
+   [
+    "Difference",
+    "11 hours behind"
+   ]
+  ]
+ },
+ "area-converter": {
+  "ins": [
+   [
+    "Value",
+    "1"
+   ],
+   [
+    "Unit",
+    "Square metres (m²)"
+   ]
+  ],
+  "outs": [
+   [
+    "Hectares",
+    "0.0001"
+   ],
+   [
+    "Acres",
+    "0.00024710538"
+   ],
+   [
+    "Square feet",
+    "10.76391"
+   ],
+   [
+    "Square yards",
+    "1.19599"
+   ],
+   [
+    "Square kilometres",
+    "0.000001"
+   ],
+   [
+    "Square miles",
+    "0.00000038610216"
+   ],
+   [
+    "Square centimetres",
+    "10,000"
+   ],
+   [
+    "Square inches",
+    "1,550.0031"
+   ]
+  ]
+ },
+ "volume-converter": {
+  "ins": [
+   [
+    "Value",
+    "1"
+   ],
+   [
+    "Unit",
+    "Litres (L)"
+   ]
+  ],
+  "outs": [
+   [
+    "Millilitres (mL)",
+    "1,000"
+   ],
+   [
+    "Cubic metres (m³)",
+    "0.001"
+   ],
+   [
+    "US gallons",
+    "0.26417205"
+   ],
+   [
+    "UK gallons",
+    "0.21996925"
+   ],
+   [
+    "Metric cups",
+    "4"
+   ],
+   [
+    "US fluid ounces",
+    "33.814023"
+   ],
+   [
+    "UK fluid ounces",
+    "35.19508"
+   ],
+   [
+    "Cubic feet",
+    "0.035314667"
+   ]
+  ]
+ },
+ "speed-converter": {
+  "ins": [
+   [
+    "Value",
+    "100"
+   ],
+   [
+    "Unit",
+    "Kilometres per hour"
+   ]
+  ],
+  "outs": [
+   [
+    "Miles per hour",
+    "62.137119"
+   ],
+   [
+    "Metres per second",
+    "27.777778"
+   ],
+   [
+    "Knots",
+    "53.99568"
+   ],
+   [
+    "Feet per second",
+    "91.134442"
+   ]
+  ]
+ },
+ "data-storage-converter": {
+  "ins": [
+   [
+    "Value",
+    "1"
+   ],
+   [
+    "Unit",
+    "Gigabytes (GB)"
+   ]
+  ],
+  "outs": [
+   [
+    "Megabytes (MB)",
+    "1,000"
+   ],
+   [
+    "Terabytes (TB)",
+    "0.001"
+   ],
+   [
+    "Kilobytes (KB)",
+    "1,000,000"
+   ],
+   [
+    "Bytes",
+    "1,000,000,000"
+   ],
+   [
+    "Gibibytes (GiB)",
+    "0.93132257"
+   ],
+   [
+    "Mebibytes (MiB)",
+    "953.67432"
+   ],
+   [
+    "Tebibytes (TiB)",
+    "0.0009094947"
+   ],
+   [
+    "Kibibytes (KiB)",
+    "976,562.5"
+   ]
+  ]
+ },
+ "kg-to-stone-converter": {
+  "ins": [
+   [
+    "Weight (kg)",
+    "70"
+   ]
+  ],
+  "outs": [
+   [
+    "Stone and pounds",
+    "11 st 0.3 lb"
+   ],
+   [
+    "Pounds",
+    "154.32 lb"
+   ],
+   [
+    "Decimal stone",
+    "11.02 st"
+   ]
+  ]
+ },
+ "road-trip-calculator": {
+  "ins": [
+   [
+    "Total distance (km)",
+    "1200"
+   ],
+   [
+    "Fuel use (L/100 km)",
+    "8"
+   ],
+   [
+    "Fuel price per litre",
+    "2"
+   ],
+   [
+    "Nights away",
+    "3"
+   ],
+   [
+    "Room cost per night",
+    "150"
+   ],
+   [
+    "Days of food",
+    "4"
+   ],
+   [
+    "Food per person per day",
+    "50"
+   ],
+   [
+    "Travellers",
+    "2"
+   ],
+   [
+    "Other costs",
+    "100"
+   ]
+  ],
+  "outs": [
+   [
+    "Total cost",
+    "1,142.00"
+   ],
+   [
+    "Per person",
+    "571.00"
+   ],
+   [
+    "Fuel",
+    "192.00"
+   ],
+   [
+    "Stays",
+    "450.00"
+   ],
+   [
+    "Food",
+    "400.00"
+   ]
+  ]
+ },
+ "travel-time-calculator": {
+  "ins": [
+   [
+    "Distance (km)",
+    "450"
+   ],
+   [
+    "Average speed (km/h)",
+    "90"
+   ],
+   [
+    "Number of stops",
+    "2"
+   ],
+   [
+    "Minutes per stop",
+    "15"
+   ],
+   [
+    "Start time (24 hour)",
+    "08:00"
+   ]
+  ],
+  "outs": [
+   [
+    "Total time",
+    "5 h 30 min"
+   ],
+   [
+    "Arrival",
+    "13:30"
+   ],
+   [
+    "Driving only",
+    "5 h 0 min"
+   ]
+  ]
+ },
+ "download-time-calculator": {
+  "ins": [
+   [
+    "File size",
+    "5"
+   ],
+   [
+    "Size unit",
+    "GB"
+   ],
+   [
+    "Internet speed (Mbps)",
+    "50"
+   ],
+   [
+    "Share of that speed you get (%)",
+    "90"
+   ]
+  ],
+  "outs": [
+   [
+    "Download time",
+    "14 min 49 s"
+   ],
+   [
+    "Speed in megabytes per second",
+    "5.63 MB/s"
+   ]
+  ]
+ },
  "flooring-calculator": {
   "ins": [
    [
@@ -3922,6 +4928,70 @@
    [
     "Surface area",
     "32 m²"
+   ]
+  ]
+ },
+ "picture-hanging-calculator": {
+  "ins": [
+   [
+    "Height for the picture centre (cm)",
+    "145"
+   ],
+   [
+    "Frame height (cm)",
+    "60"
+   ],
+   [
+    "Top of frame to tight wire (cm)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Hook height from floor",
+    "165 cm"
+   ],
+   [
+    "Top of frame",
+    "175 cm"
+   ],
+   [
+    "Bottom of frame",
+    "115 cm"
+   ]
+  ]
+ },
+ "blind-size-calculator": {
+  "ins": [
+   [
+    "Fit",
+    "Inside the window frame"
+   ],
+   [
+    "Window width (mm)",
+    "1200"
+   ],
+   [
+    "Window height (mm)",
+    "1500"
+   ],
+   [
+    "Inside clearance, total (mm)",
+    "5"
+   ],
+   [
+    "Outside overlap each side (mm)",
+    "75"
+   ]
+  ],
+  "outs": [
+   [
+    "Blind width",
+    "1,195 mm"
+   ],
+   [
+    "Blind drop",
+    "1,500 mm"
    ]
   ]
  }

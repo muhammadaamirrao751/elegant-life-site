@@ -1645,6 +1645,445 @@
     "At least one happens": "75%",
     "Neither happens": "25%"
    }
+  },
+  {
+   "slug": "rent-affordability-calculator",
+   "in": {
+    "inc": 5200,
+    "pct": 30
+   },
+   "out": {
+    "Monthly rent": "1,560.00",
+    "Weekly rent": "360.00"
+   }
+  },
+  {
+   "slug": "debt-consolidation-calculator",
+   "in": {
+    "x": "A 1000 10\nB 3000 20",
+    "rate": 12,
+    "years": 1
+   },
+   "out": {
+    "Total debt": "4,000.00",
+    "Average rate now": "17.5%",
+    "New monthly repayment": "355.40"
+   }
+  },
+  {
+   "slug": "debt-to-income-calculator",
+   "in": {
+    "debt": 2000,
+    "inc": 8000
+   },
+   "out": {
+    "Debt-to-income ratio": "25%"
+   }
+  },
+  {
+   "slug": "emergency-fund-calculator",
+   "in": {
+    "exp": 3000,
+    "months": 6,
+    "have": 5000,
+    "save": 500
+   },
+   "out": {
+    "Target fund": "18,000.00",
+    "Still to save": "13,000.00",
+    "Months to get there": "26"
+   }
+  },
+  {
+   "slug": "net-worth-calculator",
+   "in": {
+    "home": 800000,
+    "cash": 20000,
+    "inv": 30000,
+    "sup": 100000,
+    "oth": 0,
+    "mort": 500000,
+    "loans": 10000,
+    "cards": 2000
+   },
+   "out": {
+    "Net worth": "438,000.00"
+   }
+  },
+  {
+   "slug": "present-value-calculator",
+   "in": {
+    "fv": 10000,
+    "rate": 5,
+    "years": 10
+   },
+   "out": {
+    "Present value": "6,139.13"
+   }
+  },
+  {
+   "slug": "term-deposit-calculator",
+   "in": {
+    "amt": 10000,
+    "rate": 4.5,
+    "months": 12,
+    "how": "simple"
+   },
+   "out": {
+    "Interest earned": "450.00",
+    "Value at end": "10,450.00"
+   }
+  },
+  {
+   "slug": "term-deposit-calculator",
+   "in": {
+    "amt": 10000,
+    "rate": 4.5,
+    "months": 12,
+    "how": "monthly"
+   },
+   "out": {
+    "Interest earned": "459.40"
+   }
+  },
+  {
+   "slug": "depreciation-calculator",
+   "in": {
+    "cost": 10000,
+    "end": 2000,
+    "life": 5,
+    "how": "line"
+   },
+   "out": {
+    "First year": "1,600.00"
+   }
+  },
+  {
+   "slug": "depreciation-calculator",
+   "in": {
+    "cost": 10000,
+    "end": 2000,
+    "life": 5,
+    "how": "dim"
+   },
+   "out": {
+    "First year": "4,000.00",
+    "Year 4": "160.00, value 2,000.00",
+    "Year 5": "0.00, value 2,000.00"
+   }
+  },
+  {
+   "slug": "commission-calculator",
+   "in": {
+    "sales": 50000,
+    "rate": 5,
+    "over": 10000,
+    "base": 1000
+   },
+   "out": {
+    "Commission": "2,000.00",
+    "Total pay": "3,000.00"
+   }
+  },
+  {
+   "slug": "overtime-calculator",
+   "in": {
+    "rate": 30,
+    "hrs": 38,
+    "h1": 5,
+    "m1": 1.5,
+    "h2": 2,
+    "m2": 2
+   },
+   "out": {
+    "Total pay": "1,485.00"
+   }
+  },
+  {
+   "slug": "payback-period-calculator",
+   "in": {
+    "cost": 10000,
+    "cash": 2500,
+    "rate": 0
+   },
+   "out": {
+    "Payback period": "4 years",
+    "With discounting": "4 years"
+   }
+  },
+  {
+   "slug": "ad-metrics-calculator",
+   "in": {
+    "spend": 500,
+    "imp": 100000,
+    "clicks": 1000,
+    "conv": 50,
+    "rev": 2000
+   },
+   "out": {
+    "Cost per 1,000 views (CPM)": "5.00",
+    "Cost per click (CPC)": "0.50",
+    "Click rate (CTR)": "1%",
+    "Return on ad spend": "4×"
+   }
+  },
+  {
+   "slug": "lean-body-mass-calculator",
+   "in": {
+    "sex": "m",
+    "w": 80,
+    "h": 180
+   },
+   "out": {
+    "Boer": "61.42 kg",
+    "James": "62.72 kg",
+    "Hume": "57.79 kg"
+   }
+  },
+  {
+   "slug": "waist-to-hip-ratio-calculator",
+   "in": {
+    "sex": "m",
+    "waist": 80,
+    "hip": 100
+   },
+   "out": {
+    "Waist to hip ratio": "0.8"
+   }
+  },
+  {
+   "slug": "race-time-calculator",
+   "in": {
+    "dist": 5,
+    "m": 25,
+    "sec": 0,
+    "to": 10
+   },
+   "out": {
+    "Predicted time": "52:07"
+   }
+  },
+  {
+   "slug": "split-bill-calculator",
+   "in": {
+    "total": 180,
+    "tip": 10,
+    "people": 4
+   },
+   "out": {
+    "Each person pays": "49.50",
+    "Total with tip": "198.00"
+   }
+  },
+  {
+   "slug": "week-number-calculator",
+   "in": {
+    "day": "2026-12-12"
+   },
+   "out": {
+    "ISO week": "Week 50 of 2026"
+   }
+  },
+  {
+   "slug": "week-number-calculator",
+   "in": {
+    "day": "2027-01-01"
+   },
+   "out": {
+    "ISO week": "Week 53 of 2026"
+   }
+  },
+  {
+   "slug": "time-zone-converter",
+   "in": {
+    "day": "2027-01-15",
+    "time": "09:00",
+    "from": "Australia/Sydney",
+    "to": "Europe/London"
+   },
+   "out": {
+    "Time there": "22:00",
+    "Difference": "11 hours behind"
+   }
+  },
+  {
+   "slug": "time-zone-converter",
+   "in": {
+    "day": "2027-07-15",
+    "time": "09:00",
+    "from": "Australia/Sydney",
+    "to": "Europe/London"
+   },
+   "out": {
+    "Time there": "00:00",
+    "Difference": "9 hours behind"
+   }
+  },
+  {
+   "slug": "area-converter",
+   "in": {
+    "x": 1,
+    "from": "ha"
+   },
+   "out": {
+    "Square metres (m²)": "10,000"
+   }
+  },
+  {
+   "slug": "volume-converter",
+   "in": {
+    "x": 1,
+    "from": "galus"
+   },
+   "out": {
+    "Litres (L)": "3.7854118"
+   }
+  },
+  {
+   "slug": "speed-converter",
+   "in": {
+    "x": 100,
+    "from": "kmh"
+   },
+   "out": {
+    "Miles per hour": "62.137119"
+   }
+  },
+  {
+   "slug": "data-storage-converter",
+   "in": {
+    "x": 1,
+    "from": "gib"
+   },
+   "out": {
+    "Megabytes (MB)": "1,073.7418"
+   }
+  },
+  {
+   "slug": "kg-to-stone-converter",
+   "in": {
+    "kg": 70
+   },
+   "out": {
+    "Stone and pounds": "11 st 0.3 lb"
+   }
+  },
+  {
+   "slug": "road-trip-calculator",
+   "in": {
+    "km": 1000,
+    "use": 8,
+    "price": 2,
+    "nights": 3,
+    "bed": 150,
+    "days": 4,
+    "food": 60,
+    "people": 2,
+    "other": 0
+   },
+   "out": {
+    "Total cost": "1,090.00",
+    "Per person": "545.00"
+   }
+  },
+  {
+   "slug": "travel-time-calculator",
+   "in": {
+    "km": 450,
+    "speed": 90,
+    "stops": 2,
+    "mins": 20,
+    "start": "08:00"
+   },
+   "out": {
+    "Total time": "5 h 40 min",
+    "Arrival": "13:40"
+   }
+  },
+  {
+   "slug": "download-time-calculator",
+   "in": {
+    "size": 5,
+    "unit": "gb",
+    "mbps": 50,
+    "eff": 100
+   },
+   "out": {
+    "Download time": "13 min 20 s"
+   }
+  },
+  {
+   "slug": "density-calculator",
+   "in": {
+    "m": 10,
+    "v": 0.004
+   },
+   "out": {
+    "Density": "2,500 kg/m³",
+    "Grams per cm³": "2.5"
+   }
+  },
+  {
+   "slug": "resistor-colour-code-calculator",
+   "in": {
+    "b1": "1",
+    "b2": "0",
+    "mult": "2",
+    "tol": "5"
+   },
+   "out": {
+    "Resistance": "1 kΩ ±5%"
+   }
+  },
+  {
+   "slug": "half-life-calculator",
+   "in": {
+    "start": 100,
+    "half": 5,
+    "time": 15
+   },
+   "out": {
+    "Amount left": "12.5"
+   }
+  },
+  {
+   "slug": "picture-hanging-calculator",
+   "in": {
+    "eye": 145,
+    "h": 60,
+    "drop": 10
+   },
+   "out": {
+    "Hook height from floor": "165 cm"
+   }
+  },
+  {
+   "slug": "blind-size-calculator",
+   "in": {
+    "mount": "in",
+    "w": 1200,
+    "h": 1500,
+    "gap": 10,
+    "over": 75
+   },
+   "out": {
+    "Blind width": "1,190 mm",
+    "Blind drop": "1,500 mm"
+   }
+  },
+  {
+   "slug": "blind-size-calculator",
+   "in": {
+    "mount": "out",
+    "w": 1200,
+    "h": 1500,
+    "gap": 10,
+    "over": 75
+   },
+   "out": {
+    "Blind width": "1,350 mm",
+    "Blind drop": "1,650 mm"
+   }
   }
  ],
  "refused": [
@@ -2328,6 +2767,187 @@
    "slug": "probability-calculator",
    "in": {
     "a": 101
+   }
+  },
+  {
+   "slug": "rent-affordability-calculator",
+   "in": {
+    "inc": 0
+   }
+  },
+  {
+   "slug": "debt-consolidation-calculator",
+   "in": {
+    "x": "oops"
+   }
+  },
+  {
+   "slug": "debt-to-income-calculator",
+   "in": {
+    "inc": 0
+   }
+  },
+  {
+   "slug": "emergency-fund-calculator",
+   "in": {
+    "exp": 0
+   }
+  },
+  {
+   "slug": "net-worth-calculator",
+   "in": {
+    "cash": -1
+   }
+  },
+  {
+   "slug": "present-value-calculator",
+   "in": {
+    "years": 0
+   }
+  },
+  {
+   "slug": "term-deposit-calculator",
+   "in": {
+    "months": 0
+   }
+  },
+  {
+   "slug": "depreciation-calculator",
+   "in": {
+    "end": 20000
+   }
+  },
+  {
+   "slug": "commission-calculator",
+   "in": {
+    "rate": 101
+   }
+  },
+  {
+   "slug": "overtime-calculator",
+   "in": {
+    "rate": 0
+   }
+  },
+  {
+   "slug": "payback-period-calculator",
+   "in": {
+    "cash": 0
+   }
+  },
+  {
+   "slug": "ad-metrics-calculator",
+   "in": {
+    "clicks": 200000
+   }
+  },
+  {
+   "slug": "lean-body-mass-calculator",
+   "in": {
+    "w": 0
+   }
+  },
+  {
+   "slug": "waist-to-hip-ratio-calculator",
+   "in": {
+    "hip": 0
+   }
+  },
+  {
+   "slug": "race-time-calculator",
+   "in": {
+    "m": 0,
+    "sec": 0
+   }
+  },
+  {
+   "slug": "split-bill-calculator",
+   "in": {
+    "people": 0
+   }
+  },
+  {
+   "slug": "week-number-calculator",
+   "in": {
+    "day": ""
+   }
+  },
+  {
+   "slug": "time-zone-converter",
+   "in": {
+    "time": "25:00"
+   }
+  },
+  {
+   "slug": "area-converter",
+   "in": {
+    "x": -1
+   }
+  },
+  {
+   "slug": "volume-converter",
+   "in": {
+    "x": -1
+   }
+  },
+  {
+   "slug": "speed-converter",
+   "in": {
+    "x": -1
+   }
+  },
+  {
+   "slug": "data-storage-converter",
+   "in": {
+    "x": -1
+   }
+  },
+  {
+   "slug": "kg-to-stone-converter",
+   "in": {
+    "kg": 0
+   }
+  },
+  {
+   "slug": "road-trip-calculator",
+   "in": {
+    "people": 0
+   }
+  },
+  {
+   "slug": "travel-time-calculator",
+   "in": {
+    "speed": 0
+   }
+  },
+  {
+   "slug": "download-time-calculator",
+   "in": {
+    "mbps": 0
+   }
+  },
+  {
+   "slug": "density-calculator",
+   "in": {
+    "v": 0
+   }
+  },
+  {
+   "slug": "half-life-calculator",
+   "in": {
+    "half": 0
+   }
+  },
+  {
+   "slug": "picture-hanging-calculator",
+   "in": {
+    "drop": 80
+   }
+  },
+  {
+   "slug": "blind-size-calculator",
+   "in": {
+    "gap": 2000
    }
   }
  ]
