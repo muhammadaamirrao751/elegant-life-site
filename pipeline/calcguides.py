@@ -14,12 +14,57 @@ def g(slug, title, desc, kws, intro, steps, read, mistakes, faq, related, ex=Non
                 faq=faq, related=related, ex=ex, ex_note=ex_note, source=source)
 
 
+# Further reading: only pages that answered with HTTP 200 when checked on 12 Dec 2026. The label says what the page is, nothing more.
+MS = "https://moneysmart.gov.au/"
+INV = "https://www.investor.gov/"
+SOURCES = {
+    "mortgage-calculator": [("Moneysmart (Australian Government): mortgage calculator", MS + "home-loans/mortgage-calculator")],
+    "loan-calculator": [("Moneysmart (Australian Government): personal loans", MS + "loans/personal-loans")],
+    "interest-calculator": [("Moneysmart (Australian Government): compound interest", MS + "saving/compound-interest")],
+    "retirement-calculator": [("Moneysmart (Australian Government): retirement planner", MS + "retirement-income/retirement-planner"),
+                              ("Moneysmart (Australian Government): superannuation calculator", MS + "how-super-works/superannuation-calculator")],
+    "investment-calculator": [("Investor.gov (US SEC): compound interest calculator", INV + "financial-tools-calculators/calculators/compound-interest-calculator")],
+    "compound-interest-calculator": [("Investor.gov (US SEC): compound interest", INV + "introduction-investing/investing-basics/glossary/compound-interest"),
+                                     ("Moneysmart (Australian Government): compound interest calculator", MS + "budgeting/compound-interest-calculator")],
+    "finance-calculator": [("Investor.gov (US SEC): compound interest", INV + "introduction-investing/investing-basics/glossary/compound-interest")],
+    "inflation-calculator": [("Reserve Bank of Australia: inflation", "https://www.rba.gov.au/inflation/")],
+    "income-tax-calculator": [("Australian Taxation Office: tax rates for Australian residents", "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents")],
+    "salary-calculator": [("Fair Work Ombudsman: minimum wages", "https://www.fairwork.gov.au/pay-and-wages/minimum-wages")],
+    "ideal-weight-calculator": [("NHS: calculate your body mass index (BMI)", "https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/")],
+    "body-fat-calculator": [("NHS: calculate your body mass index (BMI)", "https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/")],
+    "pregnancy-calculator": [("ACOG: methods for estimating the due date", "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date"),
+                             ("NHS: week-by-week guide to pregnancy", "https://www.nhs.uk/pregnancy/week-by-week/")],
+    "pregnancy-conception-calculator": [("ACOG: methods for estimating the due date", "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date")],
+    "due-date-calculator": [("ACOG: methods for estimating the due date", "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date"),
+                            ("NHS: week-by-week guide to pregnancy", "https://www.nhs.uk/pregnancy/week-by-week/")],
+    "standard-deviation-calculator": [("NIST e-Handbook of Statistical Methods: measures of scale", "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm"),
+                                      ("Wikipedia: standard deviation", "https://en.wikipedia.org/wiki/Standard_deviation")],
+    "triangle-calculator": [("Wikipedia: Heron's formula", "https://en.wikipedia.org/wiki/Heron%27s_formula")],
+    "subnet-calculator": [("RFC 4632: Classless Inter-domain Routing (CIDR)", "https://www.rfc-editor.org/rfc/rfc4632")],
+    "password-generator": [("CISA: use strong passwords", "https://www.cisa.gov/secure-our-world/use-strong-passwords"),
+                           ("NIST SP 800-63B: digital identity guidelines", "https://pages.nist.gov/800-63-4/sp800-63b.html")],
+    "conversion-calculator": [("NIST: unit conversion", "https://www.nist.gov/pml/owm/metric-si/unit-conversion"), ("NIST: SI units", "https://www.nist.gov/pml/owm/metric-si/si-units")],
+    "gpa-calculator": [("Wikipedia: grading systems by country", "https://en.wikipedia.org/wiki/Grading_systems_by_country")],
+    "grade-calculator": [("Wikipedia: grading systems by country", "https://en.wikipedia.org/wiki/Grading_systems_by_country")],
+}
+# Fixed worked examples for tools whose answer does not depend on today's date or on chance.
+EXAMPLES_EXTRA = {
+    "pregnancy-conception-calculator": ({"due": "2027-03-01"}, "A due date of 1 March 2027:"),
+    "due-date-calculator": ({"m": "280", "x": "2026-10-01"}, "A last period that began on 1 October 2026, counted with the last-period method:"),
+    "conversion-calculator": ({"x": 1, "from": "Length|metre", "to": "Length|foot"}, "Converting 1 metre to feet:"),
+}
+
+
 def load():
     import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday
     out = {}
     for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday):
         for x in mod.G:
             out[x["slug"]] = x
+    for slug, x in out.items():
+        x["sources"] = SOURCES.get(slug) or ([x["source"]] if x.get("source") else [])
+        if slug in EXAMPLES_EXTRA and x["ex"] is None:
+            x["ex"], x["ex_note"] = EXAMPLES_EXTRA[slug]
     return out
 
 
@@ -53,9 +98,8 @@ def render(x, names, name, note):
     rel = "".join(f'<li><a href="{'../#bodycheck' if r == 'bmi-calculator' else r + '.html'}">{e(names[r])}</a></li>' for r in x["related"] if r in names)
     extra = "".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in x.get("links", []))
     h.append(f'<h2>Related calculators</h2><ul class="list">{rel}{extra}</ul>')
-    if x["source"]:
-        t, u = x["source"]
-        h.append(f'<p class="muted">Further reading: <a href="{u}" target="_blank" rel="noopener">{e(t)}</a></p>')
+    if x["sources"]:
+        h.append('<h2>Further reading</h2><ul>' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in x["sources"]) + "</ul>")
     h.append(f'<p class="muted">Also searched as: {e(", ".join(x["kws"][1:]))}. Last updated December 2026.</p></section>')
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _strip(a)}} for q, a in x["faq"]]}

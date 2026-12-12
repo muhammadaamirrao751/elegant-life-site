@@ -659,6 +659,50 @@
    ]
   ]
  },
+ "pregnancy-conception-calculator": {
+  "ins": [
+   [
+    "Due date",
+    "2027-03-01"
+   ]
+  ],
+  "outs": [
+   [
+    "Likely conception date",
+    "June 8, 2026"
+   ],
+   [
+    "Likely window",
+    "June 3, 2026 to June 10, 2026"
+   ],
+   [
+    "Estimated first day of last period",
+    "May 25, 2026"
+   ]
+  ]
+ },
+ "due-date-calculator": {
+  "ins": [
+   [
+    "Work from",
+    "First day of last period"
+   ],
+   [
+    "Date",
+    "2026-10-01"
+   ]
+  ],
+  "outs": [
+   [
+    "Estimated due date",
+    "July 8, 2027"
+   ],
+   [
+    "Full term from",
+    "June 17, 2027 (37 weeks)"
+   ]
+  ]
+ },
  "scientific-calculator": {
   "ins": [
    [
@@ -1062,6 +1106,28 @@
    [
     "Usable hosts",
     "254"
+   ]
+  ]
+ },
+ "conversion-calculator": {
+  "ins": [
+   [
+    "Value",
+    "1"
+   ],
+   [
+    "From",
+    "Length|metre"
+   ],
+   [
+    "To",
+    "Length|foot"
+   ]
+  ],
+  "outs": [
+   [
+    "Result",
+    "3.28084 foot"
    ]
   ]
  }

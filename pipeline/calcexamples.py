@@ -19,7 +19,7 @@ def main():
             vals, labels = {}, []
             for i, label, kind, value in fields:
                 if kind == "select":
-                    default = value[0][0]
+                    default = value[0][0] if value else ""
                     opts = dict(value)
                     v = ex.get(i, default)
                     show = opts.get(v, v)
