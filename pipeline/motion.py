@@ -657,7 +657,7 @@ footer a{color:inherit}
 <button data-t="amethyst" aria-pressed="false" aria-label="Royal amethyst" style="background:linear-gradient(135deg,#e6dcff,#b9a0ff)"></button>
 <button data-t="emerald" aria-pressed="false" aria-label="Emerald" style="background:linear-gradient(135deg,#d3f7e8,#6fd6b0)"></button>
 <button data-t="platinum" aria-pressed="false" aria-label="Platinum" style="background:linear-gradient(135deg,#ffffff,#c9d0dc)"></button></div>
-<footer><span>© Elegant Life</span><span>__FOOT__</span><span><a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/cookies.html" style="color:inherit">Cookies</a></span></footer>
+<footer><span>© Elegant Life</span><span>__FOOT__</span><span><a href="/privacy.html" style="color:inherit">Privacy</a> · <a href="/terms.html" style="color:inherit">Terms</a> · <a href="/cookies.html" style="color:inherit">Cookies</a></span><span><a href="https://websitelaunches.com/site/elegantlifeguides.com" target="_blank" rel="noopener"><img src="https://websitelaunches.com/badge/elegantlifeguides.com.svg?theme=dark" alt="Established online - Public launch record" width="255" height="55" loading="lazy"></a></span></footer>
 
 <script>
 (function(){
