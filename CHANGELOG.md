@@ -44,5 +44,9 @@ This log records changes to the shared documentation layer. It is not a replacem
 - White shirt, ankle boots, winter bag colours, bigger eyes, vitamin C serum, linen bedding: new sections, questions, titles and descriptions (`pipeline/extras.py`, `pipeline/priority.py`), based on Search Console and Google suggestions.
 - Checked: `tests/test_site.py` passed, internal link scan, one phone-width preview. Not checked: effect on ranking.
 
+## 2026-12-12: Eight more guides made fuller (Claude, owner approved)
+- Easy makeup, red lipstick, throw blankets, night skincare, tote bag outfits, denim rules, gel vs acrylic, rug or no rug: new sections, questions, titles and descriptions (`pipeline/extras.py`, `pipeline/priority.py`).
+- Checked: `tests/test_site.py` passed, internal link scan, one local preview. Not checked: effect on ranking.
+
 ## Update convention
 For each future entry include date, concise change summary, files affected, validation performed and any known limitation. Link to the pull request or commit when available.

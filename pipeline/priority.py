@@ -41,6 +41,14 @@ META = {
     "7-ways-to-make-your-eyes-look-bigger": ("How to Make Your Eyes Look Bigger: 7 Easy Steps", "How to make your eyes look bigger with makeup or with very little: lashes, brows, eyeliner placement and light eyeshadow."),
     "7-ways-to-use-a-vitamin-c-serum": ("How to Use Vitamin C Serum: Order and Timing", "How to use a vitamin C serum: when to apply it, what order it goes in, how often to start and what to do if your skin stings."),
     "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom": ("Linen Bedding Ideas for a Hotel Style Bedroom", "Linen bedding ideas for a hotel style bedroom: how to layer the bed, which colours look elegant and how to care for linen."),
+    "6-easy-makeup-steps-for-beginners": ("Easy Makeup for Beginners: 6 Simple Steps", "Easy natural makeup for beginners in 6 steps: what to buy first, how to apply it and how to keep the look soft and natural."),
+    "6-red-lipstick-shades-for-every-skin-tone": ("Red Lipstick for Every Skin Tone: 6 Shades", "Which red lipstick suits your skin tone and undertone: six shades for fair, medium and deep skin, plus how to apply red neatly."),
+    "6-throw-blanket-textures-that-matter": ("Types of Throw Blanket Textures: 6 to Know", "Six throw blanket textures, from chunky knit to waffle and velvet: which feels warm, which is light and how to style each one."),
+    "7-steps-for-the-perfect-night-skincare-routine": ("Night Skincare Routine: 7 Steps in Order", "A simple night skincare routine in order: remove makeup, cleanse, serum, eye cream and moisturiser, and what not to mix."),
+    "6-tote-bag-outfits-for-everyday-errands": ("Tote Bag Outfit Ideas: 6 Everyday Looks", "Six easy tote bag outfits for errands and work, with jeans, dresses and knit sets, plus how to pick the size and colour."),
+    "7-denim-rules-for-great-jeans": ("Denim Rules: 7 Tips for Great Fitting Jeans", "Simple denim rules: how jeans should fit, how to wear denim on denim, which wash is most useful and how to care for jeans."),
+    "gel-vs-acrylic-nails-which-one-wins": ("Gel vs Acrylic Nails: Which Is Better?", "Gel or acrylic nails? Compare look, strength, removal and wear, where dip powder fits, and how to look after your natural nails."),
+    "rug-vs-no-rug-in-a-small-living-room-which-one-wins": ("Rug or No Rug in a Small Living Room?", "Does a small living room need a rug? When a rug helps, when bare floor looks better, what size to choose and which colours open a room."),
 }
 
 EXTRA = {
