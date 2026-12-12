@@ -731,6 +731,62 @@
    ]
   ]
  },
+ "gst-calculator": {
+  "ins": [
+   [
+    "Price",
+    "100"
+   ],
+   [
+    "What to do",
+    "Add GST"
+   ],
+   [
+    "GST rate (%)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "GST",
+    "10.00"
+   ],
+   [
+    "Price with GST",
+    "110.00"
+   ]
+  ]
+ },
+ "break-even-calculator": {
+  "ins": [
+   [
+    "Fixed costs",
+    "5000"
+   ],
+   [
+    "Selling price per unit",
+    "50"
+   ],
+   [
+    "Variable cost per unit",
+    "30"
+   ]
+  ],
+  "outs": [
+   [
+    "Units to break even",
+    "250"
+   ],
+   [
+    "Sales needed",
+    "12,500.00"
+   ],
+   [
+    "Earned per sale",
+    "20.00"
+   ]
+  ]
+ },
  "bmi-calculator": {
   "ins": [
    [
@@ -1481,33 +1537,111 @@
    ]
   ]
  },
- "square-footage-calculator": {
+ "circle-calculator": {
   "ins": [
    [
-    "Measure in",
-    "Feet"
+    "I know the",
+    "Radius"
    ],
    [
-    "Length",
-    "12"
-   ],
-   [
-    "Width",
-    "10"
-   ],
-   [
-    "Price per square unit (optional)",
-    "0"
+    "Value",
+    "5"
    ]
   ],
   "outs": [
    [
-    "Square feet",
-    "120"
+    "Area",
+    "78.5398"
    ],
    [
-    "Square metres",
-    "11.15"
+    "Circumference",
+    "31.4159"
+   ],
+   [
+    "Radius",
+    "5"
+   ],
+   [
+    "Diameter",
+    "10"
+   ]
+  ]
+ },
+ "pythagorean-theorem-calculator": {
+  "ins": [
+   [
+    "Find",
+    "Hypotenuse (from two legs)"
+   ],
+   [
+    "First leg, or the hypotenuse",
+    "3"
+   ],
+   [
+    "Other leg",
+    "4"
+   ]
+  ],
+  "outs": [
+   [
+    "Hypotenuse",
+    "5"
+   ],
+   [
+    "Area",
+    "6"
+   ],
+   [
+    "Perimeter",
+    "12"
+   ]
+  ]
+ },
+ "quadratic-formula-calculator": {
+  "ins": [
+   [
+    "a (the xÂ² number)",
+    "1"
+   ],
+   [
+    "b (the x number)",
+    "-3"
+   ],
+   [
+    "c (the constant)",
+    "2"
+   ]
+  ],
+  "outs": [
+   [
+    "First root",
+    "2"
+   ],
+   [
+    "Second root",
+    "1"
+   ],
+   [
+    "Discriminant",
+    "1"
+   ],
+   [
+    "Vertex",
+    "(1.5, -0.25)"
+   ]
+  ]
+ },
+ "roman-numeral-converter": {
+  "ins": [
+   [
+    "Number or Roman numeral",
+    "2026"
+   ]
+  ],
+  "outs": [
+   [
+    "Roman numeral",
+    "MMXXVI"
    ]
   ]
  },
@@ -1688,40 +1822,6 @@
    [
     "Needed on the remaining 50%",
     "77.8%"
-   ]
-  ]
- },
- "concrete-calculator": {
-  "ins": [
-   [
-    "Length (m)",
-    "3"
-   ],
-   [
-    "Width (m)",
-    "2"
-   ],
-   [
-    "Thickness (cm)",
-    "10"
-   ],
-   [
-    "One bag makes (litres)",
-    "10"
-   ],
-   [
-    "Spare (%)",
-    "10"
-   ]
-  ],
-  "outs": [
-   [
-    "Concrete needed",
-    "0.66 mÂ³"
-   ],
-   [
-    "Premix bags",
-    "66"
    ]
   ]
  },
@@ -1906,6 +2006,446 @@
    [
     "Metres a second",
     "22.22"
+   ]
+  ]
+ },
+ "electricity-cost-calculator": {
+  "ins": [
+   [
+    "Power (watts)",
+    "2000"
+   ],
+   [
+    "Hours used a day",
+    "3"
+   ],
+   [
+    "Number of days",
+    "30"
+   ],
+   [
+    "Price per kWh",
+    "0.3"
+   ]
+  ],
+  "outs": [
+   [
+    "Cost for this period",
+    "54.00"
+   ],
+   [
+    "Energy used",
+    "180 kWh"
+   ],
+   [
+    "Cost per year at this use",
+    "657.00"
+   ]
+  ]
+ },
+ "ohms-law-calculator": {
+  "ins": [
+   [
+    "I know",
+    "Volts and amps"
+   ],
+   [
+    "First value",
+    "12"
+   ],
+   [
+    "Second value",
+    "2"
+   ]
+  ],
+  "outs": [
+   [
+    "Resistance",
+    "6 Î©"
+   ],
+   [
+    "Power",
+    "24 W"
+   ],
+   [
+    "Voltage",
+    "12 V"
+   ],
+   [
+    "Current",
+    "2 A"
+   ]
+  ]
+ },
+ "fuel-consumption-calculator": {
+  "ins": [
+   [
+    "Units",
+    "Kilometres and litres"
+   ],
+   [
+    "Distance driven",
+    "500"
+   ],
+   [
+    "Fuel used",
+    "40"
+   ]
+  ],
+  "outs": [
+   [
+    "Litres per 100 km",
+    "8"
+   ],
+   [
+    "Kilometres per litre",
+    "12.5"
+   ],
+   [
+    "Miles per US gallon",
+    "29.4"
+   ],
+   [
+    "Miles per UK gallon",
+    "35.31"
+   ]
+  ]
+ },
+ "ev-charging-cost-calculator": {
+  "ins": [
+   [
+    "Usable battery size (kWh)",
+    "60"
+   ],
+   [
+    "Charge now (%)",
+    "20"
+   ],
+   [
+    "Charge to (%)",
+    "80"
+   ],
+   [
+    "Charging losses (%)",
+    "10"
+   ],
+   [
+    "Price per kWh",
+    "0.3"
+   ]
+  ],
+  "outs": [
+   [
+    "Cost to charge",
+    "12.00"
+   ],
+   [
+    "Energy from the wall",
+    "40 kWh"
+   ],
+   [
+    "Added to the battery",
+    "36 kWh"
+   ]
+  ]
+ },
+ "unit-price-calculator": {
+  "ins": [
+   [
+    "Item A price",
+    "4"
+   ],
+   [
+    "Item A size (g, mL or count)",
+    "500"
+   ],
+   [
+    "Item B price",
+    "7"
+   ],
+   [
+    "Item B size (same unit)",
+    "1000"
+   ]
+  ],
+  "outs": [
+   [
+    "Better value",
+    "Item B"
+   ],
+   [
+    "Item A per 100",
+    "0.80"
+   ],
+   [
+    "Item B per 100",
+    "0.70"
+   ],
+   [
+    "You save per 100",
+    "0.10"
+   ]
+  ]
+ },
+ "flooring-calculator": {
+  "ins": [
+   [
+    "Room length (m)",
+    "5"
+   ],
+   [
+    "Room width (m)",
+    "4"
+   ],
+   [
+    "Area one box covers (mÂ²)",
+    "2.2"
+   ],
+   [
+    "Waste (%)",
+    "10"
+   ],
+   [
+    "Price per box (optional)",
+    "50"
+   ]
+  ],
+  "outs": [
+   [
+    "Boxes to buy",
+    "10"
+   ],
+   [
+    "Room area",
+    "20 mÂ²"
+   ],
+   [
+    "Area with waste",
+    "22 mÂ²"
+   ],
+   [
+    "Cost",
+    "500.00"
+   ]
+  ]
+ },
+ "soil-calculator": {
+  "ins": [
+   [
+    "Length (m)",
+    "2"
+   ],
+   [
+    "Width (m)",
+    "1"
+   ],
+   [
+    "Depth (cm)",
+    "30"
+   ],
+   [
+    "Litres per bag",
+    "25"
+   ]
+  ],
+  "outs": [
+   [
+    "Bags to buy",
+    "24"
+   ],
+   [
+    "Volume",
+    "0.6 mÂ³"
+   ],
+   [
+    "In litres",
+    "600 L"
+   ]
+  ]
+ },
+ "paver-calculator": {
+  "ins": [
+   [
+    "Area length (m)",
+    "4"
+   ],
+   [
+    "Area width (m)",
+    "3"
+   ],
+   [
+    "Paver length (mm)",
+    "400"
+   ],
+   [
+    "Paver width (mm)",
+    "400"
+   ],
+   [
+    "Waste (%)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Pavers to buy",
+    "83"
+   ],
+   [
+    "Area",
+    "12 mÂ²"
+   ]
+  ]
+ },
+ "brick-calculator": {
+  "ins": [
+   [
+    "Wall length (m)",
+    "10"
+   ],
+   [
+    "Wall height (m)",
+    "2.4"
+   ],
+   [
+    "Doors and windows (mÂ²)",
+    "0"
+   ],
+   [
+    "Brick length (mm)",
+    "230"
+   ],
+   [
+    "Brick height (mm)",
+    "76"
+   ],
+   [
+    "Mortar joint (mm)",
+    "10"
+   ],
+   [
+    "Waste (%)",
+    "5"
+   ]
+  ],
+  "outs": [
+   [
+    "Bricks to buy",
+    "1,221"
+   ],
+   [
+    "Wall area",
+    "24 mÂ²"
+   ],
+   [
+    "Bricks per mÂ²",
+    "48.4"
+   ]
+  ]
+ },
+ "decking-calculator": {
+  "ins": [
+   [
+    "Deck length, along the boards (m)",
+    "4"
+   ],
+   [
+    "Deck width (m)",
+    "3"
+   ],
+   [
+    "Board width (mm)",
+    "90"
+   ],
+   [
+    "Gap between boards (mm)",
+    "5"
+   ],
+   [
+    "Board length you can buy (m)",
+    "2.4"
+   ],
+   [
+    "Waste (%)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Boards to buy",
+    "59"
+   ],
+   [
+    "Rows of boards",
+    "32"
+   ],
+   [
+    "Total board length",
+    "128 m"
+   ]
+  ]
+ },
+ "concrete-calculator": {
+  "ins": [
+   [
+    "Length (m)",
+    "3"
+   ],
+   [
+    "Width (m)",
+    "2"
+   ],
+   [
+    "Thickness (cm)",
+    "10"
+   ],
+   [
+    "One bag makes (litres)",
+    "10"
+   ],
+   [
+    "Spare (%)",
+    "10"
+   ]
+  ],
+  "outs": [
+   [
+    "Concrete needed",
+    "0.66 mÂ³"
+   ],
+   [
+    "Premix bags",
+    "66"
+   ]
+  ]
+ },
+ "square-footage-calculator": {
+  "ins": [
+   [
+    "Measure in",
+    "Feet"
+   ],
+   [
+    "Length",
+    "12"
+   ],
+   [
+    "Width",
+    "10"
+   ],
+   [
+    "Price per square unit (optional)",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Square feet",
+    "120"
+   ],
+   [
+    "Square metres",
+    "11.15"
    ]
   ]
  },

@@ -6,6 +6,22 @@ import toolbox
 
 
 class Site(unittest.TestCase):
+    def test_every_calculator_has_a_full_guide(self):
+        import calcguides
+        guides, known, weak = calcguides.load(), set(toolbox.slugs()), []
+        for slug in toolbox.slugs():
+            if slug == "bmi-calculator":
+                continue
+            x = guides.get(slug)
+            if not x or len(x["faq"]) < 3 or len(x["intro"]) < 2 or not x["steps"] or not 100 <= len(x["desc"]) <= 165 or set(x["related"]) - known:
+                weak.append(slug)
+        self.assertEqual(weak, [])
+
+    def test_every_calculator_has_its_own_title(self):
+        import calcguides
+        titles = [x["title"] for x in calcguides.load().values()]
+        self.assertEqual(sorted({t for t in titles if titles.count(t) > 1}), [])
+
     def test_no_input_box_takes_the_name_of_the_form_or_results(self):
         taken = []
         for _, _, items in toolbox.GROUPS:

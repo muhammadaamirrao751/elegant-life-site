@@ -18,6 +18,22 @@ def g(slug, title, desc, kws, intro, steps, read, mistakes, faq, related, ex=Non
 MS = "https://moneysmart.gov.au/"
 INV = "https://www.investor.gov/"
 SOURCES = {
+    "flooring-calculator": [("Wikipedia: flooring", "https://en.wikipedia.org/wiki/Flooring")],
+    "soil-calculator": [("Wikipedia: soil", "https://en.wikipedia.org/wiki/Soil")],
+    "paver-calculator": [("Wikipedia: paving", "https://en.wikipedia.org/wiki/Pavement_(architecture)")],
+    "brick-calculator": [("Wikipedia: brickwork", "https://en.wikipedia.org/wiki/Brickwork")],
+    "decking-calculator": [("Wikipedia: decks", "https://en.wikipedia.org/wiki/Deck_(building)")],
+    "circle-calculator": [("Wikipedia: circle", "https://en.wikipedia.org/wiki/Circle")],
+    "pythagorean-theorem-calculator": [("Wikipedia: Pythagorean theorem", "https://en.wikipedia.org/wiki/Pythagorean_theorem")],
+    "quadratic-formula-calculator": [("Wikipedia: quadratic formula", "https://en.wikipedia.org/wiki/Quadratic_formula")],
+    "roman-numeral-converter": [("Wikipedia: Roman numerals", "https://en.wikipedia.org/wiki/Roman_numerals")],
+    "break-even-calculator": [("Wikipedia: break-even point", "https://en.wikipedia.org/wiki/Break-even_point")],
+    "electricity-cost-calculator": [("Wikipedia: kilowatt-hour", "https://en.wikipedia.org/wiki/Kilowatt-hour")],
+    "ohms-law-calculator": [("Wikipedia: Ohm's law", "https://en.wikipedia.org/wiki/Ohm%27s_law")],
+    "fuel-consumption-calculator": [("Wikipedia: fuel economy in cars", "https://en.wikipedia.org/wiki/Fuel_economy_in_automobiles")],
+    "ev-charging-cost-calculator": [("Wikipedia: charging stations", "https://en.wikipedia.org/wiki/Charging_station")],
+    "unit-price-calculator": [("Wikipedia: unit price", "https://en.wikipedia.org/wiki/Unit_price")],
+    "gst-calculator": [("Australian Taxation Office: GST", "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst")],
     "mortgage-calculator": [("Moneysmart (Australian Government): mortgage calculator", MS + "home-loans/mortgage-calculator")],
     "loan-calculator": [("Moneysmart (Australian Government): personal loans", MS + "loans/personal-loans")],
     "interest-calculator": [("Moneysmart (Australian Government): compound interest", MS + "saving/compound-interest")],
@@ -82,9 +98,9 @@ EXAMPLES_EXTRA = {
 
 
 def load():
-    import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday
+    import calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1
     out = {}
-    for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday):
+    for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1):
         for x in mod.G:
             out[x["slug"]] = x
     for slug, x in out.items():

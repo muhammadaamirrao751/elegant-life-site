@@ -1,6 +1,6 @@
 // Run with: node --test tests/
 // Runs the same calculator code the pages run. Expected values were worked out by hand or from
-// the published formula, not by running our code. Vectors for slugs that do not exist yet are skipped.
+// the published formula, not by running our code. A vector for a calculator that does not exist fails.
 const { test } = require('node:test');
 const assert = require('node:assert');
 const { execFileSync } = require('node:child_process');
@@ -38,7 +38,6 @@ function run(slug, given) {
 }
 
 for (const [i, t] of vectors.answers.entries()) {
-  if (!calcs[t.slug]) continue;
   test(`${t.slug} answer ${i}`, () => {
     const got = run(t.slug, t.in);
     assert.ok(got.ok, 'refused: ' + JSON.stringify(got.rows));
@@ -48,7 +47,6 @@ for (const [i, t] of vectors.answers.entries()) {
 }
 
 for (const [i, t] of vectors.refused.entries()) {
-  if (!calcs[t.slug]) continue;
   test(`${t.slug} refuses ${JSON.stringify(t.in)} (${i})`, () => {
     const got = run(t.slug, t.in);
     assert.strictEqual(got.ok, false, 'accepted: ' + JSON.stringify(got.rows.slice(0, 3)));

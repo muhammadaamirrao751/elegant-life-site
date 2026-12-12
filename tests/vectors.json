@@ -820,6 +820,266 @@
    "out": {
     "Gravel needed": "0.8 tonnes"
    }
+  },
+  {
+   "slug": "flooring-calculator",
+   "in": {
+    "l": 5,
+    "w": 4,
+    "box": 2.2,
+    "waste": 10,
+    "price": 50
+   },
+   "out": {
+    "Boxes to buy": "10",
+    "Cost": "500.00"
+   }
+  },
+  {
+   "slug": "soil-calculator",
+   "in": {
+    "l": 2,
+    "w": 1,
+    "dep": 30,
+    "bag": 25
+   },
+   "out": {
+    "Bags to buy": "24",
+    "Volume": "0.6 m³"
+   }
+  },
+  {
+   "slug": "paver-calculator",
+   "in": {
+    "l": 4,
+    "w": 3,
+    "pl": 400,
+    "pw": 400,
+    "waste": 0
+   },
+   "out": {
+    "Pavers to buy": "75"
+   }
+  },
+  {
+   "slug": "brick-calculator",
+   "in": {
+    "l": 10,
+    "h": 2.4,
+    "open": 0,
+    "bl": 230,
+    "bh": 76,
+    "j": 10,
+    "waste": 0
+   },
+   "out": {
+    "Bricks to buy": "1,163"
+   }
+  },
+  {
+   "slug": "decking-calculator",
+   "in": {
+    "l": 4,
+    "w": 3,
+    "bw": 90,
+    "gap": 5,
+    "bl": 2.4,
+    "waste": 0
+   },
+   "out": {
+    "Rows of boards": "32",
+    "Boards to buy": "54"
+   }
+  },
+  {
+   "slug": "electricity-cost-calculator",
+   "in": {
+    "w": 2000,
+    "h": 3,
+    "days": 30,
+    "price": 0.3
+   },
+   "out": {
+    "Cost for this period": "54.00",
+    "Energy used": "180 kWh"
+   }
+  },
+  {
+   "slug": "circle-calculator",
+   "in": {
+    "from": "r",
+    "x": 5
+   },
+   "out": {
+    "Area": "78.5398",
+    "Circumference": "31.4159",
+    "Diameter": "10"
+   }
+  },
+  {
+   "slug": "pythagorean-theorem-calculator",
+   "in": {
+    "find": "c",
+    "x": 3,
+    "y": 4
+   },
+   "out": {
+    "Hypotenuse": "5"
+   }
+  },
+  {
+   "slug": "pythagorean-theorem-calculator",
+   "in": {
+    "find": "leg",
+    "x": 13,
+    "y": 5
+   },
+   "out": {
+    "Missing side": "12"
+   }
+  },
+  {
+   "slug": "quadratic-formula-calculator",
+   "in": {
+    "a": 1,
+    "b": -3,
+    "c": 2
+   },
+   "out": {
+    "First root": "2",
+    "Second root": "1"
+   }
+  },
+  {
+   "slug": "quadratic-formula-calculator",
+   "in": {
+    "a": 1,
+    "b": 2,
+    "c": 5
+   },
+   "out": {
+    "First root": "-1 + 2i",
+    "Second root": "-1 - 2i"
+   }
+  },
+  {
+   "slug": "roman-numeral-converter",
+   "in": {
+    "x": "2026"
+   },
+   "out": {
+    "Roman numeral": "MMXXVI"
+   }
+  },
+  {
+   "slug": "roman-numeral-converter",
+   "in": {
+    "x": "xiv"
+   },
+   "out": {
+    "Number": "14"
+   }
+  },
+  {
+   "slug": "gst-calculator",
+   "in": {
+    "p": 100,
+    "mode": "add",
+    "rate": 10
+   },
+   "out": {
+    "GST": "10.00",
+    "Price with GST": "110.00"
+   }
+  },
+  {
+   "slug": "gst-calculator",
+   "in": {
+    "p": 110,
+    "mode": "rem",
+    "rate": 10
+   },
+   "out": {
+    "GST": "10.00",
+    "Price without GST": "100.00"
+   }
+  },
+  {
+   "slug": "break-even-calculator",
+   "in": {
+    "fixed": 5000,
+    "price": 50,
+    "var": 30
+   },
+   "out": {
+    "Units to break even": "250",
+    "Sales needed": "12,500.00"
+   }
+  },
+  {
+   "slug": "ohms-law-calculator",
+   "in": {
+    "know": "vi",
+    "x": 12,
+    "y": 2
+   },
+   "out": {
+    "Resistance": "6 Ω",
+    "Power": "24 W"
+   }
+  },
+  {
+   "slug": "ohms-law-calculator",
+   "in": {
+    "know": "ir",
+    "x": 2,
+    "y": 6
+   },
+   "out": {
+    "Voltage": "12 V",
+    "Power": "24 W"
+   }
+  },
+  {
+   "slug": "fuel-consumption-calculator",
+   "in": {
+    "u": "km",
+    "dist": 500,
+    "fuel": 40
+   },
+   "out": {
+    "Litres per 100 km": "8",
+    "Kilometres per litre": "12.5",
+    "Miles per US gallon": "29.4"
+   }
+  },
+  {
+   "slug": "ev-charging-cost-calculator",
+   "in": {
+    "size": 60,
+    "from": 20,
+    "to": 80,
+    "loss": 10,
+    "price": 0.3
+   },
+   "out": {
+    "Cost to charge": "12.00",
+    "Energy from the wall": "40 kWh"
+   }
+  },
+  {
+   "slug": "unit-price-calculator",
+   "in": {
+    "p1": 4,
+    "q1": 500,
+    "p2": 7,
+    "q2": 1000
+   },
+   "out": {
+    "Better value": "Item B",
+    "Item A per 100": "0.80",
+    "Item B per 100": "0.70"
+   }
   }
  ],
  "refused": [
@@ -1124,6 +1384,118 @@
    "slug": "gpa-calculator",
    "in": {
     "x": "A -3"
+   }
+  },
+  {
+   "slug": "flooring-calculator",
+   "in": {
+    "l": 0
+   }
+  },
+  {
+   "slug": "flooring-calculator",
+   "in": {
+    "box": 0
+   }
+  },
+  {
+   "slug": "soil-calculator",
+   "in": {
+    "dep": 0
+   }
+  },
+  {
+   "slug": "paver-calculator",
+   "in": {
+    "pl": 0
+   }
+  },
+  {
+   "slug": "brick-calculator",
+   "in": {
+    "open": 100
+   }
+  },
+  {
+   "slug": "decking-calculator",
+   "in": {
+    "bw": 0
+   }
+  },
+  {
+   "slug": "electricity-cost-calculator",
+   "in": {
+    "h": 25
+   }
+  },
+  {
+   "slug": "circle-calculator",
+   "in": {
+    "x": 0
+   }
+  },
+  {
+   "slug": "pythagorean-theorem-calculator",
+   "in": {
+    "find": "leg",
+    "x": 3,
+    "y": 5
+   }
+  },
+  {
+   "slug": "quadratic-formula-calculator",
+   "in": {
+    "a": 0
+   }
+  },
+  {
+   "slug": "gst-calculator",
+   "in": {
+    "p": -1
+   }
+  },
+  {
+   "slug": "break-even-calculator",
+   "in": {
+    "price": 20,
+    "var": 30
+   }
+  },
+  {
+   "slug": "ohms-law-calculator",
+   "in": {
+    "x": 0
+   }
+  },
+  {
+   "slug": "ev-charging-cost-calculator",
+   "in": {
+    "from": 80,
+    "to": 20
+   }
+  },
+  {
+   "slug": "unit-price-calculator",
+   "in": {
+    "q1": 0
+   }
+  },
+  {
+   "slug": "roman-numeral-converter",
+   "in": {
+    "x": "IIII"
+   }
+  },
+  {
+   "slug": "roman-numeral-converter",
+   "in": {
+    "x": "4000"
+   }
+  },
+  {
+   "slug": "roman-numeral-converter",
+   "in": {
+    "x": "hello"
    }
   }
  ]
