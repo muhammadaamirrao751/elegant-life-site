@@ -1780,5 +1780,235 @@
     "3.28084 foot"
    ]
   ]
+ },
+ "fuel-cost-calculator": {
+  "ins": [
+   [
+    "Units",
+    "km, L/100 km, price per litre"
+   ],
+   [
+    "Trip distance",
+    "300"
+   ],
+   [
+    "Fuel use (L/100 km or mpg)",
+    "8"
+   ],
+   [
+    "Fuel price (per litre or gallon)",
+    "2"
+   ],
+   [
+    "People sharing",
+    "1"
+   ]
+  ],
+  "outs": [
+   [
+    "Trip fuel cost",
+    "48.00"
+   ],
+   [
+    "Fuel needed",
+    "24 L"
+   ],
+   [
+    "Cost per person",
+    "48.00"
+   ]
+  ]
+ },
+ "sleep-calculator": {
+  "ins": [
+   [
+    "Wake up at",
+    "07:00"
+   ],
+   [
+    "Minutes to fall asleep",
+    "15"
+   ]
+  ],
+  "outs": [
+   [
+    "Bedtime for 8 hours",
+    "10:45 pm"
+   ],
+   [
+    "For 7 hours",
+    "11:45 pm"
+   ],
+   [
+    "For 9 hours",
+    "9:45 pm"
+   ]
+  ]
+ },
+ "day-of-the-week-calculator": {
+  "ins": [
+   [
+    "Date",
+    "2027-01-01"
+   ]
+  ],
+  "outs": [
+   [
+    "Day of the week",
+    "Friday"
+   ],
+   [
+    "Date",
+    "January 1, 2027"
+   ],
+   [
+    "Day of the year",
+    "1"
+   ],
+   [
+    "From today",
+    "20 days ahead"
+   ]
+  ]
+ },
+ "speed-calculator": {
+  "ins": [
+   [
+    "Distance",
+    "100"
+   ],
+   [
+    "Distance in",
+    "Kilometres"
+   ],
+   [
+    "Hours",
+    "1"
+   ],
+   [
+    "Minutes",
+    "15"
+   ],
+   [
+    "Seconds",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Kilometres per hour",
+    "80"
+   ],
+   [
+    "Miles per hour",
+    "49.71"
+   ],
+   [
+    "Metres a second",
+    "22.22"
+   ]
+  ]
+ },
+ "tile-calculator": {
+  "ins": [
+   [
+    "Area length (m)",
+    "4"
+   ],
+   [
+    "Area width (m)",
+    "3"
+   ],
+   [
+    "Tile length (cm)",
+    "60"
+   ],
+   [
+    "Tile width (cm)",
+    "30"
+   ],
+   [
+    "Spare (%)",
+    "10"
+   ],
+   [
+    "Tiles in a box (optional)",
+    "0"
+   ]
+  ],
+  "outs": [
+   [
+    "Tiles to buy",
+    "74"
+   ],
+   [
+    "Area",
+    "12 m²"
+   ]
+  ]
+ },
+ "mulch-calculator": {
+  "ins": [
+   [
+    "Length (m)",
+    "5"
+   ],
+   [
+    "Width (m)",
+    "2"
+   ],
+   [
+    "Depth (cm)",
+    "7.5"
+   ],
+   [
+    "Litres per bag",
+    "50"
+   ]
+  ],
+  "outs": [
+   [
+    "Bags to buy",
+    "15"
+   ],
+   [
+    "Volume",
+    "0.75 m³"
+   ],
+   [
+    "In litres",
+    "750 L"
+   ]
+  ]
+ },
+ "gravel-calculator": {
+  "ins": [
+   [
+    "Length (m)",
+    "10"
+   ],
+   [
+    "Width (m)",
+    "1"
+   ],
+   [
+    "Depth (cm)",
+    "5"
+   ],
+   [
+    "Density (tonnes per m³)",
+    "1.6"
+   ]
+  ],
+  "outs": [
+   [
+    "Gravel needed",
+    "0.8 tonnes"
+   ],
+   [
+    "Volume",
+    "0.5 m³"
+   ]
+  ]
  }
 }
