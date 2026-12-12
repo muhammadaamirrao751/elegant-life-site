@@ -369,7 +369,10 @@ ARTICLES = [
 ]
 
 RELATED = ('<h2>Related guides</h2><ul><li><a href="what-is-a-calorie-deficit.html">New to this? Read what a calorie deficit is</a></li>'
-           '<li><a href="tdee-explained.html">What does TDEE mean?</a></li></ul>')
+           '<li><a href="tdee-explained.html">What does TDEE mean?</a></li></ul>'
+           '<h2>Related calculators</h2><ul><li><a href="../#bodycheck">BMI Calculator</a></li><li><a href="../calculators/bmr-calculator.html">BMR Calculator</a></li>'
+           '<li><a href="../calculators/body-fat-calculator.html">Body Fat Calculator</a></li><li><a href="../calculators/ideal-weight-calculator.html">Ideal Weight Calculator</a></li>'
+           '<li><a href="../calculators/pace-calculator.html">Pace Calculator</a></li></ul>')
 
 
 def write_articles(site):
