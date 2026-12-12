@@ -7,10 +7,10 @@ Default branch: `main`
 
 ## Next session: start here (12 December 2026, Claude)
 - **Done:** 157 calculators are live. EV charging and time zone calculators were fixed.
-- **Done:** robot runs 38 (push) and 39 (button) were green and published the site.
+- **Done:** robot runs were green by push, button and the outside timer. Full list of 12 December work: `CHANGELOG.md`. Open tasks: `TASKS.md`.
 - **Done:** the timer now offers a slot every half hour; `pipeline/gate.py` runs the work when the last run is over 5.5 hours old.
 - **Robot timer:** a Cloudflare Worker `site-timer` presses Run workflow every 6 hours (`0 */6 * * *`, UTC; code in `timer/`). It started run 41 on 12 December. The owner then changed it from the 5-minute test to 6 hours.
-- **Check first:** did runs appear near 00, 06, 12 and 18 UTC? Its key (`GH_TOKEN`, a Cloudflare secret) expires 12 December 2027.
+- **Check first:** the timer should now run only near 00, 06, 12 and 18 UTC. A run at 13:00 UTC on 12 December was still from the 5-minute test; if runs keep coming every 5 minutes, the owner must fix the cron in Cloudflare. Its key (`GH_TOKEN`, a Cloudflare secret) expires 12 December 2027.
 - **GitHub's own timer:** none of its runs were seen after 07:12 UTC on 12 December. It stays as a backup; `pipeline/gate.py` stops it doubling up. The robot also starts on any push under `muse/`.
 - **Watch:** the status page said a shop deal ends on 14 December.
 - **Check:** the 6 beauty pins added on 12 December showed no new guide pages (newest was 9 December). Cause not looked into.

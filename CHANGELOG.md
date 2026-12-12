@@ -11,11 +11,30 @@ This log records changes to the shared documentation layer. It is not a replacem
 - Added `CALCULATOR_QA_REPORT.md` to record inspected test coverage and distinguish static inspection from tests actually executed.
 - No website HTML, calculator source, workflow, automation, Pinterest content or production configuration was changed.
 
-## 2026-12-12 — Calculators, robot and timer
-- Published the rest of the calculators (157 live) and fixed the EV charging and time zone ones (`0a5e37c`).
-- Ran the robot twice (green). Made the timer reliable with `pipeline/gate.py` and `tests/test_gate.py` (`a211919`).
-- Updated `PROJECT_CONTEXT.md` (handover, hosting), `TASKS.md` and `README.md`.
-- Not yet seen: a timed run after the timer change.
+## 2026-12-12 — Everything completed that day (Claude, with the owner)
+
+**Calculators**
+- 157 calculator pages live. Added in batches, each with tests, a guide and a live check.
+- Fixed EV charging and time zone converter, which showed errors (`0a5e37c`).
+- After the robot rebuild, the 156 on the calculator list were reopened at phone width: all worked (5 date tools wait for a date). BMI lives on the home page.
+- 320 calculator tests passed then; 323 after the timer tests. 15 Python tests pass.
+
+**Robot and timer**
+- Robot runs seen green: push, Run workflow button and the outside timer. 6 new beauty pins were added.
+- `pipeline/gate.py`: GitHub's timer offers half-hour slots; work runs if the last is over 5.5 hours old (`a211919`).
+- The robot also starts on any push under `muse/` (`a8e1b4c`).
+- Outside timer: owner created a GitHub fine-grained key (this repo, Actions only, expires 12 December 2027) and a Cloudflare Worker `site-timer` (code and steps in `timer/`). It started run 41.
+
+**Notes and teamwork**
+- Added a start-here handover, shared rules for Claude, Muse, ChatGPT and the robot, and corrected hosting (GitHub Pages behind Cloudflare, not Netlify).
+- Gave the owner prompts to paste to Muse and ChatGPT. Not confirmed that they were pasted.
+- Branch `docs/shared-project-workspace` is fully merged into `main`.
+
+**Not done or not checked**
+- The 6-hour schedule has not yet been seen running (it was just changed from the 5-minute test).
+- The 6 beauty pins had no new guide pages; cause not looked into.
+- Shop deal ending 14 December. Real phone, Search Console, keyword volumes, formulas against every source.
+- Not built: inventory items marked Hold, some P2 (water intake, clothing, shoe and ring sizes) and P3.
 
 ## Update convention
 For each future entry include date, concise change summary, files affected, validation performed and any known limitation. Link to the pull request or commit when available.
