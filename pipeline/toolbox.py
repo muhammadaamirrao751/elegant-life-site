@@ -1240,7 +1240,7 @@ def write(site):
                     f'<h2>How it works</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
                     f'{guide_html}'
                     f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
-                    + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=5"></script><script>tool(function(v){{{code}}})</script>'))
+                    + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=6"></script><script>tool(function(v){{{code}}})</script>'))
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,
                    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

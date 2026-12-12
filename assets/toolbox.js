@@ -184,19 +184,24 @@ function answer(calculate, v, fields) {
   return { ok: !/^(Check|Not a|Pick a|Fill in|This payment)/.test(rows[0][0]), rows: rows };
 }
 
+/* The unit converter ships two empty lists. Fields named from and to elsewhere are not touched. */
+function fillUnits(from, to) {
+  var empty = function (x) { return x && x.tagName === 'SELECT' && !x.options.length; };
+  if (!empty(from) || !empty(to)) return;
+  [from, to].forEach(function (sel, n) {
+    Object.keys(UNITS).forEach(function (kind) {
+      var g = document.createElement('optgroup'); g.label = kind;
+      Object.keys(UNITS[kind]).forEach(function (u) { g.appendChild(new Option(u, kind + '|' + u)); });
+      sel.appendChild(g);
+    });
+    sel.value = n ? 'Length|foot' : 'Length|metre';
+  });
+}
+
 function tool(calculate) {
   var form = document.getElementById('calc'), out = document.getElementById('out');
   var from = document.getElementById('from'), to = document.getElementById('to');
-  if (from && to) {
-    [from, to].forEach(function (sel, n) {
-      Object.keys(UNITS).forEach(function (kind) {
-        var g = document.createElement('optgroup'); g.label = kind;
-        Object.keys(UNITS[kind]).forEach(function (u) { g.appendChild(new Option(u, kind + '|' + u)); });
-        sel.appendChild(g);
-      });
-      sel.value = n ? 'Length|foot' : 'Length|metre';
-    });
-  }
+  fillUnits(from, to);
   var units = document.getElementById('units');
   function switchUnits() {
     IMP = units.value === 'i';
