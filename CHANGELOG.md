@@ -57,5 +57,10 @@ This log records changes to the shared documentation layer. It is not a replacem
 - Added websitelaunches.com and Fazier badges to the home page footer (`pipeline/motion.py`, `index.html`). Checked live.
 - Updated the start-here notes and task list for the next session.
 
+## 2026-12-13: Ten more guides improved (Claude, owner approved)
+- New search titles, descriptions, sections and questions for the 10 guides listed in `GUIDES_IMPROVED.md`, chosen from Search Console impressions (`pipeline/improved.py`).
+- Skin and hair points follow American Academy of Dermatology public guidance; not every sentence was checked against a source.
+- Checked: `python -m unittest discover tests` passed. Not checked: search volumes, effect on ranking.
+
 ## Update convention
 For each future entry include date, concise change summary, files affected, validation performed and any known limitation. Link to the pull request or commit when available.

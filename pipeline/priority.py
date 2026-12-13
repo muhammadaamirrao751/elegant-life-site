@@ -179,3 +179,7 @@ EXTRA = {
         "related": ["7-blazer-rules-for-a-polished-look", "7-denim-rules-for-great-jeans", "7-steps-to-build-a-capsule-wardrobe-in-a-week"],
     },
 }
+
+# Second batch lives in improved.py
+from improved import META as _M2
+META.update(_M2)

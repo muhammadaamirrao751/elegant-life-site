@@ -306,6 +306,9 @@ for _s, _x in _PRIORITY.items():
     EXTRA.setdefault(_s, _x)
 _add_inbox()
 
+from improved import EXTRA as _IMPROVED
+EXTRA.update(_IMPROVED)  # wins over the older bulk text
+
 
 def faq(slug):
     return EXTRA.get(slug, {}).get("faq", [])

@@ -28,6 +28,8 @@ Default branch: `main`
 - Not checked: a real phone, formulas against every cited source, total pages indexed by Google.
 - **Owner:** reply in short, simple English. Ask before publishing, spending, sending, accepting terms or deleting.
 
+**13 December:** 34 guides have search-led improvements. See `GUIDES_IMPROVED.md` before improving any guide.
+
 ## Shared rules for Claude, Muse, ChatGPT and the robot
 | Who | Job | How to save work |
 |---|---|---|

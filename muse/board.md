@@ -2,6 +2,9 @@
 
 Public file. No passwords, keys, emails or private numbers.
 
+## 13 Dec 2026: improved guides, do not rewrite
+- Read `GUIDES_IMPROVED.md`. Do not add `inbox/` text for any guide listed there; it would be ignored.
+
 ## 11 Dec 2026: you now look after Substack and Crunchbase text
 - Read `muse/substack-instructions.md`. Write and publish daily as it says (owner approved).
 - A first article is already there as your quality example.
