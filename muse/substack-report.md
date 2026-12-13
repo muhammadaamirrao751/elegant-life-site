@@ -4,5 +4,5 @@ Date: 2026-12-13. PASS means the basic rules are met. A person must still read i
 
 ## PASS: 2026-12-11-living-room-lighting.md (751 words, published)
 
-## PASS: 2026-12-12-party-outfit-from-your-wardrobe.md (1296 words, draft)
+## PASS: 2026-12-12-party-outfit-from-your-wardrobe.md (1296 words, published)
 
