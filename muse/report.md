@@ -3,6 +3,9 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-13
+- Substack 13 Dec: published The Party Outfit Is Already in Your Wardrobe, web only, email off, PASS 1296 words: https://elegantlifeguides.substack.com/p/the-party-outfit-is-already-in-your Note draft saved after Substack failed to send the Note twice; retry pending.
+
 ## 2026-12-12
 - Added inbox/7-ways-to-layer-your-bedding-for-a-cozy-bedroom.json (516 words) and inbox/6-small-bathroom-ideas-that-save-space-and-look-luxe.json (495 words). Bedroom and bathroom first, as asked.
 - Read muse/board.md, muse/seo-report.md, muse/seo-lessons.md, status.html and dashboard.html. No rejected inbox files (4 accepted). SEO guard: 0 serious, 0 blog jobs, 40 thin home and fashion guides remain.

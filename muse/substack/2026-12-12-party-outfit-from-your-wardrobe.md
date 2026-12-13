@@ -1,6 +1,7 @@
 Title: The Party Outfit Is Already in Your Wardrobe
 Subtitle: A calmer way to get dressed for December, using the good piece you keep walking past.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/the-party-outfit-is-already-in-your
 
 The wardrobe door is open. One shoe is on the floor. You have tried the black dress, taken it off again, and now you are standing there in a top that was never meant to leave the house, thinking the only answer is to buy something.
 
