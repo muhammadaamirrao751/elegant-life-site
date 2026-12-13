@@ -25,6 +25,8 @@ Default branch: `main`
 - 14 December: check the ending shop deal is hidden.
 - OpenSEO free credits are used up. No search-volume data.
 
+**On hold until the owner returns:** the ChatGPT prompt is saved in `CHATGPT_JOB.md`.
+
 **ChatGPT's part:** suggest search questions and titles for guides not in `GUIDES_IMPROVED.md`, on a separate branch or pasted to the owner. Suggestions are not facts or approval. No invented search volumes. Claude checks before publishing.
 
 **How things work:**
