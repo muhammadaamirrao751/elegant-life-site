@@ -5,30 +5,32 @@ Repository: https://github.com/muhammadaamirrao751/elegant-life-site
 Production domain: https://elegantlifeguides.com  
 Default branch: `main`
 
-## Next session: start here (updated 12 December 2026, 14:20 UTC, Claude)
-**Done on 12 December (all published):**
-- 157 calculators live; EV charging and time zone calculators fixed.
-- All 150 guides have extra sections and common questions. 15 of them were written around real searches (with new titles); 117 were written in bulk as general advice, not checked against outside sources.
-- Two launch badges in the home page footer (source `pipeline/motion.py`): websitelaunches.com and fazier.com. The Fazier one links to fazier.com; the owner may bring a listing link to use instead.
-- Broken-link and SEO check: no broken internal links found.
+## Next session: start here (updated 13 December 2026, Claude)
+**Owner's direction:** no new guides for now. Improve keywords and quality on the existing pages. The owner will bring help from ChatGPT.
+
+**Done on 13 December (published):**
+- Audit against Google's current rules. Manual actions: none. Indexed: 35 pages; 12 crawled but not indexed. Search (to 10 Dec): 156 impressions, 0 clicks, average position about 50.
+- Main risk found: many pages published within days with AI help (Google's scaled content abuse policy).
+- 10 more guides improved (`pipeline/improved.py`). All 34 improved guides are listed in `GUIDES_IMPROVED.md`.
+- New guide pages paused: `NEW_GUIDES_PAUSED` in `pipeline/guides.py`. The rest of the robot still runs, including look pages (noindex).
 
 **Waiting on the owner:**
-- Monitoring plan (proposed, not approved, nothing built): Sunday scripts for broken links and mobile speed; one AI report on the 1st and 15th (Google clicks, views, position); a weekly AI review of Muse's writing and backlinks that only reports. Open question: may the checker fix our own broken links by itself?
-- Fazier verification.
+- Font fix for page jumping on phones. NOT published. To redo: self-host Archivo 400/600 and Cormorant Garamond 600 in `assets/fonts/`, preload them with `font-display: optional` in place of the Google Fonts link in `pipeline/guides.py`. Local mobile test: layout shift about 0.12 before, 0 after.
+- Monitoring plan (proposed, not approved). Fazier listing link.
 
-**Check next:**
-- Compare Google Search Console numbers around 26 December to 2 January.
-- First 6-hour run from the outside timer was due 18:00 UTC on 12 December: not yet seen. The 5-minute test runs stopped after run 42 (13:00 UTC).
-- Shop deal ending 14 December: check it is hidden afterwards.
-- 6 beauty pins added on 12 December showed no new guide pages; cause not looked into.
+**Next:**
+- Improve the other 116 guides in batches of 10, starting with those Google shows most. Do not redo the 34.
+- Fact-check the bulk-written text, starting with skin, hair and food.
+- Around 26 December to 2 January: compare Search Console numbers.
+- 14 December: check the ending shop deal is hidden.
+- OpenSEO free credits are used up. No search-volume data.
+
+**ChatGPT's part:** suggest search questions and titles for guides not in `GUIDES_IMPROVED.md`, on a separate branch or pasted to the owner. Suggestions are not facts or approval. No invented search volumes. Claude checks before publishing.
 
 **How things work:**
-- Robot timer: Cloudflare Worker `site-timer` (`0 */6 * * *` UTC, code in `timer/`). Its key (`GH_TOKEN`, a Cloudflare secret) expires 12 December 2027. `pipeline/gate.py` stops double runs. The robot also starts on pushes under `muse/`.
-- Guide extra text: `pipeline/extras.py` and `pipeline/priority.py` (titles). Text there wins over Muse's `inbox/` file for the same guide, so tell Muse not to rewrite guides already listed there.
-- Not checked: a real phone, formulas against every cited source, total pages indexed by Google.
-- **Owner:** reply in short, simple English. Ask before publishing, spending, sending, accepting terms or deleting.
-
-**13 December:** 34 guides have search-led improvements. See `GUIDES_IMPROVED.md` before improving any guide.
+- Robot timer: Cloudflare Worker `site-timer` (`0 */6 * * *` UTC, code in `timer/`). Its key expires 12 December 2027. `pipeline/gate.py` stops double runs. The robot also starts on pushes under `muse/`.
+- Guide extra text: `pipeline/improved.py` wins over `pipeline/priority.py`, `pipeline/extras.py` and Muse's `inbox/`.
+- **Owner:** reply in English, short and simple. Ask before publishing, spending, sending, accepting terms or deleting.
 
 ## Shared rules for Claude, Muse, ChatGPT and the robot
 | Who | Job | How to save work |

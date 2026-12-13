@@ -127,6 +127,10 @@ def snippet_answer(g):
 # Titles that promised a result we cannot back up. The page address stays the same.
 CLAIM_FIXES = {"7-ways-to-make-your-hair-grow-faster": {"title": "7 Ways to Care for Hair as It Grows", "head": "7 ways to care for hair as it grows"}}
 
+# Owner's decision, 13 December 2026: no new guide pages for now, so work goes into the existing ones.
+# Set to False to start again (every pin saved in data/library.json since the pause gets a guide at once).
+NEW_GUIDES_PAUSED = True
+
 def collect(featured, archive, store_path):
     store = json.load(open(store_path)) if os.path.exists(store_path) else {}
     today = datetime.date.today().isoformat()
@@ -139,6 +143,8 @@ def collect(featured, archive, store_path):
             twin = next((k for k, v in store.items() if v["slug"] == slugify(p["title"])), None)
             if twin:   # same guide seen under another pin id: keep one page, prefer the real /pin/<number>/ link
                 if re.search(r"/pin/\d+/", p["href"]): store[twin]["pin"] = p["href"]
+                continue
+            if NEW_GUIDES_PAUSED:
                 continue
         old = store.get(key, {})
         slug = old.get("slug") or slugify(p["title"])
@@ -530,7 +536,7 @@ def write_all(guides, site, pinterest):
            "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"}]},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guides/{g['slug']}.html", "name": g["title"]} for i, g in enumerate(guides)]}}]
     body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
-<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out. New guides are added automatically as they are published on Pinterest.</p><p><a class="btn" href="../topics/bedroom-ideas.html">Calm bedroom ideas</a> <a class="btn" href="../topics/bathroom-ideas.html">Elegant bathroom ideas</a></p>{SIGNUP_CTA.format(prefix="../")}{sections}"""
+<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out.</p><p><a class="btn" href="../topics/bedroom-ideas.html">Calm bedroom ideas</a> <a class="btn" href="../topics/bathroom-ideas.html">Elegant bathroom ideas</a></p>{SIGNUP_CTA.format(prefix="../")}{sections}"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")
@@ -563,7 +569,7 @@ def write_about(guides, org):
         ("Where does Elegant Life publish?", f"Elegant Life publishes on Pinterest at {PINTEREST} across three boards: Elegant Home Decor Ideas, Elegant Outfit Ideas & Fashion Tips, and Elegant Beauty & Skincare Tips. Every guide is also written out in full on this website, and longer articles are published on the Elegant Life blog at https://elegantlifeofficial.wordpress.com/."),
         ("What topics does Elegant Life cover?", "Home: living rooms, kitchens and bedrooms that look calm and expensive. Fashion: classic outfits and how to style key pieces. Beauty: skincare, makeup and fragrance routines."),
         ("What makes an Elegant Life guide different?", "Every guide is complete on its own image: the steps are numbered, the lesson is visible without clicking, and each one ends with a single rule to remember."),
-        ("How many guides are there?", f"This website currently lists {len(guides)} written guides ({counts['home']} home, {counts['fashion']} fashion, {counts['beauty']} beauty). New guides are added automatically as they are published on Pinterest."),
+        ("How many guides are there?", f"This website currently lists {len(guides)} written guides ({counts['home']} home, {counts['fashion']} fashion, {counts['beauty']} beauty). We are currently improving these guides before adding more."),
         ("Is Elegant Life free?", "Yes. All guides are free to read on this website and free to save on Pinterest."),
     ]
     ld = [dict(org, **{"@context": "https://schema.org", "description": facts[0][1], "foundingDate": first, "founder": {"@type": "Person", "name": "Muhammad Aamir Rao"},

@@ -2,6 +2,11 @@
 
 Public file. No passwords, keys, emails or private numbers.
 
+## 13 Dec 2026: new guide pages are paused
+- The robot no longer makes new guide pages. A new Pin still gets its look page.
+- Point new Pins to the look page, or to an existing guide on the same subject.
+- Keep improving existing guides that are not in `GUIDES_IMPROVED.md`.
+
 ## 13 Dec 2026: improved guides, do not rewrite
 - Read `GUIDES_IMPROVED.md`. Do not add `inbox/` text for any guide listed there; it would be ignored.
 

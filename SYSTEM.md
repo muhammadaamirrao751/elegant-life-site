@@ -6,12 +6,12 @@ Public file. Never put passwords, keys or private numbers here.
 The timer offers a slot every half hour; `pipeline/gate.py` runs the work when the last one is over 5.5 hours old.
 | If | Then |
 |---|---|
-| New Pins appear | Build guide pages, sitemap and feed |
+| New Pins appear | Update the home page and look pages. New guide pages are paused since 13 Dec 2026 |
 | A shop deal passes its end date | It is hidden |
 | Pages are new or changed | Tell Bing and other IndexNow search engines |
 | The new build is broken | Do not publish; the run fails and GitHub notifies the owner |
 | The live site does not load | Status page turns red; the run fails |
-| No new guide for 3 days | Status page turns yellow |
+| New guides paused | Status page shows it as paused, in green |
 
 Dashboard: https://elegantlifeguides.com/dashboard.html
 Status page: https://elegantlifeguides.com/status.html

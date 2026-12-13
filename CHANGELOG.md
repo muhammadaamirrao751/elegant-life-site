@@ -62,5 +62,9 @@ This log records changes to the shared documentation layer. It is not a replacem
 - Skin and hair points follow American Academy of Dermatology public guidance; not every sentence was checked against a source.
 - Checked: `python -m unittest discover tests` passed. Not checked: search volumes, effect on ranking.
 
+## 2026-12-13: New guide pages paused (Claude, owner asked)
+- `NEW_GUIDES_PAUSED = True` in `pipeline/guides.py`; status check and site wording changed to match.
+- Updated the start-here handover in `PROJECT_CONTEXT.md` with the day's audit and changes.
+
 ## Update convention
 For each future entry include date, concise change summary, files affected, validation performed and any known limitation. Link to the pull request or commit when available.

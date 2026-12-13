@@ -94,10 +94,13 @@ def look_checks(guides):
     today = datetime.date.today()
     newest = max(datetime.date.fromisoformat(g["added"]) for g in guides.values())
     age = (today - newest).days
-    out = [("New guides from Pinterest", "yellow" if age > 3 else "green",
-            f"Newest: {newest:%-d %b}" + (" (is Muse still posting?)" if age > 3 else ""))]
     sys.path.insert(0, os.path.join(ROOT, "pipeline"))
-    from guides import DEALS, SHOP
+    from guides import DEALS, SHOP, NEW_GUIDES_PAUSED
+    if NEW_GUIDES_PAUSED:
+        out = [("New guides from Pinterest", "green", f"Paused on purpose. Newest: {newest:%-d %b}")]
+    else:
+        out = [("New guides from Pinterest", "yellow" if age > 3 else "green",
+                f"Newest: {newest:%-d %b}" + (" (is Muse still posting?)" if age > 3 else ""))]
     soon = sorted({d[3] for items in DEALS.values() for d in items if d[3] and 0 <= (datetime.date.fromisoformat(d[3]) - today).days <= 7})
     out.append(("Shop deals", "yellow" if soon else "green", "Ending soon: " + ", ".join(soon) if soon else "Nothing ending this week"))
     shop = sum(1 for g in guides.values() if g["slug"] in SHOP)

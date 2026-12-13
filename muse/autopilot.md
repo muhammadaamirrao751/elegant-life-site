@@ -32,7 +32,7 @@ If something else needs changing (design, code, other pages), write it in `needs
 |---|---|
 | A home or fashion guide is seen on Google but gets no clicks | Write or improve its inbox file around the exact searches shown |
 | A search shows a question we do not answer | Add it to that guide's `faq` |
-| A topic gets more views than others | Do more guides and Pins on that topic |
+| A topic gets more views than others | Improve that topic's guides and do more Pins (new guide pages are paused) |
 | Your inbox file shows as rejected on status.html | Fix it |
 | Numbers fell for 3 weeks in a row | Say so plainly in `needs_owner` |
 | Something you tried did not help after 4 weeks | Stop doing it and note it |
