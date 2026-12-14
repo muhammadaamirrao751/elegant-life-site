@@ -6,6 +6,6 @@ Date: 2026-12-14. PASS means the basic rules are met. A person must still read i
 
 ## PASS: 2026-12-12-party-outfit-from-your-wardrobe.md (1296 words, published)
 
-## PASS: 2026-12-14-clear-one-counter.md (977 words, draft)
+## PASS: 2026-12-14-clear-one-counter.md (977 words, published)
 - Open this link by hand (answered 403): https://www.usda.gov/node/20120
 
