@@ -1,9 +1,9 @@
 # SEO guard report
 
-Date: 2026-12-13. Website pages checked: 324.
+Date: 2026-12-14. Website pages checked: 324.
 
-## Serious (1)
-- https://elegantlifeguides.com/guides/cream-blush-vs-powder-blush-which-one-wins.html answers 503
+## Serious (0)
+- none
 
 ## Fixed by itself today (0)
 - none
@@ -11,8 +11,9 @@ Date: 2026-12-13. Website pages checked: 324.
 ## Website: still open (0)
 - none
 
-## Blog: jobs for Blog Muse (1)
-- Excerpt too short, write 120 to 155 characters: https://elegantlifeofficial.wordpress.com/2026/12/13/capsule-wardrobe-ideas-2027-10-pieces-14-outfits-no-panic/
+## Blog: jobs for Blog Muse (2)
+- Broken link https://elegantlifeofficial.wordpress.com/2026/12/13/capsule-wardrobe-ideas-2027-6-easy-outfit-formulas-for-a-smaller-smarter-wardrobe/ in https://elegantlifeofficial.wordpress.com/2026/12/14/black-handbag-outfit-ideas-that-work-all-summer/
+- Broken link https://elegantlifeofficial.wordpress.com/2026/12/13/bedroom-ideas-2027-6-simple-ways-to-make-your-bedroom-feel-calm-cosy-and-beautiful/ in https://elegantlifeofficial.wordpress.com/2026/12/14/small-bathroom-ideas-2027-show-more-floor-get-more-light/
 
 ## Thin home and fashion guides: Muse writes longer ones in inbox/, up to 2 a day (0)
 - none
