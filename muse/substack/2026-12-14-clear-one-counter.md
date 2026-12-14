@@ -1,6 +1,7 @@
 Title: Clear One Counter Before Holiday Cooking Starts
 Subtitle: One Room, Three Fixes for a December kitchen, in winter in the US and UK and in high summer in Australia.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/clear-one-counter-before-holiday
 
 The mail is winning. It sits next to the kettle in a soft pile, with a phone charger on top and one onion rolling away from it like it has somewhere better to be.
 

@@ -3,6 +3,9 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-14
+- Substack 14 Dec: published Clear One Counter Before Holiday Cooking Starts, web only, email off, PASS 977 words: https://elegantlifeguides.substack.com/p/clear-one-counter-before-holiday Notes for 13 and 14 Dec blocked by Substack Too Many Requests; retry when limit clears, check Activity first.
+
 ## 2026-12-13
 - Substack 13 Dec: published The Party Outfit Is Already in Your Wardrobe, web only, email off, PASS 1296 words: https://elegantlifeguides.substack.com/p/the-party-outfit-is-already-in-your Note draft saved after Substack failed to send the Note twice; retry pending.
 
