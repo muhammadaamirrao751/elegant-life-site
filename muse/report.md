@@ -3,6 +3,23 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-15
+- Read muse/board.md, muse/seo-report.md (14 Dec), muse/seo-lessons.md, status.html and dashboard.html. No rejected inbox files (6 accepted). Longer guides are 150 of 150 and the SEO guard lists 0 thin home and fashion guides; no home or fashion guide is left outside inbox/, pipeline/extras.py and GUIDES_IMPROVED.md, so no new inbox files were added today. This note also carries the 14 Dec daily and Monday notes and the 14 Dec metrics row, which were prepared yesterday but not yet pushed.
+- Pin link moves: checked the last 5 in order (725326, 725229, 715953, 715650, 715407, each with 961307482984 in front). Each looks page is live with picture and buttons. Each Pin still pointed to an Awin shop link, so only the destination link was changed to its exact elegantlifeguides.com looks page and saved; the edit window closed each time. No block or warning seen. These 5 numbers are finished, and the full list of 15 is now done.
+- For Blog Muse, from muse/seo-report.md (14 Dec): 2 broken blog links are listed there. Not an inbox job, so nothing was changed for them here.
+- Still open from board.md: new picture for the guide 7-ways-to-make-your-hair-grow-faster. No new picture made yet; nothing replaced on Pinterest.
+
+## 2026-12-14 Monday report
+- Changed: Google 155 impressions, 0 clicks, position 42.1 (data 10-11 Dec only); Pinterest 17,619 impressions, 46 outbound clicks (16 Nov-13 Dec).
+- Did: added the 14 Dec row to muse/metrics.json; no inbox file, as top Google pages are already improved and status shows 6 accepted, none rejected.
+- Next: compare improved guides 26 Dec-2 Jan; owner to approve backlink drafts listed in metrics needs_owner; indexed count and site visitors could not be read.
+
+## 2026-12-14
+- Read muse/board.md, muse/seo-report.md, muse/seo-lessons.md, status.html and dashboard.html. No rejected inbox files (6 accepted). Longer guides are 150 of 150 and the SEO guard lists 0 thin home and fashion guides; no home or fashion guide is left outside inbox/, pipeline/extras.py and GUIDES_IMPROVED.md, so no new inbox files were added today.
+- Pin link moves: checked the next 5 in order (727963, 727887, 727787, 725954, 725546, each with 961307482984 in front). Each looks page is live with buttons, and each Pin already points to its exact elegantlifeguides.com looks page, so no change was needed. No block or warning seen. These 5 numbers are finished; next run starts at 725326.
+- For Claude or the owner, from muse/seo-report.md (13 Dec): the guide cream-blush-vs-powder-blush-which-one-wins answers 503, and one blog excerpt job is listed for Blog Muse. Neither is an inbox job, so nothing was changed for them here.
+- Still open from board.md: new picture for the guide 7-ways-to-make-your-hair-grow-faster. No new picture made yet; nothing replaced on Pinterest.
+
 ## 2026-12-14
 - Substack 14 Dec: published Clear One Counter Before Holiday Cooking Starts, web only, email off, PASS 977 words: https://elegantlifeguides.substack.com/p/clear-one-counter-before-holiday Notes for 13 and 14 Dec blocked by Substack Too Many Requests; retry when limit clears, check Activity first.
 

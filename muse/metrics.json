@@ -11,6 +11,23 @@
    "Automatic self-check and Muse inbox set up"
   ],
   "needs_owner": []
+ },
+ {
+  "date": "2026-12-14",
+  "google_clicks": 0,
+  "google_impressions": 155,
+  "google_position": 42.1,
+  "pinterest_impressions": 17619,
+  "pinterest_outbound_clicks": 46,
+  "improved": [
+   "Google 28-day view had data only for 10-11 Dec: 155 impressions, 0 clicks, position 42.1; top page white shirt guide 15 impressions",
+   "Pinterest 16 Nov-13 Dec: 17619 impressions, 46 outbound clicks; top board Elegant Beauty and Skincare Tips",
+   "No inbox file added: top Google pages are already in GUIDES_IMPROVED.md, compare again 26 Dec-2 Jan; status shows 6 inbox accepted, none rejected"
+  ],
+  "needs_owner": [
+   "Google indexed count not shown (processing) and no Google Analytics property found, so those fields are left out",
+   "Backlink drafts waiting for owner yes, nothing sent: HomeFormations, Stylish Outdoors, Akos Creative, Chuchka, Urban Splatter, The Modern Home Journal, Everyday Home Garden, Le Meridien Chambers guest pitches",
+   "Guide cream-blush-vs-powder-blush-which-one-wins answered 503 in 13 Dec SEO report; not an inbox job"
+  ]
  }
 ]
-
