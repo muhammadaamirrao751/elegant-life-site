@@ -9,5 +9,5 @@ Date: 2026-12-15. PASS means the basic rules are met. A person must still read i
 ## PASS: 2026-12-14-clear-one-counter.md (977 words, published)
 - Open this link by hand (answered 403): https://www.usda.gov/node/20120
 
-## PASS: 2026-12-15-sleep-in-your-guest-room.md (1157 words, draft)
+## PASS: 2026-12-15-sleep-in-your-guest-room.md (1157 words, published)
 
