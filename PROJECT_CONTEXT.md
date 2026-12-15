@@ -6,6 +6,8 @@ Production domain: https://elegantlifeguides.com
 Default branch: `main`
 
 ## Next session: start here (updated 13 December 2026, Claude)
+**Language rule (owner, 15 Dec 2026):** Always reply to the owner in English only, never Hindi. See `CLAUDE.md`.
+
 **Owner's direction:** no new guides for now. Improve keywords and quality on the existing pages. The owner will bring help from ChatGPT.
 
 **Done on 13 December (published):**
