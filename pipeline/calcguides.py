@@ -134,6 +134,13 @@ def load():
     for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2, calcguides_batch3, calcguides_batch4):
         for x in mod.G:
             out[x["slug"]] = x
+    import calcguides_seo
+    for slug, extra in calcguides_seo.EXTRA.items():
+        x = out[slug]
+        have = {k.lower() for k in x["kws"]}
+        x["kws"] = list(x["kws"]) + [k for k in extra["kws"] if k.lower() not in have]
+        asked = {q.lower() for q, _ in x["faq"]}
+        x["faq"] = list(x["faq"]) + [(q, a) for q, a in extra["faq"] if q.lower() not in asked]
     for slug, x in out.items():
         x["sources"] = SOURCES.get(slug) or ([x["source"]] if x.get("source") else [])
         if slug in EXAMPLES_EXTRA and x["ex"] is None:
