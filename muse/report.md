@@ -4,6 +4,7 @@ Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
 ## 2026-12-15
+- Substack 15 Dec: published Sleep in Your Guest Room Before Your Guests Do, web only, email off, PASS 1157 words: https://elegantlifeguides.substack.com/p/sleep-in-your-guest-room-before-your Note send failed once (Something went wrong), draft saved, do not duplicate; check Activity first. Notes for 13 and 14 Dec still not found in Activity.
 - Read muse/board.md, muse/seo-report.md (14 Dec), muse/seo-lessons.md, status.html and dashboard.html. No rejected inbox files (6 accepted). Longer guides are 150 of 150 and the SEO guard lists 0 thin home and fashion guides; no home or fashion guide is left outside inbox/, pipeline/extras.py and GUIDES_IMPROVED.md, so no new inbox files were added today. This note also carries the 14 Dec daily and Monday notes and the 14 Dec metrics row, which were prepared yesterday but not yet pushed.
 - Pin link moves: checked the last 5 in order (725326, 725229, 715953, 715650, 715407, each with 961307482984 in front). Each looks page is live with picture and buttons. Each Pin still pointed to an Awin shop link, so only the destination link was changed to its exact elegantlifeguides.com looks page and saved; the edit window closed each time. No block or warning seen. These 5 numbers are finished, and the full list of 15 is now done.
 - For Blog Muse, from muse/seo-report.md (14 Dec): 2 broken blog links are listed there. Not an inbox job, so nothing was changed for them here.

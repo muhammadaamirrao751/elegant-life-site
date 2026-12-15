@@ -1,6 +1,7 @@
 Title: Sleep in Your Guest Room Before Your Guests Do
 Subtitle: One Room, Three Fixes: the spare bed test that finds the cold corner, the missing lamp, and the bag with nowhere to go.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/sleep-in-your-guest-room-before-your
 
 The guest room always looks fine at 4 in the afternoon. The bed is made. The cushions sit up straight. Nothing is obviously wrong.
 
