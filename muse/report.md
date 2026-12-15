@@ -3,6 +3,9 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-16 FAQ batch: ankle boots and airport outfits
+- Owner approved 16 Dec. Added inbox files with exact searched questions and original answers for 6-ways-to-style-ankle-boots and 7-airport-outfits-that-look-effortless. Google Search Console 15 Dec: ankle boots 4 impressions position 73.2, airport outfits 2 impressions position 5.5, page 11 impressions.
+- Makeup lasting and hotel bed FAQ drafts stay prepared for Claude or owner, inbox cannot take them.
 ## 2026-12-15 FAQ update from Reddit and Quora questions
 - Owner asked for exact repeated questions in guide FAQs. Added inbox files with searched question headings and original answers for 7-living-room-mistakes-that-make-it-look-smaller, 7-ways-to-style-a-cream-sofa, 6-bedding-colours-that-make-a-bedroom-feel-calm, white-shirt-vs-black-shirt-which-one-wins and 7-elegant-work-totes-for-the-office. Questions include rug size, picture height above a couch, curtain rod height, colours that go together, white shirt styling and work tote laptop fit.
 - Not done in inbox: rug, curtain and wall art have no guide page yet and new guide pages are paused. Beauty questions (perfume lasting, foundation cakey, skincare order) are not accepted in inbox. Draft FAQ text for those is prepared for Claude or the owner.
