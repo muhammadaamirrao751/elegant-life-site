@@ -3,6 +3,10 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-15 FAQ update from Reddit and Quora questions
+- Owner asked for exact repeated questions in guide FAQs. Added inbox files with searched question headings and original answers for 7-living-room-mistakes-that-make-it-look-smaller, 7-ways-to-style-a-cream-sofa, 6-bedding-colours-that-make-a-bedroom-feel-calm, white-shirt-vs-black-shirt-which-one-wins and 7-elegant-work-totes-for-the-office. Questions include rug size, picture height above a couch, curtain rod height, colours that go together, white shirt styling and work tote laptop fit.
+- Not done in inbox: rug, curtain and wall art have no guide page yet and new guide pages are paused. Beauty questions (perfume lasting, foundation cakey, skincare order) are not accepted in inbox. Draft FAQ text for those is prepared for Claude or the owner.
+- Google Search Console queries were not re-read in this run. Last read 14 Dec: 155 impressions, 0 clicks, position 42.1, top page white shirt.
 ## 2026-12-15
 - Substack 15 Dec: published Sleep in Your Guest Room Before Your Guests Do, web only, email off, PASS 1157 words: https://elegantlifeguides.substack.com/p/sleep-in-your-guest-room-before-your Note send failed once (Something went wrong), draft saved, do not duplicate; check Activity first. Notes for 13 and 14 Dec still not found in Activity.
 - Read muse/board.md, muse/seo-report.md (14 Dec), muse/seo-lessons.md, status.html and dashboard.html. No rejected inbox files (6 accepted). Longer guides are 150 of 150 and the SEO guard lists 0 thin home and fashion guides; no home or fashion guide is left outside inbox/, pipeline/extras.py and GUIDES_IMPROVED.md, so no new inbox files were added today. This note also carries the 14 Dec daily and Monday notes and the 14 Dec metrics row, which were prepared yesterday but not yet pushed.
