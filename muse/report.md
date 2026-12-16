@@ -3,6 +3,12 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-16
+- Read muse/autopilot.md, muse/board.md, muse/inbox-instructions.md, muse/seo-report.md (15 Dec), muse/seo-lessons.md, status.html and dashboard.html. Status shows inbox 13 accepted and no rejected file named, so the ankle boots and airport outfits FAQ batch has landed. Longer guides are 150 of 150 and the SEO guard lists 0 thin home and fashion guides, so no guide is left to write and no new inbox files were added today.
+- Pin link moves: the full list of 15 was finished on 15 Dec, so no moves were left to do today and Pinterest was not opened for this job.
+- For Blog Muse, from muse/seo-report.md (15 Dec): 2 broken blog links are listed there. Not an inbox job, so nothing was changed for them here.
+- Still open from board.md: new picture for the guide 7-ways-to-make-your-hair-grow-faster. No new picture made yet; nothing replaced on Pinterest.
+
 ## 2026-12-16 FAQ batch: ankle boots and airport outfits
 - Owner approved 16 Dec. Added inbox files with exact searched questions and original answers for 6-ways-to-style-ankle-boots and 7-airport-outfits-that-look-effortless. Google Search Console 15 Dec: ankle boots 4 impressions position 73.2, airport outfits 2 impressions position 5.5, page 11 impressions.
 - Makeup lasting and hotel bed FAQ drafts stay prepared for Claude or owner, inbox cannot take them.
