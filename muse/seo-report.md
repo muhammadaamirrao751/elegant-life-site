@@ -1,9 +1,9 @@
 # SEO guard report
 
-Date: 2026-12-15. Website pages checked: 324.
+Date: 2026-12-16. Website pages checked: 324.
 
-## Serious (0)
-- none
+## Serious (1)
+- https://elegantlifeguides.com/guides/7-hair-rules-for-healthy-hair.html answers 503
 
 ## Fixed by itself today (0)
 - none
