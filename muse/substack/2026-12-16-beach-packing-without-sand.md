@@ -1,6 +1,7 @@
 Title: Pack for the Beach Without the Sandy Suitcase
 Subtitle: A calmer beach packing list for an Australian summer, and for anyone leaving a northern winter behind.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/pack-for-the-beach-without-the-sandy
 
 The worst part of a beach trip is rarely the beach. It's opening your suitcase at home and finding sand in the lining, a damp swimsuit wrapped around a clean shirt, and sunscreen leaked over the one dress you actually wanted to wear again.
 
