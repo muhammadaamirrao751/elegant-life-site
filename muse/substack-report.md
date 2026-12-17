@@ -13,6 +13,5 @@ Date: 2026-12-17. PASS means the basic rules are met. A person must still read i
 
 ## PASS: 2026-12-16-beach-packing-without-sand.md (1064 words, published)
 
-## FIX: 2026-12-17-curtains-that-cool-the-room.md (1108 words, draft)
-- Not allowed: 'miracle'
+## PASS: 2026-12-17-curtains-that-cool-the-room.md (1110 words, draft)
 
