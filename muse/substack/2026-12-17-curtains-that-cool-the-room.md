@@ -1,6 +1,7 @@
 Title: The Weekend Room Edit: Curtains That Cool the Room
 Subtitle: Home decor ideas for 2027, starting with the sunny window that makes one seat unusable every afternoon.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/the-weekend-room-edit-curtains-that
 
 You know the seat. It looks fine at 9 in the morning, all cushions straight and a book waiting on the arm. By 3:40 the sun has found it, the fabric is warm to touch, and nobody sits there unless they have run out of choices.
 
