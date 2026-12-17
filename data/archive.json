@@ -9143,5 +9143,156 @@
    }
   ],
   "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShzZLRrzA1QItVqNy_6asVWuxIZMnZTkRuFxdsb8cOLJt8RL",
+  "cat": "fashion",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShzZLRrzA1QItVqNy_6asVWuxIZMnZTkRuFxdsb8cOLJt8RL/",
+  "image": "assets/pins/a5c2471eb8f1/cover.webp",
+  "alt": "Work Tote Bag Women with One Clear Idea You Can Copy This Week \u2014 guide cover",
+  "tag": "Elegant Fashion \u00b7 055",
+  "title": "Work Tote Bag Women with One Clear Idea You Can Copy This Week",
+  "raw": "Work tote bag women with one clear idea you can copy this week. I kept the colours different in each image so you can see what changes the mood. Save this for later. Which number would you pick, 1, 2 or 3?",
+  "meta_html": "I kept the colours different in each image so you can see what changes the mood.",
+  "plate": "assets/pins/a5c2471eb8f1/plate.webp",
+  "items": [
+   [
+    0,
+    0,
+    253,
+    285
+   ],
+   [
+    253,
+    0,
+    506,
+    285
+   ],
+   [
+    506,
+    0,
+    760,
+    285
+   ],
+   [
+    0,
+    285,
+    253,
+    570
+   ],
+   [
+    253,
+    285,
+    506,
+    570
+   ],
+   [
+    506,
+    285,
+    760,
+    570
+   ],
+   [
+    0,
+    570,
+    253,
+    855
+   ],
+   [
+    253,
+    570,
+    506,
+    855
+   ],
+   [
+    506,
+    570,
+    760,
+    855
+   ],
+   [
+    0,
+    855,
+    253,
+    1140
+   ],
+   [
+    253,
+    855,
+    506,
+    1140
+   ],
+   [
+    506,
+    855,
+    760,
+    1140
+   ]
+  ],
+  "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShzZdjJnb6rPtALD_qMWlf5Fzvfg1fHSyezd52TkZSUstIKn",
+  "cat": "fashion",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShzZdjJnb6rPtALD_qMWlf5Fzvfg1fHSyezd52TkZSUstIKn/",
+  "image": "assets/pins/3ae7528605a3/cover.webp",
+  "alt": "Look Taller Outfit Tips with One Clear Idea You Can Copy This Week \u2014 guide cover",
+  "tag": "Elegant Fashion \u00b7 056",
+  "title": "Look Taller Outfit Tips with One Clear Idea You Can Copy This Week",
+  "raw": "Look taller outfit tips with one clear idea you can copy this week. I kept the colours different in each image so you can see what changes the mood. Save this for later. Which number would you pick, 1, 2 or 3?",
+  "meta_html": "I kept the colours different in each image so you can see what changes the mood.",
+  "plate": "assets/pins/3ae7528605a3/plate.webp",
+  "items": [
+   {
+    "r": [
+     215,
+     31,
+     544,
+     1123
+    ],
+    "src": "assets/pins/3ae7528605a3/cut0.webp",
+    "ox": -83,
+    "oy": 629,
+    "rot": 0.31,
+    "s": 1.35,
+    "delay": 0.0,
+    "k": 0.009,
+    "c": 0.12,
+    "sway": 0
+   }
+  ],
+  "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShx5hDE3BCv-p9YA9ANSq0e15qOWIaPZCCoTwaVyuGnC5Qw-",
+  "cat": "fashion",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShx5hDE3BCv-p9YA9ANSq0e15qOWIaPZCCoTwaVyuGnC5Qw-/",
+  "image": "assets/pins/8d9a22536b68/cover.webp",
+  "alt": "Silk Scarf Styling Ideas with One Clear Idea You Can Copy This Week \u2014 guide cover",
+  "tag": "Elegant Fashion \u00b7 057",
+  "title": "Silk Scarf Styling Ideas with One Clear Idea You Can Copy This Week",
+  "raw": "Silk scarf styling ideas with one clear idea you can copy this week. I kept the colours different in each image so you can see what changes the mood. Save this for later. Which number would you pick, 1, 2 or 3?",
+  "meta_html": "I kept the colours different in each image so you can see what changes the mood.",
+  "plate": "assets/pins/8d9a22536b68/plate.webp",
+  "items": [
+   {
+    "r": [
+     231,
+     17,
+     529,
+     1131
+    ],
+    "src": "assets/pins/8d9a22536b68/cut0.webp",
+    "ox": -68,
+    "oy": 526,
+    "rot": -0.52,
+    "s": 1.32,
+    "delay": 0.0,
+    "k": 0.009,
+    "c": 0.12,
+    "sway": 0
+   }
+  ],
+  "source": "auto"
  }
 ]
