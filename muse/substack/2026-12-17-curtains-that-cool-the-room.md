@@ -40,7 +40,7 @@ And please, touch the fabric if you can. Photos lie about weight. A curtain that
 
 ## Give the room a second way to be cool
 
-Curtains are not air conditioning. I wish they were. On a 38 degree day (100 degrees Fahrenheit) they help, they do not perform miracles, and a room with a big west window will still need air moving through it.
+Curtains are not air conditioning. I wish they were. On a 38 degree day (100 degrees Fahrenheit) they help, they do not do the whole job, and a room with a big west window will still need air moving through it.
 
 So pair the window fix with smaller moves. Move the reading chair out of the sun patch instead of fighting for that exact spot. Put a light throw over the sofa arm that cops the afternoon sun, because faded upholstery is expensive to forgive. Shift a tall plant or a bookcase so it breaks up the light without blocking the whole window. Our guide to [small living room ideas](https://elegantlifeguides.com/guides/8-small-living-room-ideas-that-feel-bigger.html) makes a similar point about keeping the window clear, because a blocked window makes a small room feel smaller fast.
 
