@@ -1,6 +1,8 @@
 """Topic pages: one longer page per subject that links to its guides, and the guides link back."""
 import html, os, re
 
+from hubs import EXTRA, HUBS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # In the text, [words](guide-slug) becomes an internal link.
@@ -149,7 +151,9 @@ FASHION = {
             "See [airport outfits](7-airport-outfits-that-look-effortless) and [packing light for winter](6-ways-to-pack-light-for-a-winter-trip)."]),
     ],
 }
-TOPICS = [BEDROOM, BATHROOM, LIVING, SKINCARE, FASHION]
+for _t in (BEDROOM, BATHROOM, LIVING, SKINCARE, FASHION):
+    _t["sections"] += EXTRA[_t["slug"]]
+TOPICS = [BEDROOM, BATHROOM, LIVING, SKINCARE, FASHION] + HUBS
 # Questions people search for (from keyword research), answered briefly.
 FAQ = {
     "bedroom-ideas": [
@@ -216,8 +220,9 @@ def write(guides, site):
             return f'<a href="../guides/{slug}.html">{words}</a>' if slug in by else words
         text = "".join(f"<h2>{html.escape(h)}</h2>" + "".join(f"<p>{LINK.sub(link, p)}</p>" for p in ps)
                        for h, ps in t["sections"])
-        asked = FAQ[t["slug"]]
-        text += "<h2>Common questions</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(x)}</p>" for q, x in asked)
+        asked = FAQ.get(t["slug"], [])
+        if asked:
+            text += "<h2>Common questions</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(x)}</p>" for q, x in asked)
         have = [by[s] for s in dict.fromkeys(members(t)) if s in by]
         cards = "".join(f'<a class="card" href="../guides/{g["slug"]}.html"><img src="../{g["image"]}" alt="{html.escape(g["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(g["title"])}</b><span>{len(g["steps"])} steps</span></div></a>' for g in have)
         url = f"{site}/topics/{t['slug']}.html"
@@ -226,13 +231,15 @@ def write(guides, site):
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": site + "/"},
                   {"@type": "ListItem", "position": 2, "name": t["name"], "item": url}]}]
-        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in asked]})
+        if asked:
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in asked]})
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="../guides/">Guides</a> › {t['name']}</p>
 <p class="k">Elegant {t.get('kind', 'Home')} · Topic</p>
 <h1>{html.escape(t['h1'])}</h1>
 <p class="tldr">{html.escape(t['intro'])}</p>
 {text}
+<p class="muted">More topics: {" · ".join(f'<a href="{o["slug"]}.html">{o["name"]}</a>' for o in TOPICS if o is not t)}</p>
 <h2>All {t['name'].lower().replace(' ideas', '')} guides</h2><div class="cards">{cards}</div>"""
         image = f"{site}/{have[0]['image']}" if have else None
         open(os.path.join(out, t["slug"] + ".html"), "w", encoding="utf-8").write(

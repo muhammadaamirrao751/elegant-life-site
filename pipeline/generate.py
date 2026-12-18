@@ -149,6 +149,7 @@ def seo_block(pins, guides=(), question=None, answer_text=None):
 
 def write_sitemap(pins, guides=()):
     import toolbox
+    from topics import TOPICS
     today = datetime.date.today().isoformat()
     imgs = "".join(f"\n    <image:image><image:loc>{SITE}/{p['image']}</image:loc><image:title>{html.escape(p['title'])}</image:title></image:image>" for p in pins)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
@@ -165,11 +166,7 @@ def write_sitemap(pins, guides=()):
         f"  <url>\n    <loc>{SITE}/wellness/what-is-a-calorie-deficit.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/wellness/tdee-explained.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
         f"  <url>\n    <loc>{SITE}/guides/</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
-        f"  <url>\n    <loc>{SITE}/topics/bedroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
-        f"  <url>\n    <loc>{SITE}/topics/bathroom-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
-        f"  <url>\n    <loc>{SITE}/topics/living-room-ideas.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
-        f"  <url>\n    <loc>{SITE}/topics/skincare-routine.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
-        f"  <url>\n    <loc>{SITE}/topics/fashion-style.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        + "".join(f"  <url>\n    <loc>{SITE}/topics/{t['slug']}.html</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n" for t in TOPICS)
         + "".join(f"  <url>\n    <loc>{SITE}/guides/{g['slug']}.html</loc>\n    <lastmod>{g['added']}</lastmod>\n"
                   f"    <image:image><image:loc>{SITE}/{g['image']}</image:loc><image:title>{html.escape(g['title'])}</image:title></image:image>\n  </url>\n" for g in guides)
         + "</urlset>\n")
