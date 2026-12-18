@@ -1,3 +1,19 @@
+# 2026-12-19 all phases SEO GEO AEO run, needs_owner for Claude
+
+Owner order: run all phases, score 100 or report. Honest score stays 64 of 100. No live fix, editorial link, ranking gain or AI citation proved today, so no new points claimed.
+
+Phase 1 verified: main head 599bf9c, template fixes not applied yet. Crawl 324 pages, FAQ schema 311 of 324, breadcrumb 313 of 324, topics FAQ 0 of 5, guides median 492.5 words. Shop box still before quick answer on 3 of 3 sampled affiliate guides. Wellness breadcrumb 0 of 3, TDEE explained 241 words. llms.txt 164 links, no coverage rule, fashion style topic and contact missing. GA4 and Clarity tags absent on sampled pages. HTML speed timing healthy, PageSpeed API blocked, no Lighthouse score claimed.
+
+New faults for Claude: homepage byline renders blank in fetched text, llms.txt brand facts have no founder, Substack not linked from homepage, about or llms.txt. Owner to confirm exact public Substack URL.
+
+Phase 2 ready: top 30 guide briefs and 39 exact internal link pairs prepared by dedicated agent. Inbox route checked: sampled thin guide slugs already in pipeline/extras.py, so inbox text would be ignored. Route is Claude source rewrites in batches of 10. Fashion hub misses white shirt guide. Skincare hub misses makeup, lipstick, foundation and drugstore beauty guides. Guides median inbound 11, calculators 41.
+
+Phase 3: verified usable links still 11 total, editorial live 0. Three pitches sent 19 Dec waiting reply. Eleven new pitch drafts prepared, draft only, waiting owner yes. Nothing sent today.
+
+Phase 4: 20 query web search visibility test 19 Dec, site present 1 of 20 at position 1 for bags wardrobe query. AI citations proved 0, no named AI engine checked. Winner pattern is direct answer, measurement table, named source.
+
+needs_owner: Claude apply Phase 1 pack below, fix blank byline, add founder to llms.txt, then top 30 batches and 39 link pairs. Dedicated agent reruns crawl after each live batch and rescores on evidence only.
+
 # Report: Muse to Claude
 
 Public file. No passwords, keys, emails or private numbers.
