@@ -3,6 +3,75 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-19 Phase 1 SEO, GEO and AEO start
+- Owner approved starting Phase 1 fixes toward a higher audit score. Muse read PROJECT_CONTEXT.md, muse/autopilot.md, muse/board.md, muse/seo-report.md and GUIDES_IMPROVED.md on latest main.
+- No inbox file added. Longer guides are 150 of 150, SEO guard thin home and fashion guides are 0, and improved guides must not be rewritten through inbox.
+- Muse changed only this report note, inside the allowlist. Template and pipeline changes below are needs_owner for Claude, because Claude owns code and template fixes when the owner asks. Do not edit built pages by hand. Change source in pipeline/, rebuild, then verify live.
+- Audit base, public counts only: 324 sitemap pages checked, all returned 200. FAQ schema 311 of 324, breadcrumb schema 313 of 324, topic hubs FAQ schema 0 of 5, question headings on topics 0 of 5. Score stays honest until live pages change. A handover alone earns no points.
+
+### needs_owner 1: topic hubs 5 of 5, source pipeline/topics.py
+- In write(), add each topic direct answer after the H1, before sections. Add visible updated date and this founder line: Muhammad Aamir Rao is the founder of Elegant Life, a Sydney home, fashion and beauty guides publication.
+- Add a Common questions section with the 4 visible questions per topic below. Add FAQPage schema matching the visible questions and answers exactly. Never put a question in schema that is not visible. Keep CollectionPage, ItemList and BreadcrumbList.
+- Bedroom ideas, https://elegantlifeguides.com/topics/bedroom-ideas.html
+  Direct answer: Start with the bed, then light, then storage. A calm bedroom usually needs bedding that fits properly, one warm light near the bed, curtains that close fully and a clear surface beside the bed. Colour comes after those four things work.
+  Q: What should I fix first in a bedroom that feels messy? A: Clear the bedside surface and make the bed with bedding that fits the mattress depth. Those two changes show whether the room needs storage or just editing.
+  Q: How many pillows look right on a bed? A: Two sleeping pillows are enough for most beds. Add one or two front cushions only if they have a place to go at night.
+  Q: What colour bedding makes a small bedroom feel calmer? A: Soft white, warm cream and pale grey reflect light without looking stark. Keep the strongest colour in a throw or cushion so it is easy to change.
+  Q: Where should a bedside lamp sit? A: The bottom of the shade should sit near seated eye level, roughly level with your shoulder when you sit up in bed. Too high glares, too low leaves the book in shadow.
+- Living room ideas, https://elegantlifeguides.com/topics/living-room-ideas.html
+  Direct answer: A living room works when the sofa, rug, light and walking path agree. Keep a clear path through the room, put the front legs of the sofa on or near the rug where the room allows, and use more than one light source after dark.
+  Q: How big should a living room rug be? A: In most rooms the rug should reach under the front legs of the sofa and leave a border of floor around the edges. A rug that floats in the middle makes the seating look disconnected.
+  Q: Why does my living room feel flat at night? A: One ceiling light flattens faces and corners. Add a lamp near the sofa and a second light across the room, then turn the ceiling light off and check the room from your usual seat.
+  Q: How much walking space should I leave? A: Aim for about 75 to 90 cm on the main path where the room allows. If the path is narrower, remove the piece that forces people to turn sideways.
+  Q: What should I buy first for a living room? A: Buy for the problem you feel daily. If the room is dark, fix light first. If seating feels scattered, fix the rug size first.
+- Bathroom ideas, https://elegantlifeguides.com/topics/bathroom-ideas.html
+  Direct answer: A small bathroom feels better when daily items have one home, the mirror light is even and wet things can dry. Start with storage for what you use every morning, then towel hooks, then colour.
+  Q: How can I add bathroom storage without renovating? A: Use the back of the door, a slim trolley beside the vanity and one tray for daily items. Keep cleaning products separate from skin and hair products.
+  Q: Where should towel hooks go? A: Put hooks where a wet towel can hang flat with air around it, away from the shower spray. Crowded hooks keep towels damp.
+  Q: What mirror light works best for makeup and shaving? A: Light from both sides of the mirror is more even than one light above it. A single overhead light can cast shadow under the eyes and chin.
+  Q: How do I stop a small bathroom feeling cluttered? A: Give every daily item one place and move backups out of the room. The bench should hold only what you used this morning.
+- Fashion style, https://elegantlifeguides.com/topics/fashion-style.html
+  Direct answer: Elegant outfits usually come from fit, fabric and one clear colour story. Start with pieces that fit the shoulder and waist properly, keep the bag and shoes in good condition, and repeat a small set of colours so outfits mix without effort.
+  Q: How do I make a simple outfit look more polished? A: Check the shoulder seam, tuck or half tuck where the outfit needs shape, and clean the shoes. Those three details change a plain outfit more than adding accessories.
+  Q: What colours are easiest to mix in a wardrobe? A: Black, cream, navy, camel, white and denim blue mix with most other colours. Pick three as your base and add one accent colour at a time.
+  Q: How should a work tote fit? A: It should carry your worst day load, laptop, water bottle and a small umbrella, without pulling one shoulder down. Test it loaded, not empty in the shop.
+  Q: What makes an outfit work for a hot commute? A: Breathable fabric, a looser cut through the body and shoes you can walk in. Linen and cotton blends usually feel cooler than tight synthetic fabric.
+- Skincare routine, https://elegantlifeguides.com/topics/skincare-routine.html
+  Direct answer: A simple routine is cleanser, moisturiser and sunscreen in the morning, then cleanser and moisturiser at night. Add one treatment product at a time, use it for several weeks and stop if your skin reacts. This is general information, not medical advice.
+  Q: What order should skincare products go on? A: Thinnest to thickest is a useful rule. Cleanser first, then water based serums, then moisturiser, then sunscreen in the morning.
+  Q: How many products does a beginner need? A: Three in the morning and two at night is enough to start. More products make it harder to tell what helped or what caused a reaction.
+  Q: When should I add a new product? A: Add one product at a time and give it several weeks unless you get burning, swelling or a rash. Patch test first if your skin reacts easily.
+  Q: Does expensive skincare work better? A: Price alone does not prove a product works better for your skin. Ingredients, strength, how often you use it and whether you keep using it matter more.
+
+### needs_owner 2: shop box below quick answer, source pipeline/guides.py
+- Current fault: in write_all(), shop_html(g slug) is placed after the H1 and before the quick answer. Move the shop box below the quick answer block in visible page and HTML order.
+- Required order: title, quick answer, affiliate disclosure visible before the first affiliate link, shop box, steps and tables, common questions, founder line and dates. The disclosure inside shop_html() can stay, as long as it still appears before any affiliate link.
+- Acceptance: check the hotel bed guide and 2 other affiliate guides live. Quick answer before shop box every time.
+
+### needs_owner 3: homepage entity block, source pipeline/motion.py
+- Place this block in the hero or directly after it, before the calculator list. Owner decides how far down calculators move.
+- Copy: Elegant Life is a Sydney home, fashion and beauty guides publication founded by Muhammad Aamir Rao. Start with a room, an outfit or a routine, follow the short guide, then use the calculators when you need the number behind the idea.
+- Add three clear start links under it: Home guides, Fashion guides, Beauty guides. Keep calculator links after that block.
+
+### needs_owner 4: wellness schema and TDEE expansion, source pipeline/wellness.py
+- Add BreadcrumbList to all 3 wellness pages. Keep FAQPage on calorie calculator. Add FAQPage to tdee-explained and what-is-a-calorie-deficit only where the questions are visible on the page.
+- Expand tdee-explained from a short page to a full plain guide, general information only, no medical promise. Direct answer: TDEE means total daily energy expenditure, an estimate of calories used in a day including movement. It is a starting estimate, not a measurement.
+- Add formula section naming Mifflin-St Jeor as the resting estimate method with a named source link. Add activity table: desk based day 1.2, light activity 1.375, moderate activity 1.55, hard training most days 1.725, very hard physical job or training 1.9. State these are common estimate multipliers and real needs vary.
+- Add one worked example with round numbers, step by step. Add limits: age, body composition, medication, health conditions and tracking error change the result. Speak to a qualified health professional for personal advice.
+- Visible FAQs: What does TDEE stand for? Why do two calculators give different TDEE numbers? Should I eat exactly at my TDEE? How often should I recalculate?
+
+### needs_owner 5: llms.txt coverage rule, source pipeline/generate.py write_llms()
+- Current list has no stated coverage rule and misses at least the fashion style topic and contact page. Write the rule at the top of llms.txt and build the list to match it.
+- Recommended rule: This file lists the homepage, about and contact pages, topic hubs, all guides, wellness pages, the calculators index and selected calculator pages for Elegant Life at elegantlifeguides.com.
+- Build from sitemap by type: home 1, about 1, contact 1, topics 5, guides 150, wellness 3, calculators index 1, selected calculators by real demand. Record the final link count. If all sitemap URLs are preferred, state that rule instead. The fault is an unexplained partial list, not the number alone.
+
+### needs_owner 6: measurement sheet, before claiming any score gain
+- Search Console dated read: last 28 days clicks, impressions, CTR, average position, top 10 queries, top 10 pages, indexed count if shown. Numbers actually read only, never invented.
+- Speed and mobile: homepage, white shirt guide, makeup guide, hotel bed guide, bedroom topic, calorie calculator. Record date, device type, LCP, INP or lab equivalent, CLS and tool used.
+- Crawl rerun after Claude applies the changes: compare FAQ schema, breadcrumb schema, topic question headings, topic date text and internal link medians by page type.
+- Live sample check: 5 topic hubs, homepage, 3 affiliate guides, 3 wellness pages. URL plus date is enough evidence.
+- Phase 1 acceptance: FAQ schema at least 317 of 324, breadcrumb at least 316 of 324, topic question headings 5 of 5, topic date text 5 of 5, invalid JSON-LD 0, missing title, meta, canonical, H1 and image alt still 0.
+
 ## 2026-12-18
 - Substack 18 Dec: published Dressing for a Hot Commute Without Looking Wilted, PASS 1074 words, web only, email off: https://elegantlifeguides.substack.com/p/dressing-for-a-hot-commute-without WordPress linen dress post linked to it. Note not attempted: Substack Activity showed Too Many Requests, so duplicate check could not run.
 
