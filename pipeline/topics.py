@@ -150,6 +150,49 @@ FASHION = {
     ],
 }
 TOPICS = [BEDROOM, BATHROOM, LIVING, SKINCARE, FASHION]
+# Questions people search for (from keyword research), answered briefly.
+FAQ = {
+    "bedroom-ideas": [
+        ("How can I decorate a bedroom on a budget?", "Spend first on what you see and touch most: a duvet cover, pillowcases and one warm lamp. Then clear surfaces and reuse what you own before buying furniture."),
+        ("What are good bedroom decor ideas for small rooms?", "Use one light main colour, keep the floor visible, lean a mirror against the wall and choose furniture with storage inside."),
+        ("What bedroom decor works for couples?", "Agree on two or three colours first, give each side its own lamp and surface, and keep personal items to a few that you both like."),
+        ("How do I decorate a teenage bedroom?", "Let them pick the accent colour, keep the big pieces plain and change the look with bedding, posters and lights. Keep fairy lights and cords away from bedding."),
+        ("What bedding goes with a white comforter?", "Add one soft colour through pillowcases or a throw, or keep it all white and mix textures such as linen, cotton and a knit."),
+        ("What bedding suits dark wood furniture?", "Light shades such as white, cream or oat give contrast. Warm tones such as rust or olive give a richer, quieter look."),
+    ],
+    "bathroom-ideas": [
+        ("How can I update a small bathroom on a budget?", "Change the things that need no plumbing: the mirror, lighting cover, shower curtain, towels, hooks and storage. Paint made for wet rooms also makes a large difference."),
+        ("Where do towels go in a small bathroom?", "Use the back of the door, a row of hooks or a narrow rail. Hooks take less width than a bar, but towels dry faster when spread on a rail."),
+        ("What are good half bathroom ideas?", "With no shower there is little steam, so a half bathroom can take bolder paint or wallpaper, a statement mirror and a small shelf."),
+        ("How can I decorate bathroom walls?", "Use a large mirror, a shelf with two or three items, or framed prints kept away from splashes."),
+        ("Can I fit a bathtub in a small bathroom?", "Sometimes. A shower over the bath or a short tub can work. Measure the room and door swing and ask a licensed plumber before buying."),
+        ("What makes a bathroom look more modern?", "A clear counter, one metal finish for fittings, a simple mirror and matching towels."),
+    ],
+    "living-room-ideas": [
+        ("How do I decorate a living room on a budget?", "Move furniture first, then add light and textiles. A rug, two cushions and a second lamp usually change more than new furniture."),
+        ("What are good living room ideas for apartments?", "Pick a smaller sofa on legs, a nesting or round table and tall storage, and leave a clear walking path."),
+        ("Can a living room work without a couch?", "Yes. Two comfortable armchairs, floor cushions or a daybed can give enough seating. Check that guests of all ages can sit and stand easily."),
+        ("Where should a sectional go?", "Usually in a corner or to divide an open room. Mark its size on the floor with tape first and leave space to walk around it."),
+        ("What colours suit a living room with a grey couch?", "Warm it with cream, tan or wood, or add one deeper accent such as green, rust or navy."),
+        ("What home decor works for beginners?", "Start with one colour palette, one larger piece of art or a mirror, a plant and warm lamps. Add slowly."),
+    ],
+    "skincare-routine": [
+        ("What is the order of a skincare routine for beginners?", "Morning: cleanser, moisturiser, sunscreen. Night: remove sunscreen or makeup, cleanse, moisturise. Serums usually go before moisturiser; follow the label."),
+        ("What is a simple skincare routine for dry skin?", "Use a gentle, non-foaming cleanser, apply a richer moisturiser while skin is slightly damp and wear sunscreen in the day."),
+        ("What is a simple skincare routine for oily skin?", "Cleanse gently morning and night, use a light non-comedogenic moisturiser and a sunscreen that does not feel heavy."),
+        ("What should a skincare routine for men include?", "The same three basics: cleanser, moisturiser and sunscreen. After shaving, choose products without strong fragrance if your skin stings."),
+        ("What about acne, rosacea or tretinoin?", "These need personal advice. Ask a pharmacist, doctor or dermatologist before changing products, and use prescription creams as directed."),
+        ("Do children need a skincare routine?", "Most children only need gentle washing, moisturiser if dry and sunscreen. Anti-ageing products and strong acids are not made for them."),
+    ],
+    "fashion-style": [
+        ("What makes an outfit look elegant?", "Good fit, two or three calm colours, smooth fabrics and one finishing piece such as a structured bag or simple jewellery."),
+        ("What are good office outfit ideas for women?", "Tailored trousers with a fine knit, a shirt with a midi skirt, or a blazer over a simple dress. Check your workplace dress code."),
+        ("What are good office outfit ideas for men?", "Chinos or suit trousers, a pressed shirt, clean leather shoes and a blazer for meetings."),
+        ("What can I wear to the office in winter?", "Layer a fine knit under a blazer and wool coat, with tights or lined trousers and closed shoes."),
+        ("How do I dress elegantly over 50 or 60?", "There are no age rules. Choose what fits your shape now, comfortable shoes and colours you like near your face."),
+        ("What is an elegant outfit for a Christmas party?", "A deep colour such as green, navy or red, or black with one metallic piece. A satin skirt with a knit top is an easy start."),
+    ],
+}
 LINK = re.compile(r"\[([^\]]+)\]\(([a-z0-9-]+)\)")
 
 
@@ -173,6 +216,8 @@ def write(guides, site):
             return f'<a href="../guides/{slug}.html">{words}</a>' if slug in by else words
         text = "".join(f"<h2>{html.escape(h)}</h2>" + "".join(f"<p>{LINK.sub(link, p)}</p>" for p in ps)
                        for h, ps in t["sections"])
+        asked = FAQ[t["slug"]]
+        text += "<h2>Common questions</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(x)}</p>" for q, x in asked)
         have = [by[s] for s in dict.fromkeys(members(t)) if s in by]
         cards = "".join(f'<a class="card" href="../guides/{g["slug"]}.html"><img src="../{g["image"]}" alt="{html.escape(g["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(g["title"])}</b><span>{len(g["steps"])} steps</span></div></a>' for g in have)
         url = f"{site}/topics/{t['slug']}.html"
@@ -181,6 +226,8 @@ def write(guides, site):
               {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                   {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": site + "/"},
                   {"@type": "ListItem", "position": 2, "name": t["name"], "item": url}]}]
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in asked]})
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="../guides/">Guides</a> › {t['name']}</p>
 <p class="k">Elegant {t.get('kind', 'Home')} · Topic</p>
 <h1>{html.escape(t['h1'])}</h1>
