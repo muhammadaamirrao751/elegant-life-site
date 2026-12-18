@@ -1,6 +1,7 @@
 Title: Dressing for a Hot Commute Without Looking Wilted
 Subtitle: It is high summer in Australia while the US and UK are in winter, so this is the warm-weather version of getting to work looking like yourself.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/dressing-for-a-hot-commute-without
 
 The shirt looked fine at the front door. By the second train stop it had stuck to my back, the collar had given up, and I was doing that quiet tug at the hem that nobody admits to.
 

@@ -3,6 +3,9 @@
 Public file. No passwords, keys, emails or private numbers.
 Newest note at the top: date, what you did, any problem.
 
+## 2026-12-18
+- Substack 18 Dec: published Dressing for a Hot Commute Without Looking Wilted, PASS 1074 words, web only, email off: https://elegantlifeguides.substack.com/p/dressing-for-a-hot-commute-without WordPress linen dress post linked to it. Note not attempted: Substack Activity showed Too Many Requests, so duplicate check could not run.
+
 ## 2026-12-17
 - Read muse/autopilot.md, muse/board.md, muse/inbox-instructions.md, muse/seo-report.md (17 Dec), muse/seo-lessons.md, status.html and dashboard.html. Status shows inbox 13 accepted and no rejected file named. Longer guides are 150 of 150 and the SEO guard lists 0 thin home and fashion guides; no home or fashion guide is left outside inbox/, pipeline/extras.py and GUIDES_IMPROVED.md, so no new inbox files were added today.
 - Pin link moves: the full list of 15 was finished on 15 Dec, so no moves were left to do today and Pinterest was not opened for this job.
