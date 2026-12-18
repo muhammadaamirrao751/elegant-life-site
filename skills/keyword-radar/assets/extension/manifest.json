@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Keyword Radar",
+  "version": "1.4.0",
+  "omnibox": { "keyword": "k" },
+  "description": "Turns your ChatGPT searches into keyword groups and checks them against your website.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://suggestqueries.google.com/*",
+    "https://www.bing.com/*",
+    "https://search.yahoo.com/*",
+    "https://duckduckgo.com/*",
+    "https://search.brave.com/*",
+    "https://completion.amazon.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Open Keyword Radar" },
+  "content_scripts": [
+    { "matches": ["https://chatgpt.com/*"], "js": ["core.js", "content.js"] },
+    { "matches": ["https://www.facebook.com/*"], "js": ["core.js", "market.js"] }
+  ]
+}

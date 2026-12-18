@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keyword Radar</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="logo"></span>Keyword Radar<label class="switch"><input type="checkbox" id="auto" checked> Open automatically after ChatGPT searches</label></div>
+    <h1 id="title">Find what people search for</h1>
+    <form id="search">
+      <input id="keyword" placeholder="Type a keyword, for example: car interior ideas" maxlength="100" required>
+      <button>Search everything</button>
+      <button type="button" id="quick">Without ChatGPT</button>
+    </form>
+    <div id="progress" hidden><i></i><span></span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>Your websites</h2>
+    <p class="muted">Add your website and your WordPress blog to see which keywords you already use.</p>
+    <form id="addSite"><input id="site" placeholder="yourwebsite.com or yourblog.wordpress.com" required><button>Add and scan</button></form>
+    <div id="sites" class="chips"></div>
+  </section>
+  <section id="results" hidden>
+    <div id="kpis" class="kpis"></div>
+    <div class="two">
+      <div class="card"><h2>Coverage on your sites</h2><div id="coverage"></div></div>
+      <div class="card"><h2>Where keywords came from</h2><div id="sources"></div></div>
+    </div>
+    <div class="card" id="nextCard"><h2>Write about these next</h2><ol id="next"></ol></div>
+    <div class="toolbar">
+      <div id="tabs" class="tabs">
+        <button data-f="all" class="on">All</button><button data-f="missing">Missing</button><button data-f="mentioned">Mentioned</button><button data-f="used">Used</button>
+      </div>
+      <input id="filter" placeholder="Filter keywords">
+      <button id="copy">Copy</button>
+      <button id="csv">Download CSV</button>
+    </div>
+    <div id="clusters" class="grid"></div>
+    <div class="two">
+      <div class="card"><h2>What ChatGPT searched</h2><ul id="queries"></ul></div>
+      <div class="card"><h2>Pages ChatGPT used</h2><ul id="pages"></ul></div>
+    </div>
+  </section>
+  <p class="muted foot">Keywords are search suggestions: ideas people type, not search volumes. Your keyword is sent to the search services shown.</p>
+</main>
+<script src="core.js"></script>
+<script src="report.js"></script>
+</body>
+</html>
