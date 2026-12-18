@@ -7,6 +7,9 @@
   };
   let { sites } = await store.get({ sites: [] });
   let { numbers } = await store.get({ numbers: {} });
+  // The country setting is gone. Ratings made under it are redone on google.com.
+  if (ext && (await store.get({ country: '' })).country) { await chrome.storage.local.remove('country'); await store.set({ levels: {} }); }
+  const googleUrl = p => `https://www.google.com/search?q=${encodeURIComponent(p)}#keywordradar`;
   let report = globalThis.DEMO || null, filter = 'all', running = false;
   if (!ext && report) sites = report.sites;
 
@@ -46,7 +49,7 @@
     try {
       const { phrases, stats } = await KW.collect(seed, share => progress(share, `Asking 7 search services… ${Math.round(share * 100)}%`));
       const add = (name, list) => {
-        for (const phrase of KW.unique(list)) (phrases[phrase] ||= []).push(name);
+        for (const phrase of KW.unique(list)) KW.merge(phrases, phrase, name);
         stats[name] = { kept: KW.unique(list).length, failed: 0, error: '' };
       };
       // job.queries exists only when the report was started from a ChatGPT chat.
@@ -60,8 +63,7 @@
       report = { keyword: seed, phrases, stats, fromChat, diag: job.diag || '', queries: job.queries || [], results: job.results || [], seconds: Math.round((Date.now() - started) / 1000) };
       await store.set({ last: report });
       render();
-      // Rate by itself, unless Google asked for a robot check in the last day.
-      if (ext && Date.now() > (await store.get({ blockedUntil: 0 })).blockedUntil) rateAll();
+      autoRate();
     } catch (error) {
       $('title').textContent = `Something went wrong: ${error.message}`;
     }
@@ -69,30 +71,58 @@
     running = false;
   }
 
-  let { levels } = await store.get({ levels: {} }), shownTop = [];
+  let { levels } = await store.get({ levels: {} }), { talk } = await store.get({ talk: {} }), shownTop = [];
   // A rating made on a Google page appears here straight away.
-  if (ext) chrome.storage.onChanged.addListener(changes => { if (changes.levels) { levels = changes.levels.newValue; render(); } });
+  if (ext) chrome.storage.onChanged.addListener(changes => {
+    if (changes.talk) talk = changes.talk.newValue;
+    if (changes.levels) levels = changes.levels.newValue;
+    if (changes.talk || changes.levels) render();
+  });
 
-  // Opens each unrated keyword on Google in a background tab, one at a time and slowly. serp.js does the rating.
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  const SITES = ['reddit', 'quora'];
+  const talkOf = () => (report ? talk[KW.topic(report.keyword)] : undefined);
+  const missingTalk = () => (report ? SITES.filter(site => !talkOf()?.[site]) : []);
+
+  // Looking up and rating start by themselves, unless Google asked for a robot check in the last day.
+  async function autoRate() {
+    if (!ext || ratingAll || !(missingTalk().length || shownTop.some(p => !levels[p]?.seen))) return;
+    const { blockedUntil } = await store.get({ blockedUntil: 0 });
+    if (Date.now() > blockedUntil) rateAll();
+    else $('rateNote').textContent = `Google asked for a robot check, so automatic rating is paused until ${new Date(blockedUntil).toLocaleString()}.`;
+  }
+
+  // Opens one Google page in a background tab and waits for serp.js to save what it read.
+  async function visit(query, mark, ready) {
+    const tab = await chrome.tabs.create({ url: `https://www.google.com/search?q=${encodeURIComponent(query)}#${mark}`, active: false });
+    for (let i = 0; i < 30 && !ready(); i++) await pause(1000);
+    const now = await chrome.tabs.get(tab.id).catch(() => null);
+    // A robot check is for you, not for the tool: stop and show it.
+    if (now?.url?.includes('/sorry/')) { await chrome.tabs.update(tab.id, { active: true }); return 'robot'; }
+    if (now) await chrome.tabs.remove(tab.id);
+    return ready() ? 'read' : 'unread';
+  }
+
+  // One page at a time and slowly: first Reddit and Quora for your keyword, then each rating.
   let ratingAll = false;
   async function rateAll() {
     if (ratingAll) { ratingAll = false; return; }
     ratingAll = true;
     $('rateAll').textContent = 'Stop';
     render();
-    const todo = shownTop.filter(p => !levels[p]);
-    const pause = ms => new Promise(r => setTimeout(r, ms));
-    let done = 0, misses = 0, note = '';
-    for (const p of todo) {
-      if (!ratingAll) break;
-      $('rateNote').textContent = `Rating ${++done} of ${todo.length}: ${p}`;
-      const tab = await chrome.tabs.create({ url: `https://www.google.com/search?q=${encodeURIComponent(p)}#keywordradar`, active: false });
-      for (let i = 0; i < 15 && !levels[p]; i++) await pause(1000);
-      const now = await chrome.tabs.get(tab.id).catch(() => null);
-      // A robot check is for you, not for the tool: stop and show it.
-      if (now?.url?.includes('/sorry/')) { await chrome.tabs.update(tab.id, { active: true }); note = 'Google asked if you are a robot, so rating stopped. It will not start by itself again for a day.'; await store.set({ blockedUntil: Date.now() + 864e5 }); break; }
-      if (now) await chrome.tabs.remove(tab.id);
-      misses = levels[p] ? 0 : misses + 1;
+    const tried = new Set();
+    let misses = 0, note = '';
+    while (ratingAll) {
+      const site = missingTalk().find(x => !tried.has(`${report.keyword}:${x}`));
+      const p = site ? null : shownTop.find(k => !levels[k]?.seen && !tried.has(k));
+      if (!site && !p) break;
+      tried.add(site ? `${report.keyword}:${site}` : p);
+      $('rateNote').textContent = site ? `Looking on ${site === 'quora' ? 'Quora' : 'Reddit'} for “${KW.topic(report.keyword)}”…`
+        : `Rating ${shownTop.filter(k => levels[k]?.seen).length + 1} of ${shownTop.length}: ${p}`;
+      const result = site ? await visit(`${KW.topic(report.keyword)} ${site}`, 'keywordradar-talk', () => talkOf()?.[site])
+        : await visit(p, 'keywordradar', () => levels[p]?.seen);
+      if (result === 'robot') { note = 'Google asked if you are a robot, so rating stopped. It will not start by itself again for a day.'; await store.set({ blockedUntil: Date.now() + 864e5 }); break; }
+      misses = result === 'read' ? 0 : misses + 1;
       if (misses === 3) { note = 'Three pages in a row could not be read, so rating stopped. Click one “Check” to see why.'; break; }
       await pause(5000 + Math.random() * 4000);
     }
@@ -111,6 +141,7 @@
     for (const p of Object.keys(numbers)) if (!phrases[p] && KW.relevant(p, report.keyword)) phrases[p] = ['Your numbers'];
     const names = Object.keys(phrases);
     const pages = sites.filter(s => !s.rival).flatMap(s => s.pages);
+    const ownTalk = SITES.flatMap(site => talkOf()?.[site] || []);
     const rivals = sites.filter(s => s.rival).map(s => [s.site, KW.compare(names, s.pages)]);
     const covering = p => rivals.filter(([, f]) => f[p].status === 'used').map(([site]) => site);
     const found = pages.length ? KW.compare(names, pages) : null;
@@ -158,7 +189,7 @@
       // "Check" is there from the start, so nothing has to be waited for.
       const level = levels[p], cell = el('td', tr, level ? level.level : ratingAll ? 'Checking…' : 'Not rated yet', level ? level.level.toLowerCase() : 'muted');
       if (level) cell.title = `${level.why}. Top: ${level.top.join(', ')}`;
-      else { cell.append(' '); link(cell, `https://www.google.com/search?q=${encodeURIComponent(p)}#keywordradar`, 'Check'); }
+      else { cell.append(' '); link(cell, googleUrl(p), 'Check'); }
       el('td', tr, KW.intent(p));
       el('td', tr, found ? { missing: 'Missing', mentioned: 'Mentioned only' }[found[p].status] : 'Add your site');
       if (rivals.length) {
@@ -167,7 +198,7 @@
       }
       if (withNumbers) el('td', tr, numbers[p] === undefined ? '—' : numbers[p].toLocaleString());
       const button = el('button', el('td', tr), 'Copy outline');
-      button.onclick = () => navigator.clipboard.writeText(KW.outline(p, clusters.find(c => c[1].includes(p))[1], report.results))
+      button.onclick = () => navigator.clipboard.writeText(KW.outline(p, clusters.find(c => c[1].includes(p))[1], report.results, pages, KW.discussions([p], levels, ownTalk)))
         .then(() => { button.textContent = 'Copied'; });
     }
     shownTop = ranked.slice(0, 15).map(r => r.p);
@@ -177,6 +208,16 @@
     $('gapNote').textContent = !rivals.length ? 'Add a competitor website under “Your websites” and tick “This is a competitor”.'
       : !found ? 'Add your own website too, to see what you are missing.'
       : gap.length ? `${gap.length} keywords are in a competitor’s titles or headings but not yours.` : 'No gaps found for this keyword.';
+    const threads = KW.discussions(names, levels, ownTalk);
+    $('talk').textContent = '';
+    for (const t of threads.slice(0, 40)) {
+      const li = el('li', $('talk'));
+      link(li, t.url, t.title);
+      el('small', li, ` ${t.site} · ${t.phrase}`, 'muted');
+    }
+    $('talkNote').textContent = threads.length ? 'Found on Google for your keyword. Each one is a question you could answer.'
+      : !missingTalk().length ? `Google showed no Reddit or Quora results for “${KW.topic(report.keyword)}”.`
+      : ratingAll ? 'Looking now…' : 'Not looked up yet. The note above the table says why, or click “Rate all with Google”.';
     $('numbersNote').textContent = Object.keys(numbers).length ? `${withNumbers} keywords in this report have search numbers.` : '';
 
     const text = $('filter').value.toLowerCase();
@@ -218,7 +259,7 @@
   function renderSites() {
     $('sites').textContent = '';
     sites.forEach((site, n) => {
-      const chip = el('span', $('sites'), `${site.rival ? 'Competitor: ' : ''}${site.site} · ${site.type} · ${site.pages.length} pages`);
+      const chip = el('span', $('sites'), `${site.rival ? 'Competitor: ' : ''}${site.site} · ${site.type} · ${site.pages.length} pages${site.pages.length < 30 ? ' (very few: remove it and add it again)' : ''}`);
       el('button', chip, '✕').onclick = async () => { sites.splice(n, 1); await store.set({ sites }); render(); };
     });
   }
@@ -236,11 +277,13 @@
       const site = await KW.crawl(url.href, share => progress(share, `Scanning ${url.hostname}… ${Math.round(share * 100)}%`));
       if (!site.pages.length) throw new Error('no pages could be read');
       site.rival = $('rival').checked;
+      site.v = 2;
       sites = [...sites.filter(s => s.site !== site.site), site];
       $('rival').checked = false;
       await store.set({ sites });
       $('site').value = '';
       render();
+      autoRate();
     } catch (error) {
       alert(`Could not scan ${url.hostname}: ${error.message}`);
     }
@@ -302,5 +345,16 @@
     await chrome.storage.local.remove(`job:${id}`);
     history.replaceState(null, '', 'report.html');
     analyse(job);
+  }
+  autoRate();
+  // Version 1.9.0 could overwrite a full scan with a few pages. Such scans are read again.
+  for (const old of ext ? sites.filter(s => s.v === 2 && s.pages.length < 30) : []) {
+    try {
+      const fresh = await KW.crawl(old.site);
+      if (!sites.includes(old) || !KW.better(old, fresh)) continue;
+      sites[sites.indexOf(old)] = { ...fresh, rival: old.rival, v: 2 };
+      await store.set({ sites });
+      render();
+    } catch {} // The old scan stays.
   }
 })();

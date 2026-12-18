@@ -22,6 +22,20 @@
     .filter(w => w.length > 2 && !STOP.has(w))
     .map(w => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w));
   const unique = list => [...new Set(list.map(lower).filter(Boolean))];
+  // "rug idea" and "rug ideas" are one keyword.
+  const canonical = s => (lower(s).match(/[\p{L}\p{N}]+/gu) || [])
+    .map(w => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w)).join(' ');
+  // Adds a phrase under the spelling already in the list, if there is one.
+  const seenIn = new WeakMap();
+  const merge = (phrases, phrase, source) => {
+    let seen = seenIn.get(phrases);
+    if (!seen) seenIn.set(phrases, seen = new Map(Object.keys(phrases).map(p => [canonical(p), p])));
+    const key = canonical(phrase);
+    if (!seen.has(key)) seen.set(key, phrase);
+    const kept = seen.get(key);
+    phrases[kept] ||= [];
+    if (!phrases[kept].includes(source)) phrases[kept].push(source);
+  };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // The address-bar shortcut "k" is not part of what you are searching for.
@@ -54,9 +68,8 @@
           for (const item of parseSuggest(JSON.parse(await get(base + encodeURIComponent(asked))))) {
             const phrase = lower(item);
             if (phrase !== seed && relevant(phrase, seed)) {
-              kept.add(phrase);
-              phrases[phrase] ||= [];
-              if (!phrases[phrase].includes(name)) phrases[phrase].push(name);
+              kept.add(canonical(phrase));
+              merge(phrases, phrase, name);
             }
           }
           streak = 0;
@@ -162,10 +175,16 @@
   const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   const textOf = html => clean(decode(String(html).replace(/<(script|style|nav|footer)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')));
-  const page = (url, title, headings, body) => ({ url, title, head: words(`${title} ${headings}`).join(' '), body: [...new Set(words(body))].join(' ') });
+  const page = (url, title, headings, body, meta = '') => ({
+    url, title, head: words(`${title} ${headings} ${meta}`).join(' '), body: [...new Set(words(body))].join(' '),
+    // Kept apart so a phrase cannot run across a title and a heading.
+    exact: [title, headings, meta].map(t => ` ${canonical(t)} `).join('|'),
+  });
   const pageFromHtml = (url, html) => {
+    const meta = (html.match(/<meta[^>]+name=["']description["'][^>]+content="([^"]*)"/i)
+      || html.match(/<meta[^>]+content="([^"]*)"[^>]+name=["']description["']/i) || [])[1] || '';
     const grab = re => [...html.matchAll(re)].map(m => textOf(m[1])).join(' ');
-    return page(url, grab(/<title[^>]*>([\s\S]*?)<\/title>/gi) || url, grab(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi), textOf(html));
+    return page(url, grab(/<title[^>]*>([\s\S]*?)<\/title>/gi) || url, grab(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi), textOf(html), decode(meta));
   };
 
   async function fromWordPress(site, get, limit) {
@@ -176,12 +195,12 @@
     for (const type of ['posts', 'pages']) {
       for (let n = 1; pages.length < limit; n++) {
         let list;
-        try { list = JSON.parse(await get(`${api}/${type}?per_page=100&page=${n}&_fields=link,title,content`)); } catch { break; }
+        try { list = JSON.parse(await get(`${api}/${type}?per_page=100&page=${n}&_fields=link,title,content,excerpt`)); } catch { break; }
         if (!Array.isArray(list) || !list.length) break;
         for (const p of list) {
           const html = p.content?.rendered || '';
           const headings = [...html.matchAll(/<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/gi)].map(m => textOf(m[1])).join(' ');
-          pages.push(page(p.link, textOf(p.title?.rendered || ''), headings, textOf(html)));
+          pages.push(page(p.link, textOf(p.title?.rendered || ''), headings, textOf(html), textOf(p.excerpt?.rendered || '')));
         }
         if (list.length < 100) break;
       }
@@ -190,14 +209,16 @@
   }
 
   async function fromSitemap(site, get, limit, onProgress) {
-    const urls = [], maps = [new URL('/sitemap.xml', site).href];
+    const urls = [], maps = [new URL('/sitemap.xml', site).href, new URL('/sitemap_index.xml', site).href];
     for (let n = 0; n < maps.length && n < 10; n++) {
       let xml;
       try { xml = await get(maps[n]); } catch { continue; }
       for (const [, raw] of xml.matchAll(/<loc>\s*([\s\S]*?)\s*<\/loc>/g)) {
         const url = decode(raw);
         if (new URL(url).hostname.replace(/^www\./, '') !== site.hostname.replace(/^www\./, '')) continue;
-        (/\.xml(\?|$)/.test(url) ? maps : urls).push(url);
+        if (/\.(jpe?g|png|gif|webp|svg|pdf|zip)(\?|$)/i.test(url)) continue;
+        const list = /\.xml(\?|$)/.test(url) ? maps : urls;
+        if (!list.includes(url)) list.push(url);
       }
     }
     if (!urls.length) urls.push(site.href);
@@ -221,13 +242,17 @@
     return { site: site.hostname, type: posts.length ? 'WordPress' : 'Website', pages };
   }
 
+  // A new scan replaces a saved one only if it read nearly as much. Sites often refuse part of a scan.
+  const better = (old, fresh) => fresh.pages.length > 0 && fresh.pages.length >= old.pages.length * 0.8;
+
   // used: the phrase's words are in one page's title or headings. mentioned: only in the page text.
   function compare(phrases, pages) {
     const index = pages.map(p => ({ ...p, h: new Set(p.head.split(' ')), b: new Set(p.body.split(' ')) }));
     const result = {};
     for (const phrase of phrases) {
       const need = words(phrase);
-      const inHead = need.length && index.find(p => need.every(w => p.h.has(w)));
+      const inHead = need.length && (index.find(p => p.exact?.includes(` ${canonical(phrase)} `))
+        || index.find(p => need.every(w => p.h.has(w))));
       const inBody = !inHead && need.length && index.find(p => need.every(w => p.b.has(w) || p.h.has(w)));
       const hit = inHead || inBody;
       result[phrase] = { status: inHead ? 'used' : inBody ? 'mentioned' : 'missing', url: hit ? hit.url : '', title: hit ? hit.title : '' };
@@ -249,11 +274,21 @@
   }
 
   // A writing plan from the keywords that belong together.
-  function outline(phrase, group, pages = []) {
+  function outline(phrase, group, pages = [], own = [], talk = []) {
     const others = group.filter(p => p !== phrase).sort((a, b) => (intent(b) === 'Question') - (intent(a) === 'Question')).slice(0, 8);
+    const questions = group.filter(p => intent(p) === 'Question').slice(0, 5);
+    // Your pages that share at least two words with the keyword, closest first.
+    const need = words(phrase);
+    const links = own.map(p => [p, need.filter(w => p.head.split(' ').includes(w)).length])
+      .filter(([, n]) => n >= Math.min(2, need.length) && n).sort((a, b) => b[1] - a[1]).slice(0, 3);
     const title = phrase.charAt(0).toUpperCase() + phrase.slice(1);
-    return [`Title: ${title}`, `Main keyword: ${phrase}`, `Searcher wants: ${intent(phrase)}`, '', 'Sections to cover:',
-      ...others.map(p => `- ${p}`), ...(pages.length ? ['', 'Read before writing:', ...pages.slice(0, 5).map(([url]) => `- ${url}`)] : [])].join('\n');
+    return [`Title: ${title}`, `Main keyword: ${phrase}`, `Searcher wants: ${intent(phrase)}`, '',
+      'Start with a short, direct answer. Then the detail.', '',
+      'Sections to cover:', ...others.map(p => `- ${p}`),
+      ...(questions.length ? ['', 'FAQ questions to answer:', ...questions.map(p => `- ${p}?`)] : []),
+      ...(talk.length ? ['', 'What people discuss on Reddit and Quora:', ...talk.slice(0, 5).map(t => `- ${t.title}`)] : []),
+      ...(links.length ? ['', 'Link to and from your pages:', ...links.map(([p]) => `- ${p.title} (${p.url})`)] : []),
+      ...(pages.length ? ['', 'Read before writing:', ...pages.slice(0, 5).map(([url]) => `- ${url}`)] : [])].join('\n');
   }
 
   // Reads a Google Keyword Planner or Search Console export: { keyword: monthly searches or impressions }.
@@ -289,7 +324,7 @@
   }
 
   const SERP = 'https://www.bing.com/search?q=';
-  const BIG = /(^|\.)(amazon|ikea|pinterest|youtube|wikipedia|walmart|target|wayfair|ebay|etsy|houzz|forbes|nytimes|bhg|thespruce|hgtv|architecturaldigest|goodhousekeeping|elledecor|realsimple|marthastewart|webmd|healthline|allure|vogue|byrdie|instyle|cosmopolitan|homedepot|lowes|overstock|hobbylobby|worldmarket|athome|michaels|bestbuy|macys|kohls|temu|aliexpress|shein|apartmenttherapy|housebeautiful|caranddriver|motortrend|edmunds|kbb|facebook|instagram|tiktok)\./;
+  const BIG = /(^|\.)(amazon|ikea|pinterest|youtube|wikipedia|walmart|target|wayfair|ebay|etsy|houzz|forbes|nytimes|bhg|thespruce|hgtv|architecturaldigest|goodhousekeeping|elledecor|realsimple|marthastewart|webmd|healthline|allure|vogue|byrdie|instyle|cosmopolitan|homedepot|lowes|overstock|hobbylobby|worldmarket|athome|michaels|bestbuy|macys|kohls|temu|aliexpress|shein|apartmenttherapy|housebeautiful|bunnings|kmart|bigw|myer|davidjones|templeandwebster|fantasticfurniture|harveynorman|adairs|freedom|spotlight|officeworks|realestate|domain|caranddriver|motortrend|edmunds|kbb|facebook|instagram|tiktok)\./;
   const FORUMS = /(^|\.)(reddit|quora|medium|blogspot|wordpress|tumblr|stackexchange)\./;
 
   // Page one of a Bing results page: [{ domain, title }].
@@ -307,6 +342,24 @@
   }
 
   // Our estimate from page one: big names and exact-word titles make it harder, forums and small blogs easier.
+  // The site of a Google result, from the line shown under it. Reddit and Quora show
+  // a comment count there, so their name is read from the result itself.
+  function resultDomain(text, cite) {
+    const talk = String(text).match(/^[^\S\n]*(reddit|quora)[^\S\n]*(·|$)/im); // its own line, with or without a dot
+    if (talk) return `${talk[1].toLowerCase()}.com`;
+    const shown = String(cite).split(/[\s›·]/)[0].toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '');
+    return /^[\w-]+(\.[\w-]+)+$/.test(shown) ? shown : /^[a-z]{3,}$/.test(shown) ? `${shown}.com` : '';
+  }
+
+  // The keyword without the site names, so "rug ideas reddit" and "rug ideas" share one lookup.
+  const topic = s => clean(lower(s).replace(/\b(reddit|quora)\b/g, ' '));
+  // Reddit and Quora discussions, each once: the keyword's own lookup first, then ones seen while rating.
+  function discussions(phrases, levels, found = []) {
+    const seen = new Map(found.map(t => [t.title, t]));
+    for (const phrase of phrases) for (const t of levels[phrase]?.seen || []) if (!seen.has(t.title)) seen.set(t.title, { ...t, phrase });
+    return [...seen.values()];
+  }
+
   function difficulty(phrase, results) {
     if (results.length < 3) return null;
     const need = words(phrase);
@@ -328,5 +381,5 @@
     } catch { return null; }
   }
 
-  root.KW = { parseResults, difficulty, checkDifficulty, intent, score, outline, parseNumbers, seedOf, shape, SOURCES, words, unique, clean, lower, relevant, parseSuggest, collect, cluster, readChat, pickKeyword, pageFromHtml, crawl, compare };
+  root.KW = { topic, resultDomain, discussions, better, canonical, merge, parseResults, difficulty, checkDifficulty, intent, score, outline, parseNumbers, seedOf, shape, SOURCES, words, unique, clean, lower, relevant, parseSuggest, collect, cluster, readChat, pickKeyword, pageFromHtml, crawl, compare };
 })(globalThis);
