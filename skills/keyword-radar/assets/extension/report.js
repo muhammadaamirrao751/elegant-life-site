@@ -6,6 +6,7 @@
     set: async v => ext && chrome.storage.local.set(v),
   };
   let { sites } = await store.get({ sites: [] });
+  let { numbers } = await store.get({ numbers: {} });
   let report = globalThis.DEMO || null, filter = 'all', running = false;
   if (!ext && report) sites = report.sites;
 
@@ -59,6 +60,8 @@
       report = { keyword: seed, phrases, stats, fromChat, diag: job.diag || '', queries: job.queries || [], results: job.results || [], seconds: Math.round((Date.now() - started) / 1000) };
       await store.set({ last: report });
       render();
+      // Rate by itself, unless Google asked for a robot check in the last day.
+      if (ext && Date.now() > (await store.get({ blockedUntil: 0 })).blockedUntil) rateAll();
     } catch (error) {
       $('title').textContent = `Something went wrong: ${error.message}`;
     }
@@ -66,12 +69,50 @@
     running = false;
   }
 
+  let { levels } = await store.get({ levels: {} }), shownTop = [];
+  // A rating made on a Google page appears here straight away.
+  if (ext) chrome.storage.onChanged.addListener(changes => { if (changes.levels) { levels = changes.levels.newValue; render(); } });
+
+  // Opens each unrated keyword on Google in a background tab, one at a time and slowly. serp.js does the rating.
+  let ratingAll = false;
+  async function rateAll() {
+    if (ratingAll) { ratingAll = false; return; }
+    ratingAll = true;
+    $('rateAll').textContent = 'Stop';
+    render();
+    const todo = shownTop.filter(p => !levels[p]);
+    const pause = ms => new Promise(r => setTimeout(r, ms));
+    let done = 0, misses = 0, note = '';
+    for (const p of todo) {
+      if (!ratingAll) break;
+      $('rateNote').textContent = `Rating ${++done} of ${todo.length}: ${p}`;
+      const tab = await chrome.tabs.create({ url: `https://www.google.com/search?q=${encodeURIComponent(p)}#keywordradar`, active: false });
+      for (let i = 0; i < 15 && !levels[p]; i++) await pause(1000);
+      const now = await chrome.tabs.get(tab.id).catch(() => null);
+      // A robot check is for you, not for the tool: stop and show it.
+      if (now?.url?.includes('/sorry/')) { await chrome.tabs.update(tab.id, { active: true }); note = 'Google asked if you are a robot, so rating stopped. It will not start by itself again for a day.'; await store.set({ blockedUntil: Date.now() + 864e5 }); break; }
+      if (now) await chrome.tabs.remove(tab.id);
+      misses = levels[p] ? 0 : misses + 1;
+      if (misses === 3) { note = 'Three pages in a row could not be read, so rating stopped. Click one “Check” to see why.'; break; }
+      await pause(5000 + Math.random() * 4000);
+    }
+    ratingAll = false;
+    $('rateAll').textContent = 'Rate all with Google';
+    render();
+    $('rateNote').textContent = note || `${shownTop.filter(p => levels[p]).length} of ${shownTop.length} rated.`;
+  }
+
   function render() {
     renderSites();
     if (!report) return;
-    const { phrases, stats } = report;
+    const { stats } = report;
+    // Keywords from your own number files join the list when they are about this search.
+    const phrases = { ...report.phrases };
+    for (const p of Object.keys(numbers)) if (!phrases[p] && KW.relevant(p, report.keyword)) phrases[p] = ['Your numbers'];
     const names = Object.keys(phrases);
-    const pages = sites.flatMap(s => s.pages);
+    const pages = sites.filter(s => !s.rival).flatMap(s => s.pages);
+    const rivals = sites.filter(s => s.rival).map(s => [s.site, KW.compare(names, s.pages)]);
+    const covering = p => rivals.filter(([, f]) => f[p].status === 'used').map(([site]) => site);
     const found = pages.length ? KW.compare(names, pages) : null;
     const clusters = KW.cluster(phrases, report.keyword);
     const count = s => (found ? names.filter(p => found[p].status === s).length : 0);
@@ -104,12 +145,39 @@
     }
     bars($('sources'), Object.entries(stats).map(([n, s]) => [s.failed > 2 && !s.kept ? `${n} (failed)` : n, s.kept]));
 
-    $('nextCard').hidden = !found;
+    const ranked = names.map(p => ({ p, score: KW.score(p, phrases[p], found?.[p].status, numbers[p]) }))
+      .filter(r => found?.[r.p].status !== 'used').sort((a, b) => b.score - a.score || (numbers[b.p] || 0) - (numbers[a.p] || 0) || a.p.length - b.p.length);
+    const withNumbers = names.filter(p => numbers[p] !== undefined).length;
     $('next').textContent = '';
-    if (found) {
-      names.filter(p => found[p].status === 'missing').sort((a, b) => phrases[b].length - phrases[a].length || a.length - b.length)
-        .slice(0, 8).forEach(p => el('li', $('next'), `${p} (suggested by ${phrases[p].length})`));
+    const headRow = el('tr', $('next'));
+    ['Keyword', 'Score', 'Difficulty', 'Searcher wants', 'On your site', ...(rivals.length ? ['Competitors'] : []), ...(withNumbers ? ['Searches'] : []), ''].forEach(t => el('th', headRow, t));
+    for (const { p, score } of ranked.slice(0, 15)) {
+      const tr = el('tr', $('next'));
+      el('td', tr, p);
+      el('b', el('td', tr), score);
+      // "Check" is there from the start, so nothing has to be waited for.
+      const level = levels[p], cell = el('td', tr, level ? level.level : ratingAll ? 'Checking…' : 'Not rated yet', level ? level.level.toLowerCase() : 'muted');
+      if (level) cell.title = `${level.why}. Top: ${level.top.join(', ')}`;
+      else { cell.append(' '); link(cell, `https://www.google.com/search?q=${encodeURIComponent(p)}#keywordradar`, 'Check'); }
+      el('td', tr, KW.intent(p));
+      el('td', tr, found ? { missing: 'Missing', mentioned: 'Mentioned only' }[found[p].status] : 'Add your site');
+      if (rivals.length) {
+        const mentions = rivals.filter(([, f]) => f[p].status === 'mentioned').map(([site]) => site);
+        el('td', tr, covering(p).length ? `Has a page: ${covering(p).join(', ')}` : mentions.length ? `Mentions it: ${mentions.join(', ')}` : 'Not covered (your chance)');
+      }
+      if (withNumbers) el('td', tr, numbers[p] === undefined ? '—' : numbers[p].toLocaleString());
+      const button = el('button', el('td', tr), 'Copy outline');
+      button.onclick = () => navigator.clipboard.writeText(KW.outline(p, clusters.find(c => c[1].includes(p))[1], report.results))
+        .then(() => { button.textContent = 'Copied'; });
     }
+    shownTop = ranked.slice(0, 15).map(r => r.p);
+    const gap = names.filter(p => covering(p).length && found?.[p].status !== 'used').sort((a, b) => covering(b).length - covering(a).length || phrases[b].length - phrases[a].length);
+    $('gap').textContent = '';
+    gap.slice(0, 20).forEach(p => el('li', $('gap'), `${p} (${covering(p).join(', ')})`));
+    $('gapNote').textContent = !rivals.length ? 'Add a competitor website under “Your websites” and tick “This is a competitor”.'
+      : !found ? 'Add your own website too, to see what you are missing.'
+      : gap.length ? `${gap.length} keywords are in a competitor’s titles or headings but not yours.` : 'No gaps found for this keyword.';
+    $('numbersNote').textContent = Object.keys(numbers).length ? `${withNumbers} keywords in this report have search numbers.` : '';
 
     const text = $('filter').value.toLowerCase();
     $('clusters').textContent = '';
@@ -150,7 +218,7 @@
   function renderSites() {
     $('sites').textContent = '';
     sites.forEach((site, n) => {
-      const chip = el('span', $('sites'), `${site.site} · ${site.type} · ${site.pages.length} pages`);
+      const chip = el('span', $('sites'), `${site.rival ? 'Competitor: ' : ''}${site.site} · ${site.type} · ${site.pages.length} pages`);
       el('button', chip, '✕').onclick = async () => { sites.splice(n, 1); await store.set({ sites }); render(); };
     });
   }
@@ -167,7 +235,9 @@
       progress(0.05, `Scanning ${url.hostname}…`);
       const site = await KW.crawl(url.href, share => progress(share, `Scanning ${url.hostname}… ${Math.round(share * 100)}%`));
       if (!site.pages.length) throw new Error('no pages could be read');
+      site.rival = $('rival').checked;
       sites = [...sites.filter(s => s.site !== site.site), site];
+      $('rival').checked = false;
       await store.set({ sites });
       $('site').value = '';
       render();
@@ -187,6 +257,19 @@
   };
   $('quick').onclick = () => { if ($('search').reportValidity()) analyse({ keyword: $('keyword').value }); };
   $('filter').oninput = render;
+  $('rateAll').onclick = () => { if (ext) rateAll(); };
+  $('numbers').onchange = async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    // Keyword Planner saves UTF-16; Search Console saves UTF-8.
+    const added = KW.parseNumbers(new TextDecoder(bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le' : 'utf-8').decode(bytes));
+    event.target.value = '';
+    if (!Object.keys(added).length) return alert('No keyword and search number columns were found in that file.');
+    numbers = { ...numbers, ...added };
+    await store.set({ numbers });
+    render();
+  };
   $('tabs').onclick = event => {
     if (!event.target.dataset.f) return;
     filter = event.target.dataset.f;
@@ -194,14 +277,15 @@
     render();
   };
   const table = () => {
-    const found = KW.compare(Object.keys(report.phrases), sites.flatMap(s => s.pages));
+    const found = KW.compare(Object.keys(report.phrases), sites.filter(s => !s.rival).flatMap(s => s.pages));
     return KW.cluster(report.phrases, report.keyword).flatMap(([name, items]) => items.map(p =>
-      [name, p, report.phrases[p].join(' + '), sites.length ? found[p].status : '', found[p].url]));
+      [name, p, report.phrases[p].join(' + '), sites.some(s => !s.rival) ? found[p].status : '', found[p].url,
+      KW.score(p, report.phrases[p], sites.some(s => !s.rival) ? found[p].status : undefined, numbers[p]), KW.intent(p), numbers[p] ?? '']));
   };
   $('copy').onclick = () => navigator.clipboard.writeText(table().map(r => `${r[0]}\t${r[1]}`).join('\n')).then(() => { $('copy').textContent = 'Copied'; });
   $('csv').onclick = () => {
     const cell = v => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
-    const rows = [['group', 'keyword', 'services', 'on your site', 'page'], ...table()];
+    const rows = [['group', 'keyword', 'services', 'on your site', 'page', 'score', 'searcher wants', 'searches'], ...table()];
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
     a.download = `${report.keyword.replace(/\W+/g, '-')}.csv`;

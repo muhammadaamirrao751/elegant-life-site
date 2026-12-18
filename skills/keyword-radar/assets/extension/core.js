@@ -235,5 +235,98 @@
     return result;
   }
 
-  root.KW = { seedOf, shape, SOURCES, words, unique, clean, lower, relevant, parseSuggest, collect, cluster, readChat, pickKeyword, pageFromHtml, crawl, compare };
+  const intent = p => (/^(how|what|why|when|where|which|who|can|is|are|do|does|should)\b/.test(p) ? 'Question'
+    : /\b(buy|price|cost|cheap|deals?|sale|shop|near me|under \$?\d+|amazon|ikea)\b/.test(p) ? 'Buy'
+    : /\b(best|top|vs|versus|reviews?|compare|alternatives?)\b/.test(p) ? 'Compare' : 'Ideas');
+
+  // 0-100: how worth writing about. Our own estimate, not a ranking difficulty.
+  function score(phrase, sources, status, volume) {
+    const length = phrase.split(' ').length;
+    const points = Math.min(sources.length, 5) * 10 + ({ missing: 25, mentioned: 12, used: 0 }[status] ?? 12)
+      + (intent(phrase) === 'Ideas' ? 0 : 10) + (length >= 3 && length <= 6 ? 10 : 0)
+      + (sources.some(s => s.startsWith('ChatGPT')) ? 5 : 0) + (volume ? Math.min(40, Math.round(Math.log10(volume + 1) * 10)) : 0);
+    return Math.min(100, points);
+  }
+
+  // A writing plan from the keywords that belong together.
+  function outline(phrase, group, pages = []) {
+    const others = group.filter(p => p !== phrase).sort((a, b) => (intent(b) === 'Question') - (intent(a) === 'Question')).slice(0, 8);
+    const title = phrase.charAt(0).toUpperCase() + phrase.slice(1);
+    return [`Title: ${title}`, `Main keyword: ${phrase}`, `Searcher wants: ${intent(phrase)}`, '', 'Sections to cover:',
+      ...others.map(p => `- ${p}`), ...(pages.length ? ['', 'Read before writing:', ...pages.slice(0, 5).map(([url]) => `- ${url}`)] : [])].join('\n');
+  }
+
+  // Reads a Google Keyword Planner or Search Console export: { keyword: monthly searches or impressions }.
+  function parseNumbers(text) {
+    const lines = String(text).replace(/^\ufeff/, '').split(/\r?\n/);
+    const split = (line, mark) => {
+      const cells = [''];
+      let quoted = false;
+      for (const ch of line) {
+        if (ch === '"') quoted = !quoted;
+        else if (ch === mark && !quoted) cells.push('');
+        else cells[cells.length - 1] += ch;
+      }
+      return cells.map(clean);
+    };
+    let mark, key = -1, value = -1;
+    const numbers = {};
+    for (const line of lines) {
+      if (key < 0) {
+        mark = line.includes('\t') ? '\t' : ',';
+        const head = split(line, mark).map(lower);
+        key = head.findIndex(h => /^(keyword|top queries|query|queries)$/.test(h));
+        value = head.findIndex(h => /avg\. monthly searches|search volume|^volume$|^impressions$/.test(h));
+        if (value < 0) key = -1;
+        continue;
+      }
+      const cells = split(line, mark);
+      // "1K – 10K" counts as its lower end.
+      const found = (cells[value] || '').replace(/,/g, '').match(/([\d.]+)\s*([km])?/i);
+      if (cells[key] && found) numbers[lower(cells[key])] = Math.round(found[1] * ({ k: 1e3, m: 1e6 }[(found[2] || '').toLowerCase()] || 1));
+    }
+    return numbers;
+  }
+
+  const SERP = 'https://www.bing.com/search?q=';
+  const BIG = /(^|\.)(amazon|ikea|pinterest|youtube|wikipedia|walmart|target|wayfair|ebay|etsy|houzz|forbes|nytimes|bhg|thespruce|hgtv|architecturaldigest|goodhousekeeping|elledecor|realsimple|marthastewart|webmd|healthline|allure|vogue|byrdie|instyle|cosmopolitan|homedepot|lowes|overstock|hobbylobby|worldmarket|athome|michaels|bestbuy|macys|kohls|temu|aliexpress|shein|apartmenttherapy|housebeautiful|caranddriver|motortrend|edmunds|kbb|facebook|instagram|tiktok)\./;
+  const FORUMS = /(^|\.)(reddit|quora|medium|blogspot|wordpress|tumblr|stackexchange)\./;
+
+  // Page one of a Bing results page: [{ domain, title }].
+  function parseResults(html) {
+    const found = [];
+    for (const block of String(html).split(/<li class="b_algo"/).slice(1)) {
+      const link = block.match(/<h2[^>]*>\s*<a[^>]*?href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+      if (!link) continue;
+      let url = decode(link[1]);
+      const hidden = url.match(/[?&]u=a1([\w-]+)/);
+      if (hidden) { try { url = atob(hidden[1].replace(/-/g, '+').replace(/_/g, '/')); } catch {} }
+      try { found.push({ domain: new URL(url).hostname.replace(/^www\./, ''), title: textOf(link[2]) }); } catch {}
+    }
+    return found.slice(0, 10);
+  }
+
+  // Our estimate from page one: big names and exact-word titles make it harder, forums and small blogs easier.
+  function difficulty(phrase, results) {
+    if (results.length < 3) return null;
+    const need = words(phrase);
+    const exact = results.filter(r => { const have = new Set(words(r.title)); return need.every(w => have.has(w)); }).length;
+    const big = results.filter(r => BIG.test(r.domain)).length, small = results.filter(r => FORUMS.test(r.domain)).length;
+    const score = Math.max(0, Math.min(100, Math.round(20 + (big / results.length) * 50 + (exact / results.length) * 40 - small * 8)));
+    return { score, level: score < 40 ? 'Easier' : score < 62 ? 'Medium' : 'Hard',
+      why: `${big} big sites, ${exact} titles use these exact words, ${small} forums or blogs (of ${results.length} results)`,
+      top: results.slice(0, 3).map(r => r.domain) };
+  }
+
+  // null means "could not check", never a guess. A page with no matching results is also treated as blocked.
+  async function checkDifficulty(phrase, get = getText) {
+    try {
+      const results = parseResults(await get(SERP + encodeURIComponent(phrase)));
+      // Search engines sometimes answer automated requests with pages about one word only.
+      const onTopic = results.filter(r => relevant(r.title, phrase)).length;
+      return onTopic * 10 >= results.length * 6 ? difficulty(phrase, results) : null;
+    } catch { return null; }
+  }
+
+  root.KW = { parseResults, difficulty, checkDifficulty, intent, score, outline, parseNumbers, seedOf, shape, SOURCES, words, unique, clean, lower, relevant, parseSuggest, collect, cluster, readChat, pickKeyword, pageFromHtml, crawl, compare };
 })(globalThis);

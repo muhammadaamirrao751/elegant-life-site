@@ -23,7 +23,7 @@
   <section class="card">
     <h2>Your websites</h2>
     <p class="muted">Add your website and your WordPress blog to see which keywords you already use.</p>
-    <form id="addSite"><input id="site" placeholder="yourwebsite.com or yourblog.wordpress.com" required><button>Add and scan</button></form>
+    <form id="addSite"><input id="site" placeholder="yourwebsite.com or yourblog.wordpress.com" required><label class="rival"><input type="checkbox" id="rival"> This is a competitor</label><button>Add and scan</button></form>
     <div id="sites" class="chips"></div>
   </section>
   <section id="results" hidden>
@@ -32,7 +32,15 @@
       <div class="card"><h2>Coverage on your sites</h2><div id="coverage"></div></div>
       <div class="card"><h2>Where keywords came from</h2><div id="sources"></div></div>
     </div>
-    <div class="card" id="nextCard"><h2>Write about these next</h2><ol id="next"></ol></div>
+    <div class="card">
+      <h2>Best opportunities: write these first</h2>
+      <p class="muted">Score is our estimate from how many services suggest it, whether your site misses it, and what the searcher wants.</p>
+      <p><button id="rateAll">Rate all with Google</button> <span class="muted" id="rateNote"></span></p>
+      <div class="scroll"><table id="next"></table></div>
+      <label class="upload">Add real search numbers (Keyword Planner or Search Console CSV) <input type="file" id="numbers" accept=".csv,.tsv,.txt"></label>
+      <p class="muted" id="numbersNote"></p>
+    </div>
+    <div class="card" id="gapCard"><h2>Competitors cover these, you don’t</h2><p class="muted" id="gapNote"></p><ul id="gap"></ul></div>
     <div class="toolbar">
       <div id="tabs" class="tabs">
         <button data-f="all" class="on">All</button><button data-f="missing">Missing</button><button data-f="mentioned">Mentioned</button><button data-f="used">Used</button>

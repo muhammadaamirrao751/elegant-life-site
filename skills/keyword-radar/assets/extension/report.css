@@ -41,3 +41,9 @@ main{margin-top:-32px}
 ul,ol{margin:0;padding-left:18px}li{margin:4px 0;overflow-wrap:anywhere}
 .kw{list-style:none;padding:0;max-height:260px;overflow:auto}.kw li{display:flex;gap:4px;align-items:baseline}
 .kw small{margin-left:auto;color:var(--muted);white-space:nowrap}a{color:var(--brand)}
+
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:12px}
+td button{padding:5px 10px;font-size:12px}.upload{display:block;margin-top:14px;font-size:13px}
+td:first-child{min-width:220px}
+.easier{color:var(--used);font-weight:600}.medium{color:var(--mentioned);font-weight:600}.hard{color:var(--missing);font-weight:600}.rival{align-self:center;font-size:13px}
