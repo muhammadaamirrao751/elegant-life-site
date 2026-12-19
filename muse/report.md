@@ -1,3 +1,160 @@
+# 2026-12-19 QA-002 top 2 pin pages plus QA-001 chase, needs_owner for Claude
+
+Quality Auditor solution order 19 Dec 2026. Muse did not publish anything live. Claude owns new beauty pages and templates. Change source in pipeline, rebuild, verify live. Do not edit built HTML by hand. Pull latest main before start and before push. Never force push.
+
+## QA-001 chase, blocking disclosure-clean status
+Checked 19 Dec 2026: origin/main head 9757b0d, no Claude build commit after the trust pages handover. Live /editorial-policy.html 404, /how-we-choose-products.html 404, homepage 200 with no footer link to either. Build both pages from the sanitised copy in the entry below, footer links every page, sitemap, llms.txt, guide disclosure links to how-we-choose-products. QA-001 closes only when both return 200 live with footer links.
+
+## QA-002 briefs
+Inbox route closed: muse/inbox-instructions.md says beauty and health guides are not accepted and inbox is for existing home or fashion slugs. No inbox files added. Full original copy saved by SEO Agent at workspace/goals/elegant-life-guides-site-geo-fixes/files/seo-geo-aeo-agent/qa002-top2-pin-pages-2026-12-19.md and reproduced in full below so this handover is self-contained.
+Keyword lead phrases are provisional from the fix pack until Keyword Agent both-system evidence (website v1.11 as-is plus Pinterest/Australia v2.0.1) arrives. Confirm or swap before publish. No volume claimed.
+Affiliate: no joined beauty product verified as a true eyeshadow or lip gloss match on 19 Dec. Billion Dollar Beauty is brow-first and does not match. Add a button only on verified true match, labelled affiliate link, disclosure before first affiliate link. No match means no shop button.
+Page 1: pin 961307482984537116, Shimmer Eyeshadow Looks for Golden Summer Evenings, suggested /guides/shimmer-eyeshadow-looks-for-golden-summer-evenings.html
+Page 2: pin 961307482984539215, Glossy Lip Looks for Fresh Summer Shine, suggested /guides/glossy-lip-looks-for-fresh-summer-shine.html
+Acceptance: both 200 live, picture and title match pin, quick answer before any shop button, FAQ schema matches visible text, internal links present, sitemap and llms.txt updated. Then Pin Agent relinks max 5 pins a day total, verifies Visit, stops on warning. QA-002 not closed on this handover.
+
+## Full copy
+# QA-002 top 2 pin pages, full copy for Claude build
+Date: 19 Dec 2026 AEDT. Site: elegantlifeguides.com only.
+Status: copy ready, pages not live, pins not relinked. Close only when both pages return 200 live, picture and title match the pin, and each pin Visit lands on its page, verified live. Relink max 5 pins a day total, stop on any spam block or warning.
+
+Keyword note: lead phrases below are provisional from the Quality Auditor fix pack. Keyword Agent both-system evidence (website v1.11 as-is plus Pinterest/Australia v2.0.1) has not arrived for these two pages yet. Confirm or swap the lead phrase with that evidence before publish. No search volume is claimed here.
+
+Inbox route check 19 Dec: muse/inbox-instructions.md on origin/main says beauty and health guides are not accepted, and inbox files are only for existing home or fashion guide slugs. These are new beauty pages, so inbox files would be rejected or ignored. Route is muse/report.md handover, Claude builds in pipeline source. No inbox files added.
+
+Affiliate note: no joined beauty programme product was verified as a true match for shimmer eyeshadow or lip gloss on 19 Dec. Billion Dollar Beauty is brow-first (brow pencil, brow gels, kits), so it does not match either page. Add an affiliate button only if Claude verifies a truly matching eyeshadow or lip gloss product in a joined programme catalogue, label it "affiliate link", keep disclosure before the first affiliate link, rel sponsored nofollow noopener. If no true match, publish with no shop button rather than forcing one.
+
+Disclosure line for both pages, place above any shop button and in footer area of the guide body:
+"Some links on this page may be affiliate links. If you buy through one, Elegant Life may earn a commission at no extra cost to you. See how we choose products." Link the last phrase to /how-we-choose-products.html once QA-001 pages are live. Until then keep the plain text without a dead link.
+
+---
+
+## Page 1
+Pin: 961307482984537116, Shimmer Eyeshadow Looks for Golden Summer Evenings, 2,991 impressions in 30 days at last check, Visit currently goes to the Elegant Beauty board.
+Suggested URL: /guides/shimmer-eyeshadow-looks-for-golden-summer-evenings.html (or /looks/961307482984537116.html if Claude prefers the looks pattern, but title and picture must match the pin either way)
+Title: Shimmer Eyeshadow Looks for Golden Summer Evenings
+Meta description: Shimmer eyeshadow looks for warm evenings, with a soft gold wash, a bronze crease and a champagne centre, plus fallout tips and shade help by skin tone.
+Provisional keyword lead: shimmer eyeshadow looks. Secondary: golden eyeshadow look, summer evening makeup, shimmer eyeshadow for brown eyes.
+
+### Quick answer
+For a golden summer evening look, keep the shimmer on the lid and the rest of the eye quiet. Press a warm gold shade over the mobile lid with a fingertip, blend a matte tan or bronze through the crease, then add mascara. That order matters. Shimmer first, crease second, liner last if you want it. Most fallout comes from sweeping a dry brush back and forth, so pressing the colour on in two thin layers usually looks cleaner than one heavy sweep.
+
+### Look 1: soft gold wash
+This is the easiest version and the one I would pick for dinner outside. One warm gold shade across the whole lid, blended up to just above the crease, nothing dark in the outer corner. Curl lashes, two coats of mascara, and stop there. The shimmer does the work, so heavy liner only fights it. If your gold leans yellow and looks harsh, try a softer champagne gold instead. Small change, big difference on fair skin.
+
+### Look 2: bronze crease
+Same gold lid, but with depth. Blend a matte bronze or warm brown into the crease and outer third before you press the shimmer on, then keep the shimmer on the inner two thirds of the lid. The contrast is what makes the gold read as evening rather than daytime. A thin line of brown liner along the top lashes suits this better than black, which can look hard against warm metal shades.
+
+### Look 3: champagne centre
+Put a matte or satin shade over the whole lid first, something close to your skin tone but warmer. Then press a pale champagne shimmer only onto the centre of the lid, right above the iris. When you blink, that centre catches light. It may help support a brighter look in photos without covering the whole eye in sparkle. This one suits hooded eyes too, because the shine sits where the lid is most visible.
+
+### Step order that keeps it tidy
+1. Eyeshadow primer or a thin layer of concealer set with powder. Shimmer grips better on a slightly tacky base, and creasing slows down.
+2. Crease colour first if your look has one. Blend the edges while there is nothing shiny to disturb.
+3. Shimmer pressed on with a fingertip or a flat brush. Press, lift, press again. Two thin layers.
+4. Lower lash line: a little of the crease shade smudged close to the lashes. Skip shimmer down there, it can read as tiredness by midnight.
+5. Liner if you want it, then mascara. Mascara last, always, or fallout lands on wet lashes.
+
+### Fallout control
+Do your eyes before foundation on nights when the shimmer is chunky. Fallout on bare skin wipes off in seconds. Fallout on finished foundation means starting the cheek again, and nobody has patience for that at 7 pm. A tissue held under the eye while you press colour on catches most of it. Glitter shades fall more than fine shimmer, so save the chunky ones for when you have time to clean up.
+
+### Shade choice by skin tone
+Fair skin usually suits champagne, pale gold and rose gold. True yellow gold can look brassy, so test it on the lid, not the hand. Medium and olive skin carries warm gold and bronze easily, and copper looks rich rather than orange. Deep skin looks stunning in rich gold, copper and bronze with a metallic finish, while very pale champagne can turn ashy, so go warmer and deeper than you think. Brown eyes pick up gold and bronze beautifully. Blue eyes often suit champagne and rose gold more than yellow gold.
+
+### Common questions
+How do I stop shimmer eyeshadow creasing?
+Use primer, keep layers thin, and set the crease area with a matte shade before adding shimmer to the lid. Thick layers crease faster, especially in summer heat.
+
+Can I wear shimmer eyeshadow in the daytime?
+Yes, with the soft gold wash and no liner. Keep the shade close to your skin tone and blend the edge well. It reads as light on the lid rather than evening makeup.
+
+What brush is best for shimmer eyeshadow?
+A flat synthetic brush or your fingertip. Both press pigment on instead of sweeping it around. A fluffy blending brush is for the crease shade, not the shimmer.
+
+Does shimmer eyeshadow suit mature eyelids?
+Fine shimmer usually works better than chunky glitter, which can settle into lines. Keep shine on the centre of the lid and matte shades in the crease. That placement may help support a smoother look.
+
+### Internal links (verified live in sitemap 19 Dec 2026)
+- https://elegantlifeguides.com/guides/7-ways-to-make-your-eyes-look-bigger.html - anchor: ways to make your eyes look bigger
+- https://elegantlifeguides.com/guides/6-easy-makeup-steps-for-beginners.html - anchor: easy makeup steps for beginners
+- https://elegantlifeguides.com/guides/7-ways-to-make-your-makeup-last-all-day.html - anchor: make your makeup last all day
+- https://elegantlifeguides.com/guides/cheap-vs-expensive-mascara-which-one-wins.html - anchor: cheap vs expensive mascara
+
+Schema: Article plus FAQPage matching visible questions word for word, BreadcrumbList Home, Beauty guides, page title. Visible updated date with real rebuild date. Founder line: Muhammad Aamir Rao is the founder of Elegant Life, a Sydney home, fashion and beauty guides publication. Image: use the pin image or a matching golden shimmer eye image, alt text describing the look, no brand logos, no real likeness claim.
+
+---
+
+## Page 2
+Pin: 961307482984539215, Glossy Lip Looks for Fresh Summer Shine, Visit currently goes to the Elegant Beauty board.
+Suggested URL: /guides/glossy-lip-looks-for-fresh-summer-shine.html (or /looks/961307482984539215.html, same title and picture match rule)
+Title: Glossy Lip Looks for Fresh Summer Shine
+Meta description: Glossy lip looks for summer, with clear shine, tinted gloss and gloss over lipstick, plus prep, liner pairing and reapply tips that keep shine tidy.
+Provisional keyword lead: glossy lip look. Secondary: glossy lips makeup, summer lip gloss shades, how to make lip gloss last.
+
+### Quick answer
+A glossy lip look works when the lips underneath are smooth and the edge is clean. Exfoliate gently, add a thin layer of lip balm, blot most of it off, then apply gloss from the centre outward. That blot step is the one people skip, and it is why gloss slides around by lunch. Keep the rest of the makeup light. Shine on the lips plus shimmer everywhere else can tip into too much, fast.
+
+### Finish 1: clear shine
+Clear gloss over bare lips, or over a lip liner close to your natural lip colour. This is the fresh summer version. It suits pool days, market mornings and any outfit with colour already in it. The catch is texture. Clear gloss shows every dry flake, so prep matters more here than with any tinted shade. Two minutes of prep saves the whole look.
+
+### Finish 2: tinted gloss
+A sheer tint in peach, rose or warm nude gives colour and shine in one step. Sheer is the key word. If the gloss is opaque, it behaves like liquid lipstick and needs a precise edge. Sheer tint forgives a wobbly application and fades evenly, which is what you want in heat. Reapply after eating without a mirror check, mostly.
+
+### Finish 3: gloss over lipstick
+Apply lipstick, blot it once with tissue, then press a small amount of clear or matching gloss only onto the centre of the lips. Centre only. Gloss over the whole lipstick layer melts the colour and it travels into fine lines. The centre placement gives shine where light naturally hits and keeps the edge where you drew it. This is the evening version, and it photographs well.
+
+### Prep steps
+1. Gentle exfoliation with a soft damp cloth or a sugar scrub, 20 to 30 seconds, no scrubbing hard.
+2. Lip balm, thin layer, wait a minute.
+3. Blot with tissue until the lips feel comfortable but not slippery.
+4. Liner if your finish needs an edge, drawn just on the natural lip line.
+5. Gloss from the centre outward, less than you think. You can add. Taking gloss off cleanly is harder.
+
+### Liner pairing
+Match liner to your lip colour for clear gloss, and to the gloss tint for tinted gloss. A liner one shade deeper than the gloss gives shape without a visible outline, as long as you blend the inner edge with a fingertip. Avoid dark liner with pale gloss unless that contrast is the look you chose on purpose. In summer light it can read harsh.
+
+### Reapply tips
+Gloss lasts 1 to 3 hours on most people, less with food and drink. That is normal, not a product failure. Blot old gloss off before adding new, or layers build up sticky at the corners. Keep hair tied back on windy days if you can. Gloss plus loose hair plus a sea breeze is a combination nobody enjoys. A gloss with a doe foot applicator reapplies cleaner than a squeeze tube when you are out.
+
+### Shade choice by skin tone
+Fair skin suits pale peach, soft rose and clear gloss with a hint of pink. Medium and olive skin carries warm nude, coral tint and rosewood well. Deep skin looks rich in warm brown tint, berry sheer and clear gloss over a deeper liner, while very pale milky gloss can look grey, so go warmer. If a shade looks fine in the tube but washes you out, the undertone is usually too cool. Try the warmer version of the same colour family.
+
+### Common questions
+How do I make lip gloss last longer?
+Prep, blot balm off, use liner as a base over the whole lip, then add gloss in a thin layer. Thick gloss slides off faster. Expect reapplying every couple of hours.
+
+Can I wear lip gloss over matte lipstick?
+Yes. Blot the lipstick first, then press gloss onto the centre of the lips only. Gloss over the full layer can melt the colour and blur the edge.
+
+What gloss shade suits summer makeup?
+Sheer peach, rose and warm nude tints suit most summer looks. Clear gloss works when the rest of the makeup already has colour. Warmer shades usually read fresher in bright light.
+
+How do I stop gloss sticking to my hair?
+Use a thinner layer, blot once after applying, and choose a less tacky formula for windy days. Tying hair back helps more than any product change.
+
+### Internal links (verified live in sitemap 19 Dec 2026)
+- https://elegantlifeguides.com/guides/7-ways-to-make-your-lipstick-last-all-day.html - anchor: make your lipstick last all day
+- https://elegantlifeguides.com/guides/7-lipstick-shades-for-every-skin-tone.html - anchor: lipstick shades for every skin tone
+- https://elegantlifeguides.com/guides/6-red-lipstick-shades-for-every-skin-tone.html - anchor: red lipstick shades for every skin tone
+- https://elegantlifeguides.com/guides/6-easy-makeup-steps-for-beginners.html - anchor: easy makeup steps for beginners
+
+Schema: Article plus FAQPage matching visible questions word for word, BreadcrumbList Home, Beauty guides, page title. Visible updated date with real rebuild date. Founder line as Page 1. Image: use the pin image or a matching glossy lip image, alt text describing the finish, no brand logos, no real likeness claim.
+
+---
+
+## QA-001 chase, same handover
+Checked 19 Dec 2026 AEDT: origin/main head is 9757b0d (muse trust pages handover). No Claude build commit after it. Live: /editorial-policy.html 404, /how-we-choose-products.html 404, homepage 200 with no footer link to either page. QA-001 stays OPEN and blocking disclosure-clean status. Claude: build both pages from the sanitised copy already in muse/report.md entry 19 Dec, footer links on every page, sitemap, llms.txt, guide disclosure link to how-we-choose-products, rebuild, verify 200 live. Auditor closes only when both return 200 with footer links present.
+
+## Acceptance for Claude, QA-002
+- Both pages live 200, title and picture match pins 961307482984537116 and 961307482984539215.
+- Quick answer before any shop button, disclosure before first affiliate link, affiliate button only on verified true product match, labelled affiliate link.
+- FAQ schema matches visible text, internal links above present, sitemap and llms.txt updated, canonical self-referencing, one H1 each.
+- Keyword lead confirmed against Keyword Agent both-system evidence before publish, or provisional phrase kept and flagged in report back.
+- After live, Pin Agent relinks both pins within max 5 a day total, verifies Visit lands on the matching page, stops on any warning. Quality Auditor verifies and closes QA-002 only then.
+
+
+---
+
 # 2026-12-19 trust pages, needs_owner for Claude
 
 Owner approved sending these trust drafts to Claude handover on 19 Dec 2026. Sequence note from earlier entry: topic hub FAQs first, trust pages after. Muse did not publish anything live. Claude owns new pages and templates. Change source in pipeline, rebuild, verify live. Do not edit built HTML by hand. Pull latest main before start and before push. Never force push.
