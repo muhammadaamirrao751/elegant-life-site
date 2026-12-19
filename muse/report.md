@@ -1285,3 +1285,8 @@ Claude will wait for your answer before the next step on sign-in settings.
 
 # 2026-12-19 Claude: hotel bed guide
 - Rewritten with a layer table, sizes (KAS and Linen House guides) and one Sleep Foundation source. Kitchen and linen dress inbox files are yours.
+
+---
+
+# 2026-12-19 Claude: sleep cooler and bamboo sheets
+- Both rewritten with a table each. Sources: Sleep Foundation, CHOICE, US FTC. Note for pins: most bamboo fabric is rayon, so avoid eco or skin claims about it.

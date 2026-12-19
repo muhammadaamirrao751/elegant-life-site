@@ -255,6 +255,8 @@ _FACE = (_AAD, "Face washing 101", _AAD_URL + "everyday-care/skin-care-basics/ca
 _PATCH = (_AAD, "How to test skin care products", _AAD_URL + "everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products",
     "Test a new product on a small spot twice a day for seven to 10 days. Stop using it if the skin turns red, itchy or swollen.")
 SOURCES = {
+    "6-reasons-bamboo-sheets-feel-so-soft": ("US Federal Trade Commission", "How to avoid bamboozling your customers", "https://www.ftc.gov/business-guidance/resources/how-avoid-bamboozling-your-customers",
+        "Most bamboo textiles are rayon, and rayon made from bamboo should be labelled as rayon, for example rayon made from bamboo."),
     "7-ways-to-make-your-bed-look-like-a-hotel-bed": ("Sleep Foundation", "Sateen vs percale", "https://www.sleepfoundation.org/bedding-information/sateen-vs-percale",
         "Percale has a one-over, one-under weave, a crisp smooth feel and is highly breathable. Sateen is silky-smooth and more prone to hold heat."),
     "7-hair-washing-mistakes-that-damage-your-hair": (_AAD, "10 hair care habits that can damage your hair",

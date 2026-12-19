@@ -269,3 +269,62 @@ EXTRA["7-ways-to-make-your-bed-look-like-a-hotel-bed"] = {
     ],
     "related": ["7-steps-to-style-a-duvet-cover-like-a-luxury-hotel", "6-pillow-arrangements-for-a-styled-bed", "7-ways-to-keep-white-bedding-bright"],
 }
+
+
+# Sleep cooler and bamboo sheets, rewritten 19 December 2026. Sources: Sleep Foundation, CHOICE (tog), US FTC (bamboo labels).
+EXTRA["7-ways-to-sleep-cooler-on-hot-nights"] = {
+    "sections": [
+        ("What bedding is coolest for hot sleepers?", [
+            "Start with cotton percale or linen. Percale is a tight plain weave with a crisp feel. Linen has a looser, rougher hand and creases easily, which you either like or you don't.",
+            "Sateen feels silkier but tends to hold more warmth, so save it for cooler months if you wake up hot."]),
+        ("Does a lighter duvet help on hot nights?", [
+            "Usually, yes. Some quilts carry a tog number, which rates how much warmth they trap. CHOICE, the Australian consumer group, says 1 to 4 tog suits summer. If even that feels heavy, sleep under a single sheet and keep a thin layer at the foot."]),
+        ("What should you do before bedtime?", [
+            "Close blinds or curtains on the sunny side during the day. When the air outside is cooler than inside, open windows to let it through, if it's safe to do so.",
+            "Take away the heavy layers early, so they aren't holding warmth when you get in. Keep a glass of water near the bed and wear light, loose sleepwear."]),
+        ("What if it is still too hot?", [
+            "A fan can help air move across your skin. A lukewarm shower before bed may help you feel more comfortable. Sleeping in the coolest room of the home is worth trying.",
+            "New sheets can't cool a hot room. Very hot weather can be dangerous, especially for babies, older people and people who are unwell. Follow your local health service's heat advice and get medical help for signs of heat illness. In Australia, call 000 in an emergency."]),
+    ],
+    "table": (("Fabric", "How it feels", "On hot nights", "Care"), [
+        ("Cotton percale", "Crisp and matte", "A common first choice", "Easy to machine wash"),
+        ("Linen", "Textured, softens with use", "Loose and airy", "Creases; follow the label"),
+        ("Cotton sateen", "Silky with a slight shine", "Tends to feel warmer", "Follow the label"),
+        ("Lyocell or viscose, including from bamboo", "Smooth and drapey", "Comfortable for many; weave matters", "Gentle cycle unless the label says more"),
+    ]),
+    "faq": [
+        ("Why do I get hot at night under a duvet?", "The filling traps body heat, and a warm room adds to it. A lower warmth rating or fewer layers is the first thing to try. Ongoing night sweats are worth raising with a doctor."),
+        ("Should I sleep with a fan on?", "Many people do. It moves air but doesn't lower the room temperature, so it isn't enough on its own in extreme heat."),
+        ("Are cooling pillows worth it?", "Some feel cool at first and then warm up. A breathable cotton or linen pillowcase is a cheaper thing to try first."),
+        ("What room temperature is good for sleep?", "The Sleep Foundation describes around 18.3°C (65°F) as generally ideal. Comfort differs between people, so adjust layers to suit you."),
+    ],
+    "related": ["6-sheet-fabrics-to-know-for-better-sleep", "6-reasons-bamboo-sheets-feel-so-soft", "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom"],
+}
+EXTRA["6-reasons-bamboo-sheets-feel-so-soft"] = {
+    "sections": [
+        ("Why do bamboo sheets feel smooth?", [
+            "Most fabric sold as bamboo is viscose (rayon) or lyocell made from bamboo pulp. The plant is turned into a new, very smooth fibre, and that fibre and the weave give the silky drape.",
+            "The US Federal Trade Commission says rayon made from bamboo keeps no trace of the bamboo plant and should be labelled as rayon, for example \"rayon made from bamboo\"."]),
+        ("Are bamboo sheets softer than cotton?", [
+            "Often they feel smoother and drape more than crisp cotton percale. Cotton sateen can feel close. Softness varies a lot between brands, so touch a sample if you can."]),
+        ("Do bamboo sheets sleep cooler?", [
+            "Many people find them comfortable in warm weather. There's no promise in the fibre name alone: a heavy, tight weave will still hold heat."]),
+        ("What should you check on the label?", [
+            "Look for the fibre name, the weave such as sateen or percale, and the washing instructions. \"Viscose\" or \"rayon\" means the fibre was chemically processed. Lyocell is made with a different solvent process. Be wary of health or eco claims that come with no test behind them."]),
+        ("What are the downsides?", [
+            "They often cost more than basic cotton. Many ask for a gentler wash and less heat, and some take longer to dry. If you like a crisp, cool-to-the-touch bed or wash everything hot, cotton percale may suit you better."]),
+    ],
+    "table": (("", "Bamboo viscose (rayon)", "Bamboo lyocell", "Cotton percale"), [
+        ("Feel", "Very smooth, drapey", "Smooth, drapey", "Crisp, matte"),
+        ("Breathability", "Depends on weight and weave", "Depends on weight and weave", "Highly breathable weave"),
+        ("Washing", "Usually gentle and cool", "Usually gentle", "Usually easiest"),
+        ("Wear", "Avoid rough fabrics and high heat", "Avoid rough fabrics and high heat", "Varies with yarn quality"),
+    ]),
+    "faq": [
+        ("How do you wash bamboo sheets?", "Use a gentle cycle with mild detergent and avoid high heat unless the label allows it."),
+        ("Do bamboo sheets pill or shrink?", "Any sheet can pill from friction, and heat can shrink them. Wash apart from towels and zips and follow the care label."),
+        ("Are bamboo sheets good for sensitive skin?", "Some people like the smooth feel. No fabric suits everyone, so check the returns policy, and ask a doctor about ongoing skin trouble."),
+        ("How long do bamboo sheets last?", "It depends on the yarn, the weave and how they're washed. A clear warranty tells you more than a marketing claim."),
+    ],
+    "related": ["6-sheet-fabrics-to-know-for-better-sleep", "7-ways-to-sleep-cooler-on-hot-nights", "7-guest-bedroom-ideas-that-feel-like-a-hotel"],
+}
