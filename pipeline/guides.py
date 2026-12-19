@@ -60,6 +60,7 @@ def question(head):
     return h + "?"
 
 from priority import META
+from detail import DETAIL
 
 def meta_for(g):
     """Search-result title (<=60 chars) and description (<=155 chars, whole sentences)."""
@@ -513,7 +514,15 @@ def write_all(guides, site, pinterest):
         ]
         if g["slug"] in SOURCES:
             ld[0]["citation"] = SOURCES[g["slug"]][2]
-        steps = "".join(f"<li>{html.escape(s)}</li>" for s in g["steps"])
+        d = DETAIL.get(g["slug"], {})
+        why = d.get("steps", [])
+        if len(why) != len(g["steps"]): why = []  # the pin changed: never pair text with the wrong step
+        steps = "".join(f"<li><strong>{html.escape(s)}</strong><p>{html.escape(why[n])}</p></li>" if why else f"<li>{html.escape(s)}</li>"
+                        for n, s in enumerate(g["steps"]))
+        intro = "".join(f"<p>{html.escape(x)}</p>" for x in d.get("intro", []))
+        rule = html.escape(g["rule"][:1].upper() + g["rule"][1:])
+        # The steps are listed once, below; the top line never repeats them.
+        quick = f'<p class="tldr"><b>Quick answer:</b> {rule}.</p>' if rule else ""
         rel = "".join(f'<a class="card" href="{r["slug"]}.html"><img src="../{r["image"]}" alt="{html.escape(r["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(r["title"])}</b><span>{CAT_LABEL.get(r["cat"], "")} guide</span></div></a>' for r in related)
         shot = article.photo(g["slug"])
         lazy = ' loading="lazy"' if shot else ""
@@ -521,11 +530,11 @@ def write_all(guides, site, pinterest):
                    f'alt="{html.escape(g["title"])} — Elegant Life {cat.lower()} guide"{lazy}/></div>')
         save = f'<a class="btn" href="{html.escape(g["pin"])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>'
         lead = f'<img class="lead-photo" src="{shot}" width="1800" height="1998" alt="{html.escape(g["title"])}" fetchpriority="high"/>' if shot else ""
-        main = f"""<p class="tldr"><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
+        main = f"""{quick}
+{intro}
 <!--toc-->
 {shop_html(g['slug'])}
 <h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
-{f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
 <!--split-->
 {pin_img + save if shot else ''}
 {next_links.get(g['slug'], '')}

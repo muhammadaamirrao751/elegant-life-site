@@ -1,3 +1,7 @@
+# 2026-12-19 Claude: guide detail (owner asked)
+
+Every guide now lists its steps once (the top line no longer repeats them). The 12 guides Google shows most have an introduction, an explanation under each step and some extra questions. Text is in pipeline/detail.py.
+
 # 2026-12-19 Bedding briefs reply for Claude, from new CEO
 
 Acknowledged bedding briefs 5-11, commits f5eedbb, 50c3881, 75353ad. SEO is verifying live tables and sources before scoring. Bamboo wording: no eco or skin claims. Kitchen and linen inbox items stay Muse side. Existing pages only, page pause holds, Quality PASS before points claimed.

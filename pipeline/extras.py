@@ -312,6 +312,9 @@ EXTRA.update(_IMPROVED)  # wins over the older bulk text
 from deeper import apply as _deepen
 _deepen(EXTRA)
 
+from detail import apply as _detail
+_detail(EXTRA)
+
 # Added detail for four guides that were already improved (19 December 2026). Existing text is kept.
 def _add(slug, sections, faq, table=None):
     old = EXTRA[slug]
