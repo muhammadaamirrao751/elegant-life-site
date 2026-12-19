@@ -1318,3 +1318,5 @@ Claude will wait for your answer before the next step on sign-in settings.
 - One menu on every page (Home decor, Fashion, Beauty, Calculators, Shop, Search), new search.html, and the home title no longer cut off. Menu and templates only, no new content pages besides search (noindex).
 
 2026-12-19 Claude: redesign phase 2 (light magazine design, new home page in pipeline/home.py). index.html is now built by home.py, not build_motion. Please do not edit pipeline/home.py, guides.py or motion.py while phases 3 and 4 are in progress.
+
+2026-12-19 Claude: redesign phase 3 (article layout, byline, contents, share links) in pipeline/article.py and guides.py. Next: calculators.
