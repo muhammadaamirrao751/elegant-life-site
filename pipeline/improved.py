@@ -434,3 +434,88 @@ EXTRA["7-guest-bedroom-ideas-that-feel-like-a-hotel"] = {
     ],
     "related": ["7-ways-to-make-a-small-bathroom-feel-like-a-hotel", "6-bedding-colours-that-make-a-bedroom-feel-calm", "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom"],
 }
+
+
+# Three beauty guides, rewritten 19 December 2026. Source for drugstore finds: US FDA.
+EXTRA["7-ways-to-make-your-lipstick-last-all-day"] = {
+    "sections": [
+        ("How do you make lipstick last through meals?", [
+            "Build thin layers. Line and fill the lips, add one coat, blot on a tissue and add a second. Meals win in the end, especially oily food, so carry the lipstick and expect to touch up the centre."]),
+        ("Should you use lip liner all over the lips?", [
+            "It helps. A liner close to your lipstick shade gives the colour something to hold, and as the top coat fades you're left with tone instead of a ring around the edge."]),
+        ("Matte or satin for long wear?", [
+            "Matte and stain formulas usually stay put longer but can feel drying. Satin and cream feel kinder and need more touch-ups. On dry or flaky lips, comfort is worth more than an extra hour."]),
+        ("How do you stop lipstick bleeding into lines?", [
+            "Keep balm thin and wipe off the extra before lining. Trace just at your lip edge, fill inwards and press the lips on a tissue."]),
+        ("What if your lips are dry?", [
+            "Go gently. A soft damp cloth is enough to lift loose flakes, and hard scrubbing can leave lips sore. If they stay cracked or irritated, stop the long-wear formula and ask a pharmacist or doctor."]),
+    ],
+    "table": (("Formula", "Staying power", "Comfort", "Touching up"), [
+        ("Stain", "Usually long", "Light, can dry", "Easy to layer"),
+        ("Liquid matte", "Usually long", "Can feel tight", "Remove and redo if it cakes"),
+        ("Bullet matte", "Medium to long", "Medium", "Easy"),
+        ("Satin or cream", "Shorter", "Comfortable", "Very easy"),
+        ("Gloss or tinted balm", "Short", "Most comfortable", "Reapply often"),
+    ]),
+    "faq": [
+        ("Why does lipstick fade in the centre first?", "That's where food, drinks and lips touching wear it most. Dab colour back onto the middle and press."),
+        ("Does powder over lipstick work?", "A light dust through a single ply of tissue can help set it. It also makes the finish drier."),
+        ("How do you remove long wear lipstick gently?", "Hold an oil based remover or balm on the lips for a moment, then wipe softly without rubbing."),
+    ],
+    "related": ["7-ways-to-make-your-makeup-last-all-day", "7-ways-to-make-your-perfume-last-all-day", "6-red-lipstick-shades-for-every-skin-tone"],
+}
+EXTRA["7-foundation-shades-for-every-skin-tone"] = {
+    "sections": [
+        ("How do you find your foundation shade?", [
+            "Store light lies. Put two or three close shades in stripes along your jaw, wait about ten minutes, then look by a window or outside. The one that seems to vanish into both face and neck is your best start."]),
+        ("How do you know your skin undertone?", [
+            "Undertone is the warm or cool cast under your skin colour. Vein colour, which jewellery flatters you and how you take the sun are only rough clues, and plenty of people get mixed answers. Trust the stripe test over any of them."]),
+        ("Why does foundation look orange on you?", [
+            "The shade may be too warm or too deep, or the formula may have darkened as it settled. Try a neutral version of the same depth and judge it after the wait."]),
+        ("Where should you test foundation colour?", [
+            "On the jaw, not the hand, which often differs from the face. If you use a shared tester, apply it with a clean new applicator."]),
+    ],
+    "table": (("Shade family", "Often fits", "Also try"), [
+        ("Porcelain", "Very fair skin", "A cool and a neutral version"),
+        ("Ivory", "Fair skin", "Neutral ivory"),
+        ("Sand", "Light medium skin", "A warm and a neutral version"),
+        ("Honey", "Medium skin", "Golden and neutral"),
+        ("Amber", "Tan skin", "Warm or olive"),
+        ("Chestnut", "Deep skin", "Red and neutral"),
+        ("Espresso", "Very deep skin", "Cool and neutral"),
+    ]),
+    "faq": [
+        ("Should foundation match your face or neck?", "Aim between the two, so there's no line at the jaw."),
+        ("Can you mix two foundation shades?", "Yes, with the same base type. Mixing is handy between summer and winter."),
+        ("What finish suits dry skin?", "A satin or dewy finish usually sits more smoothly than a flat matte."),
+        ("Do shade names match across brands?", "No. Compare on your skin, not by name."),
+    ],
+    "related": ["6-red-lipstick-shades-for-every-skin-tone", "7-lipstick-shades-for-every-skin-tone", "5-skincare-mistakes-that-age-your-skin-faster-and-the-fix-for-each"],
+}
+EXTRA["7-drugstore-beauty-finds-that-look-luxe"] = {
+    "sections": [
+        ("Which drugstore products are worth trying first?", [
+            "Mascara, micellar water, lip products and hand cream are sensible places to start, because a miss costs little and you'll know quickly whether you like the texture."]),
+        ("How do you judge a budget product?", [
+            "Check the shade in daylight, try the texture if there's a tester and look at how the cap and pump close. Reviews help most when they describe skin like yours. A heavy box or gold trim tells you nothing about what's inside."]),
+        ("How do you read the ingredient list?", [
+            "US rules require most cosmetics sold in shops to list ingredients, generally from the largest amount downwards. The first few names make up much of the product. Fragrance is often listed as a single word, so check for it if your skin reacts."]),
+        ("Where do budget products usually fall short?", [
+            "Often in shade range and packaging. Some have fewer deep or cool shades, and some leak or are awkward to use. Test before you buy a second one."]),
+    ],
+    "table": (("Product", "Check on the label", "Look for in use"), [
+        ("Lipstick", "Finish name", "Even colour, no dragging"),
+        ("Highlighter", "Shade and finish", "Sheen without chunky glitter"),
+        ("Mascara", "Tubing or waterproof", "No clumps, easy removal"),
+        ("Serum", "Where the main ingredient sits", "No stinging or stickiness"),
+        ("Blush", "Shade in daylight", "Blends without patches"),
+        ("Micellar water", "Fragrance", "Removes makeup without rubbing"),
+        ("Hand cream", "Fragrance", "Absorbs without a greasy film"),
+    ]),
+    "faq": [
+        ("Are expensive beauty products better?", "Not automatically. Price also pays for packaging and branding, so judge the texture, shade and how your skin responds."),
+        ("When should you replace mascara?", "The US FDA says manufacturers usually recommend two to four months after purchase. Throw it out sooner if it dries, and never add water."),
+        ("Is micellar water enough to remove makeup?", "For light makeup often yes. Follow with a cleanser if residue remains."),
+    ],
+    "related": ["6-steps-for-a-10-minute-morning-beauty-routine", "7-ways-to-make-your-eyes-look-bigger", "5-skincare-mistakes-that-age-your-skin-faster-and-the-fix-for-each"],
+}

@@ -255,6 +255,8 @@ _FACE = (_AAD, "Face washing 101", _AAD_URL + "everyday-care/skin-care-basics/ca
 _PATCH = (_AAD, "How to test skin care products", _AAD_URL + "everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products",
     "Test a new product on a small spot twice a day for seven to 10 days. Stop using it if the skin turns red, itchy or swollen.")
 SOURCES = {
+    "7-drugstore-beauty-finds-that-look-luxe": ("US Food and Drug Administration", "Cosmetic ingredient names", "https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetic-ingredient-names",
+        "Cosmetic ingredients must be listed by their common names, generally in descending order of predominance."),
     "6-sheet-fabrics-to-know-for-better-sleep": ("Sleep Foundation", "Sateen vs percale", "https://www.sleepfoundation.org/bedding-information/sateen-vs-percale",
         "Percale has a one-over, one-under weave, a crisp smooth feel and is highly breathable. Sateen is silky-smooth and more prone to hold heat."),
     "6-reasons-bamboo-sheets-feel-so-soft": ("US Federal Trade Commission", "How to avoid bamboozling your customers", "https://www.ftc.gov/business-guidance/resources/how-avoid-bamboozling-your-customers",

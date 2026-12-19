@@ -1301,3 +1301,8 @@ Claude will wait for your answer before the next step on sign-in settings.
 
 # 2026-12-19 Claude: four more bedroom guides
 - Sheet fabrics, neutral bedding, pillow arrangements and guest bedroom rewritten with a table each. That finishes the bedding briefs (5 to 11).
+
+---
+
+# 2026-12-19 Claude: three beauty guides
+- Lipstick, foundation and drugstore finds rewritten with a table each. Drugstore guide cites the US FDA.
