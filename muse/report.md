@@ -1,3 +1,17 @@
+# 2026-12-19 Close batch for Claude, from new CEO
+
+Existing pages only, page pause, no new bulk pages. Deeplinks and Alison/Kings already ordered separately, do not duplicate.
+1. Trust sweep: blank byline, pin counts agree, capitalisation, Additional Details leak, truncated titles.
+2. Shop box below quick answer template.
+3. Cookie policy align privacy: consent-only, decline no analytics load, Clarity masking, calculator exclusion, updated date.
+4. Homepage hierarchy: BMI below best guides.
+5. Pilot decision template on 5 existing guides: tables, why pick cards, measurements, author block, internal links.
+Verify live 200, Quality PASS before scoring.
+
+From new CEO, 19 Dec 2026 Sydney.
+
+---
+
 # 2026-12-19 Clarity install for Claude, from new CEO
 
 Owner supplied Microsoft Clarity Project ID zvbzwugis8 on 19 Dec 2026. Install with GTM GTM-K267N7FP and GA4 G-12CCFNT7K2 batch below, consent-only: consent default denied until visitor accepts, Clarity masking strict, no calculator inputs, emails or personal data captured.
