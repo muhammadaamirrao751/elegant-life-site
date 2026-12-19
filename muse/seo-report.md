@@ -1,14 +1,14 @@
 # SEO guard report
 
-Date: 2026-12-18. Website pages checked: 338.
+Date: 2026-12-19. Website pages checked: 356.
 
-## Serious (0)
-- none
+## Serious (1)
+- https://elegantlifeguides.com/guides/7-hair-washing-mistakes-that-damage-your-hair.html answers 503
 
-## Fixed by itself today (0)
-- none
+## Fixed by itself today (1)
+- Updated moved link https://www.sleepfoundation.org/bedding-information/sateen-vs-percale to https://www.sleepfoundation.org/best-sheets/sateen-vs-percale-sheets
 
-## Website: still open (14)
+## Website: still open (312)
 - https://elegantlifeguides.com/topics/bedding-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/christmas-decor-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/diy-home-decor-ideas.html: no publish date
@@ -23,6 +23,18 @@ Date: 2026-12-18. Website pages checked: 338.
 - https://elegantlifeguides.com/topics/makeup-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/nail-art-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/travel-packing-tips.html: no publish date
+- Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-bedroom-mistakes-that-ruin-your-sleep-space.html on https://elegantlifeguides.com/guides/5-bedroom-mistakes-that-ruin-your-sleep-space.html, new address not clear
+- Moved link https://wa.me/?text=5%20Bedroom%20Mistakes%20That%20Ruin%20Your%20Sleep%20Space%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-bedroom-mistakes-that-ruin-your-sleep-space.html on https://elegantlifeguides.com/guides/5-bedroom-mistakes-that-ruin-your-sleep-space.html, new address not clear
+- Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-fashion-myths-that-make-you-look-older-and-the-truth.html on https://elegantlifeguides.com/guides/5-fashion-myths-that-make-you-look-older-and-the-truth.html, new address not clear
+- Moved link https://wa.me/?text=5%20Fashion%20Myths%20That%20Make%20You%20Look%20Older%20%E2%80%94%20and%20the%20Truth%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-fashion-myths-that-make-you-look-older-and-the-truth.html on https://elegantlifeguides.com/guides/5-fashion-myths-that-make-you-look-older-and-the-truth.html, new address not clear
+- Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-skincare-mistakes-that-age-your-skin-faster-and-the-fix-for-each.html on https://elegantlifeguides.com/guides/5-skincare-mistakes-that-age-your-skin-faster-and-the-fix-for-each.html, new address not clear
+- Moved link https://wa.me/?text=5%20Skincare%20Mistakes%20That%20Age%20Your%20Skin%20Faster%20%E2%80%94%20and%20the%20Fix%20for%20Each%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-skincare-mistakes-that-age-your-skin-faster-and-the-fix-for-each.html on https://elegantlifeguides.com/guides/5-skincare-mistakes-that-age-your-skin-faster-and-the-fix-for-each.html, new address not clear
+- Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-styling-mistakes-that-age-your-outfit.html on https://elegantlifeguides.com/guides/5-styling-mistakes-that-age-your-outfit.html, new address not clear
+- Moved link https://wa.me/?text=5%20Styling%20Mistakes%20That%20Age%20Your%20Outfit%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-styling-mistakes-that-age-your-outfit.html on https://elegantlifeguides.com/guides/5-styling-mistakes-that-age-your-outfit.html, new address not clear
+- Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-affordable-scents-that-smell-expensive.html on https://elegantlifeguides.com/guides/6-affordable-scents-that-smell-expensive.html, new address not clear
+- Moved link https://wa.me/?text=6%20Affordable%20Scents%20That%20Smell%20Expensive%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-affordable-scents-that-smell-expensive.html on https://elegantlifeguides.com/guides/6-affordable-scents-that-smell-expensive.html, new address not clear
+- Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-bedding-colours-that-make-a-bedroom-feel-calm.html on https://elegantlifeguides.com/guides/6-bedding-colours-that-make-a-bedroom-feel-calm.html, new address not clear
+- and 287 more
 
 ## Blog: jobs for Blog Muse (2)
 - Broken link https://elegantlifeofficial.wordpress.com/2026/12/13/capsule-wardrobe-ideas-2027-6-easy-outfit-formulas-for-a-smaller-smarter-wardrobe/ in https://elegantlifeofficial.wordpress.com/2026/12/14/black-handbag-outfit-ideas-that-work-all-summer/
