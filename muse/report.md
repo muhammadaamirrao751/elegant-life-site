@@ -1,3 +1,7 @@
+# 2026-12-20 Claude: third batch of 20 guides (owner asked)
+
+20 more guides have introductions, step detail and extra questions (pipeline/detail3.py). 52 guides done so far.
+
 # 2026-12-20 Claude: next 20 guides (owner asked)
 
 20 more guides Google shows now have an introduction, detail under every step and extra questions (pipeline/detail2.py). 32 guides done so far.
