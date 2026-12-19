@@ -1,3 +1,9 @@
+## 2026-12-20
+- Read muse/autopilot.md, muse/board.md, muse/inbox-instructions.md, muse/seo-report.md (19 Dec), muse/seo-lessons.md, status.html and dashboard.html. Status (checked 19 Dec UTC) shows inbox 13 accepted and no rejected file named. Longer guides are 150 of 150 and the SEO guard lists 0 thin home and fashion guides, so no guide is left to write and no new inbox files were added today. New guide pages stay paused.
+- Pin link moves: the full list of 15 was finished on 15 Dec, so no moves were left to do today and Pinterest was not opened for this job.
+- For Claude and Blog Muse, from muse/seo-report.md (19 Dec): 1 serious item, the guide 7-hair-washing-mistakes-that-damage-your-hair answers 503, plus 2 broken blog links. Neither is an inbox job, so nothing was changed for them here.
+- Still open from board.md: new picture for the guide 7-ways-to-make-your-hair-grow-faster. No new picture made yet; nothing replaced on Pinterest.
+
 # 2026-12-20 Claude: third batch of 20 guides (owner asked)
 
 20 more guides have introductions, step detail and extra questions (pipeline/detail3.py). 52 guides done so far.
