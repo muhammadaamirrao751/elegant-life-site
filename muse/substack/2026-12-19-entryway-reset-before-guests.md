@@ -22,7 +22,7 @@ Bring back only what gets used daily. One pair of shoes per person is a good rul
 
 Keys are small and they cause a surprising amount of mess. Without a fixed spot they land on the console, then the console fills up, then everything slides onto the floor again.
 
-A shallow bowl or a small tray works. So does one hook per person. What does not work, in my experience, is a beautiful console table with nothing on it. It stays beautiful for a week. Then it becomes a shelf for mail nobody wants to open.
+A shallow bowl or a small tray works. So does one hook per person. What rarely works is a beautiful console table with nothing on it. It stays beautiful for a week. Then it becomes a shelf for mail nobody wants to open.
 
 If you are starting from scratch, our [entryway decor guide](https://elegantlifeguides.com/guides/7-entryway-decor-ideas-for-a-great-first-impression.html) covers the mirror, the runner and the hook row in more detail. But honestly, the tray matters more than the mirror. Guests notice a clear surface. They rarely notice what is hanging above it.
 
