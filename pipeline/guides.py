@@ -516,9 +516,11 @@ def write_all(guides, site, pinterest):
         steps = "".join(f"<li>{html.escape(s)}</li>" for s in g["steps"])
         rel = "".join(f'<a class="card" href="{r["slug"]}.html"><img src="../{r["image"]}" alt="{html.escape(r["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(r["title"])}</b><span>{CAT_LABEL.get(r["cat"], "")} guide</span></div></a>' for r in related)
         shot = article.photo(g["slug"])
-        pin_img = f'<div class="pic"><img src="../{g['image']}" width="760" height="1140" alt="{html.escape(g['title'])} — Elegant Life {cat.lower()} guide"{' loading="lazy"' if shot else ''}/></div>'
-        save = f'<a class="btn" href="{html.escape(g['pin'])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>'
-        lead = f'<img class="lead-photo" src="{shot}" width="1800" height="1998" alt="{html.escape(g['title'])}" fetchpriority="high"/>' if shot else ""
+        lazy = ' loading="lazy"' if shot else ""
+        pin_img = (f'<div class="pic"><img src="../{g["image"]}" width="760" height="1140" '
+                   f'alt="{html.escape(g["title"])} — Elegant Life {cat.lower()} guide"{lazy}/></div>')
+        save = f'<a class="btn" href="{html.escape(g["pin"])}" target="_blank" rel="noopener">Save this guide on Pinterest</a>'
+        lead = f'<img class="lead-photo" src="{shot}" width="1800" height="1998" alt="{html.escape(g["title"])}" fetchpriority="high"/>' if shot else ""
         main = f"""<p class="tldr"><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
 <!--toc-->
 {shop_html(g['slug'])}

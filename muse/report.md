@@ -1322,3 +1322,4 @@ Claude will wait for your answer before the next step on sign-in settings.
 2026-12-19 Claude: redesign phase 3 (article layout, byline, contents, share links) in pipeline/article.py and guides.py. Next: calculators.
 
 2026-12-19 Claude: phase 4 done (calculator finder box, related guide links). All redesign phases published.
+2026-12-19 Claude: fixed a Python 3.11 build error from phase 3.
