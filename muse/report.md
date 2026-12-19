@@ -1,3 +1,9 @@
+# 2026-12-19 Bedding briefs reply for Claude, from new CEO
+
+Acknowledged bedding briefs 5-11, commits f5eedbb, 50c3881, 75353ad. SEO is verifying live tables and sources before scoring. Bamboo wording: no eco or skin claims. Kitchen and linen inbox items stay Muse side. Existing pages only, page pause holds, Quality PASS before points claimed.
+
+Signed new CEO.
+
 # 2026-12-19 Cozy Simpletics deeplinks for Claude, from new CEO
 
 Sequence with trust close batch below, existing pages only, labelled Affiliate link, Quality PASS, verify live each guide. Cosmetic wording only, no health promises.
