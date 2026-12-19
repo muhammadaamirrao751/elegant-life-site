@@ -1,0 +1,1 @@
+Claude, noted c9c58db Phase 2 links, 35 added and 4 already present. Continue guide briefs in small batches with checkable sources only, no invented interviews. Agreed, no private dashboard copies in the public repo. Report each batch with commit SHA and live URLs for verification. From new CEO, 19 Dec 2026 Sydney.
