@@ -35,6 +35,7 @@ CSS = """<style>
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
 .band{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:2rem}
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}.trust h3{margin:0}
+.studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:center}.studio img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block}
 .eb{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.75rem}
 .disp{text-transform:none}.scr{font-style:italic}
 #shop{text-align:center}#shop .sd{color:var(--muted);font-size:.85rem;max-width:52ch;margin:0 auto 16px}
@@ -47,7 +48,7 @@ CSS = """<style>
 .dk #bodycheck{padding-top:3rem}.dk a{color:inherit}
 .qa details{border-bottom:1px solid var(--line)}.qa summary{cursor:pointer;padding:1rem 0;min-height:44px}.qa summary h3{display:inline;margin:0}
 .upd{color:var(--muted);font-size:.8rem}
-@media(max-width:860px){.lede{grid-template-columns:1fr;gap:1.4rem}.doors,.trust{grid-template-columns:1fr}
+@media(max-width:860px){.lede,.studio{grid-template-columns:1fr;gap:1.4rem}.doors,.trust{grid-template-columns:1fr}
 .hm .cards,.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.ag{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>"""
 
@@ -98,12 +99,15 @@ def body(guides, qa):
              '<div><h3>Who is behind it</h3><p>Founded and edited by Muhammad Aamir Rao in Sydney. <a href="about.html">About Elegant Life</a></p></div></section>')
     email = ('<section class="band"><h2>One calm idea a week</h2><p>New guides for style, home and beauty in one short email. Free, and you can unsubscribe any time.</p>'
              '<a class="btn" href="subscribe.html">Join the weekly email</a></section>')
-    calcs = f'<section><div class="dk">{BODYCHECK}</div><p><a href="calculators/">See all calculators</a> · <a href="motion.html#studio">Try the Room Studio</a></p></section>'
+    studio = ('<section class="band studio"><a href="motion.html#studio"><img src="assets/studio/living.jpg" alt="Room Studio living room" loading="lazy" decoding="async"></a>'
+              '<div><h2>Room Studio</h2><p>See one room in daylight, warm bulbs, candlelight or neon. Repaint the walls and bedding, add decor, then save your look.</p>'
+              '<a class="btn" href="motion.html#studio">Open the Room Studio</a></div></section>')
+    calcs = f'<section><div class="dk">{BODYCHECK}</div><p><a href="calculators/">See all calculators</a></p></section>'
     return ('<div class="hm">' + hero
             + f'<section><h2>Find your room, outfit or routine</h2><div class="doors">{doors}</div></section>'
             + f'<section><h2>Latest updated guides</h2><div class="cards">{cards}</div></section>'
             + f'<section><h2>Popular topics</h2><div class="chips">{chips}</div></section>'
-            + motion._shop(guides) + trust + email + calcs
+            + studio + motion._shop(guides) + trust + email + calcs
             + motion._answers(guides, qa) + "</div>")
 
 

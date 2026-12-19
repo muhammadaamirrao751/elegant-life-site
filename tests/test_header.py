@@ -17,6 +17,13 @@ class HeaderTest(unittest.TestCase):
         for link in LINKS:
             self.assertIn(f'href="{link}"', nav)
 
+    def test_studio_button_is_in_both_menus_and_on_home(self):
+        doc = guides.page("T", "D", "https://example.test/", "<h1>T</h1>", [], prefix="../")
+        self.assertIn('href="../motion.html#studio">Studio</a>', doc)
+        self.assertIn('href="motion.html#studio">Studio</a>', open(motion.__file__, encoding="utf-8").read())
+        import home
+        self.assertIn("Open the Room Studio", open(home.__file__, encoding="utf-8").read())
+
     def test_search_lists_guides_and_calculators(self):
         kinds = {e["k"] for e in search.entries()}
         self.assertTrue({"Guide", "Calculator"} <= kinds)

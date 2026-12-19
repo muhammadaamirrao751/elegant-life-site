@@ -197,8 +197,8 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                 '<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n' + extra_head)
         foot = '<a href="/about.html">About</a> · <a href="contact.html">Contact</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="topics/bathroom-ideas.html">Bathroom ideas</a> · <a href="topics/living-room-ideas.html">Living room ideas</a> · <a href="topics/skincare-routine.html">Skincare routine</a> · <a href="calculators/">Home calculators</a> · <a href="wellness/calorie-calculator.html">Calorie calculator</a> · <a href="subscribe.html">Join the weekly list</a>'
     else:
-        head = '<meta name="robots" content="noindex, nofollow">\n<title>Elegant Life · Motion preview</title>'
-        foot = "Motion preview · not indexed"
+        head = '<meta name="robots" content="noindex, nofollow">\n<title>Room Studio | Elegant Life</title>'
+        foot = '<a href="/">Home</a> · <a href="guides/">All guides</a> · <a href="calculators/">Calculators</a> · <a href="contact.html">Contact</a>'
     page = TEMPLATE.replace("__HEAD__", head, 1).replace("__ANSWERS__", answers, 1).replace("__FOOT__", foot, 1)
     for k, v in {"__SLIDES__": slides, "__CAPS__": caps, "__REEL__": reel, "__STEPS__": steps,
                  "__FEAT_T__": E(feat["title"]), "__FEAT_IMG__": feat["image"], "__FEAT_RULE__": E(_rule(feat)),
@@ -207,6 +207,9 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                  "__GUIDES__": str(len(guides)), "__PIN__": pinterest}.items():
         page = page.replace(k, v)
     page = heading_ids(page)
+    # sections above are drawn lazily, so a #studio link lands short: go there again as they settle
+    page = page.replace("</body>", "<script>addEventListener('load',function(){var t=location.hash&&document.getElementById(location.hash.slice(1));"
+                        "if(t)[0,400,1200].forEach(function(d){setTimeout(function(){t.scrollIntoView()},d)})})</script></body>", 1)
     if indexable:
         page = page.replace("</body>", WEBMCP_SCRIPT + "</body>", 1)
     open(os.path.join(ROOT, out_name), "w", encoding="utf-8").write(page)
@@ -270,7 +273,7 @@ nav .links a{display:inline-flex;align-items:center;min-height:44px;white-space:
 </style>
 <a class="skip" href="#main">Skip to content</a>
 <style>.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--gold);color:var(--bg);padding:12px 18px}.skip:focus{left:8px;top:8px}.hero h1 .kw{display:block;font:600 .75rem/1.6 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}</style>
-<nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a href="topics/home-decor-ideas.html">Home decor</a><a href="topics/fashion-style.html">Fashion</a><a href="topics/skincare-routine.html">Beauty</a><a href="calculators/">Calculators</a><a href="#shop">Shop</a><a href="search.html">Search</a></div></nav>
+<nav id="nav"><a class="br" href="/">ELEGANT LIFE</a><div class="links"><a href="topics/home-decor-ideas.html">Home decor</a><a href="topics/fashion-style.html">Fashion</a><a href="topics/skincare-routine.html">Beauty</a><a href="calculators/">Calculators</a><a href="motion.html#studio">Studio</a><a href="#shop">Shop</a><a href="search.html">Search</a></div></nav>
 
 <main id="main">
 <style>
