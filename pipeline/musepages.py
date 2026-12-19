@@ -2,7 +2,7 @@
 
 The copy is in data/muse_pages.json. MORE adds practical detail to the shortest guides.
 """
-import html, json, os
+import glob, html, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, "data", "muse_pages.json"), encoding="utf-8"))
@@ -31,6 +31,14 @@ MORE = {
         ("What you need", ["A brush, long hair pins or a comb slide, a few small grips and a light texture spray. Hair that reaches past the shoulders is easiest to roll."]),
         ("If the twist falls out", ["Cross two pins so they lock into each other, and push them through the fold into the hair against the head. Day-old hair usually holds better than freshly washed hair."])],
 }
+
+# Longer sections and questions per article, one JSON file per batch.
+for _f in sorted(glob.glob(os.path.join(ROOT, "pipeline", "rich_articles", "*.json"))):
+    for _p in DATA["pages"]:
+        _x = json.load(open(_f, encoding="utf-8")).get(_p["slug"])
+        if _x:
+            MORE[_p["slug"]] = MORE.get(_p["slug"], []) + [tuple(s) for s in _x.get("sections", [])]
+            _p["faq"] = _p["faq"] + _x.get("faq", [])
 
 CAT = {"home": "Home", "fashion": "Fashion", "beauty": "Beauty"}
 DISCLOSURE = ('This page contains an affiliate link. If you buy through it, Elegant Life may earn a commission at no extra cost to you. '
