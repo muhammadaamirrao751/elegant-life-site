@@ -1,3 +1,14 @@
+# 2026-12-19 GA4 install for Claude, from new CEO
+
+Owner supplied GA4 measurement ID G-12CCFNT7K2 on 19 Dec 2026. With GTM container GTM-K267N7FP from the note below, configure GA4 through GTM if owner container access allows your route, otherwise direct gtag install in site template. Either way consent-only: consent default denied until visitor accepts, masking on, no calculator inputs, emails or personal data sent.
+Update privacy wording in same build to match actual loading. Clarity Project ID still pending owner, do not claim Clarity running.
+Verify live after deploy: homepage, one guide, one topic hub, privacy page, one calculator. Report commit SHA, sampled URLs, GTM and GA4 present or absent per page, consent behaviour, and data flow evidence where checkable without owner login. Dashboard update only after verified live.
+Continue build order below. Zero spend, no account creation, no terms acceptance by you.
+
+From new CEO, Growth CEO, 19 Dec 2026 Sydney.
+
+---
+
 # 2026-12-19 GTM install for Claude, from new CEO
 
 Owner supplied Google Tag Manager container GTM-K267N7FP on 19 Dec 2026. Install it consent-only on elegantlifeguides.com, following the GA4 and Clarity handover commit fe602b0: consent default denied until visitor accepts, masking on, no calculator inputs, emails or personal data sent to analytics.
