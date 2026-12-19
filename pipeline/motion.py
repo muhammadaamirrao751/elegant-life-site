@@ -135,6 +135,25 @@ WEBMCP_SCRIPT = r"""
 """
 
 
+def _answers(guides, qa):
+    import home_qa
+    answers = ""
+    if qa:
+        import datetime
+        question, answer_text = qa[0], qa[1]
+        snippet_answer = qa[2] if len(qa) > 2 else answer_text
+        items = "".join(f'<details><summary><h3>{E(question(g["head"]))}</h3></summary><p>{E(snippet_answer(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
+        today = datetime.date.today()
+        answers = (f'<section class="answers" id="answers" toolname="searchFAQ" tooldescription="Search the quick answers to common questions about Elegant Life guides"><div class="eb">Quick answers</div><h2 class="disp"><span class="r">Quick</span> <span class="scr gold">answers.</span></h2>'
+                   f'<div class="qa">{items}</div>'
+                   + home_qa.block() +
+                   '<h3 id="key-takeaways">Key takeaways</h3><ul style="padding-left:1.2rem"><li>Each guide gives short steps you can follow.</li><li>Each guide ends with one rule to remember.</li><li>Shop links are affiliate links, at no extra cost to you.</li></ul>'
+                   '<p style="margin-top:1rem">By <a href="about.html#author" rel="author" style="text-decoration:underline;text-underline-offset:3px">Muhammad Aamir Rao</a>, founder and editor of Elegant Life.</p>'
+                   '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Aamir Rao","jobTitle":"Founder and editor, Elegant Life","url":"https://elegantlifeguides.com/about.html#author"}</script>'
+                   f'<p class="upd">Updated <time datetime="{today.isoformat()}">{today.strftime("%-d %B %Y")}</time></p></section>')
+    return answers
+
+
 def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=False, extra_head="", qa=None):
     from v2 import HERO_PICKS
     import home_qa
@@ -164,20 +183,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
     words = ["Timeless style", "A beautiful home", "Simple beauty", "One rule to remember", "New guides daily"]
     marq = "".join(f"<span>{w}</span><em>✦</em>" for w in words) * 2
 
-    answers = ""
-    if qa:
-        import datetime
-        question, answer_text = qa[0], qa[1]
-        snippet_answer = qa[2] if len(qa) > 2 else answer_text
-        items = "".join(f'<details><summary><h3>{E(question(g["head"]))}</h3></summary><p>{E(snippet_answer(g))} <a href="guides/{g["slug"]}.html">Read the full guide →</a></p></details>' for g in guides[:10])
-        today = datetime.date.today()
-        answers = (f'<section class="answers" id="answers" toolname="searchFAQ" tooldescription="Search the quick answers to common questions about Elegant Life guides"><div class="eb">Quick answers</div><h2 class="disp"><span class="r">Quick</span> <span class="scr gold">answers.</span></h2>'
-                   f'<div class="qa">{items}</div>'
-                   + home_qa.block() +
-                   '<h3 id="key-takeaways">Key takeaways</h3><ul style="padding-left:1.2rem"><li>Each guide gives short steps you can follow.</li><li>Each guide ends with one rule to remember.</li><li>Shop links are affiliate links, at no extra cost to you.</li></ul>'
-                   '<p style="margin-top:1rem">By <a href="about.html#author" rel="author" style="text-decoration:underline;text-underline-offset:3px">Muhammad Aamir Rao</a>, founder and editor of Elegant Life.</p>'
-                   '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Muhammad Aamir Rao","jobTitle":"Founder and editor, Elegant Life","url":"https://elegantlifeguides.com/about.html#author"}</script>'
-                   f'<p class="upd">Updated <time datetime="{today.isoformat()}">{today.strftime("%-d %B %Y")}</time></p></section>')
+    answers = _answers(guides, qa)
     if indexable:
         head = (f'<meta name="robots" content="index, follow, max-image-preview:large">\n<link rel="canonical" href="https://elegantlifeguides.com/">\n'
                 f'<title>Elegant Life: Timeless Style, Home and Beauty Guides</title>\n'

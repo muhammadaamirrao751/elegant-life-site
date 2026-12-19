@@ -68,10 +68,10 @@ STYLE = """<style>
 .tabs button[aria-selected=true],.units button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141005}
 .units{display:flex;gap:.5rem}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin-top:1rem}.panel[hidden]{display:none}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem}.fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;font-size:.85rem;color:var(--muted)}.fields label[hidden]{display:none}
-.fields input,.fields select{width:100%;min-height:46px;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:#05070c;color:var(--ink);font:16px Archivo,sans-serif}
+.fields input,.fields select{width:100%;min-height:46px;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:16px Archivo,sans-serif}
 .out{margin-top:1.2rem;padding:1rem 1.2rem;border-left:3px solid var(--gold);background:rgba(212,175,55,.09);border-radius:0 10px 10px 0}.out strong{display:block;font:600 1.7rem/1.25 "Cormorant Garamond",serif;color:var(--gold-hi)}
 .result{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;align-items:stretch;margin-top:1.2rem}.result .out{margin:0;display:flex;flex-direction:column;justify-content:center}
-.draw{margin:0;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:radial-gradient(120% 100% at 50% 0,#171b28,#07090f);display:flex;align-items:center;justify-content:center}.draw svg{width:100%;height:auto;max-height:230px}
+.draw{margin:0;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:radial-gradient(120% 100% at 50% 0,#fff,#f1ebdd);display:flex;align-items:center;justify-content:center}.draw svg{width:100%;height:auto;max-height:230px}
 .draw svg *{transition:all .5s cubic-bezier(.2,.7,.2,1)}@media(max-width:700px){.result{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.draw svg *{transition:none}}
 .copy{margin-top:.7rem;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold-hi);font:600 .85rem Archivo,sans-serif;cursor:pointer}
 .panel{box-shadow:0 30px 60px -35px rgba(212,175,55,.35)}.tabs button svg{width:20px;height:20px;vertical-align:-5px;margin-right:.45rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -114,16 +114,16 @@ wallpaper:function(v){
   return[rolls+(rolls==1?" roll":" rolls"),strips+" strips of "+size(drop)+", with "+per+" strip(s) from each roll.",{strips:strips,rolls:rolls}]}
 };
 function box(x,y,w,h,fill,extra){return '<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="3" fill="'+fill+'" '+(extra||"")+'/>'}
-function label(x,y,t){return '<text x="'+x+'" y="'+y+'" fill="#ede8dc" font-size="12" text-anchor="middle" font-family="Archivo,sans-serif">'+t+'</text>'}
+function label(x,y,t){return '<text x="'+x+'" y="'+y+'" fill="#23211d" font-size="12" text-anchor="middle" font-family="Archivo,sans-serif">'+t+'</text>'}
 var DRAW={
 rug:function(d){var s=Math.min(270/Math.max(d.L,d.r[1]),150/Math.max(d.W,d.r[0]));function mid(l,w,f,e){return box(150-l*s/2,90-w*s/2,l*s,w*s,f,e)}
-  var o=mid(d.L,d.W,"none",'stroke="#a3aab6"')+mid(d.r[1],d.r[0],"#8a6d1f",'stroke="#f3dd8f" stroke-width="2"');
-  if(d.a)o+=mid(d.bed?Math.max(d.a,d.b):d.a,d.bed?Math.min(d.a,d.b):d.b,"#ede8dc");
+  var o=mid(d.L,d.W,"none",'stroke="#6b655c"')+mid(d.r[1],d.r[0],"#8a6d1f",'stroke="#86661c" stroke-width="2"');
+  if(d.a)o+=mid(d.bed?Math.max(d.a,d.b):d.a,d.bed?Math.min(d.a,d.b):d.b,"#23211d");
   return[o+label(150,192,"Gold: rug. Outline: room."),"Top view of the rug inside the room"]},
-curtain:function(d){var o=box(95,40,110,100,"#1d3350",'stroke="#a3aab6"')+box(149,40,2,100,"#a3aab6")+box(45,24,210,5,"#f3dd8f"),n=Math.min(d.n,12),half=n/2,w=Math.min(18,66/half),h=d.puddle?150:142;
+curtain:function(d){var o=box(95,40,110,100,"#1d3350",'stroke="#6b655c"')+box(149,40,2,100,"#6b655c")+box(45,24,210,5,"#86661c"),n=Math.min(d.n,12),half=n/2,w=Math.min(18,66/half),h=d.puddle?150:142;
   for(var i=0;i<half;i++){var c=i%2?"#8a6d1f":"#b8942c";o+=box(50+i*w,29,w-1,h,c)+box(250-(i+1)*w,29,w-1,h,c)}
-  return[o+box(30,172,240,2,"#a3aab6")+label(150,192,d.n+" panels"),"A window with "+d.n+" curtain panels"]},
-paint:function(d){var n=Math.min(d.n,12),o="";for(var i=0;i<n;i++){var x=34+(i%6)*40,y=34+Math.floor(i/6)*70;o+=box(x,y,32,44,"#b8942c")+box(x,y,32,8,"#f3dd8f")+box(x+5,y+18,22,14,"#05070c")}
+  return[o+box(30,172,240,2,"#6b655c")+label(150,192,d.n+" panels"),"A window with "+d.n+" curtain panels"]},
+paint:function(d){var n=Math.min(d.n,12),o="";for(var i=0;i<n;i++){var x=34+(i%6)*40,y=34+Math.floor(i/6)*70;o+=box(x,y,32,44,"#b8942c")+box(x,y,32,8,"#86661c")+box(x+5,y+18,22,14,"#05070c")}
   return[o+label(150,185,d.n+" × "+d.unit+(d.n>12?" (12 shown)":"")),"Paint tins: "+d.n+" "+d.unit]},
 wallpaper:function(d){var n=Math.min(d.strips,24),w=260/n,o="";for(var i=0;i<n;i++)o+=box(20+i*w,20,w-1.5,140,i%2?"#8a6d1f":"#b8942c");
   return[o+label(150,185,d.strips+" strips from "+d.rolls+(d.rolls==1?" roll":" rolls")),"A wall covered in "+d.strips+" strips of wallpaper"]}
