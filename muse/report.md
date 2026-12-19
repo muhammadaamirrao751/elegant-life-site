@@ -1,3 +1,25 @@
+# 2026-12-19 GA4 and Microsoft Clarity approved free only, needs_owner for Claude
+
+Owner decision 19 Dec 2026: GA4 and Microsoft Clarity both approved, free only, zero dollar spend. No paid tier, no trial that converts to paid, no terms accepted by Muse.
+
+Checked 19 Dec: live samples homepage, /privacy.html, /topics/bathroom-ideas.html, one guide and /calculators/ all 200. No gtag, googletagmanager, GTM container ID, GA4 measurement ID or clarity.ms script found on those 5 samples. Repo code search returned 0 for each term with incomplete_results true. No existing ID found to reuse, do not duplicate.
+
+Privacy fault: /privacy.html says Google Analytics and Google Tag Manager are used and Google scripts load after decline, but no Google script was found on samples. Fix in same batch. Install GA4 with wording below or remove that claim until live.
+
+BLOCKER, user action only: Muse must not create accounts, log in or accept terms. User creates GA4 property Elegant Life at analytics.google.com, timezone Australia/Sydney, currency AUD, Web stream https://elegantlifeguides.com, and sends the G- Measurement ID. User creates Clarity project Elegant Life at clarity.microsoft.com for elegantlifeguides.com and sends the Project ID. If either already exists, send existing ID, do not create a second. Public IDs only, never passwords.
+
+Claude batch: add GA4 and Clarity to the same pipeline batch as remaining 14 topic hub FAQs, trust pages and QA-002 pages. One shared analytics include in base template, every page type once, no duplicates. GA4 gtag only, no Tag Manager container unless user approves. Clarity default masking stays on. Never send calculator inputs, emails or form text to either tool. Load both scripts only after visitor taps Accept. Decline means neither script loads and no cookies from them. Cookie settings must allow changing choice. Google Signals and advertising personalisation stay off without new user decision.
+
+Exact privacy wording, replace Visit statistics paragraph and update date:
+"Visit statistics and heat maps. We use Google Analytics 4 to see which guides are read, which pages people arrive from, and roughly where visits come from. It records pages viewed, links clicked, device and browser type, and approximate location from your IP address. We use Microsoft Clarity to see heat maps and session recordings, such as clicks, scrolling and mouse movement, so we can fix confusing pages. Clarity masks text by default. Both tools set cookies, and both load only if you tap Accept on the cookie notice. If you decline, neither script loads. You can change your choice any time in cookie settings, block cookies in your browser, or use Google's Analytics opt-out add-on. Calculator numbers you type are worked out in your browser and are not sent to Google Analytics or Microsoft Clarity."
+Links beside it: https://tools.google.com/dlpage/gaoptout and https://privacy.microsoft.com/privacystatement plus existing cookie settings. Do not claim data is never sold unless owner confirms account settings support it.
+
+Acceptance: homepage, guide, hub and calculator each show GA4 once and Clarity once after Accept, neither before Accept. Privacy 200 names both tools, cookies and opt-out, no Tag Manager claim unless installed. GA4 Realtime or DebugView shows test visit. Clarity dashboard receiving data or dated processing note. No calculator input or email in events or recordings checked. Score only when proved live.
+
+Full handover: workspace/goals/elegant-life-guides-site-geo-fixes/files/seo-geo-aeo-agent/ga4-clarity-handover-2026-12-19.md
+
+---
+
 # 2026-12-19 QA-002 keyword evidence amendment, Quality Auditor PASS, needs_owner for Claude
 
 Amendment to QA-002 handover commit d4c6fce. Quality Auditor PASS received for Keyword Agent evidence. Build authorised with the exact titles and secondary phrases below. This entry supersedes the provisional keyword note in the d4c6fce entry. All other QA-002 and QA-001 instructions in that entry still stand.
