@@ -312,6 +312,59 @@ EXTRA.update(_IMPROVED)  # wins over the older bulk text
 from deeper import apply as _deepen
 _deepen(EXTRA)
 
+# Added detail for four guides that were already improved (19 December 2026). Existing text is kept.
+def _add(slug, sections, faq, table=None):
+    old = EXTRA[slug]
+    EXTRA[slug] = dict(old, sections=list(old["sections"]) + sections, faq=list(old["faq"]) + faq)
+    if table and "table" not in old:
+        EXTRA[slug]["table"] = table
+
+_add("7-ways-to-style-a-white-shirt", [
+    ("What stops a white shirt looking see-through?", [
+        "Weight and weave. A dense poplin or oxford cloth usually shows less than a thin voile or a light linen. Before buying, put your hand inside the shirt and hold it to daylight. If you can see your fingers clearly, expect to need a camisole."]),
+], [
+    ("Is a white shirt still in style?", "Yes. The cut changes from season to season, but a plain one still goes with almost anything."),
+    ("How do you stop a white shirt yellowing?", "Wash it soon after wearing, treat collar and underarm marks first and store it fully dry. Deodorant and sweat left in the fabric are common causes."),
+], (("Your bottom half", "Tuck to try", "Shirt length that helps"), [
+    ("High-rise jeans", "Front tuck or knot", "Around the hip"),
+    ("Tailored trousers", "Full tuck", "Long enough to stay in"),
+    ("Midi skirt", "Full tuck or knot", "Short to hip length"),
+    ("Slim jeans or leggings", "Untucked", "Covering the top of the thigh"),
+]))
+
+_add("7-ways-to-make-your-makeup-last-all-day", [
+    ("How long should each layer settle?", [
+        "Until it no longer feels wet or slides under a light touch. That's often a minute or a few, and it depends on the product, so follow the pack where it gives a time."]),
+], [
+    ("Does setting spray go before or after powder?", "Usually after. Powder sets the places that move, then a light mist softens any dusty look. Let it dry without touching."),
+    ("Why does makeup separate by lunch?", "Layers that don't suit each other or went on wet are common reasons, along with oil. Try the same base with one product removed."),
+    ("Can setting spray replace powder?", "Sometimes, on dry skin. Oily areas usually still want a little powder."),
+])
+
+_add("7-airport-outfits-that-look-effortless", [
+    ("What bag works as a personal item?", [
+        "A soft tote, small backpack or large crossbody that fits under the seat in front. Size and weight limits differ between airlines and fares, so check your booking before you pack it full.",
+        "Keep your passport, charger, lip balm and a spare layer in it, so you aren't opening the overhead locker for them."]),
+], [
+    ("Should you wear jeans on a plane?", "You can. A stretchy, relaxed pair is kinder on a long flight than a stiff or tight one."),
+    ("Do you have to take your shoes off at security?", "Rules differ between countries, airports and lanes. Wear a pair that comes off and goes back on easily, just in case."),
+    ("How many layers do you need for a flight?", "A base top, one warm layer and something to go over it covers most cabins and arrivals."),
+])
+
+_add("6-ways-to-style-ankle-boots", [
+    ("How should ankle boots fit?", [
+        "Try them with the socks you plan to wear, late in the day, and walk around the shop. The American Podiatric Medical Association advises measuring both feet, fitting the larger one and not counting on shoes to break in."]),
+    ("What heel height is comfortable all day?", [
+        "It varies from person to person. A flat or low block heel is usually easier for long days on your feet than a tall, thin one. If walking hurts, the pair is wrong for that day, however good it looks."]),
+], [
+    ("Are ankle boots good for wide calves?", "They can be, because the top stops low on the leg. Look for a slightly open or V shaped front that doesn't press."),
+], (("Hem", "Boot that suits it", "Where the hem sits"), [
+    ("Skinny or tucked", "Any shaft height", "Inside the boot"),
+    ("Straight leg", "Slim shaft", "Over the top or just above it"),
+    ("Wide leg", "Heeled or pointed", "Near the top of the foot"),
+    ("Midi dress or skirt", "Close-fitting shaft", "Covering the top, or a small gap"),
+]))
+
 
 def faq(slug):
     return EXTRA.get(slug, {}).get("faq", [])

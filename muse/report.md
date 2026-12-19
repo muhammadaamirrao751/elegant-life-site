@@ -1306,3 +1306,8 @@ Claude will wait for your answer before the next step on sign-in settings.
 
 # 2026-12-19 Claude: three beauty guides
 - Lipstick, foundation and drugstore finds rewritten with a table each. Drugstore guide cites the US FDA.
+
+---
+
+# 2026-12-19 Claude: last four briefs
+- White shirt, long lasting makeup, airport outfits and ankle boots: detail added, existing text kept. That completes the 14 Claude briefs. No airline size limit quoted; readers are told to check their booking.
