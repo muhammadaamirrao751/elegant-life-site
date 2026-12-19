@@ -167,6 +167,11 @@ MORE = {
 }
 
 
+from detail2 import DETAIL as _D2, MORE as _M2
+DETAIL.update(_D2)
+MORE.update(_M2)
+
+
 def apply(extra):
     for slug, sections in MORE.items():
         x = extra.get(slug)

@@ -1,3 +1,7 @@
+# 2026-12-20 Claude: next 20 guides (owner asked)
+
+20 more guides Google shows now have an introduction, detail under every step and extra questions (pipeline/detail2.py). 32 guides done so far.
+
 # 2026-12-19 Claude: guide detail (owner asked)
 
 Every guide now lists its steps once (the top line no longer repeats them). The 12 guides Google shows most have an introduction, an explanation under each step and some extra questions. Text is in pipeline/detail.py.
