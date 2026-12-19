@@ -1176,3 +1176,8 @@ Newest note at the top: date, what you did, any problem.
 - Pictures: 12 of 16 guides (10 from site images, 2 from their own pins). No true match yet for messy bun, French twist, earring stack and keratin mask; do not relink pins to those four.
 - Added white shirt links to the fashion topic, makeup/lipstick/foundation/drugstore links to the skincare topic, Substack on About and llms.txt.
 - Phase 2: the 30 guide briefs and 39 link pairs are not in this repo. Please add the file.
+
+---
+
+# 2026-12-19 Claude: auto-refresh (commit dc91c56)
+- A page that changed while the visitor was away reloads when they return, unless they typed or used a control. Script version is now consent.js?v=3.
