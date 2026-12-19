@@ -1,39 +1,47 @@
 /* Elegant Life: Google Consent Mode v2 + cookie banner + Google Tag Manager.
    Analytics and ad cookies stay off until the visitor taps Accept. */
 (function () {
-  var GTM = 'GTM-TM2J7J6D', GA = 'G-RWYE5VZVJW', KEY = 'el-consent';
+  // GTM-K267N7FP sends to GA4 G-12CCFNT7K2; the direct tag keeps the earlier property's history.
+  var GTM = 'GTM-K267N7FP', GA = 'G-RWYE5VZVJW', CLARITY = 'zvbzwugis8', KEY = 'el-consent';
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var on = saved === 'granted' ? 'granted' : 'denied';
   gtag('consent', 'default', {
-    ad_storage: on, ad_user_data: on, ad_personalization: on,
-    analytics_storage: on, functionality_storage: 'granted', security_storage: 'granted',
-    wait_for_update: 500
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted'
   });
-  gtag('set', 'ads_data_redaction', true);
-  gtag('js', new Date());
-  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-  var s = document.createElement('script');
-  s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
-  document.head.appendChild(s);
 
-  var g = document.createElement('script');
-  g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
-  document.head.appendChild(g);
-  gtag('config', GA);
+  /* Nothing from Google loads until the visitor taps Accept. Advertising signals stay off. */
+  var started = false;
+  function google() {
+    if (started) return;
+    started = true;
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('set', 'allow_google_signals', false);
+    gtag('set', 'allow_ad_personalization_signals', false);
+    gtag('js', new Date());
+    dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.appendChild(s);
+    var g = document.createElement('script');
+    g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.appendChild(g);
+    gtag('config', GA);
+  }
+  if (saved === 'granted') google();
 
   /* Events GA4 does not record by itself. Consent Mode above still applies. */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (a && /(^|\.)(awin1\.com|tidd\.ly|sovrn\.co)$/.test(a.hostname))
-      window.gtag('event', 'affiliate_click', { link_domain: a.hostname, link_url: a.href });
+      if (started) window.gtag('event', 'affiliate_click', { link_domain: a.hostname, link_url: a.href });
   }, true);
   document.addEventListener('submit', function (e) {
     if (e.target.action && e.target.action.indexOf('app.kit.com/forms/') !== -1)
-      window.gtag('event', 'email_signup_submit', { page_path: location.pathname });
+      if (started) window.gtag('event', 'email_signup_submit', { page_path: location.pathname });
   }, true);
   var used = {};
   function calculatorUse(e) {
@@ -43,15 +51,34 @@
     var s = c.closest('section[id]'), name = s ? s.id : location.pathname.split('/').pop().replace('.html', '') || 'calories';
     if (used[name]) return;
     used[name] = 1;
-    window.gtag('event', 'calculator_use', { calculator: name });
+    if (started) window.gtag('event', 'calculator_use', { calculator: name });
   }
   document.addEventListener('input', calculatorUse, true);
   document.addEventListener('click', calculatorUse, true);
 
+  /* Microsoft Clarity: nothing loads until Accept, never on calculator pages, all page text and inputs masked. */
+  function clarity() {
+    if (window.clarity || /^\/(calculators\/|wellness\/calorie-calculator)/.test(location.pathname)) return;
+    function load() {
+      if (window.clarity) return;
+      document.body.setAttribute('data-clarity-mask', 'true');
+      window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      var c = document.createElement('script');
+      c.async = true; c.src = 'https://www.clarity.ms/tag/' + CLARITY;
+      document.head.appendChild(c);
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    }
+    if (document.body) load(); else document.addEventListener('DOMContentLoaded', load);
+  }
+  if (saved === 'granted') clarity();
+
   function set(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
-    gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+    if (v === 'granted') google();
+    if (started) gtag('consent', 'update', { analytics_storage: v });
     dataLayer.push({ event: 'consent_' + v });
+    if (v === 'granted') clarity();
+    else if (window.clarity) window.clarity('consent', false);
   }
   function banner() {
     if (saved || document.getElementById('el-cookie')) return;

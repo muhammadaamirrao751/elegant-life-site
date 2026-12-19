@@ -65,6 +65,23 @@ def founder_html():
             + '<p><a href="editorial-policy.html">Editorial policy</a> · <a href="how-we-choose-products.html">How we choose products</a></p>')
 
 
+# Pictures: the site's own pin images, or the pin a page was written for. A page with no true match has none.
+PICS = {
+    "sweat-proof-makeup-products-summer-routine": ("assets/pins/aaf3b2f53a93/cover.webp", "Woman getting ready at a sunlit dressing table with makeup products"),
+    "tinted-brow-styling-gel-how-to-use": ("assets/pins/1503830e7fb4/cover.webp", "Close view of a neatly groomed eyebrow"),
+    "low-ponytail-hairstyles-how-to": ("assets/pins/81ffdb626a03/cover.webp", "Woman with a sleek low ponytail and gold hoop earrings"),
+    "self-care-rituals-cooling-daily-reset": ("assets/pins/58aafd81cfaf/cover.webp", "Woman applying cream to her face beside a sunny window"),
+    "aloe-vera-gel-skincare-routine": ("assets/pins/54369bdb1035/cover.webp", "Woman applying a skincare product to her cheek"),
+    "living-room-wall-art-ideas-large-abstract-art": ("assets/pins/9a586b2e8c23/cover.webp", "Bright living room with abstract art on the wall"),
+    "rattan-pendant-light-for-dining-room": ("assets/pins/84db66b2b512/cover.webp", "Rattan pendant light over a set dining table"),
+    "outfit-ideas-for-women-with-glasses": ("assets/pins/fd67a85e6c7c/cover.webp", "Woman in glasses and a cream blazer"),
+    "comfortable-walking-shoes-for-dresses": ("assets/pins/cac2c1795f9f/cover.webp", "Woman in a cream dress and flat sandals walking in a sunny street"),
+    "how-to-use-hair-texture-spray-for-men": ("assets/pins/5b238905ef94/cover.webp", "Man with textured hair holding a spray bottle by the sea"),
+    "shimmer-eyeshadow-looks-for-golden-summer-evenings": ("https://i.pinimg.com/736x/ed/e0/4c/ede04cccb2f7d7d01f6569487940d09c.jpg", "Gold shimmer eyeshadow with winged liner"),
+    "glossy-lip-looks-for-fresh-summer-shine": ("https://i.pinimg.com/736x/d6/d4/97/d6d4975c6fb9c5341fcabd25363f50f5.jpg", "Glossy berry pink lips"),
+}
+
+
 def write(guides, site, page, person):
     """Returns the guide file names written, so the builder does not remove them."""
     org = {"@type": "Organization", "name": "Elegant Life", "url": site + "/"}
@@ -95,16 +112,24 @@ def write(guides, site, page, person):
             _ld(site, url, p["title"], [("Guides", site + "/guides/")]),
         ]
         cat = CAT[p["cat"]]
+        picture, og = "", None
+        if p["slug"] in PICS:
+            src, alt = PICS[p["slug"]]
+            og = src if src.startswith("http") else f"{site}/{src}"
+            ld[0]["image"] = og
+            picture = (f'<p><img src="{src if src.startswith("http") else "../" + src}" alt="{html.escape(alt)}" loading="lazy" decoding="async" '
+                       'style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:14px"></p>')
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {cat}</p>
 <p class="k">Elegant {cat} · Guide</p>
 <h1>{html.escape(p['title'])}</h1>
 <p class="tldr"><b>Quick answer:</b> {html.escape(p['quick'])}</p>
+{picture}
 {shop}
 {text}
 <h2>Read next</h2><ul>{near}</ul>
 <p class="muted">Muhammad Aamir Rao is the founder of <a href="../about.html">Elegant Life</a>. Published and updated {SHOWN}. <a href="../editorial-policy.html">Editorial policy</a>.</p>"""
         open(os.path.join(ROOT, "guides", p["slug"] + ".html"), "w", encoding="utf-8").write(
-            page(p["title"] if len(p["title"]) > 45 else p["title"] + " | Elegant Life", desc, url, body, ld, None, prefix="../"))
+            page(p["title"] if len(p["title"]) > 45 else p["title"] + " | Elegant Life", desc, url, body, ld, og, prefix="../"))
         names.add(p["slug"] + ".html")
     for name, title, paras, desc, links in (
             ("editorial-policy", "Editorial policy", DATA["editorial"], "How Elegant Life guides are written, checked, updated and corrected, including the use of AI tools and illustrations.",

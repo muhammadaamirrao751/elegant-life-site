@@ -123,6 +123,7 @@ SKINCARE = {
         ("Travel and tools", [
             "On a trip, take the few products you already know. Clean any tool after each use.",
             "See [skincare for long flights](6-travel-skincare-tips-for-long-flights) and how to [use a jade roller](7-ways-to-use-a-jade-roller)."]),
+        ("Makeup after skincare", ["Once skincare has settled, see [makeup steps for beginners](6-easy-makeup-steps-for-beginners), [makeup that lasts](7-ways-to-make-your-makeup-last-all-day), [foundation shades](7-foundation-shades-for-every-skin-tone), [lipstick shades](7-lipstick-shades-for-every-skin-tone) and [drugstore beauty finds](7-drugstore-beauty-finds-that-look-luxe)."]),
     ],
 }
 FASHION = {
@@ -149,6 +150,7 @@ FASHION = {
         ("Dressing for travel", [
             "Choose soft fabrics, layers and shoes you can walk in.",
             "See [airport outfits](7-airport-outfits-that-look-effortless) and [packing light for winter](6-ways-to-pack-light-for-a-winter-trip)."]),
+        ("The white shirt", ["A white shirt carries many outfits. See [ways to style a white shirt](7-ways-to-style-a-white-shirt) or compare [a white shirt with a black shirt](white-shirt-vs-black-shirt-which-one-wins)."]),
     ],
 }
 for _t in (BEDROOM, BATHROOM, LIVING, SKINCARE, FASHION):

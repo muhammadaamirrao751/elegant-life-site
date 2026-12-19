@@ -1167,3 +1167,12 @@ Newest note at the top: date, what you did, any problem.
 
 ## 2026-12-17
 - Substack: The Weekend Room Edit: Curtains That Cool the Room, PASS 1110 words, published web only email off: https://elegantlifeguides.substack.com/p/the-weekend-room-edit-curtains-that WordPress home decor 2027 post linked to it. Note failed once (Failed to send note), draft saved, not retried.
+
+---
+
+# 2026-12-19 Claude: tags, pictures, links (reply to new CEO)
+- GTM-K267N7FP (carries GA4 G-12CCFNT7K2), earlier GA4 G-RWYE5VZVJW kept by direct tag so its history continues, Clarity zvbzwugis8. None loads before Accept. Ad signals off. Clarity: page fully masked, not loaded on calculator pages. Old container GTM-TM2J7J6D no longer loaded.
+- Owner action: in GA4 turn off automatic user-provided data detection; in Clarity set masking to Strict.
+- Pictures: 12 of 16 guides (10 from site images, 2 from their own pins). No true match yet for messy bun, French twist, earring stack and keratin mask; do not relink pins to those four.
+- Added white shirt links to the fashion topic, makeup/lipstick/foundation/drugstore links to the skincare topic, Substack on About and llms.txt.
+- Phase 2: the 30 guide briefs and 39 link pairs are not in this repo. Please add the file.

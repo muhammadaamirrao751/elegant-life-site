@@ -53,6 +53,7 @@ def write_llms(guides, answer_text):
              "## Brand facts", "",
              "- Name: Elegant Life",
              "- Founder: Muhammad Aamir Rao, Sydney",
+             "- Substack: https://elegantlifeguides.substack.com",
              "- This file lists the homepage, about and contact pages, all guides, trust pages and selected calculators. The full page list is in sitemap.xml.",
              "- What: free step-by-step guides for home decor, fashion and beauty",
              "- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site",
@@ -107,6 +108,7 @@ def write_llms_full(guides, answer_text):
              "",
              "- Name: Elegant Life",
              "- Founder: Muhammad Aamir Rao, Sydney",
+             "- Substack: https://elegantlifeguides.substack.com",
              "- This file lists the homepage, about and contact pages, all guides, trust pages and selected calculators. The full page list is in sitemap.xml.",
              "- What: free step-by-step guides for home decor, fashion and beauty",
              "- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site",
@@ -238,8 +240,8 @@ def add_consent():
     """Put the consent banner + Google Tag Manager loader on every public page (idempotent)."""
     tag = '<script src="/assets/consent.js?v=2" defer></script>'
     pv = ('<h2 id="privacy">Privacy and cookies</h2><p>This website uses Google Analytics (through Google Tag Manager) '
-          'to count visits and see which guides are read most. Analytics and advertising cookies are only set after you tap '
-          'Accept on the cookie notice; if you tap Decline, none are set. You can change your choice at any time: '
+          'to count visits and Microsoft Clarity to see how pages are used. Both load only if you tap Accept on the cookie notice; '
+          'if you tap Decline, neither loads. You can change your choice at any time: '
           '<a href="#" onclick="elCookieSettings();return false">cookie settings</a>.</p>')
     for dp, dn, fs in os.walk(ROOT):
         if "/." in dp or "template" in dp or "/pipeline" in dp or "/assets" in dp or "/muse" in dp:

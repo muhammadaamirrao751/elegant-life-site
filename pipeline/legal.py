@@ -16,11 +16,12 @@ TERMS = """<p>Last updated: 10 December 2026</p>
 <h2>Responsibility</h2><p>We try to keep information correct, but we cannot promise it is complete or always up to date. As far as the law allows, we are not responsible for loss from relying on it or from other websites. Nothing in these terms limits any right you have under the Australian Consumer Law or other laws that cannot be excluded.</p>
 <h2>Law and changes</h2><p>These terms are governed by the law of New South Wales, Australia. We may update them and will change the date above.</p>"""
 
-COOKIES = """<p>Last updated: 10 December 2026</p>
+COOKIES = """<p>Last updated: 19 December 2026</p>
 <p>Cookies are small files a website can save in your browser.</p>
 <h2>What this site uses</h2><ul>
 <li><b>Your choices (browser storage).</b> Remembers your cookie answer and your colour theme.</li>
-<li><b>Google Analytics and Google Tag Manager.</b> Count visits. Their analytics and advertising cookies are set only if you tap Accept. Their scripts still load if you decline, and may receive limited technical data without cookies.</li>
+<li><b>Google Analytics and Google Tag Manager.</b> Count visits. They load, and set cookies, only if you tap Accept.</li>
+<li><b>Microsoft Clarity.</b> Shows how pages are used (clicks and scrolling). It loads only if you tap Accept, is not used on the calculator pages, and page text and anything typed is masked. Microsoft may set cookies.</li>
 <li><b>Cloudflare.</b> Protects the site and may set a necessary security cookie.</li>
 <li><b>Shops and affiliate networks.</b> If you click a shop link, the shop and networks such as Awin or Sovrn may set cookies on their own sites.</li></ul>
 <h2>Change your choice</h2><p><a href="#" onclick="elCookieSettings();return false">Open cookie settings</a>. You can also delete cookies in your browser settings.</p>
