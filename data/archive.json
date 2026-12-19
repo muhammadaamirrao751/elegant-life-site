@@ -12539,5 +12539,88 @@
    }
   ],
   "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShxXsSxmNXVUx2boHBgsHIB4l24ekItPlgCUHy3cX68BRPjP",
+  "cat": "home",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShxXsSxmNXVUx2boHBgsHIB4l24ekItPlgCUHy3cX68BRPjP/",
+  "image": "assets/pins/a2f1591d447a/cover.webp",
+  "alt": "Living Room Wall Art Ideas Feel Calm and Finished When One Large\u2026 \u2014 guide cover",
+  "tag": "Elegant Home \u00b7 082",
+  "title": "Living Room Wall Art Ideas Feel Calm and Finished When One Large\u2026",
+  "raw": "Living room wall art ideas feel calm and finished when one large abstract piece anchors a curved sofa. Wall art for living room ideas like these use warm terracotta, deep green or soft blue-grey art with brass lamps and textured cushions. Scale the art to the sofa width, keep the palette to three colours and let natural texture do the rest. Affiliate link.",
+  "meta_html": "Wall art for living room ideas like these use warm terracotta, deep green or soft blue-grey art with brass lamps and textured cushions.",
+  "plate": "assets/pins/a2f1591d447a/plate.webp",
+  "items": [
+   {
+    "r": [
+     444,
+     202,
+     661,
+     654
+    ],
+    "src": "assets/pins/a2f1591d447a/cut0.webp",
+    "ox": 240,
+    "oy": -681,
+    "rot": 0.76,
+    "s": 1.58,
+    "delay": 0.0,
+    "k": 0.0139,
+    "c": 0.12,
+    "sway": 0
+   },
+   {
+    "r": [
+     135,
+     324,
+     459,
+     659
+    ],
+    "src": "assets/pins/a2f1591d447a/cut1.webp",
+    "ox": -741,
+    "oy": -348,
+    "rot": 0.68,
+    "s": 1.52,
+    "delay": 0.16,
+    "k": 0.0135,
+    "c": 0.12,
+    "sway": 0
+   },
+   {
+    "r": [
+     537,
+     811,
+     760,
+     1015
+    ],
+    "src": "assets/pins/a2f1591d447a/cut2.webp",
+    "ox": 229,
+    "oy": 780,
+    "rot": -0.71,
+    "s": 1.54,
+    "delay": 0.32,
+    "k": 0.0161,
+    "c": 0.12,
+    "sway": 0
+   },
+   {
+    "r": [
+     10,
+     681,
+     505,
+     1053
+    ],
+    "src": "assets/pins/a2f1591d447a/cut3.webp",
+    "ox": -632,
+    "oy": 513,
+    "rot": 0.1,
+    "s": 1.56,
+    "delay": 0.48,
+    "k": 0.0103,
+    "c": 0.12,
+    "sway": 0
+   }
+  ],
+  "source": "auto"
  }
 ]
