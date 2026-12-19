@@ -58,6 +58,8 @@ def write_llms(guides, answer_text):
              f"- Guides on this site: {len(guides)} (updated automatically)", "", "## Guides", ""]
     for g in guides:
         lines.append(f"- [{g['title']}]({SITE}/guides/{g['slug']}.html): {answer_text(g)}")
+    import musepages
+    lines += musepages.llms_lines(SITE)
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 def write_feed(guides):

@@ -309,6 +309,8 @@ nav .shopnav{background:transparent}@media (max-width:760px){nav .links{gap:8px}
   <div class="hin">
     <h1 class="disp"><span class="kw fade0">Home, fashion and beauty guides</span> <span class="r split">Live</span> <span class="r"><span class="split gold">Elegantly</span> <span class="scr gold split">daily</span></span></h1>
     <p>Quiet luxury guides for your home, wardrobe and skin. Saved from Pinterest, explained step by step.</p>
+    <p class="fade0">Elegant Life is a Sydney home, fashion and beauty guides publication founded by Muhammad Aamir Rao. Start with a room, an outfit or a routine, follow the short guide, then use the calculators when you need the number behind the idea.</p>
+    <p class="fade0"><a href="topics/home-decor-ideas.html">Home guides</a> · <a href="topics/fashion-style.html">Fashion guides</a> · <a href="topics/skincare-routine.html">Beauty guides</a></p>
     <div class="btns fade0"><a class="mag solid" href="calculators/">Calculators</a><a class="mag" href="#shop">Shop the look</a><a class="mag" href="#reel">Explore guides</a><a class="mag" href="__PIN__">Follow on Pinterest</a></div>
   </div>
   <a class="now" id="now" href="#"><small>Now showing</small><b id="nowt"></b></a>

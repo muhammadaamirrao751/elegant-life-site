@@ -1,5 +1,5 @@
 """Topic pages: one longer page per subject that links to its guides, and the guides link back."""
-import html, os, re
+import html, json, os, re
 
 from hubs import EXTRA, HUBS
 
@@ -210,6 +210,20 @@ def back_link(slug):
                    for t in TOPICS if slug in members(t))
 
 
+MUSE_FAQ = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "muse_pages.json"), encoding="utf-8"))["hubfaq"]
+
+DIRECT = {
+    "bedroom-ideas": "Start with the bed, then light, then storage. A calm bedroom usually needs bedding that fits properly, one warm light near the bed, curtains that close fully and a clear surface beside the bed. Colour comes after those four things work.",
+    "living-room-ideas": "A living room works when the sofa, rug, light and walking path agree. Keep a clear path through the room, put the front legs of the sofa on or near the rug where the room allows, and use more than one light source after dark.",
+    "bathroom-ideas": "A small bathroom feels better when daily items have one home, the mirror light is even and wet things can dry. Start with storage for what you use every morning, then towel hooks, then colour.",
+    "fashion-style": "Elegant outfits usually come from fit, fabric and one clear colour story. Start with pieces that fit the shoulder and waist properly, keep the bag and shoes in good condition, and repeat a small set of colours so outfits mix without effort.",
+    "skincare-routine": "A simple routine is cleanser, moisturiser and sunscreen in the morning, then cleanser and moisturiser at night. Add one treatment product at a time, use it for several weeks and stop if your skin reacts. This is general information, not medical advice.",
+}
+
+
+NEW_SLUGS = {p["slug"] for p in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "muse_pages.json"), encoding="utf-8"))["pages"]}
+
+
 def write(guides, site):
     from guides import page
     by = {g["slug"]: g for g in guides}
@@ -217,10 +231,10 @@ def write(guides, site):
     for t in TOPICS:
         def link(m):
             words, slug = m.group(1), m.group(2)
-            return f'<a href="../guides/{slug}.html">{words}</a>' if slug in by else words
+            return f'<a href="../guides/{slug}.html">{words}</a>' if slug in by or slug in NEW_SLUGS else words
         text = "".join(f"<h2>{html.escape(h)}</h2>" + "".join(f"<p>{LINK.sub(link, p)}</p>" for p in ps)
                        for h, ps in t["sections"])
-        asked = FAQ.get(t["slug"], [])
+        asked = FAQ.get(t["slug"]) or MUSE_FAQ.get(t["slug"], [])
         if asked:
             text += "<h2>Common questions</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(x)}</p>" for q, x in asked)
         have = [by[s] for s in dict.fromkeys(members(t)) if s in by]
@@ -237,7 +251,8 @@ def write(guides, site):
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="../guides/">Guides</a> › {t['name']}</p>
 <p class="k">Elegant {t.get('kind', 'Home')} · Topic</p>
 <h1>{html.escape(t['h1'])}</h1>
-<p class="tldr">{html.escape(t['intro'])}</p>
+<p class="tldr">{html.escape(DIRECT.get(t["slug"], t['intro']))}</p>
+<p class="muted">Muhammad Aamir Rao is the founder of Elegant Life, a Sydney home, fashion and beauty guides publication. Updated 19 December 2026.</p>
 {text}
 <p class="muted">More topics: {" · ".join(f'<a href="{o["slug"]}.html">{o["name"]}</a>' for o in TOPICS if o is not t)}</p>
 <h2>All {t['name'].lower().replace(' ideas', '')} guides</h2><div class="cards">{cards}</div>"""

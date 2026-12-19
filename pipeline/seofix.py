@@ -68,6 +68,9 @@ def drop_dead_links(page, text):
 def fix_page(page, text):
     if page in ("404.html", "status.html", "dashboard.html") or not indexable(text):
         return text
+    if "editorial-policy.html\">" not in text.split("<footer")[-1]:
+        text = re.sub(r'(<footer\b(?:(?!</footer>).)*?)(<a [^>]*href="(?:/|(?:\.\./)*)contact\.html"[^>]*>[^<]*</a>)',
+                      lambda m: m.group(1) + m.group(2) + ' · <a href="/editorial-policy.html">Editorial policy</a> · <a href="/how-we-choose-products.html">How we choose products</a>', text, count=1, flags=re.S)
     for old, new in link_fixes().items():
         text = text.replace(f'href="{html.escape(old)}"', f'href="{html.escape(new)}"')
     text = drop_dead_links(page, text)

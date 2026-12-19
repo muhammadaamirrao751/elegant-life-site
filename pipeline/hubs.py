@@ -67,6 +67,21 @@ EXTRA = {
 }
 
 
+def _see(*items):
+    return ("New guides", [" · ".join(f"[{words}]({slug})" for slug, words in items)])
+
+
+_NEW = {
+    "hair-care-tips": _see(("messy-bun-hairstyles-for-long-hair", "messy bun"), ("low-ponytail-hairstyles-how-to", "low ponytail"), ("french-twist-hairstyle-tutorial", "French twist"), ("how-to-use-hair-texture-spray-for-men", "texture spray"), ("keratin-hair-mask-at-home", "keratin mask")),
+    "makeup-ideas": _see(("sweat-proof-makeup-products-summer-routine", "sweat proof makeup"), ("tinted-brow-styling-gel-how-to-use", "tinted brow gel"), ("shimmer-eyeshadow-looks-for-golden-summer-evenings", "shimmer eyeshadow"), ("glossy-lip-looks-for-fresh-summer-shine", "glossy lips")),
+    "skincare-routine": _see(("aloe-vera-gel-skincare-routine", "aloe vera gel"), ("self-care-rituals-cooling-daily-reset", "cooling daily reset")),
+    "living-room-ideas": _see(("living-room-wall-art-ideas-large-abstract-art", "living room wall art")),
+    "home-decor-ideas": _see(("living-room-wall-art-ideas-large-abstract-art", "wall art"), ("rattan-pendant-light-for-dining-room", "rattan pendant lights")),
+    "fashion-style": _see(("outfit-ideas-for-women-with-glasses", "outfits with glasses"), ("comfortable-walking-shoes-for-dresses", "walking shoes for dresses")),
+    "jewellery-ideas": _see(("earring-stack-ideas-whole-ear", "earring stacks")),
+}
+
+
 def _hub(slug, name, kind, title, h1, desc, intro, sections):
     return {"slug": slug, "name": name, "kind": kind, "title": title, "h1": h1, "desc": desc, "intro": intro, "sections": sections}
 
@@ -189,3 +204,10 @@ HUBS = [
         ("Safety and more guides", ["Carry medicine in original packs, keep valuables with you and copy documents. See [carry on essentials](7-carry-on-essentials-for-stress-free-flights), [a week in Europe](7-packing-tips-for-a-week-in-europe) and [airport outfits](7-airport-outfits-that-look-effortless)."]),
     ]),
 ]
+
+for _t in HUBS:
+    if _t["slug"] in _NEW:
+        _t["sections"].append(_NEW[_t["slug"]])
+for _slug, _s in _NEW.items():
+    if _slug in EXTRA:
+        EXTRA[_slug].append(_s)

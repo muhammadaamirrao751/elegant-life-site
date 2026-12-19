@@ -468,6 +468,7 @@ def write_all(guides, site, pinterest):
            "logo": SITE + "/assets/og.jpg", "sameAs": [PINTEREST, "https://elegantlifeofficial.wordpress.com/"] + [PINTEREST + b + "/" for b in BOARDS]}
     from topics import back_link, write as write_topics
     import extras
+    import musepages
     by_slug = {x["slug"]: x for x in guides}
     write_topics(guides, SITE)
     import readnext
@@ -506,9 +507,9 @@ def write_all(guides, site, pinterest):
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {cat}</p>
 <p class="k">Elegant {cat} · Guide</p>
 <h1>{html.escape(g['title'])}</h1>
-{shop_html(g['slug'])}
 <div class="grid"><div class="pic"><img src="../{g['image']}" width="760" height="1140" alt="{html.escape(g['title'])} — Elegant Life {cat.lower()} guide"/></div>
 <div><p class="tldr"><b>Quick answer:</b> {html.escape(answer_text(g))}</p>
+{shop_html(g['slug'])}
 <h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
 {f'<p class="rule"><b>The rule:</b> {html.escape(g["rule"][:1].upper() + g["rule"][1:])}.</p>' if g['rule'] else ''}
 {next_links.get(g['slug'], '')}
@@ -536,10 +537,11 @@ def write_all(guides, site, pinterest):
            "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"}]},
            "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guides/{g['slug']}.html", "name": g["title"]} for i, g in enumerate(guides)]}}]
     body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
-<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out.</p><p><a class="btn" href="../topics/bedroom-ideas.html">Calm bedroom ideas</a> <a class="btn" href="../topics/bathroom-ideas.html">Elegant bathroom ideas</a></p>{SIGNUP_CTA.format(prefix="../")}{sections}"""
+<h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out.</p><p><a class="btn" href="../topics/bedroom-ideas.html">Calm bedroom ideas</a> <a class="btn" href="../topics/bathroom-ideas.html">Elegant bathroom ideas</a></p>{SIGNUP_CTA.format(prefix="../")}{sections}{musepages.index_section()}"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
         page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")
+    keep |= musepages.write(guides, SITE, page, PERSON)
     write_about(guides, org)
     write_contact()
     for f in os.listdir(out):
@@ -562,6 +564,7 @@ def write_contact():
 
 def write_about(guides, org):
     """Brand fact page: clear, quotable statements AI assistants can rely on."""
+    import musepages
     counts = {c: sum(1 for g in guides if g["cat"] == c) for c in CAT_LABEL}
     first = min((g["added"] for g in guides), default=datetime.date.today().isoformat())
     facts = [
@@ -585,6 +588,7 @@ def write_about(guides, org):
 <h1>About Elegant Life</h1>
 <p class="tldr"><b>In one line:</b> {html.escape(facts[0][1])}</p>{qa}
 <h2 id="author">About the author: Muhammad Aamir Rao</h2><p>Muhammad Aamir Rao is the founder and editor of Elegant Life. He chooses and curates the home, fashion and beauty guides on this site and publishes them on Pinterest. The guides are written and illustrated with the help of AI tools.</p>
+{musepages.founder_html()}
 <h2>Latest guides</h2><ul>{latest}</ul>
 <a class="btn" href="{PINTEREST}" target="_blank" rel="noopener">Follow Elegant Life on Pinterest</a>"""
     open(os.path.join(ROOT, "about.html"), "w", encoding="utf-8").write(

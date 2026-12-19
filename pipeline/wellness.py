@@ -1,4 +1,5 @@
 """Elegant Life Wellness: calorie calculator page (/wellness/calorie-calculator.html). All maths runs in the browser."""
+import re
 import os
 
 import guides
@@ -359,6 +360,11 @@ ARTICLES = [
      "TDEE explained in plain words",
      "<p>TDEE means total daily energy expenditure: the calories you use in a whole day. It is also called your maintenance calories.</p>"
      "<h2>What goes into it</h2><ul><li>Energy your body uses at rest (breathing, circulation, keeping warm)</li><li>Daily movement, such as walking and housework</li><li>Exercise</li><li>Digesting food</li></ul>"
+     "<h2>The formula behind the resting estimate</h2><p>The Mifflin-St Jeor equation estimates resting energy. For men it is 10 x weight in kg, plus 6.25 x height in cm, minus 5 x age, plus 5. For women the last step is minus 161. Source: <a href=\"https://pubmed.ncbi.nlm.nih.gov/2305711/\" target=\"_blank\" rel=\"noopener\">Mifflin and colleagues, 1990</a>.</p>"
+     "<h2>Activity multipliers</h2><table class=\"plan\"><tr><th>Your week</th><th>Multiply by</th></tr><tr><td>Desk based day</td><td>1.2</td></tr><tr><td>Light activity</td><td>1.375</td></tr><tr><td>Moderate activity</td><td>1.55</td></tr><tr><td>Hard training most days</td><td>1.725</td></tr><tr><td>Very hard physical job or training</td><td>1.9</td></tr></table><p>These are common estimates and real needs vary.</p>"
+     "<h2>A worked example</h2><ol><li>A woman aged 30, 65 kg and 165 cm.</li><li>10 x 65 = 650, and 6.25 x 165 = 1,031.</li><li>650 + 1,031 - 150 - 161 = about 1,370 calories at rest.</li><li>With light activity: 1,370 x 1.375 = about 1,884 calories a day.</li></ol>"
+     "<h2>Limits of the estimate</h2><p>Age, body composition, medication, health conditions and errors in tracking all change the result. Speak to a qualified health professional for personal advice.</p>"
+     "<h2>Common questions</h2><h3>What does TDEE stand for?</h3><p>Total daily energy expenditure.</p><h3>Why do two calculators give different TDEE numbers?</h3><p>They may use different formulas or activity multipliers.</p><h3>Should I eat exactly at my TDEE?</h3><p>It is a starting point for keeping weight steady. Watch the trend over a few weeks and adjust.</p><h3>How often should I recalculate?</h3><p>When your weight or activity level changes noticeably.</p>"
      "<h2>How it is estimated</h2><p>Our calculator first estimates your resting energy from sex, age, height and weight, using the Mifflin-St Jeor equation. It then multiplies that by your activity level.</p>"
      "<p>Pick your activity level honestly. Choosing a level that is too high makes the number too big.</p>"
      '<h2>What to do with the number</h2><table class="plan"><tr><th>Your goal</th><th>Starting point</th></tr><tr><td>Keep your weight</td><td>About your TDEE</td></tr>'
@@ -384,6 +390,13 @@ def write_articles(site):
                 f'<p>Read next: <a href="{other[0]}.html">{other[3]}</a></p>')
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "url": url,
                "datePublished": "2026-12-11", "author": {"@type": "Organization", "name": "Elegant Life"}}]
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": site + "/"},
+            {"@type": "ListItem", "position": 2, "name": h1, "item": url}]})
+        asked = re.findall(r"<h3>(.*?)</h3><p>(.*?)</p>", text)
+        if asked:
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in asked]})
         doc = guides.page(title, desc, url, body, ld, prefix="../")
         open(os.path.join(ROOT, "wellness", slug + ".html"), "w", encoding="utf-8").write(doc)
 
