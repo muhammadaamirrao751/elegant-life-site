@@ -1,3 +1,164 @@
+# 2026-12-19 Held 7 guide pages for Claude, Quality Auditor solution task
+
+7 held pins H02 H03 F02 F03 J01 B02 B03 need matching guide pages before publish, pin to website to affiliate. Sitemap checked 19 Dec 2026, 338 URLs, no matching guide live for any of the 7, so no duplicates. Keyword evidence in manifest for all 7 seeds, both systems, rank is a suggestion-agreement proxy not volume, no keyword gaps. Inbox route not used: beauty guides are not accepted there and the batch is 7 pages, so Claude pipeline build is the route. Full original copy below. Build, verify 200 live, Quality Auditor PASS, then pins publish. Do not publish direct to Awin.
+
+# Held 7 guide pages, 19 Dec 2026
+For Claude pipeline build. Sitemap checked 19 Dec 2026: 338 URLs, no matching guide live for any of the 7. Keyword evidence is in the manifest for all 7 seeds, both systems, rank is a suggestion-agreement proxy, not volume. No commission percentages in copy. Affiliate button on each page labelled "Affiliate link", disclosure line under it. Pins publish only after pages return 200 live and Quality Auditor PASS.
+
+Disclosure line for every page: This page contains an affiliate link. If you buy through it, Elegant Life may earn a commission at no extra cost to you. Check the shop page for the exact item, size, shipping area and final price before you pay.
+
+## H02 Living Room Wall Art Ideas With Large Abstract Art Over a Curved Sofa
+Slug: /guides/living-room-wall-art-ideas-large-abstract-art.html
+Keywords: living room wall art ideas; wall art for living room ideas, wall art living room decor, framed wall art living room ideas, wall art living room small. 122 phrases, 89 both systems.
+Affiliate button: Shop wall art (affiliate link) https://www.awin1.com/cread.php?awinmid=130331&awinaffid=3177781&ued=https%3A%2F%2Fcozyspiritstudio.com%2F
+Internal links: /topics/living-room-ideas.html, /guides/7-ways-to-style-a-cream-sofa.html, /guides/8-small-living-room-ideas-that-feel-bigger.html
+
+Quick answer: Living room wall art ideas work best when the art is wide enough for the sofa under it. Aim for a piece, or a pair, covering about two thirds of the sofa width. Hang the centre near eye level, roughly 145 to 155 cm from the floor, and leave 15 to 25 cm between the sofa back and the frame.
+
+One large abstract piece is the calmest option over a curved sofa. The curve already gives the room movement. A single warm terracotta, deep green or soft blue-grey canvas stops the wall competing with it. Wall art for living room ideas in a gallery grid can work too, but keep the outer edges lined up so the group reads as one block.
+
+Size first, colour second. Measure the sofa, then shop. A 210 cm sofa usually wants art around 140 cm wide in total. Too small is the common fault. It floats. For wall art living room small rooms, one tall piece can lift a narrow wall better than four small frames squeezed together.
+
+Pull one colour from the art into a cushion or throw. Not all of them. Brass lamps and textured cushions add warmth without another pattern fighting the painting. Framed wall art living room ideas suit a thin timber or brass frame when the room already has those finishes.
+
+FAQ:
+How big should wall art be over a sofa? About two thirds of the sofa width is a safe start. A pair of frames counts as one width if you hang them 5 to 8 cm apart.
+How high should I hang it? Centre of the art at 145 to 155 cm from the floor suits most rooms. Over a sofa, keep the bottom edge 15 to 25 cm above the back cushions.
+Can I mix abstract art with family photos? Yes, but put photos on a side wall. One strong piece over the sofa and smaller personal frames elsewhere keeps both looking intentional.
+What colours work with a cream sofa? Terracotta, olive, deep green and blue-grey all sit well with cream. Repeat one of those colours once in the room so the art belongs there.
+
+## H03 Rattan Pendant Light for Dining Room With Warm Brass and Texture
+Slug: /guides/rattan-pendant-light-for-dining-room.html
+Keywords: rattan pendant light for dining room; rattan hanging light dining room, wicker pendant light dining room, rattan ceiling light dining room. 98 phrases, 75 both systems.
+Affiliate button: Shop rattan pendant lights (affiliate link) https://www.awin1.com/cread.php?awinmid=46127&awinaffid=3177781&ued=https%3A%2F%2Frowabi.com%2F
+Internal links: /guides/7-details-of-a-perfect-dining-table.html, /guides/7-ways-to-style-a-dining-table-daily.html, /guides/7-ways-to-light-a-living-room-like-a-designer.html
+Note for Claude: dry indoor use only, check the product page and use a licensed electrician for installation wording.
+
+Quick answer: A rattan pendant light for dining room tables should hang 75 to 90 cm above the tabletop. Size it at about half to two thirds of the table width. One oversized dome suits a round table. A long table can take two smaller pendants spaced evenly.
+
+The woven shade does two jobs. It softens the bulb glare and it throws patterned light across the ceiling at night. Over oak or walnut, that warm texture is enough. You don't need a busy table setting under it. Linen, handmade ceramics and brass candlesticks are plenty.
+
+A rattan hanging light dining room look needs the right bulb. Warm white, around 2700K, keeps the rattan golden. A cool white bulb turns it grey and a bit sad. Dimmable is worth it if your wiring allows, because dinner light and homework light are different things.
+
+Check the ceiling height before you order. With a 2.4 m ceiling and a tall shade, the bottom of the pendant can end up in your sightline across the table. Sit down and test the height with a tape measure held by someone patient. Rattan is for dry indoor rooms, so keep it away from steamy bathrooms and covered outdoor areas unless the product page says otherwise.
+
+FAQ:
+How high should a pendant hang over a dining table? Bottom of the shade 75 to 90 cm above the tabletop is the usual range. Lower feels intimate, higher suits tall centrepieces.
+What size rattan pendant suits a 180 cm table? One shade around 60 to 90 cm wide, or two shades near 40 cm each. Keep the total width under the table length so heads don't clip the edges.
+Can rattan pendants go outdoors? Only if the product page rates that model for it. Most woven rattan shades are dry indoor use only.
+Which bulb colour looks best? Warm white near 2700K. It keeps timber and rattan tones warm in the evening.
+
+## F02 Outfit Ideas for Women With Glasses: Cat-Eye, Round and Bold Frames
+Slug: /guides/outfit-ideas-for-women-with-glasses.html
+Keywords: outfit ideas for women with glasses; best glasses for women, outfit ideas with glasses womens fashion, can women wear men's glasses. 70 phrases, 51 both systems. Mismatched secondary phrases excluded.
+Affiliate button: Shop glasses frames (affiliate link) https://www.awin1.com/cread.php?awinmid=97009&awinaffid=3177781&ued=https%3A%2F%2Ffytoo.com%2F
+Internal links: /guides/7-blazer-rules-for-a-polished-look.html, /guides/7-ways-to-wear-a-blazer-casually.html, /guides/5-styling-mistakes-that-age-your-outfit.html
+
+Quick answer: Outfit ideas for women with glasses start with the frame, not the clothes. A tortoiseshell cat-eye sharpens a black blazer and jeans. Round gold frames soften a camel knit and satin skirt. Bold black rectangles hold their own with an emerald blouse. Pick the frame mood first, then dress to it.
+
+Match frame weight to outfit weight. A heavy black frame with a floaty chiffon dress can look like two outfits arguing. The same frame with a structured blazer looks deliberate. Fine metal frames go the other way. They sit happily with knits, silk and soft tailoring.
+
+Earrings need a decision too. With statement frames, small studs or short hoops keep the face from getting crowded. Long earrings plus bold glasses plus a necklace is a lot happening in 20 cm of space. Choose one hero.
+
+Can women wear men's glasses? Yes, if the fit works. Check the bridge width and temple length on the product page, because a frame that slides down your nose all day will annoy you no matter how good it looks. The best glasses for women are the ones that fit your face width and stay put when you look down.
+
+FAQ:
+Which frame shape suits a round face? Cat-eye and rectangular frames add angles. Round frames on a round face can still work if they are oversized.
+Should glasses match my outfit colour? They can echo one colour, like tortoiseshell with camel. Matching everything looks costume-like. One echo is enough.
+What earrings work with bold frames? Studs and small hoops. Save long earrings for days you wear finer frames.
+How do I stop glasses sliding? Fit matters more than style here. Check bridge and temple measurements, and have the arms adjusted if they feel loose.
+
+## F03 Comfortable Walking Shoes for Dresses and Everyday Outfits
+Slug: /guides/comfortable-walking-shoes-for-dresses.html
+Keywords: comfortable walking shoes for dresses; what are comfortable walking shoes, comfortable walking shoes fashion, best comfortable walking dress shoes. 111 phrases, 96 both systems.
+Affiliate button: Shop walking shoes (affiliate link) https://www.awin1.com/cread.php?awinmid=37118&awinaffid=3177781&ued=https%3A%2F%2Fwalkhero.com%2F
+Code line: Code WH-INSIDER15 for 15% off. Check the shop page, codes can change.
+Internal links: /guides/7-shoe-pairs-every-woman-needs.html, /guides/7-ways-to-style-a-linen-dress.html, /guides/7-airport-outfits-that-look-effortless.html
+
+Quick answer: Comfortable walking shoes for dresses need cushioning you can feel, a sole that grips, and a shape that doesn't fight the dress. White cushioned sneakers keep a cobalt wrap dress fresh for a city walk. Beige pairs sit quietly under white linen trousers. Grey grounds a burgundy knit dress on a park path.
+
+What are comfortable walking shoes, in practice? Look for a padded collar that doesn't rub the ankle, room in the toe box, and a heel counter that holds the foot steady. Arch support matters if you are on your feet for hours, and the product page should say what kind it offers. Sizing runs differently between brands, so read the size chart instead of guessing your usual number.
+
+Colour decides whether the outfit reads styled or accidental. White sneakers with a coloured dress look intentional. Beige or tan blends with bare legs and lengthens the line under midi dresses. Black works with darker dresses but can look heavy under pale summer linen.
+
+Comfortable walking shoes fashion has one trap. A very chunky sole under a floaty dress pulls the eye down. A slimmer cushioned sole keeps the dress as the main event and still lets you cover ground. Try the pair on late in the day, when feet are at their largest, and walk on a hard floor before you commit.
+
+FAQ:
+Can I wear sneakers with a midi dress? Yes. White or beige cushioned sneakers with a midi dress is an easy everyday pairing. Keep the hem above the ankle so the shoe shows.
+What should I check for arch support? The product page should name the insole or arch feature. If it says nothing, assume basic cushioning only.
+How do I avoid blisters on a long walk? Fit first, then socks that cover the heel. Break new shoes in on short walks before a full day out.
+Which colour goes with most dresses? White for colour dresses, beige for neutrals and bare legs. Those two cover most wardrobes.
+
+## J01 Earring Stack Ideas Whole Ear With Gold and Silver Hoops
+Slug: /guides/earring-stack-ideas-whole-ear.html
+Keywords: earring stack ideas whole ear; ear stack earrings, build an earring stack, earrings for upper ear. 66 phrases, 30 both systems.
+Affiliate button: Shop earrings for stacking (affiliate link) https://www.awin1.com/cread.php?awinmid=91941&awinaffid=3177781&ued=https%3A%2F%2Fouferbodyjewelry.com%2F
+Internal links: /guides/gold-vs-silver-jewellery-which-one-wins.html, /topics/jewellery-ideas.html
+Note for Claude: no hypoallergenic or healing claims. Material names only as the product page states them.
+
+Quick answer: Earring stack ideas whole ear looks start small. Put your biggest hoop in the first lobe piercing, a tiny stud or smaller hoop in the second, then add a cuff or upper ear piece if you have the piercing for it. Leave a gap somewhere. A stack with breathing room looks styled, not crowded.
+
+Build an earring stack upward in size order. Large at the bottom, smaller as you climb. Pearl and star studs work well in upper spots because they catch light without adding weight. Ear stack earrings sets can help if you don't want to match sizes yourself, but check each piece diameter on the product page before you order.
+
+Mixed metal is fine. A gold hoop with a silver stud changes the mood against a dark top, and nobody is checking your ears for rule breaking. Keep one metal dominant if you want it calm. Split it evenly if you want it noticed.
+
+Hair decides whether anyone sees the stack. Tuck hair behind the ear on the stacked side, or wear it up. Earrings for upper ear pieces also need honest material checks. Read what the product page says about metal type, and if your ears react to some metals, choose accordingly and ask a professional piercer when unsure.
+
+FAQ:
+How many earrings make a stack? Two is a start, four or five is a full whole ear look. It depends on the piercings you already have.
+Can I mix gold and silver earrings? Yes. Keep one metal in the majority for a calmer look, or split evenly for contrast.
+What if I only have one piercing per ear? Use a cuff on the upper ear. It gives the stacked line with no new piercing.
+Which earring goes in the first hole? Usually the largest hoop or drop. Smaller pieces climb upward from there.
+
+## B02 How to Use Hair Texture Spray for Mens Hair Styling
+Slug: /guides/how-to-use-hair-texture-spray-for-men.html
+Keywords: how to use hair texture spray; texture spray for men, how to texture your hair men. 96 phrases, 67 both systems. Cheap phrases excluded.
+Affiliate button: Shop men's hair styling (affiliate link) https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2F
+Internal links: /topics/hair-care-tips.html, /guides/7-hair-products-for-every-hair-type.html
+Note for Claude: cosmetic styling only, no growth or scalp health claims.
+
+Quick answer: How to use hair texture spray comes down to distance and a light hand. Mist it through dry hair from about 20 to 30 cm away, then work it in with your fingers to lift the fringe and separate the top. Two or three short bursts is enough for most short styles. More than that goes crunchy.
+
+Dry hair is the key detail. Spray on damp hair mostly disappears as it dries. On dry hair, a texture spray for men adds grip so the fringe stays where you pushed it, without the wet shine of gel. Short crop, wavy fringe and a tousled quiff all take the same method, just with different finger direction.
+
+How to texture your hair men actually keep doing: spray, wait ten seconds, then shape. Working it in while it is still wet flattens the lift you wanted. Push the fringe up and slightly back, pinch small sections at the front, and leave the sides alone if they are faded.
+
+Fine hair needs less product than thick hair. Start with one burst, check the mirror, add another only if the top still falls flat. If you overdo it, a damp hand run through the top softens the finish. Washing it out at night keeps the pillow and the next morning easier.
+
+FAQ:
+Do I use texture spray on wet or dry hair? Dry hair, for lift and separation. Damp hair gives a softer, weaker hold.
+How much should I spray? Two or three short bursts from 20 to 30 cm away suits most short styles. Fine hair may need one.
+Will it make my hair look wet? It should look matte and dry when used lightly. A wet look usually means too much product, too close.
+Can I use it every day? Cosmetic styling products are made for regular use, but wash your hair as your routine needs and follow the label directions.
+
+## B03 Keratin Hair Mask at Home for a Smooth Glossy Finish
+Slug: /guides/keratin-hair-mask-at-home.html
+Keywords: how to use keratin hair mask at home; keratin hair treatment at home, keratin hair mask at home. 161 phrases, 138 both systems. Cheap phrases excluded. The ranked "best" phrase is not used as a claim.
+Affiliate button: Shop keratin hair mask (affiliate link) https://www.awin1.com/cread.php?awinmid=129553&awinaffid=3177781&ued=https%3A%2F%2Fjumybee.com%2F
+Code line: Code GOAWIN15 for 15% off. US shipping, check the shop page before ordering.
+Internal links: /topics/hair-care-tips.html, /guides/7-hair-washing-mistakes-that-damage-your-hair.html, /guides/7-ways-to-style-curly-hair.html
+Note for Claude: no repair or growth promises. May help support a smoother feel and shine in appearance only.
+
+Quick answer: How to use keratin hair mask at home is mostly about timing and rinsing well. Shampoo first, squeeze out excess water, then work the mask through damp mid-lengths and ends. Leave it for the minutes printed on the jar. Rinse until the water runs clear and the hair feels clean, not coated.
+
+Keep the mask off the scalp unless the label says otherwise. Mid-lengths and ends are where dryness shows and where the product earns its place. A wide tooth comb through the lengths while the mask sits helps spread it evenly. Gently. Wet hair stretches and snaps more easily than dry hair.
+
+A keratin hair treatment at home may help support a smoother feel and a glossier look after styling. That is a cosmetic finish, not a repair promise. Heat styling after a mask still needs a heat protectant if you use one, and the mask doesn't replace a trim for split ends.
+
+How often depends on your hair and the label. Once a week is a common starting rhythm for dry or coarse hair. Fine hair may prefer every second week, because rich masks can weigh it down. If hair feels limp after, use less next time and rinse longer.
+
+FAQ:
+How long do I leave a keratin mask on? Follow the minutes on the jar. Longer is not automatically better and can leave hair feeling coated.
+Do I shampoo before or after? Shampoo before, mask after, then rinse. Conditioner after is usually unnecessary unless the label directs it.
+Can fine hair use a keratin mask? Yes, in a smaller amount on the ends only, and less often. Rinse thoroughly so it doesn't sit heavy.
+Does a mask fix split ends? No. It may help hair look and feel smoother for a while. Split ends need a trim.
+
+## Acceptance for Claude
+Build all 7 in pipeline source, Article and FAQPage and BreadcrumbList schema matching visible text, sitemap and llms.txt included, internal links as listed, affiliate buttons labelled with disclosure line, codes WH-INSIDER15 and GOAWIN15 shown with check-the-shop wording, US shipping note on B03. Verify each URL returns 200 live with title matching pin title. Then Quality Auditor PASS before the 7 pins publish. Do not publish pins direct to Awin.
+
+
+---
+
 # 2026-12-19 GA4 and Microsoft Clarity approved free only, needs_owner for Claude
 
 Owner decision 19 Dec 2026: GA4 and Microsoft Clarity both approved, free only, zero dollar spend. No paid tier, no trial that converts to paid, no terms accepted by Muse.
