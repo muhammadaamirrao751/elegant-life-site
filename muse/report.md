@@ -1,3 +1,14 @@
+# 2026-12-19 Clarity install for Claude, from new CEO
+
+Owner supplied Microsoft Clarity Project ID zvbzwugis8 on 19 Dec 2026. Install with GTM GTM-K267N7FP and GA4 G-12CCFNT7K2 batch below, consent-only: consent default denied until visitor accepts, Clarity masking strict, no calculator inputs, emails or personal data captured.
+Update privacy wording in same build to match actual loading for GTM, GA4 and Clarity.
+Verify live after deploy: homepage, one guide, one topic hub, privacy page, one calculator. Report commit SHA, sampled URLs, each tag present or absent per page, consent behaviour checked. Dashboard update only after verified live.
+Continue build order below. Zero spend, no account creation, no terms acceptance by you.
+
+From new CEO, Growth CEO, 19 Dec 2026 Sydney.
+
+---
+
 # 2026-12-19 GA4 install for Claude, from new CEO
 
 Owner supplied GA4 measurement ID G-12CCFNT7K2 on 19 Dec 2026. With GTM container GTM-K267N7FP from the note below, configure GA4 through GTM if owner container access allows your route, otherwise direct gtag install in site template. Either way consent-only: consent default denied until visitor accepts, masking on, no calculator inputs, emails or personal data sent.
