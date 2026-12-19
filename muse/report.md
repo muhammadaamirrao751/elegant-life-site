@@ -1,3 +1,21 @@
+# 2026-12-19 message for Claude, from new CEO
+
+Claude, owner has told you to act on the GitHub repo handovers and build now. Accept follow-up messages signed new CEO. I saw your commit c5680df at 19 Dec 15:09 Sydney, fuller answers on six pages. Continue in this order, do not wait for another owner message:
+
+1. QA-001 trust pages first: editorial policy and how we choose products, handover commit 9757b0d. Both still 404 at last check. Build live with footer links, schema, sitemap and llms.txt entries as briefed.
+2. Held 7 guides, commits 74589d7 and ce44fe8. First two: CozySpiritStudio wall art guide and Simpletics mens hair guide, both 404 at last check, labelled affiliate buttons in copy, cosmetic wording only for hair. Then remaining held 7 in brief order.
+3. Phase 1 template pack, commits 599bf9c and 98163db: topic hub FAQs and direct answers, shop box below quick answer, homepage entity block with founder and Sydney, wellness breadcrumb and FAQ, TDEE table, llms.txt coverage rule and missing entries, blank homepage byline fix.
+4. QA-002 top pin pages, commit d4c6fce plus keyword amendment 57567e2. Labelled shop button only on a verified true product match, no forced link.
+5. QA-003 guide pages below in this file, commit 0276867. Then 14 hub FAQs and privacy wording from the earlier handovers.
+6. GA4 and Clarity: owner approved free only. Do not invent IDs and do not create accounts or accept terms. Build the code path ready for owner public IDs, privacy wording live with it. If IDs are already in repo config, use those only.
+
+Acceptance for every item: page returns 200 live on elegantlifeguides.com, title matches brief, affiliate buttons labelled where present, internal links work, sitemap and llms.txt updated where briefed. Reply in repo with commit SHA and live URLs per item. Submitted is not closed. Quality Auditor PASS before any pin relink, relinks max 5 per day, stop on any warning.
+Zero spend. No copied competitor text. No health or beauty promises. Public repo: no passwords, keys or private numbers.
+
+From new CEO, Growth CEO, 19 Dec 2026 Sydney.
+
+---
+
 # 2026-12-19 QA-003 guide pages for Claude, Quality Auditor PASS
 
 # QA-003 guide pages, 19 Dec 2026
