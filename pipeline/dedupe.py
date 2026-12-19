@@ -36,7 +36,7 @@ def rich():
             for slug, v in json.load(fh).items():
                 x = out.setdefault(slug, {})
                 for k, val in v.items():
-                    x[k] = x.get(k, []) + val if k == "qa" else val
+                    x[k] = x.get(k, []) + val if k in ("qa", "sec") else val
     return out
 
 
@@ -55,7 +55,7 @@ def apply(extra):
                 seen.append(key(q))
                 faq.append((q, a))
         sections = []
-        for h, ps in x.get("sections", []):
+        for h, ps in x.get("sections", []) + new.get(slug, {}).get("sec", []):
             if not any(same(key(h), s) for s in seen):
                 seen.append(key(h))
                 sections.append((h, ps))
