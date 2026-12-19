@@ -112,3 +112,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(banner, 1200); });
   else setTimeout(banner, 1200);
 })();
+
+/* If this page changed while the visitor had it open, reload it when they come back to the tab.
+   Never once they have typed or used a control, so nothing they entered is lost. */
+(function () {
+  if (!window.fetch) return;
+  var url = location.href.split('#')[0], first = null, used = false, away = false;
+  function get(mode) {
+    return fetch(url, { cache: mode }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+  }
+  function mark(e) {
+    var t = e.target;
+    if (t && t.closest && !t.closest('#el-cookie') && t.closest('input,select,textarea,button')) used = true;
+  }
+  document.addEventListener('input', mark, true);
+  document.addEventListener('click', mark, true);
+  get('default').then(function (t) { first = t; });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { away = true; return; }
+    if (!away || used || first === null) return;
+    away = false;
+    get('no-cache').then(function (t) { if (t !== null && t !== first && !used) location.reload(); });
+  });
+})();

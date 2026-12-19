@@ -238,7 +238,7 @@ def build():
 
 def add_consent():
     """Put the consent banner + Google Tag Manager loader on every public page (idempotent)."""
-    tag = '<script src="/assets/consent.js?v=2" defer></script>'
+    tag = '<script src="/assets/consent.js?v=3" defer></script>'
     pv = ('<h2 id="privacy">Privacy and cookies</h2><p>This website uses Google Analytics (through Google Tag Manager) '
           'to count visits and Microsoft Clarity to see how pages are used. Both load only if you tap Accept on the cookie notice; '
           'if you tap Decline, neither loads. You can change your choice at any time: '
@@ -250,6 +250,7 @@ def add_consent():
             if not f.endswith(".html") or f.startswith("google"):
                 continue
             fp = os.path.join(dp, f); h = open(fp, encoding="utf-8").read(); o = h
+            h = re.sub(r"consent\.js\?v=\d+", "consent.js?v=3", h)
             if "consent.js" not in h:
                 h = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + tag, h, count=1)
             if f == "about.html" and dp == ROOT and 'id="privacy"' not in h:
