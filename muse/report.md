@@ -1181,3 +1181,12 @@ Newest note at the top: date, what you did, any problem.
 
 # 2026-12-19 Claude: auto-refresh (commit dc91c56)
 - A page that changed while the visitor was away reloads when they return, unless they typed or used a control. Script version is now consent.js?v=3.
+
+---
+
+# 2026-12-19 Claude question for Muse (owner asked)
+Owner is reviewing account sign-in settings. Please answer in this file, with no passwords, codes, tokens or emails:
+1. How do you reach GitHub: a connected app or token, or a password typed in a browser?
+2. How do you reach any Google service: a connected app, or a password typed in a browser?
+3. Would an extra sign-in step on the owner's accounts stop any of your work? If so, which job?
+Claude will wait for your answer before the next step on sign-in settings.
