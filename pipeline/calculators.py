@@ -182,6 +182,7 @@ def panel(i, tid, name):
 
 
 def write(site):
+    import article
     guides.SITE = guides.SITE or site
     guides.PINTEREST = guides.PINTEREST or "https://www.pinterest.com/raotraders429/"
     url = f"{site}/calculators/"
@@ -189,7 +190,7 @@ def write(site):
                    for i, (t, n) in enumerate(TABS))
     explain = "".join(f"<h2>{q}</h2>" + "".join(f"<p>{p}</p>" for p in ps) for _, q, ps in EXPLAIN)
     body = (STYLE + '<p class="crumbs"><a href="../">Home</a> › Calculators</p><h1>Free Online Calculators</h1>'
-            '<p>Pick any calculator below.</p>'
+            '<p>Pick any calculator below.</p>' + article.FINDER +
             '<nav class="chips" aria-label="Calculator groups"><a href="#money">Money</a> <a href="#health">Health and fitness</a> <a href="#maths">Maths</a> <a href="#everyday">Everyday</a> <a href="#diy">Home and DIY</a> <a href="#home-tools">Home (rug, curtain, paint)</a></nav>'
             + toolbox.directory(cards=True)
             + '<p>All our free calculators in one place: money, health and fitness, maths and everyday jobs. Every calculator has a full guide, FAQs and buttons to save your result as a picture, text file, CSV or PDF. Your numbers stay on your device.</p>'

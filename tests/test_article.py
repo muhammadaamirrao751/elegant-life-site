@@ -22,6 +22,17 @@ class ArticleTest(unittest.TestCase):
         self.assertIn("A%20%26%20B", out)
         self.assertNotIn("<script", out)
 
+    def test_every_calculator_guide_link_points_at_real_pages(self):
+        import toolbox
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for calc, (guide, _) in article.CALC_GUIDES.items():
+            self.assertIn(calc, toolbox.slugs())
+            self.assertTrue(os.path.exists(os.path.join(root, "guides", guide + ".html")), guide)
+
+    def test_calculator_finder_hides_cards_and_empty_groups(self):
+        self.assertIn('id="find-calc"', article.FINDER)
+        self.assertIn(".cg[hidden]{display:none}", article.FINDER)
+
 
 if __name__ == "__main__":
     unittest.main()

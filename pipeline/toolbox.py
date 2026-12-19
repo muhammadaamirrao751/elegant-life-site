@@ -1214,6 +1214,7 @@ def _field(f, switched=False, slug=""):
 
 
 def write(site):
+    import article
     out = os.path.join(ROOT, "calculators")
     os.makedirs(out, exist_ok=True)
     for key, group, items in GROUPS:
@@ -1238,7 +1239,7 @@ def write(site):
                        '<button type="button" data-save="png">Save as picture</button><button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
                        '<button type="button" data-save="copy">Copy result</button></div>') +
                     f'<h2>How it works</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
-                    f'{guide_html}'
+                    f'{article.calc_guide(slug)}{guide_html}'
                     f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
                     + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=6"></script><script>tool(function(v){{{code}}})</script>'))
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,

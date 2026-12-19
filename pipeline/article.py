@@ -37,3 +37,33 @@ def share(url, title, image):
              ("Email", f"mailto:?subject={t}&body={u}"))
     out = "".join(f'<a href="{html.escape(h)}" target="_blank" rel="noopener nofollow">{n}</a>' for n, h in links)
     return f'<p class="share"><span>Share</span>{out}</p>'
+
+
+# calculator -> (guide, sentence): only where the guide really continues the same job
+CALC_GUIDES = {
+    "sleep-calculator": ("7-ways-to-style-a-bedroom-for-better-sleep", "Setting up the room too? Read how to style a bedroom for better sleep."),
+    "budget-calculator": ("7-smart-swaps-to-look-expensive-on-a-budget", "Spending less on style? See smart swaps to look expensive on a budget."),
+    "square-footage-calculator": ("7-living-room-mistakes-that-make-it-look-smaller", "Short on space? Avoid these living room mistakes."),
+    "tile-calculator": ("6-small-bathroom-ideas-that-save-space-and-look-luxe", "Tiling a small bathroom? See small bathroom ideas."),
+    "road-trip-calculator": ("7-packing-tips-for-a-week-in-europe", "Packing next? Read packing tips for a week away."),
+    "time-zone-converter": ("7-things-to-do-before-an-international-trip", "Flying overseas? Check what to do before an international trip."),
+}
+
+
+def calc_guide(slug):
+    if slug not in CALC_GUIDES:
+        return ""
+    guide, text = CALC_GUIDES[slug]
+    return f'<p class="rule"><a href="../guides/{guide}.html">{html.escape(text)}</a></p>'
+
+
+FINDER = """<p class="find"><label for="find-calc">Find a calculator</label>
+<input id="find-calc" type="search" placeholder="Type mortgage, BMI, paint..." autocomplete="off"></p>
+<p class="muted" id="find-note" aria-live="polite"></p>
+<style>.find label{display:block;font-weight:600;margin-bottom:.3rem}.find input{width:100%;max-width:520px;min-height:52px;padding:0 1.1rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit}.cg[hidden]{display:none}</style>
+<script>addEventListener("DOMContentLoaded",function(){var box=document.getElementById("find-calc"),note=document.getElementById("find-note");
+box.addEventListener("input",function(){var q=box.value.trim().toLowerCase(),n=0;
+document.querySelectorAll(".cgrid").forEach(function(grid){var shown=0;
+grid.querySelectorAll(".cg").forEach(function(c){var ok=c.textContent.toLowerCase().indexOf(q)>-1;c.hidden=!ok;if(ok)shown++});
+grid.hidden=!shown;if(grid.previousElementSibling)grid.previousElementSibling.hidden=!shown;n+=shown});
+note.textContent=q?(n?n+(n==1?" calculator":" calculators")+" found":"Nothing found. Try another word."):""})});</script>"""
