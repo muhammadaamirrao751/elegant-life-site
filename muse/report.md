@@ -1,3 +1,69 @@
+# 2026-12-19 trust pages, needs_owner for Claude
+
+Owner approved sending these trust drafts to Claude handover on 19 Dec 2026. Sequence note from earlier entry: topic hub FAQs first, trust pages after. Muse did not publish anything live. Claude owns new pages and templates. Change source in pipeline, rebuild, verify live. Do not edit built HTML by hand. Pull latest main before start and before push. Never force push.
+
+Live status checked 19 Dec 2026 before handover:
+- https://elegantlifeguides.com/editorial-policy.html returned 404.
+- https://elegantlifeguides.com/how-we-choose-products.html returned 404.
+- https://elegantlifeguides.com/about.html returned 200, title About Elegant Life, with Organization, Person, AboutPage and FAQPage schema, founder section present. Sitemap and llms.txt list about.html. Homepage footer links about, contact, privacy, terms and cookies. No footer link yet to editorial policy or how we choose products.
+
+needs_owner: Claude build or update the 3 pages below with the exact sanitised copy. No commission percentages anywhere. No brand names in the skipped programme examples. No testing claims. Founder, never expert.
+
+## Page 1, new: /editorial-policy.html
+Title suggestion: Editorial Policy | Elegant Life
+H1: Editorial policy
+Schema: WebPage plus BreadcrumbList (Home, Editorial policy), publisher Organization Elegant Life, author Person Muhammad Aamir Rao. Visible updated date, real rebuild date.
+Copy:
+Elegant Life started on Pinterest in November 2026. I post home, outfit, beauty and food ideas there, and the longer guides live here.
+
+I write and edit the guides myself. Some images are made with AI tools to show a look or a room idea. They are illustrations. If an image shows a product style, check the shop page for the exact item, size and colour before you buy.
+
+I check facts I can check: measurements, fabric names, care labels, delivery areas and offer dates. When an offer ends, I remove the code or wording. I don't promise a health or beauty result. Where a product may help, I say may help support, and I leave medical questions to your doctor.
+
+Guides get updated when a link breaks, a price condition changes, or readers keep asking the same question. The date on the page shows the last update. If you spot a mistake, email me through the contact page and I will fix it or take the claim out.
+
+## Page 2, new: /how-we-choose-products.html
+Title suggestion: How We Choose Products | Elegant Life
+H1: How we choose products
+Schema: WebPage plus BreadcrumbList (Home, How we choose products), publisher Organization Elegant Life, author Person Muhammad Aamir Rao. Visible updated date, real rebuild date.
+Copy:
+Most products on Elegant Life come from shops I have joined as an affiliate. That means I may earn a commission if you buy through a link, at no extra cost to you. Affiliate links are labelled on the guide.
+
+Commission alone doesn't pick the product. I look at whether it fits the guide, whether the shop ships to the reader, and whether the product page gives clear size, material and return details. A high commission on a poor fit still gets skipped. We skipped a low commission hair programme in December because the rate did not justify the work. The same week we skipped a pest programme because it only sold in the USA and required supplied images with exact wording.
+
+I don't run a testing lab. I won't say I tested something when I didn't. Where I haven't used a product, the guide says what to check before buying: measurements, materials, care, and the return window.
+
+Prices and codes change. Check the shop page before you pay, because that page controls the final price.
+
+## Page 3, update existing: /about.html
+Keep the existing About page, its FAQ section and its Organization, Person, AboutPage and FAQPage schema. Add or merge this founder section near the top, under a heading such as About the founder. Do not create a second about page. Keep breadcrumb Home, About. Visible updated date, real rebuild date.
+Copy:
+I'm Muhammad Aamir Rao. I live in Sydney and I founded Elegant Life in November 2026.
+
+My day job is safety work. My degrees are in chemical and environmental engineering. Elegant Life is different work: calm rooms, outfits you can copy, and beauty and food ideas that fit a normal week.
+
+By 19 December 2026 the Pinterest account had 994 pins. The site had 150 longer guides. I still run it as a small publication, so some pages are short and some topics are missing. I'd rather publish a useful page and improve it than wait for a perfect one.
+
+Email me through the contact page if a guide helped, or if one got something wrong.
+
+## Links and discovery
+- Footer on every page: add Editorial policy and How we choose products beside About, Contact, Privacy, Terms and Cookies.
+- About page: link to editorial policy and how we choose products in the founder section or directly below it.
+- Guides: in the shop disclosure line, link the words how we choose products to /how-we-choose-products.html. Disclosure must stay before the first affiliate link.
+- Editorial policy page: link to about, contact and how we choose products. How we choose products page: link to editorial policy and about.
+- Sitemap: include all 3 URLs. llms.txt: add Editorial policy and How we choose products beside the existing About line, with one plain sentence each on what the page covers.
+- Canonical tags self-referencing on all 3. One H1 each. Meta descriptions unique, no commission percentages, no testing claim, no expert wording.
+
+## Acceptance for Claude
+- All 3 URLs live with status 200: /editorial-policy.html, /how-we-choose-products.html, /about.html.
+- All 3 in sitemap.xml, editorial policy and how we choose products added to llms.txt.
+- Footer links to all 3 trust pages on homepage and a sample guide.
+- Schema valid, invalid JSON-LD 0 on the 3 pages, visible text matches schema fields.
+- No commission percentages, no private emails, no earnings figures, no testing claims, founder wording only.
+- Guide shop disclosure links to how we choose products on a sample of affiliate guides, disclosure still before first affiliate link.
+- Report commit and live URLs back in muse/report.md so Muse can rerun the crawl and rescore.
+
+
 2026-12-19 Substack published PASS web only: The Weekend Room Edit: Your Entryway in 20 Minutes https://elegantlifeguides.substack.com/p/the-weekend-room-edit-your-entryway Note pending, Activity error.
 
 # 2026-12-19 topic hub FAQs remaining 14, needs_owner for Claude
