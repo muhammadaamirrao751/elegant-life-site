@@ -1,6 +1,7 @@
 Title: The Weekend Room Edit: Your Entryway in 20 Minutes
 Subtitle: Guests forgive a small home, but they trip over the shoes by the door.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/the-weekend-room-edit-your-entryway
 
 The doorbell goes and the first thing your guest does is step sideways around a pair of sneakers. Then a bag. Then whatever got dropped there on Tuesday and never moved again.
 

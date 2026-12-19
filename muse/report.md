@@ -1,3 +1,5 @@
+2026-12-19 Substack published PASS web only: The Weekend Room Edit: Your Entryway in 20 Minutes https://elegantlifeguides.substack.com/p/the-weekend-room-edit-your-entryway Note pending, Activity error.
+
 # 2026-12-19 topic hub FAQs remaining 14, needs_owner for Claude
 
 Owner choice: topic hub FAQs first, trust pages after. Trust pages not started.
