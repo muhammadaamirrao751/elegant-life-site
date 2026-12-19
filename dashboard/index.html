@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Elegant Life Live Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+--bg:#03110c;--bg2:#06231a;--panel:rgba(10,43,32,.72);--panel2:rgba(255,255,255,.045);
+--line:rgba(212,175,55,.28);--line2:rgba(255,255,255,.09);
+--gold:#d9b45b;--gold2:#f3d98b;--cream:#f5efe0;--muted:#a9bdb2;--dim:#7f968a;
+--green:#2ee06f;--green2:#0fae57;--amber:#ffb648;--red:#ff6b5e;
+}
+html,body{margin:0;background:var(--bg);color:var(--cream);font-family:Manrope,system-ui,sans-serif}
+body{
+min-height:100dvh;
+background:
+radial-gradient(900px 520px at 85% -10%,rgba(46,224,111,.20),transparent 60%),
+radial-gradient(800px 500px at -10% 20%,rgba(217,180,91,.16),transparent 55%),
+linear-gradient(160deg,#041a12 0%,#03110c 48%,#020a07 100%);
+padding:14px 14px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px;text-align:left}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--gold2);background:radial-gradient(circle at 35% 30%,rgba(243,217,139,.25),rgba(6,35,26,.9))}
+.brand h1{font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1;margin:0;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.brand p{margin:3px 0 0;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.stamp{text-align:right;flex:0 0 auto}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);background:rgba(217,180,91,.08)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.stamp p{margin:5px 0 0;font-size:11px;color:var(--muted)}
+.stamp b{color:var(--cream)}
+/* panels */
+.panel{border:1px solid var(--line2);border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--panel);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(8px)}
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:10px}
+.seo{padding:14px 16px 12px;position:relative;overflow:hidden;width:100%}
+.seo:after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(46,224,111,.22),transparent 65%);pointer-events:none}
+.label{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.seo-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.score{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:.9;font-weight:700}
+.score small{font-size:22px;color:var(--muted)}
+.delta{color:var(--green);font-weight:800;font-size:13px;text-align:right}
+.delta span{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:2px}
+.chart{width:100%;height:64px;display:block;margin-top:6px}
+.track{position:relative;height:6px;border-radius:99px;background:rgba(255,255,255,.10);margin-top:4px}.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green2),var(--green))}.track em{position:absolute;top:-2px;width:3px;height:10px;background:var(--gold);border-radius:2px}.miles{display:flex;justify-content:space-between;font-size:9.5px;color:var(--dim);font-weight:700;margin-top:3px}
+.miles b{color:var(--green)}
+.reasons{margin:8px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.reasons b{color:var(--cream)}
+.pins{padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;width:100%}
+.big{font-family:"Cormorant Garamond",serif;font-size:52px;line-height:.95;font-weight:700}
+.big small{font-size:20px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green2),var(--green));box-shadow:0 0 14px rgba(46,224,111,.55);animation:grow 1s ease both}
+@keyframes grow{from{width:0}}
+.sub{font-size:11.5px;color:var(--muted);line-height:1.45}
+.sub b{color:var(--green)}
+/* KPI row */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{padding:11px 13px;width:100%;transition:border-color .2s,transform .2s}
+.kpi:hover,.agent:hover{border-color:var(--line);transform:translateY(-1px)}
+.kpi .v{font-size:27px;font-weight:800;line-height:1.1;margin-top:3px}
+.kpi .v small{font-size:13px;color:var(--muted);font-weight:700}
+.kpi .s{font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px}
+.green{color:var(--green)} .amber{color:var(--amber)} .red{color:var(--red)} .gold{color:var(--gold2)}
+/* status strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{border:1px solid var(--line2);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.035);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;line-height:1.25;width:100%}
+.chip small{display:block;color:var(--muted);font-weight:600;font-size:10px}
+.sdot{width:8px;height:8px;flex:0 0 8px;border-radius:50%}
+.sdot.g{background:var(--green);box-shadow:0 0 9px var(--green)} .sdot.a{background:var(--amber);box-shadow:0 0 9px var(--amber)} .sdot.r{background:var(--red);box-shadow:0 0 9px var(--red)}
+/* agents */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;padding:2px 2px 0}
+.sec-head h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600}
+.sec-head p{margin:0;font-size:11px;color:var(--dim)}
+.agents{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.agent{border:1px solid var(--line2);border-radius:14px;padding:10px 11px;background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018));width:100%;transition:border-color .2s,transform .2s}
+.agent .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.agent .name{font-size:12.5px;font-weight:800;line-height:1.2}
+.agent .k{font-size:19px;font-weight:800;margin-top:5px;line-height:1}
+.agent .k small{font-size:10.5px;color:var(--muted);font-weight:700}
+.agent .d{font-size:10px;color:var(--dim);margin-top:4px;line-height:1.3}
+.agent.wide{grid-column:span 2;background:linear-gradient(120deg,rgba(217,180,91,.16),rgba(255,255,255,.03))}
+.sources{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.source{border:1px dashed rgba(255,255,255,.14);border-radius:12px;padding:8px 10px;font-size:11px;font-weight:800;width:100%;background:rgba(0,0,0,.18)}
+.source small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.3}
+.actions{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.action{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:rgba(217,180,91,.10);font-size:12.5px;font-weight:800;width:100%}
+.action small{color:var(--muted);font-weight:600}
+footer{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--dim);padding:0 2px 2px;line-height:1.4}
+footer b{color:var(--muted)}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(1,8,5,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.overlay.open{display:flex}
+.sheet{width:min(560px,100%);max-height:86dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#0a2e21,#04170f);box-shadow:0 30px 80px rgba(0,0,0,.6);padding:18px;animation:up .25s ease both}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sheet h3{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.05;font-weight:600}
+.close{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;font-size:17px;color:var(--gold2)}
+.mbig{font-size:40px;font-weight:800;margin:12px 0 2px}
+.mbig small{font-size:15px;color:var(--muted)}
+.sheet p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:8px 0}
+.sheet ul{margin:10px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.sheet li{font-size:13px;line-height:1.45;color:var(--cream);border:1px solid var(--line2);border-radius:11px;padding:9px 11px;background:rgba(255,255,255,.035)}
+.sheet li b{color:var(--gold2)}
+.mfoot{font-size:11px;color:var(--dim);border-top:1px solid var(--line2);padding-top:10px;margin-top:12px}
+@media (max-width:760px){
+body{padding:8px 9px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{gap:6px}
+.brand h1{font-size:19px}.brand p{font-size:8.5px;margin-top:1px;white-space:nowrap}.mark{width:30px;height:30px;flex-basis:30px;font-size:16px}
+.badge{padding:3px 7px;font-size:8.5px}.stamp p{font-size:9px;margin-top:3px}
+.hero{grid-template-columns:1.25fr .8fr;gap:6px}
+.seo,.pins{padding:8px 10px}
+.label{font-size:8.5px;letter-spacing:.11em}
+.score{font-size:36px}.score small{font-size:15px}.big{font-size:32px}.big small{font-size:14px}
+.delta{font-size:11px}.delta span{font-size:9px}
+.chart{height:32px;margin-top:2px}
+.reasons{font-size:9.5px;line-height:1.35;margin-top:5px}
+.sub{font-size:9.5px;line-height:1.35}
+.bar{height:6px}
+.kpis{gap:6px}.kpi{padding:7px 8px;border-radius:13px}.kpi .v{font-size:19px;margin-top:1px}.kpi .v small{font-size:10px}.kpi .s{font-size:9px;line-height:1.25}
+.strip{gap:5px}.chip{padding:5px 7px;font-size:9.5px;border-radius:10px;gap:5px}.chip small{font-size:8.5px}
+.sec-head h2{font-size:17px}.sec-head p{font-size:9px}
+.agents{grid-template-columns:repeat(3,1fr);gap:5px}
+.agent{padding:6px 8px;border-radius:11px}.agent .name{font-size:10.5px}.agent .k{font-size:14px;margin-top:3px}.agent .k small{font-size:9px}.agent .d{font-size:8.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agent.wide{grid-column:span 1}
+.sources{grid-template-columns:repeat(6,1fr);gap:5px}
+.source{padding:5px 6px;font-size:9px;border-radius:9px}.source small{font-size:7.5px;line-height:1.2}
+.actions{gap:5px}.action{padding:6px 9px;font-size:10.5px;border-radius:10px}
+footer{font-size:8.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark">E</div><div><h1>Elegant Life</h1><p>Command Dashboard</p></div></div>
+  <div class="stamp">
+    <span class="badge"><span class="dot"></span> Snapshot</span>
+    <p><b>19 Dec 2026</b> · 4:19 pm Sydney (AEDT)</p>
+  </div>
+</header>
+
+<section class="hero">
+  <button class="panel seo" data-key="seo" aria-label="SEO score details">
+    <div class="label">SEO / GEO / AEO Score</div>
+    <div class="seo-top">
+      <div class="score">71<small>/100</small></div>
+      <div class="delta">▲ +7 green<span>from 64 · 19 Dec</span></div>
+    </div>
+    <svg class="chart" viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee06f" stop-opacity=".38"/><stop offset="1" stop-color="#2ee06f" stop-opacity="0"/></linearGradient></defs>
+      <line x1="0" y1="58" x2="320" y2="58" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 5"/>
+      <path d="M8,54 L90,50 L170,38 L248,26 L312,14 L312,66 L8,66 Z" fill="url(#fill)"/>
+      <path d="M8,54 L90,50 L170,38 L248,26 L312,14" fill="none" stroke="#2ee06f" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="8" cy="54" r="4.5" fill="#0a2e21" stroke="#d9b45b" stroke-width="2.5"/>
+      <circle cx="312" cy="14" r="5.5" fill="#2ee06f" stroke="#eafff1" stroke-width="2"/>
+      <text x="8" y="40" fill="#a9bdb2" font-size="11" font-weight="700">64</text>
+      <text x="292" y="10" fill="#2ee06f" font-size="12" font-weight="800">71</text>
+    </svg>
+    <div class="track"><i style="width:71%"></i></div><div class="miles"><span><b>71 of 100</b></span><span>Milestones 75 · 85 · 92 · 100</span></div>
+    <p class="reasons"><b>Why up:</b> disclosure live · held 7 cleared · QA-002/003 still open · hubs 19/19 · crawl 356 all OK</p>
+  </button>
+
+  <button class="panel pins" data-key="pins" aria-label="Pins details">
+    <div>
+      <div class="label">Pinterest Pins</div>
+      <div class="big">54<small>/54 live</small></div>
+    </div>
+    <div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <p class="sub" style="margin:8px 0 0"><b>100% complete</b> · relink 5/5 verified<br>Zero spend · zero warning</p>
+    </div>
+  </button>
+</section>
+
+<section class="kpis">
+  <button class="panel kpi" data-key="relink"><div class="label">Relink</div><div class="v green">5<small>/5</small></div><div class="s">Verified live to matching guides</div></button>
+  <button class="panel kpi" data-key="backlink"><div class="label">Backlinks</div><div class="v">11 <small>live</small></div><div class="s">22 waiting · gap 41 to 52</div></button>
+  <button class="panel kpi" data-key="awin"><div class="label">Awin</div><div class="v gold">194</div><div class="s">0 sales · $0 commission · 20 joined</div></button>
+  <button class="panel kpi" data-key="crawl"><div class="label">Crawl</div><div class="v">356</div><div class="s">Pages checked · hubs 19/19</div></button>
+</section>
+
+<section class="strip">
+  <button class="chip" data-key="spend"><span class="sdot g"></span><span>$0 spend<small>Organic</small></span></button>
+  <button class="chip" data-key="warning"><span class="sdot g"></span><span>0 warnings<small>Healthy</small></span></button>
+  <button class="chip" data-key="pause"><span class="sdot a"></span><span>Page pause<small>Existing only</small></span></button>
+  <button class="chip" data-key="analytics"><span class="sdot r"></span><span>Analytics FAIL<small>Cookie fix</small></span></button>
+</section>
+
+<div class="sec-head"><h2>Agents</h2><p>Tap any agent or number for detail</p></div>
+<section class="agents" id="agents"></section>
+
+<section class="sources">
+  <button class="source" data-key="src-pinterest">Pinterest<small>42,546 impressions · 30d to 17 Dec</small></button>
+  <button class="source" data-key="src-awin">Awin<small>194 clicks · 19 Dec 4:17pm</small></button>
+  <button class="source" data-key="src-ga4">GA4 / Clarity<small>IDs received · install FAIL</small></button>
+  <button class="source" data-key="src-gsc">Search Console<small>1,216 impr. · 3 clicks · 19 Dec</small></button>
+  <button class="source" data-key="src-wp">WordPress<small>9 views · 5 visitors · 18 Dec</small></button>
+  <button class="source" data-key="src-sub">Substack<small>19 Dec post live</small></button>
+</section>
+
+<section class="actions">
+  <button class="action" data-key="openitems">Open items (8) <small>- every problem with solution and owner</small></button>
+  <button class="action" data-key="trend">Trend <small>64 to 71 green, reasons inside</small></button>
+</section>
+
+<footer>
+  <span><b>Honest snapshot.</b> Fixed at build time, not a live feed. New results appear on the next update.</span>
+  <span style="text-align:right;flex:0 0 auto">elegantlifeguides.com</span>
+</footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><div class="label" id="mLabel">Detail</div><h3 id="mTitle"></h3></div>
+      <button class="close" id="closeBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="mbig" id="mBig"></div>
+    <p id="mBody"></p>
+    <ul id="mList"></ul>
+    <div class="mfoot" id="mFoot"></div>
+  </div>
+</div>
+
+<script>
+var D = {
+seo:{label:"SEO / GEO / AEO",title:"Score 71 of 100",big:'71<small>/100 · up from 64</small>',body:"Green progress on our own rubric, proved live on 19 Dec 2026. Milestones 75, 85, 92 and 100 count only when proved live, never for drafts.",items:["<b>Disclosure live</b> - affiliate disclosure and editorial pages now live","<b>Held 7 cleared</b> - held pages released and verified","<b>QA-002 still open</b> - Glossy next; QA-003 first batch done, full audit open","<b>Hubs 19/19</b> - all hub pages in place","<b>Crawl 356</b> - pages checked, all responding OK"],foot:"Snapshot 19 Dec 2026, Sydney. Next milestone: 75."},
+pins:{label:"Pinterest",title:"Pins 54 of 54 live",big:'54<small>/54 · 100%</small>',body:"The full daily run is live and verified under the v4 quality gate. Quality first, volume last: no weak pins to fill a quota.",items:["<b>54/54 live</b> - every carousel verified live","<b>Relink 5/5</b> - top pins moved to matching guides","<b>$0 spend</b> - organic posting, budget blank","<b>0 warnings</b> - account healthy"],foot:"Verified 19 Dec 2026, Sydney."},
+relink:{label:"Pin Links",title:"Relink 5 of 5 verified",big:'5<small>/5 verified</small>',body:"Older pins moved to live matching pages on elegantlifeguides.com, each one checked after the change. Maximum 5 link changes a day, stop on any block.",items:["<b>Picture, title and page match</b> on every relinked pin","<b>QA-002 still open</b> - Glossy next","<b>QA-003</b> first batch done, full audit open"],foot:"Verified 19 Dec 2026, Sydney."},
+backlink:{label:"Backlinks",title:"11 live, 22 waiting",big:'11<small> live · gap 41</small>',body:"Flat at 4:19 pm Sydney, 19 Dec 2026. Target is 52 to 100 usable links. Only confirmed live links count; pitches and drafts earn no points.",items:["<b>11 live</b> - flat, editorial 0","<b>22 waiting</b> - replies pending, drafts 0","<b>Gap 41</b> - to reach the first target of 52","<b>Mouths of Mums:</b> human check looping, article not submitted, signup unverified, no retry until account checked","<b>Blocker:</b> user takeover plus Dynamic Business secure card","<b>$0 paid</b> - no paid placements"],foot:"Backlink update 19 Dec 2026, 4:19 pm Sydney."},
+awin:{label:"Awin Affiliate",title:"194 clicks, 0 sales yet",big:'194<small> clicks · 0 sales · $0</small>',body:"Confirmed 19 Dec 2026 at 4:17 pm Sydney, 19 Nov to 19 Dec window. Traffic is arriving; conversion is now the job. 20 programmes joined.",items:["<b>Why ready:</b> guides live and PASS, deeplink pack ready","<b>Blocker:</b> deeplink placement on guides","<b>Blocker:</b> product cards and shop order","<b>Blocker:</b> conversion measurement, analytics install pending","<b>Focus:</b> top-click programmes first"],foot:"Awin confirmation 19 Dec 2026, 4:17 pm Sydney."},
+crawl:{label:"Website",title:"Crawl 356 pages",big:'356<small> pages checked</small>',body:"Public crawl of elegantlifeguides.com on 19 Dec 2026. Hub pages 19 of 19 in place.",items:["<b>356 pages</b> responding OK","<b>Hubs 19/19</b> complete","<b>Page pause on</b> - improve existing pages, no bulk new pages"],foot:"Snapshot 19 Dec 2026, Sydney."},
+spend:{label:"Spend",title:"Zero spend",big:'$0<small> spent</small>',body:"Zero dollar policy holds across pins, backlinks and SEO. Nothing is spent without the owner saying yes first.",items:["<b>Pins organic</b> - budget left blank","<b>Backlinks unpaid</b> - editorial only"],foot:"19 Dec 2026, Sydney."},
+warning:{label:"Account Health",title:"Zero warnings",big:'0<small> warnings</small>',body:"No Pinterest warnings on the 54 pin run or the 5 relinks. Conservative pace, one pin at a time, verify live before continuing.",items:["<b>Stop and report</b> on any warning, always"],foot:"19 Dec 2026, Sydney."},
+pause:{label:"Website Rule",title:"Page pause: existing only",big:'Pause<small> on new pages</small>',body:"Bulk new pages risk a Google flag, so uploading more pages is paused. Work goes into improving existing pages and attaching new pins to improved matching pages.",items:["<b>Improve existing</b> pages first","<b>New pins</b> attach to existing improved pages","<b>Exception</b> only if essential and CEO approved"],foot:"Order set 19 Dec 2026."},
+analytics:{label:"Analytics",title:"Install FAIL, cookie fix next",big:'FAIL<small> install pending</small>',body:"GA4 and Clarity IDs have been received, but the install check failed. The cookie fix comes first, then install, then live verification. No IDs are shown on this public page.",items:["<b>IDs received</b> - held privately, never published","<b>Install FAIL</b> - not yet firing on sampled pages","<b>Next:</b> cookie fix, install, verify live"],foot:"Status 19 Dec 2026, Sydney."},
+"src-pinterest":{label:"Source",title:"Pinterest",big:'42,546<small> impressions</small>',body:"30 days to 17 Dec 2026, read 18 Dec night: 42,546 impressions, 65 outbound clicks, 86 saves. Top pin Shimmer Eyeshadow 2,991. Dated snapshot, not a live feed.",items:["<b>54/54 pins</b> live and verified 19 Dec","<b>Relink 5/5</b> verified","<b>0 warnings, $0 spend</b>"],foot:"Snapshot 19 Dec 2026, Sydney."},
+"src-awin":{label:"Source",title:"Awin",big:'194<small> clicks · 0 sales</small>',body:"Confirmed 19 Dec 2026 at 4:17 pm Sydney for 19 Nov to 19 Dec. 20 programmes joined, $0 commission so far.",items:["<b>Guides live PASS</b>, deeplink pack ready","<b>Next:</b> placement, product cards, shop order, measurement"],foot:"Snapshot 19 Dec 2026, Sydney."},
+"src-ga4":{label:"Source",title:"GA4 / Clarity",big:'FAIL<small> not installed yet</small>',body:"IDs received and held privately. Install check failed; cookie fix is next, then install and live verification.",items:["<b>No IDs published</b> on this page, ever"],foot:"Status 19 Dec 2026, Sydney."},
+"src-gsc":{label:"Source",title:"Search Console",big:'1,216<small> impressions · 3 clicks</small>',body:"Read 19 Dec 2026 about 2:48 pm AEDT. 28 days selected but data rows 10 to 17 Dec only: CTR 0.2 percent, average position 39.3. Dated snapshot, never presented as live.",items:["<b>Top query:</b> tax calculator, 59 impressions, position 6.5","<b>Honest dating</b> on every number"],foot:"Snapshot 19 Dec 2026, Sydney."},
+"src-wp":{label:"Source",title:"WordPress / Website",big:'9<small> views · 5 visitors</small>',body:"WordPress stats dated 18 Dec 2026: 9 views, 5 visitors, pending comments 0. Website crawl 19 Dec: 356 pages all 200, hubs 19 of 19, disclosure live.",items:["<b>Page pause:</b> improve existing only"],foot:"Snapshot 19 Dec 2026, Sydney."},
+"src-sub":{label:"Source",title:"Substack",big:'19 Dec<small> post live</small>',body:"19 Dec 2026 post live. Prior latest post: 0 likes, 0 comments. Subscribers not verified, so no subscriber number is shown. Dated snapshot, not a live feed.",items:["<b>One post a day</b>, first waiting PASS draft first"],foot:"Snapshot 19 Dec 2026, Sydney."},
+openitems:{label:"Open Items",title:"Open items (8)",big:'8<small> open · each with solution + owner</small>',body:"Same 8 open items as the main dashboard, 19 Dec 2026. Problems never sit without a prepared solution and a named owner.",items:["<b>QA-002 still open, Glossy next</b> - relink max 5 a day to live matching pages, verify each, stop on any block. Owner: Quality Auditor with Pin Agent","<b>QA-003 first batch done, full audit open</b> - read-only first, relink max 5 a day. Owner: Quality Auditor with Pin Agent","<b>Analytics install FAIL</b> - cookie policy fix aligned live, then network verify. Owner: SEO/Claude","<b>Shop box order open</b> - move below quick answer, Quality PASS, verify live. Owner: Claude, chased by SEO Agent","<b>Guide depth median 487 words</b> - rewrite top guides in batches, rescore on proof. Owner: SEO Agent","<b>Authority open: 11 links, editorial 0</b> - toward 52 then 100, pitches only on owner yes. Owner: Backlink Agent","<b>AI citations open, proved 0</b> - hub answers and llms verified, then dated citation tests. Owner: SEO Agent","<b>Alison and Kings Camo guides not live</b> - build via owner repo route, then move pin Visit links. Owner: Pin Agent"],foot:"Open items matched to main dashboard, 19 Dec 2026, Sydney."},
+trend:{label:"Trend",title:"Green progress 64 to 71",big:'64 to 71<small> · +7 green</small>',body:"SEO / GEO / AEO score proved live 19 Dec 2026 on our own rubric. Pins 54/54 and relink 5/5 complete the same day. Next milestone 75 counts only when proved live.",items:["<b>Why up:</b> disclosure live, held 7 guides live","<b>Hubs 19/19</b> and crawl 356 pages all 200","<b>Pins 54/54</b> live, relink 5/5 verified, $0 spend, 0 warnings","<b>Still open:</b> QA-002 Glossy next, QA-003 full audit, analytics FAIL"],foot:"Trend snapshot 19 Dec 2026, Sydney (AEDT)."}
+};
+
+var AGENTS = [
+{key:"ceo",name:"CEO",k:'71<small>/100 SEO</small>',d:"19 Dec · 54/54 pins",s:"g",wide:true,
+ title:"CEO Agent",big:'71<small>/100 · 54/54 pins</small>',body:"Second in command. Owns the daily 54 pin run under the quality gate, the SEO path 64 to 100, agent KPIs and this dashboard standard.",items:["<b>19 Dec:</b> pins 54/54, relink 5/5, $0 spend, 0 warnings","<b>SEO 64 to 71</b> proved live, next milestone 75","<b>Rule:</b> delegates development, never does it himself"]},
+{key:"junior",name:"Junior CEO",k:'Ops<small> lead</small>',d:"19 Dec · chase + summary",s:"g",
+ title:"Junior CEO",big:'Ops<small> lead · daily</small>',body:"Chases all agents, collects reports, solves routine blockers and sends the CEO one short summary.",items:["<b>Daily sequence</b> owned end to end","<b>One summary</b> to CEO, owner chases nobody"]},
+{key:"growth",name:"Growth CEO",k:'64→71<small> SEO</small>',d:"19 Dec · growth",s:"g",
+ title:"Growth CEO",big:'64→71<small> SEO growth</small>',body:"Second deputy. Owns marketing growth: SEO/GEO/AEO, Awin, backlinks and source honesty. Reports to main CEO only.",items:["<b>SEO 71/100</b> proved live 19 Dec","<b>Awin 194 clicks</b>, 0 sales, conversion focus","<b>Backlinks 11 live</b>, 22 waiting, gap 41"]},
+{key:"ca",name:"CA Agent",k:'2/2<small> batches</small>',d:"19 Dec 4:17pm · 100%",s:"g",
+ title:"CA Agent (Competitor Analysis)",big:'2/2<small> batches · 100%</small>',body:"Heartbeat 19 Dec 2026, 4:17 pm Sydney: batches 2 of 2 done, 100 percent, zero skipped. CA works first, before any pin goes live.",items:["<b>20 Dec guidelines ready</b> for the Pin Agent","<b>Website gaps:</b> trust, depth, images, shop hierarchy","<b>Owner:</b> SEO and Claude run the trust sweep","<b>Quality verifies</b> before anything publishes"]},
+{key:"keyword",name:"Keyword",k:'Pin<small> keywords</small>',d:"19 Dec · both systems",s:"g",
+ title:"Keyword Agent",big:'Both<small> systems, one ranking</small>',body:"Website keywords use v1.11 as-is. Pinterest and Australia use v2.0.1. Pin descriptions run both systems and use the most searched matching phrases.",items:["<b>Primary phrase</b> in the title","<b>Secondary phrases</b> natural in first two sentences","<b>Rank is a demand proxy</b>, not real volume"]},
+{key:"pin",name:"Pin Agent",k:'54/54<small> live</small>',d:"19 Dec · verified",s:"g",
+ title:"Pin / WordPress Agent",big:'54/54<small> live · relink 5/5</small>',body:"Builds carousels from CA guidelines plus keywords, publishes one at a time and verifies each live. Quality PASS before publish, always.",items:["<b>54/54 live</b> 19 Dec, $0 spend, 0 warnings","<b>Relink 5/5</b> verified to matching guides"]},
+{key:"quality",name:"Quality",k:'PASS<small> gate</small>',d:"19 Dec · QA-002/003 open",s:"a",
+ title:"Quality Auditor",big:'PASS<small> before publish</small>',body:"Audits pins, images, titles, descriptions, posts and SEO before publishing. Never reports a problem alone: brings the fix, rectifies, verifies live.",items:["<b>QA-002 still open</b> - Glossy next","<b>QA-003</b> first batch done, full audit open","<b>Disclosure live</b>, held 7 cleared","<b>Policy:</b> Awin, Pinterest and Google rules checked"]},
+{key:"seo-agent",name:"SEO Agent",k:'356<small> crawl</small>',d:"19 Dec · hubs 19/19",s:"g",
+ title:"SEO Agent",big:'71<small>/100 · crawl 356</small>',body:"Checks SEO, AEO and GEO on elegantlifeguides.com with a repeatable public crawl. Score counts only what is proved live.",items:["<b>71/100</b>, up from 64","<b>Crawl 356</b> pages, hubs 19/19","<b>Page pause:</b> improve existing only"]},
+{key:"dashboard",name:"Dashboard",k:'4:19pm<small> updated</small>',d:"19 Dec · Sydney",s:"g",
+ title:"Dashboard Agent",big:'19 Dec<small> 4:19 pm Sydney</small>',body:"Owns this dashboard under the CEO. Every result updates here at once with graph, keyword reasons, date and Sydney time. Never stale, never fake live.",items:["<b>One screen</b>, tap any agent or number","<b>Honest snapshot</b> dating on all sources"]},
+{key:"awin-agent",name:"Awin Agent",k:'194<small> clicks</small>',d:"19 Dec · 0 sales",s:"a",
+ title:"Awin Affiliate Agent",big:'194<small> clicks · 0 sales · $0</small>',body:"Confirmed 19 Dec 2026, 4:17 pm Sydney. 20 programmes joined. Guides live PASS and deeplink pack ready; conversion is the blocker.",items:["<b>Blockers:</b> deeplink placement, product cards, shop order","<b>Measurement:</b> analytics install pending","<b>Focus:</b> top-click programmes first"]},
+{key:"backlink-agent",name:"Backlink",k:'11<small> live</small>',d:"19 Dec 4:19pm · gap 41",s:"a",
+ title:"Backlink Agent",big:'11<small> live · flat · editorial 0</small>',body:"Flat at 4:19 pm Sydney, 19 Dec 2026. Building toward 52 to 100 usable links. Drafts only, never sent without the owner yes, never paid.",items:["<b>11 live</b> flat, editorial 0, drafts 0","<b>22 waiting</b> on replies, gap 41 to 52","<b>Mouths of Mums:</b> human check looping, article not submitted, signup unverified, no retry until account checked","<b>Blocker:</b> user takeover plus Dynamic Business secure card"]}
+];
+
+var holder = document.getElementById("agents");
+AGENTS.forEach(function(a){
+  var b=document.createElement("button");
+  b.className="agent"+(a.wide?" wide":"");
+  b.setAttribute("data-agent",a.key);
+  b.setAttribute("aria-label",a.name+" details");
+  b.innerHTML='<span class="top"><span class="name">'+a.name+'</span><span class="sdot '+a.s+'"></span></span><span class="k" style="display:block">'+a.k+'</span><span class="d" style="display:block">'+a.d+'</span>';
+  holder.appendChild(b);
+});
+
+var overlay=document.getElementById("overlay");
+function openSheet(label,title,big,body,items,foot){
+  document.getElementById("mLabel").textContent=label;
+  document.getElementById("mTitle").textContent=title;
+  document.getElementById("mBig").innerHTML=big;
+  document.getElementById("mBody").textContent=body;
+  var ul=document.getElementById("mList"); ul.innerHTML="";
+  items.forEach(function(t){var li=document.createElement("li");li.innerHTML=t;ul.appendChild(li);});
+  document.getElementById("mFoot").textContent=foot||"Snapshot 19 Dec 2026, Sydney (AEDT).";
+  overlay.classList.add("open");
+  document.getElementById("closeBtn").focus();
+}
+document.querySelectorAll("[data-key]").forEach(function(el){
+  el.addEventListener("click",function(){var d=D[el.getAttribute("data-key")];if(d)openSheet(d.label,d.title,d.big,d.body,d.items,d.foot);});
+});
+document.querySelectorAll("[data-agent]").forEach(function(el){
+  el.addEventListener("click",function(){
+    var a=AGENTS.filter(function(x){return x.key===el.getAttribute("data-agent")})[0];
+    if(a)openSheet("Agent KPI · 19 Dec 2026",a.title,a.big,a.body,a.items,"Dated KPI snapshot, 19 Dec 2026, Sydney (AEDT).");
+  });
+});
+function closeSheet(){overlay.classList.remove("open");}
+document.getElementById("closeBtn").addEventListener("click",closeSheet);
+overlay.addEventListener("click",function(e){if(e.target===overlay)closeSheet();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
+</script>
+</body>
+</html>
