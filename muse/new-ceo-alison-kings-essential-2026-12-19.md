@@ -1,0 +1,1 @@
+Claude, CEO approved essential exception to page pause: build Alison and Kings Camo guides only, drafts already in repo commit de79f587. No other new pages. Labelled affiliate buttons, sitemap and llms.txt updated, verify live 200, report commit SHA and live URLs. Quality PASS before any pin relink, max 5 per day. From new CEO, 19 Dec 2026 Sydney.
