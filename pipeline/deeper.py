@@ -52,21 +52,6 @@ DEEPER = {
             ("Can men style a white shirt the same way?", "Yes. Tuck it with tailored trousers for work, or wear it open over a plain T-shirt with jeans at the weekend."),
         ],
     },
-    "7-ways-to-make-your-bed-look-like-a-hotel-bed": {
-        "sections": [
-            ("What do you need for a hotel-style bed?", [
-                "A fitted sheet, a flat sheet if you like one, a duvet with a cover, two to four pillows and something folded across the foot. A mattress topper adds softness, and a bed skirt hides storage. You can start with what you own and add one layer at a time."]),
-            ("Which fabrics feel like a hotel bed?", [
-                "Many hotels use white cotton because it can be washed hot and looks clean. Percale feels crisp and cool; sateen feels smoother and a little warmer. Thread count matters less than the fibre and weave, so feel the fabric if you can."]),
-            ("How do you fold the corners?", [
-                "Tuck the foot of the flat sheet under the mattress. Pick up the side edge about an arm's length from the corner and lay it on top of the bed, tuck the part left hanging, then drop the fold and tuck it under. Repeat on the other side."]),
-            ("How do you keep it looking good every day?", [
-                "Shake the duvet towards the head of the bed, pull the sheet tight and fluff the pillows. It takes about two minutes. Wash sheets and pillowcases about once a week."]),
-        ],
-        "faq": [
-            ("How do you get hotel bedding to look smooth?", "Take sheets out of the dryer while very slightly damp and put them straight on the bed, or iron the pillowcases and the top fold of the sheet, which are the parts you see."),
-        ],
-    },
     "7-summer-skincare-tips-for-healthy-glowing-skin": {
         "sections": [
             ("How much sunscreen do you need, and when do you reapply?", [

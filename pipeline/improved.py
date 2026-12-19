@@ -227,3 +227,45 @@ EXTRA = {
         "related": ["7-hair-washing-mistakes-that-damage-your-hair", "7-hair-products-for-every-hair-type", "7-ways-to-style-curly-hair"],
     },
 }
+
+
+# Hotel bed guide, rewritten 19 December 2026. Sizes: KAS Australia and Linen House size guides. Weaves: Sleep Foundation.
+EXTRA["7-ways-to-make-your-bed-look-like-a-hotel-bed"] = {
+    "sections": [
+        ("How do hotels make beds look so crisp?", [
+            "Mostly through order and tension. Each layer is pulled flat before the next one goes on, the corners are folded and tucked, and there's very little loose fabric left to wrinkle. White cotton helps the effect because creases and colours don't compete with the shape.",
+            "You don't need a new set to try it. Make the bed you own with more care first, then add the one layer you're missing."]),
+        ("How do you make the bed, step by step?", [
+            "Smooth the mattress protector, then the fitted sheet, working from the centre outwards. Lay the flat sheet with its finished side facing down, so the right side shows when you fold it back.",
+            "Spread the quilt and shake it until the filling sits evenly. Turn the top back by about 30 cm, or whatever looks balanced on your bed. Stand the large pillows against the headboard, put the sleeping pillows in front and lay a folded throw across the foot."]),
+        ("Should the sheets be tucked in or left loose?", [
+            "Tuck the flat sheet for the hotel look. It takes a little longer, and some sleepers hate having their feet held down. If that's you, tuck only the sides near the foot or leave the flat sheet out."]),
+        ("How do you fold the corners?", [
+            "Tuck the foot of the flat sheet under the mattress. Pick up the side edge about an arm's length from the corner and lay it on top of the bed. Tuck the part left hanging, drop the fold and tuck that under too. Repeat on the other side."]),
+        ("What size quilt cover gives the hotel drape?", [
+            "The Australian size guides from KAS and Linen House list a queen mattress at 153 x 203 cm and a queen quilt cover at 210 x 210 cm, which leaves about 28 cm hanging on each side. A king cover is 245 x 210 cm. On a queen mattress it leaves about 46 cm a side, so it looks fuller but weighs more and can reach for the floor on a low bed.",
+            "For other beds, the usual quilt cover sizes are 140 x 210 cm for a single, 180 x 210 cm for a double and 245 x 210 cm for a king, whose mattress is 183 x 203 cm. Countries use different sizes under the same names, so measure your mattress and read the packet."]),
+        ("How many pillows does a hotel bed need?", [
+            "Two on a single or double looks tidy. A queen or king can take four: two large square ones at the back and two sleeping pillows in front. In Australia a standard pillowcase is 48 x 73 cm and a European one is 65 x 65 cm. Every extra pillow has to go somewhere at night, so stop when it becomes a chore."]),
+        ("Which fabrics feel like a hotel bed?", [
+            "Cotton percale is the usual choice for a crisp, cool finish. It's a plain one-over, one-under weave, and Sleep Foundation notes most percale sheets have a thread count of at least 200. Cotton sateen feels silkier, has a slight shine and tends to hold more warmth. A very high thread count doesn't fix a fibre or weave you don't like."]),
+        ("How do you keep it looking good every day?", [
+            "Shake the quilt towards the head of the bed, pull the sheet tight and fluff the pillows. It takes a couple of minutes. White shows every mark, so wash sheets and pillowcases about once a week and follow the care label."]),
+    ],
+    "table": (("Order", "Layer", "What it does", "Queen bed note (Australian sizes)"), [
+        ("1", "Mattress protector", "Keeps the mattress clean", "For a 153 x 203 cm mattress"),
+        ("2", "Topper (optional)", "Adds softness", "Check the fitted sheet is deep enough for both"),
+        ("3", "Fitted sheet", "Gives a flat base", "Match the mattress depth as well as the size"),
+        ("4", "Flat sheet (optional)", "Makes the folded-back edge", "Tuck the foot and corners"),
+        ("5", "Quilt in its cover", "Warmth and shape", "210 x 210 cm, or 245 x 210 cm for a deeper drape"),
+        ("6", "Pillows", "Height at the head", "European 65 x 65 cm behind, standard 48 x 73 cm in front"),
+        ("7", "Folded throw", "Finishes the foot", "Fold in thirds across the lower end"),
+    ]),
+    "faq": [
+        ("Why do hotel beds feel better?", "Freshly washed linen, a smooth tight base and a mattress that suits you all play a part. Making your own bed well changes the look more than the mattress underneath."),
+        ("Do I need a bed skirt for the hotel look?", "No. It hides legs and storage boxes, which helps on a high frame. A neat platform bed doesn't need one."),
+        ("Do I need a flat sheet?", "No. A fitted sheet and a quilt cover are enough. A flat sheet gives the folded-back edge and adds one more thing to wash."),
+        ("How often should bedding be washed?", "About once a week for sheets and pillowcases is a common habit. Quilts and protectors need it less often, so go by their care labels."),
+    ],
+    "related": ["7-steps-to-style-a-duvet-cover-like-a-luxury-hotel", "6-pillow-arrangements-for-a-styled-bed", "7-ways-to-keep-white-bedding-bright"],
+}

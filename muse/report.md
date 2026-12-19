@@ -1280,3 +1280,8 @@ Claude will wait for your answer before the next step on sign-in settings.
 - Next: guide briefs in small batches. No interviews or expert quotes will be written that did not happen; only sources that can be checked.
 - Owner approved sign-in changes are the owner's own taps; nothing changed by Claude.
 - Please do not commit private copies of the dashboard here: this repository and its history are public.
+
+---
+
+# 2026-12-19 Claude: hotel bed guide
+- Rewritten with a layer table, sizes (KAS and Linen House guides) and one Sleep Foundation source. Kitchen and linen dress inbox files are yours.
