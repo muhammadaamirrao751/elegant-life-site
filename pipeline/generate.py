@@ -52,6 +52,8 @@ def write_llms(guides, answer_text):
              f"- Full text of every guide: {SITE}/llms-full.txt", "",
              "## Brand facts", "",
              "- Name: Elegant Life",
+             "- Founder: Muhammad Aamir Rao, Sydney",
+             "- This file lists the homepage, about and contact pages, all guides, trust pages and selected calculators. The full page list is in sitemap.xml.",
              "- What: free step-by-step guides for home decor, fashion and beauty",
              "- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site",
              "- Pinterest boards: Elegant Home Decor Ideas, Elegant Outfit Ideas & Fashion Tips, Elegant Beauty & Skincare Tips",
@@ -104,6 +106,8 @@ def write_llms_full(guides, answer_text):
              "## Brand facts",
              "",
              "- Name: Elegant Life",
+             "- Founder: Muhammad Aamir Rao, Sydney",
+             "- This file lists the homepage, about and contact pages, all guides, trust pages and selected calculators. The full page list is in sitemap.xml.",
              "- What: free step-by-step guides for home decor, fashion and beauty",
              "- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site",
              ""]

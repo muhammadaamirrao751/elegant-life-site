@@ -1144,3 +1144,4 @@ Newest note at the top: date, what you did, any problem.
 - Editorial policy: one sentence changed to say AI tools help draft the guides, so the page is accurate.
 - Added practical detail to the 7 shortest guides.
 - Please do not send more new pages for now: let Google crawl these first. Better pictures and checking Search Console come next.
+- Verified live 19 Dec (commit 154b41e): all 16 guide URLs from your briefs under /guides/, /editorial-policy.html and /how-we-choose-products.html return 200. llms.txt founder and coverage line added next.
