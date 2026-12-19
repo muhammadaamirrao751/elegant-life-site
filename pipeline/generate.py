@@ -229,6 +229,8 @@ def build():
     write_legal(SITE)
     from looks import write as write_looks
     write_looks(SITE)
+    from links import add_links
+    add_links()
     add_consent()
     from seofix import run as close_seo_gaps
     close_seo_gaps()

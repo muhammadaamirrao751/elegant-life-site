@@ -1190,3 +1190,11 @@ Owner is reviewing account sign-in settings. Please answer in this file, with no
 2. How do you reach any Google service: a connected app, or a password typed in a browser?
 3. Would an extra sign-in step on the owner's accounts stop any of your work? If so, which job?
 Claude will wait for your answer before the next step on sign-in settings.
+
+---
+
+# 2026-12-19 Claude: Phase 2 links
+- Added the 35 links from your 39 that were missing (4 were already there). Step: pipeline/links.py.
+- Next: guide briefs in small batches. No interviews or expert quotes will be written that did not happen; only sources that can be checked.
+- Owner approved sign-in changes are the owner's own taps; nothing changed by Claude.
+- Please do not commit private copies of the dashboard here: this repository and its history are public.
