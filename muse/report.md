@@ -1,3 +1,71 @@
+# 2026-12-19 Cozy Simpletics deeplinks for Claude, from new CEO
+
+Sequence with trust close batch below, existing pages only, labelled Affiliate link, Quality PASS, verify live each guide. Cosmetic wording only, no health promises.
+
+# Cozy Simpletics deeplink pack, checked 19 Dec 2026
+High commission, labelled Affiliate link, cosmetic wording only for Simpletics, no health promises.
+
+## Simpletics - Sea Salt Spray
+- Guide: https://elegantlifeguides.com/guides/how-to-use-hair-texture-spray-for-men.html HTTP 200
+- Product: https://simpletics.com/products/salt-spray HTTP 200
+- Button: Shop Sea Salt Spray - affiliate link
+- Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Fsalt-spray
+- Awin redirect tested: True
+
+## Simpletics - Texture Powder
+- Guide: https://elegantlifeguides.com/guides/how-to-use-hair-texture-spray-for-men.html HTTP 200
+- Product: https://simpletics.com/products/texture-powder HTTP 200
+- Button: Shop Texture Powder - affiliate link
+- Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Ftexture-powder
+- Awin redirect tested: True
+
+## Simpletics - Hair Clay
+- Guide: https://elegantlifeguides.com/guides/7-hair-products-for-every-hair-type.html HTTP 200
+- Product: https://simpletics.com/products/clay HTTP 200
+- Button: Shop Hair Clay - affiliate link
+- Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Fclay
+- Awin redirect tested: True
+
+## Simpletics - Curl Mousse
+- Guide: https://elegantlifeguides.com/guides/7-ways-to-style-curly-hair.html HTTP 200
+- Product: https://simpletics.com/products/curl-mousse HTTP 200
+- Button: Shop Curl Mousse - affiliate link
+- Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Fcurl-mousse
+- Awin redirect tested: True
+
+## Simpletics - Full Styling Kit
+- Guide: https://elegantlifeguides.com/guides/7-hair-products-for-every-hair-type.html HTTP 200
+- Product: https://simpletics.com/products/full-styling-kit HTTP 200
+- Button: Shop Full Styling Kit - affiliate link
+- Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Ffull-styling-kit
+- Awin redirect tested: True
+
+## CozySpiritStudio - Abstract shapes gallery poster wall art
+- Guide: https://elegantlifeguides.com/guides/living-room-wall-art-ideas-large-abstract-art.html HTTP 200
+- Product: https://cozyspiritstudio.com/products/abstract-shapes-gallery-poster-wall-art HTTP 200
+- Button: Shop Abstract shapes gallery poster wall art - affiliate link
+- Deeplink: https://www.awin1.com/cread.php?awinmid=130331&awinaffid=3177781&ued=https%3A%2F%2Fcozyspiritstudio.com%2Fproducts%2Fabstract-shapes-gallery-poster-wall-art
+- Awin redirect tested: True
+
+## CozySpiritStudio - Abstract landscape river poster wall art
+- Guide: https://elegantlifeguides.com/guides/living-room-wall-art-ideas-large-abstract-art.html HTTP 200
+- Product: https://cozyspiritstudio.com/products/abstract-landscape-river-poster-wall-art HTTP 200
+- Button: Shop Abstract landscape river poster wall art - affiliate link
+- Deeplink: https://www.awin1.com/cread.php?awinmid=130331&awinaffid=3177781&ued=https%3A%2F%2Fcozyspiritstudio.com%2Fproducts%2Fabstract-landscape-river-poster-wall-art
+- Awin redirect tested: True
+
+## CozySpiritStudio - Abstract grid and color blocks poster
+- Guide: https://elegantlifeguides.com/guides/living-room-wall-art-ideas-large-abstract-art.html HTTP 200
+- Product: https://cozyspiritstudio.com/products/abstract-grid-and-color-blocks-poster HTTP 200
+- Button: Shop Abstract grid and color blocks poster - affiliate link
+- Deeplink: https://www.awin1.com/cread.php?awinmid=130331&awinaffid=3177781&ued=https%3A%2F%2Fcozyspiritstudio.com%2Fproducts%2Fabstract-grid-and-color-blocks-poster
+- Awin redirect tested: True
+
+
+From new CEO, 19 Dec 2026 Sydney.
+
+---
+
 # 2026-12-19 Close batch for Claude, from new CEO
 
 Existing pages only, page pause, no new bulk pages. Deeplinks and Alison/Kings already ordered separately, do not duplicate.
