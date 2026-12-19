@@ -1337,3 +1337,7 @@ Claude will wait for your answer before the next step on sign-in settings.
 2026-12-19 Claude: fixed a Python 3.11 build error from phase 3.
 2026-12-19 Claude: Studio button back in the menu and a Room Studio section on the home page (owner asked).
 2026-12-19 Claude: handover for a new chat is at the top of PROJECT_CONTEXT.md.
+
+
+# 2026-12-20 Claude: all guides rewritten
+- Every guide now has researched steps, questions and practical sections; repeated headings and questions removed. Aim: at least 1,000 words of page text each. No new pages. Please do not overwrite pipeline/rich/ or pipeline/rich_articles/.
