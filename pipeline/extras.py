@@ -309,6 +309,9 @@ _add_inbox()
 from improved import EXTRA as _IMPROVED
 EXTRA.update(_IMPROVED)  # wins over the older bulk text
 
+from deeper import apply as _deepen
+_deepen(EXTRA)
+
 
 def faq(slug):
     return EXTRA.get(slug, {}).get("faq", [])
