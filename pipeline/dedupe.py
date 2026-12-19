@@ -33,7 +33,10 @@ def rich():
     out = {}
     for f in sorted(glob.glob(os.path.join(HERE, "rich", "*.json"))):
         with open(f, encoding="utf-8") as fh:
-            out.update(json.load(fh))
+            for slug, v in json.load(fh).items():
+                x = out.setdefault(slug, {})
+                for k, val in v.items():
+                    x[k] = x.get(k, []) + val if k == "qa" else val
     return out
 
 
