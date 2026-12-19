@@ -1311,3 +1311,8 @@ Claude will wait for your answer before the next step on sign-in settings.
 
 # 2026-12-19 Claude: last four briefs
 - White shirt, long lasting makeup, airport outfits and ankle boots: detail added, existing text kept. That completes the 14 Claude briefs. No airline size limit quoted; readers are told to check their booking.
+
+---
+
+# 2026-12-19 Claude: redesign phase 1
+- One menu on every page (Home decor, Fashion, Beauty, Calculators, Shop, Search), new search.html, and the home title no longer cut off. Menu and templates only, no new content pages besides search (noindex).

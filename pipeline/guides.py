@@ -202,13 +202,14 @@ ol.steps li:before{transition:transform .35s cubic-bezier(.2,.7,.2,1)}ol.steps l
 .card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 26px 50px -24px rgba(0,0,0,.9),0 0 40px -14px rgba(212,175,55,.35)}.card:hover img{transform:scale(1.05)}
 .shop{margin:16px 0 22px;padding:16px 18px;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:rgba(212,175,55,.07)}#shop,#deals{scroll-margin-top:16px}.shop-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.shop-links .btn{margin:0}#shop p{margin:10px 0 6px}
 .top a{transition:color .3s}.top a:hover{color:var(--gold-hi)}
+.top{flex-wrap:wrap;row-gap:0}.top nav{display:flex;flex-wrap:wrap;column-gap:1.1rem}.top .brand{font-weight:600}@media(max-width:700px){body .top{display:block;letter-spacing:.02em}body .top nav{column-gap:.25rem;font-size:.68rem}}
 @media (prefers-reduced-motion: reduce){.bar{display:none}.js .rv,.js .pic img,.js h1.rv{opacity:1!important;transform:none!important;filter:none!important;transition:none}.rule:after{display:none}ol.steps li,.card,.card img,.btn{transition:none}}
 """
 
 def page(title, desc, canonical, body, ld, image=None, prefix=""):
     ld_html = "".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>" for d in ld)
     og_img = image or f"{SITE}/assets/og.jpg"
-    shop_nav = '<a href="#shop">Shop the look</a> &nbsp; ' if 'id="shop"' in body else ""
+    shop_nav = '<a href="#shop">Shop</a>' if 'id="shop"' in body else ""
     doc = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"/>
@@ -221,9 +222,9 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <style>{CSS}</style>
 {ld_html}
 </head><body><a class="skip" href="#main">Skip to content</a><div class="wrap">
-<header class="top"><a href="{prefix}./">Elegant Life</a><span><a href="{prefix}calculators/">Calculators</a> &nbsp; {shop_nav}<a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> &nbsp; <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest →</a></span></header>
+<header class="top"><a class="brand" href="{prefix}./">Elegant Life</a><nav aria-label="Main"><a href="{prefix}topics/home-decor-ideas.html">Home decor</a><a href="{prefix}topics/fashion-style.html">Fashion</a><a href="{prefix}topics/skincare-routine.html">Beauty</a><a href="{prefix}calculators/">Calculators</a>{shop_nav}<a href="{prefix}search.html">Search</a></nav></header>
 <main id="main">{body}</main>
-<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}calculators/">Calculators</a> · <a href="{prefix}./">Home</a> · <a href="{prefix}privacy.html">Privacy</a> · <a href="{prefix}terms.html">Terms</a> · <a href="{prefix}cookies.html">Cookies</a> · <a href="{prefix}contact.html">Contact</a></footer>
+<footer>© Elegant Life · Home, fashion &amp; beauty guides · <a href="{prefix}guides/">All guides</a> · <a href="{prefix}calculators/">Calculators</a> · <a href="https://elegantlifeofficial.wordpress.com/" target="_blank" rel="noopener">Blog</a> · <a href="{PINTEREST}" target="_blank" rel="noopener">Pinterest</a> · <a href="{prefix}./">Home</a> · <a href="{prefix}privacy.html">Privacy</a> · <a href="{prefix}terms.html">Terms</a> · <a href="{prefix}cookies.html">Cookies</a> · <a href="{prefix}contact.html">Contact</a></footer>
 </div><script>(function(){{var d=document.documentElement;d.classList.add("js");var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function go(){{var sel="h1,.tldr,h2,ol.steps li,.rule,.pic,.card,.btn,.crumbs,.k,details";var els=[].slice.call(document.querySelectorAll(sel));
 var n={{}};els.forEach(function(e){{e.classList.add("rv");var p=e.parentNode;n[p]=(n[p]||0);if(e.matches("ol.steps li,.card")){{e.style.setProperty("--d",(Math.min(n[p]++,8)*0.07)+"s")}}}});
