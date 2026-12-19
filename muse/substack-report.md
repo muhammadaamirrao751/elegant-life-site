@@ -18,6 +18,5 @@ Date: 2026-12-19. PASS means the basic rules are met. A person must still read i
 ## PASS: 2026-12-18-hot-commute-outfit.md (1074 words, published)
 - Open this link by hand (answered 403): https://www.britannica.com/plant/flax
 
-## FIX: 2026-12-19-entryway-reset-before-guests.md (1026 words, draft)
-- Not allowed: 'in my experience'
+## PASS: 2026-12-19-entryway-reset-before-guests.md (1022 words, draft)
 
