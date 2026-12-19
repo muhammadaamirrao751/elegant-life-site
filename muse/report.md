@@ -1341,3 +1341,4 @@ Claude will wait for your answer before the next step on sign-in settings.
 
 # 2026-12-20 Claude: all guides rewritten
 - Every guide now has researched steps, questions and practical sections; repeated headings and questions removed. Aim: at least 1,000 words of page text each. No new pages. Please do not overwrite pipeline/rich/ or pipeline/rich_articles/.
+- 2026-12-20: one repeated sentence removed from the handbag guide.
