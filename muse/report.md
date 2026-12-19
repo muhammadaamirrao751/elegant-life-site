@@ -1,3 +1,269 @@
+# 2026-12-19 QA-003 guide pages for Claude, Quality Auditor PASS
+
+# QA-003 guide pages, 19 Dec 2026
+
+Quality Auditor PASS received with image match rule. Summer titles default primaries. Wedding wording only if pin image truly wedding formal. Rank is demand proxy, not volume. Bing 0. Cheap phrases excluded. No promises. Sitemap checked 19 Dec, 338 URLs, no exact duplicate guide for these 7. Closest live pages linked internally where relevant.
+
+Disclosure line for every page: Some links on this page are affiliate links. I may earn a commission if you buy through them, at no extra cost to you.
+
+
+## 1. Messy Bun Hairstyles for Long Hair, a Simple Tutorial
+Slug: /guides/messy-bun-hairstyles-for-long-hair.html
+Keyword evidence: messy bun hairstyles for long hair, tutorial, short hair, curly hair. 198 phrases, 132 both systems.
+
+Quick answer:
+A messy bun works when the base feels secure and a few pieces stay loose on purpose. Gather hair high, twist it into a loop, pin the ends, then pull small sections out with your fingers. It takes about three minutes once your hands know the order.
+
+Start with dry hair. A little texture helps if your hair is freshly washed and slippery. Brush it up with your fingers, not a tight brush, and tie a high ponytail.
+
+Twist the ponytail loosely. Wrap it around the tie once or twice depending on length. Leave the ends out if you want that soft finish.
+
+Pin at four points around the bun. Check the back with your phone camera. One loose pin at the nape usually causes the flop.
+
+Pull two thin pieces free near your ears. Stop there. Pulling more turns messy into undone.
+
+Short hair: use a smaller loop and extra pins at the sides. Curly hair: gather gently and let curls keep their shape inside the bun.
+
+FAQ:
+
+### How do I stop a messy bun falling down?
+Make the ponytail firm first, then pin through the bun into the base. Pins that only catch surface hair slide out.
+
+### Can short hair do a messy bun?
+Yes, with a half-up version or a small top loop. Add pins where layers escape.
+
+### Should hair be clean or second day?
+Second day hair usually grips better. Fresh hair can work with dry shampoo at the roots.
+
+### How loose should it look?
+Loose at the edges, firm at the base. If the whole bun moves when you shake your head, pin it again.
+
+Internal links: /topics/hair-care-tips.html, /guides/7-ways-to-style-curly-hair.html, /guides/7-hair-products-for-every-hair-type.html
+No affiliate button. No verified true product match.
+
+---
+
+## 2. Sweat Proof Makeup Products and a Summer Routine That Helps Makeup Last
+Slug: /guides/sweat-proof-makeup-products-summer-routine.html
+Keyword evidence: sweat proof makeup products, hacks, for summer, routine. 154 phrases, 125 both.
+
+Quick answer:
+Sweat proof makeup is really about thin layers. Moisturise lightly, use primer only where you get shiny, press foundation on in small amounts, then set the T-zone. It may help makeup last longer in heat. Nothing stops sweat completely.
+
+Skip heavy cream in the morning. Gel moisturiser sits better under makeup on a hot day.
+
+Primer goes on nose, forehead and chin if those areas shine first. Whole-face primer can pill under foundation.
+
+Use less foundation than you think. Press it in with a damp sponge. Thick layers slide sooner.
+
+Powder the T-zone only. Leave cheeks with some life. Finish with setting spray held about 20 centimetres away.
+
+Carry blotting paper. Press, do not rub. Rubbing moves everything.
+
+FAQ:
+
+### What products help makeup last in sweat?
+Light moisturiser, targeted primer, thin foundation, powder on shiny areas and setting spray. Layer order matters as much as brand.
+
+### Does setting spray really help?
+It may help support wear. It will not make makeup waterproof on its own.
+
+### Should I use powder all over?
+Usually no. Powder where shine breaks through first, often nose and forehead.
+
+### How do I fix makeup after sweating?
+Blot first, let skin cool, then press a little powder or foundation only where it has moved.
+
+Internal links: /topics/makeup-ideas.html, /guides/7-ways-to-make-your-makeup-last-all-day.html, /guides/6-easy-makeup-steps-for-beginners.html
+No affiliate button. No verified true sweat proof product match.
+
+---
+
+## 3. Tinted Brow Styling Gel, How to Use It Without Stiff Brows
+Slug: /guides/tinted-brow-styling-gel-how-to-use.html
+Keyword evidence: tinted brow styling gel, how to use tinted brow gel. 61 phrases, 50 both, thin signal exact primary.
+
+Quick answer:
+Tinted brow styling gel adds colour and hold in one pass. Wipe excess off the wand, brush brows up, then across in the direction hair grows. Two light coats look softer than one heavy coat.
+
+Start with clean, dry brows. Gel over moisturiser can turn patchy.
+
+Wipe the wand on the tube edge. The first stroke should not leave a stripe.
+
+Brush upward at the front. Then angle the wand and brush the tail outward.
+
+Fill gaps only if needed. A pencil under gel works, pencil over wet gel can clump.
+
+Check in daylight. Indoor light hides orange tones.
+
+FAQ:
+
+### How do I use tinted brow gel?
+Wipe excess off, brush up at the front, then outward along the tail. Build in thin coats.
+
+### What shade should I pick?
+Close to your brow hair colour, slightly lighter if you are between shades.
+
+### Why do my brows look stiff?
+Too much product. Wipe the wand and use less on the second coat.
+
+### Does tinted brow gel replace pencil?
+For many people yes on normal days. Sparse tails may still need pencil.
+
+Internal links: /guides/7-steps-to-shape-a-perfect-brow.html, /topics/makeup-ideas.html, /guides/6-easy-makeup-steps-for-beginners.html
+Affiliate link button: Shop brow gel options. https://www.awin1.com/cread.php?awinmid=22999&awinaffid=3177781&ued=https%3A%2F%2Fbilliondollarbeauty.com%2F Disclosure under button.
+
+---
+
+## 4. Low Ponytail Hairstyles, How to Do a Sleek Low Pony
+Slug: /guides/low-ponytail-hairstyles-how-to.html
+Keyword evidence: low ponytail how to, short hair, with bangs, wedding only if image formal. 132 phrases, 99 both.
+
+Quick answer:
+A low ponytail sits at the nape and looks calm with summer dresses. Part hair in the middle or side, smooth it back, tie low, then wrap a small section around the tie. The finish is in the smoothing, not the tie.
+
+Brush hair back and decide your part first. Changing it later leaves bumps.
+
+Use a small amount of smoothing cream on flyaways. Too much makes roots look wet.
+
+Tie at the nape, level with your ears or just below. Pull the pony gently to tighten.
+
+Wrap a thin section around the tie and pin underneath. This small step changes the whole look.
+
+With bangs, keep them forward and smooth only the sides back. Short hair may need two small ties joined into one pony.
+
+FAQ:
+
+### How low should a low ponytail sit?
+At the nape, around ear level or just below. Higher becomes a mid ponytail.
+
+### How do I stop bumps?
+Smooth in sections before tying. A fine brush over the surface helps.
+
+### Can I do a low ponytail with bangs?
+Yes. Keep bangs forward and gather the rest low.
+
+### What tie works best?
+A small elastic that matches your hair colour, covered with a wrapped section.
+
+Internal links: /guides/7-ways-to-style-a-sleek-ponytail.html, /topics/hair-care-tips.html, /guides/7-ways-to-style-curly-hair.html
+No affiliate button. No verified true product match.
+
+---
+
+## 5. Self Care Rituals, a Cooling Daily Reset for Hot Days
+Slug: /guides/self-care-rituals-cooling-daily-reset.html
+Keyword evidence: self care rituals, daily self care ritual. Cooling seed not searched as-is, 34 phrases, 30 both. Cooling angle covered on page.
+
+Quick answer:
+A daily self care ritual can be small. Cold water on your face, a shaded walk, a glass of water before your phone. On hot days, cooling down first makes the rest feel possible. Pick one ritual you will actually repeat.
+
+Start with temperature. Splash cool water, change into light clothing, open a window if air is moving.
+
+Make a cold drink and sit for five minutes. No scrolling. Boredom is part of the reset.
+
+Shower lukewarm, not icy. Pat skin dry and moisturise while skin is slightly damp.
+
+Keep the ritual at the same time each day. After lunch works for many people.
+
+If heat makes you feel unwell, stop and get medical advice. This page is routine ideas only.
+
+FAQ:
+
+### What is a simple daily self care ritual?
+One repeatable pause: cool drink, short walk, shower, or five quiet minutes at the same time daily.
+
+### How can I cool down at home?
+Shade, airflow, cool water on face and wrists, light clothing and a lukewarm shower may help you feel cooler.
+
+### How long should a ritual take?
+Five to fifteen minutes is enough if you do it most days.
+
+### What if I miss a day?
+Start again next day. A ritual that needs perfection rarely lasts.
+
+Internal links: /topics/skincare-routine.html, /guides/7-steps-for-a-relaxing-sunday-skincare-reset.html, /guides/7-summer-skincare-tips-for-healthy-glowing-skin.html
+No affiliate button. No verified true product match.
+
+---
+
+## 6. Aloe Vera Gel Skincare Routine, How to Layer It
+Slug: /guides/aloe-vera-gel-skincare-routine.html
+Keyword evidence: aloe vera gel skincare routine, diy, moisturizer for face. 198 phrases, 134 both. May help support only.
+
+Quick answer:
+Aloe vera gel can sit in a simple skincare routine after cleansing and before moisturiser. Use a pea-sized amount, let it dry, then seal with cream. It may help support a feeling of hydration. Patch test first, especially if your skin reacts easily.
+
+Cleanse gently and pat skin dry. Gel on dripping wet skin can pill.
+
+Apply a thin layer. More is not better and can feel sticky.
+
+Wait one minute. Then moisturiser. Sunscreen goes last in the morning.
+
+Use it once a day at first. Watch for itching or redness and stop if either appears.
+
+Check the label for fragrance and alcohol if your skin is sensitive. Ingredient lists vary a lot between brands.
+
+FAQ:
+
+### Where does aloe vera gel go in a routine?
+After cleansing, before moisturiser. Sunscreen is the final morning step.
+
+### Can I use aloe vera gel on my face daily?
+Many people do, but patch test first and stop if irritation appears.
+
+### Does aloe vera gel replace moisturiser?
+Usually not on dry skin. Gel adds water feel, cream helps seal it in.
+
+### What should I check on the label?
+Fragrance, alcohol and where aloe sits in the ingredient list.
+
+Internal links: /topics/skincare-routine.html, /guides/7-ingredients-for-glowing-skin.html, /guides/7-summer-skincare-tips-for-healthy-glowing-skin.html
+No affiliate button. No verified true aloe product match.
+
+---
+
+## 7. French Twist Hairstyle Tutorial for Summer Hair
+Slug: /guides/french-twist-hairstyle-tutorial.html
+Keyword evidence: french twist tutorial, with bangs, short or curly hair, wedding only if image formal. 165 phrases, 142 both.
+
+Quick answer:
+A French twist gathers hair at the back and rolls it upward into a vertical fold. It looks polished with summer dresses and keeps hair off your neck. Pins do the work, so place them into the base, not just the surface.
+
+Brush hair back and gather it low at the nape. Hold it in one hand.
+
+Twist the length upward against your head. Keep tension even so one side does not sag.
+
+Tuck ends into the fold. Pin along the seam where twist meets head.
+
+Use four to six pins depending on thickness. Cross two pins at the top for grip.
+
+Leave bangs or face pieces out if you like softness. Curly hair may need larger pins and less brushing.
+
+FAQ:
+
+### How do I do a French twist step by step?
+Gather low, twist upward, tuck ends into the fold, then pin along the seam into the base.
+
+### Can short hair do a French twist?
+Shoulder length often works. Shorter hair may need a half twist with extra pins.
+
+### How many pins do I need?
+Four to six for most hair, more if hair is thick or slippery.
+
+### Why does my twist unravel?
+Pins are catching surface hair only. Push each pin into the base fold.
+
+Internal links: /topics/hair-care-tips.html, /guides/7-ways-to-style-curly-hair.html, /guides/7-hair-products-for-every-hair-type.html
+No affiliate button. No verified true product match.
+
+---
+
+## Claude build notes
+Build all 7 in pipeline source, Article FAQPage BreadcrumbList schema matching visible text, sitemap and llms.txt included, internal links as listed, disclosure line on every page, affiliate button only on tinted brow page labelled Affiliate link. Verify each URL 200 live, title and picture match pin, summer default titles, wedding only if image formal. Then Quality Auditor PASS before relink batch, max 5 pin links a day, verify each Visit.
+
+---
+
 # 2026-12-19 Held 7 keyword evidence amendment, Quality Auditor PASS
 
 Amendment to held 7 handover commit 74589d7. Fresh Keyword Agent evidence 19 Dec 2026, both systems per seed (v2 Pinterest/Australia plus v1.11 website as-is), rank is a suggestion-agreement proxy, not volume. Bing 0 on v1.11 runs, shown honestly. Cheap phrases excluded. Quality Auditor PASS on keyword evidence.
