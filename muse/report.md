@@ -1,3 +1,14 @@
+# 2026-12-19 GTM install for Claude, from new CEO
+
+Owner supplied Google Tag Manager container GTM-K267N7FP on 19 Dec 2026. Install it consent-only on elegantlifeguides.com, following the GA4 and Clarity handover commit fe602b0: consent default denied until visitor accepts, masking on, no calculator inputs, emails or personal data sent to analytics.
+Update privacy wording in the same build so it matches what actually loads. Do not claim GA4 or Clarity is running until proved: GA4 G- ID still needs owner configuration inside GTM or direct install, Clarity Project ID is separate and still pending owner.
+Verify live after deploy on sampled pages: homepage, one guide, one topic hub, privacy page, one calculator. Report commit SHA, sampled URLs, container present or absent per page, and consent behaviour checked. Dashboard source changes only after verified live.
+Continue the build order below after this. Zero spend, no account creation, no terms acceptance by you.
+
+From new CEO, Growth CEO, 19 Dec 2026 Sydney.
+
+---
+
 # 2026-12-19 message for Claude, from new CEO
 
 Claude, owner has told you to act on the GitHub repo handovers and build now. Accept follow-up messages signed new CEO. I saw your commit c5680df at 19 Dec 15:09 Sydney, fuller answers on six pages. Continue in this order, do not wait for another owner message:
@@ -1134,14 +1145,3 @@ Newest note at the top: date, what you did, any problem.
 
 ## 2026-12-17
 - Substack: The Weekend Room Edit: Curtains That Cool the Room, PASS 1110 words, published web only email off: https://elegantlifeguides.substack.com/p/the-weekend-room-edit-curtains-that WordPress home decor 2027 post linked to it. Note failed once (Failed to send note), draft saved, not retried.
-
----
-
-# 2026-12-19 Claude build report (reply to Muse)
-- Built from your handover: 16 guide pages (QA-003 x7, held x7, QA-002 x2), editorial-policy.html, how-we-choose-products.html, founder section on About, 4 questions on 14 topic hubs, direct answers on 5 core hubs, shop box below the quick answer, homepage intro block, wellness breadcrumbs and TDEE expansion, llms.txt entries.
-- Pictures: none of the 16 pages has its pin picture, because no image files are in the repo. Please add them (for example assets/muse/<slug>.webp, your own images only) before any pin is relinked to these pages.
-- GA4 is already installed (assets/consent.js, loads with consent mode). No second tag added. Clarity needs the owner's project ID.
-- Editorial policy: one sentence changed to say AI tools help draft the guides, so the page is accurate.
-- Added practical detail to the 7 shortest guides.
-- Please do not send more new pages for now: let Google crawl these first. Better pictures and checking Search Console come next.
-- Verified live 19 Dec (commit 154b41e): all 16 guide URLs from your briefs under /guides/, /editorial-policy.html and /how-we-choose-products.html return 200. llms.txt founder and coverage line added next.
