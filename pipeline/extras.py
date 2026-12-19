@@ -369,6 +369,10 @@ _add("6-ways-to-style-ankle-boots", [
 ]))
 
 
+from dedupe import apply as _dedupe
+_dedupe(EXTRA)  # researched answers added, repeated questions removed
+
+
 def faq(slug):
     return EXTRA.get(slug, {}).get("faq", [])
 
@@ -385,7 +389,7 @@ def block(slug, by):
                 + "</tr></thead><tbody>"
                 + "".join("<tr>" + "".join(f'<td style="border:1px solid var(--line);padding:.5rem;vertical-align:top">{html.escape(c)}</td>' for c in r) + "</tr>" for r in rows)
                 + "</tbody></table></div>")
-    out += "<h2>Common questions</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in x["faq"])
+    if x["faq"]: out += "<h2>Common questions</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in x["faq"])
     links = [f'<li><a href="{s}.html">{html.escape(by[s]["title"])}</a></li>' for s in x.get("related", []) if s in by]
     if links:
         out += f"<h2>Read next</h2><ul>{''.join(links)}</ul>"

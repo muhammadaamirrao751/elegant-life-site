@@ -177,6 +177,12 @@ DETAIL.update(_D3)
 MORE.update(_M3)
 
 
+from dedupe import rich as _rich
+for _slug, _v in _rich().items():
+    if _v.get("steps"):
+        DETAIL[_slug] = {"intro": _v.get("intro", []), "steps": _v["steps"]}
+
+
 def apply(extra):
     for slug, sections in MORE.items():
         x = extra.get(slug)
