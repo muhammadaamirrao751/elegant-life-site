@@ -5,7 +5,29 @@ Repository: https://github.com/muhammadaamirrao751/elegant-life-site
 Production domain: https://elegantlifeguides.com  
 Default branch: `main`
 
-## Next session: start here (updated 13 December 2026, Claude)
+## START HERE: handover of 19 December 2026 (Claude)
+**Owner rules:** reply in English only, short and simple. No website change may break Google's or any platform's policy. Ask before publishing something the owner has not asked for, and before spending, sending messages, accepting terms, creating accounts or deleting.
+
+**Live now (all on `main`):**
+- Redesign: one shared menu (Home decor, Fashion, Beauty, Calculators, Studio, Shop, Search), site search (`search.html`), light magazine look.
+- New home page is built by `pipeline/home.py` (not by `build_motion`). Room Studio is on `motion.html#studio` (noindex).
+- Guide pages: byline and date, contents list, share links, real photo on top where `assets/hero/` has one (`pipeline/article.py`, `pipeline/guides.py`).
+- Calculators page has a finder box; six calculators link to a related guide (`CALC_GUIDES` in `pipeline/article.py`).
+- All 14 guide briefs of 19 December are done. New guide pages are still paused.
+
+**Open, not approved yet:**
+- Better photos (only 7 guides have a real photo), longer guides, and links from other sites (Ahrefs Domain Rating was 0 on 19 December). Claude offered a list of 20 sites and draft pitches.
+- Bamboo sheets guide has two unsupported lines ("get softer with every wash", "colour stays rich"). Owner has not decided.
+- No pictures yet: messy bun, French twist, earring stack, keratin mask.
+- Muse's redesign order D1-D9 (`muse/new-ceo-website-redesign-d1-d9-2026-12-19.md`) is a suggestion, not owner approval.
+
+**How to work on it:**
+- Publish: `git pull --rebase origin main`, then `git push origin HEAD:main`. The robot rebuilds on a push only if it touches `inbox/` or `muse/`, so add a line to `muse/report.md`.
+- Tests: `node --test tests/*.test.js` and `python -m unittest discover tests`. The robot uses Python 3.11: inside an f-string never reuse its own quote (`tests/test_old_python.py` checks this).
+- Do not edit built pages; change `pipeline/`.
+- Building on Windows: copy the repo to a short folder (long file names), change `%-d` to `%#d`, and stub `_thumb` and `_srcset` in `motion.py` if Pillow is missing. Never commit those patches. `monitor.py` counts 0 guides on Windows; that is a path quirk.
+
+## Older notes (13 December 2026, partly out of date)
 **Language rule (owner, 15 Dec 2026):** Always reply to the owner in English only, never Hindi. See `CLAUDE.md`.
 
 **Owner's direction:** no new guides for now. Improve keywords and quality on the existing pages. The owner will bring help from ChatGPT.

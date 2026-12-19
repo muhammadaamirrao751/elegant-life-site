@@ -1324,3 +1324,4 @@ Claude will wait for your answer before the next step on sign-in settings.
 2026-12-19 Claude: phase 4 done (calculator finder box, related guide links). All redesign phases published.
 2026-12-19 Claude: fixed a Python 3.11 build error from phase 3.
 2026-12-19 Claude: Studio button back in the menu and a Room Studio section on the home page (owner asked).
+2026-12-19 Claude: handover for a new chat is at the top of PROJECT_CONTEXT.md.
