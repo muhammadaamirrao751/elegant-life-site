@@ -11736,5 +11736,92 @@
    }
   ],
   "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShyBF0FPJvJm6kExfZ7EphEJ41lkuFUjEIjkrDq5d_RCjYjf",
+  "cat": "fashion",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShyBF0FPJvJm6kExfZ7EphEJ41lkuFUjEIjkrDq5d_RCjYjf/",
+  "image": "assets/pins/741a202fc100/cover.webp",
+  "alt": "Work Outfits for Women in 2027 Don't Need a Full Suit \u2014 guide cover",
+  "tag": "Elegant Fashion \u00b7 076",
+  "title": "Work Outfits for Women in 2027 Don't Need a Full Suit",
+  "raw": "Work outfits for women in 2027 don't need a full suit. Camel wide-leg trousers with a white shirt tucked in will carry most office days. A charcoal blazer over cream knit feels sharper for meetings. For Friday, an olive satin skirt with a black knit top still reads professional. These work outfit ideas women can repeat weekly rely on fit at the waist and clean shoes. Pick one formula and rotate the top.",
+  "meta_html": "Camel wide-leg trousers with a white shirt tucked in will carry most office days.",
+  "plate": "assets/pins/741a202fc100/plate.webp",
+  "items": [
+   {
+    "r": [
+     246,
+     81,
+     519,
+     1111
+    ],
+    "src": "assets/pins/741a202fc100/cut0.webp",
+    "ox": 377,
+    "oy": 747,
+    "rot": 0.77,
+    "s": 1.44,
+    "delay": 0.0,
+    "k": 0.009,
+    "c": 0.12,
+    "sway": 0
+   },
+   [
+    295,
+    428,
+    395,
+    476
+   ]
+  ],
+  "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShxIz4vKAq4FArW1SJteYjeYctr7xz1s46Lyr21Mi7smYoEk",
+  "cat": "fashion",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShxIz4vKAq4FArW1SJteYjeYctr7xz1s46Lyr21Mi7smYoEk/",
+  "image": "assets/pins/7d28ab71761b/cover.webp",
+  "alt": "Satin Dress Outfit Ideas for Evening Wear Come Down to Colour and Drape \u2014 guide cover",
+  "tag": "Elegant Fashion \u00b7 077",
+  "title": "Satin Dress Outfit Ideas for Evening Wear Come Down to Colour and Drape",
+  "raw": "Satin dress outfit ideas for evening wear come down to colour and drape. Emerald with a cowl neckline suits a hotel lobby entrance, champagne slip satin catches terrace light at dusk, and a burgundy wrap shape gives you sleeves and structure when you want more coverage. Keep heels simple. The fabric is already doing plenty.",
+  "meta_html": "Emerald with a cowl neckline suits a hotel lobby entrance, champagne slip satin catches terrace light at dusk, and a burgundy wrap shape gives you sleeves and structure when you want more coverage.",
+  "plate": "assets/pins/7d28ab71761b/plate.webp",
+  "items": [
+   {
+    "r": [
+     54,
+     0,
+     227,
+     692
+    ],
+    "src": "assets/pins/7d28ab71761b/cut0.webp",
+    "ox": -550,
+    "oy": -521,
+    "rot": 0.25,
+    "s": 1.44,
+    "delay": 0.0,
+    "k": 0.013,
+    "c": 0.12,
+    "sway": 0
+   },
+   {
+    "r": [
+     230,
+     39,
+     523,
+     1129
+    ],
+    "src": "assets/pins/7d28ab71761b/cut1.webp",
+    "ox": 99,
+    "oy": 545,
+    "rot": -0.79,
+    "s": 1.57,
+    "delay": 0.16,
+    "k": 0.009,
+    "c": 0.12,
+    "sway": 0
+   }
+  ],
+  "source": "auto"
  }
 ]
