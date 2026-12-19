@@ -328,3 +328,109 @@ EXTRA["6-reasons-bamboo-sheets-feel-so-soft"] = {
     ],
     "related": ["6-sheet-fabrics-to-know-for-better-sleep", "7-ways-to-sleep-cooler-on-hot-nights", "7-guest-bedroom-ideas-that-feel-like-a-hotel"],
 }
+
+
+# Four bedroom guides, rewritten 19 December 2026. Sizes: KAS Australia and Linen House. Weaves: Sleep Foundation. Light colour: ENERGY STAR.
+EXTRA["6-sheet-fabrics-to-know-for-better-sleep"] = {
+    "sections": [
+        ("What is the best sheet fabric for hot sleepers?", [
+            "Try cotton percale or linen first. Both let air move, though they feel nothing alike. Your room temperature, quilt and sleepwear matter as much as the sheet, so changing only one may not be enough."]),
+        ("Percale or sateen: which should you choose?", [
+            "Both are weaves, usually sold in cotton. Percale goes one over, one under and feels crisp and matte. Sateen leaves longer threads on the surface, so it feels silkier, shines a little and tends to hold more warmth. Pick percale if you wake up hot and sateen if you like a smooth, draped bed."]),
+        ("What thread count matters?", [
+            "Less than the label suggests. Sleep Foundation notes most percale sheets have a thread count of at least 200. Beyond a sensible weave, the fibre and finish change the feel more than a big number does."]),
+        ("Which sheets are easiest to wash and dry?", [
+            "Cotton percale is usually the least fussy. Linen is hard-wearing but creases. Viscose and lyocell often ask for a gentle cycle and less heat, and thick flannel takes longest to dry. The care label wins over any general rule."]),
+        ("What should you check on the label?", [
+            "Read the fibre content first, because sateen and percale describe a weave, not a fibre. Fabric sold as bamboo is usually viscose or lyocell made from bamboo pulp. Check the fitted sheet depth against your mattress too."]),
+    ],
+    "table": (("Fabric", "Feel", "Warmth", "Care", "Suits"), [
+        ("Cotton percale", "Crisp, matte", "Cool to medium", "Easy", "Hot sleepers"),
+        ("Cotton sateen", "Smooth, soft shine", "Medium", "Follow the label", "A dressed-up bed"),
+        ("Linen", "Textured, airy", "Cool", "Creases", "Warm weather"),
+        ("Bamboo viscose or lyocell", "Silky, drapey", "Varies with weight", "Often gentle wash", "A soft feel"),
+        ("Tencel lyocell", "Smooth, fluid", "Varies with weight", "Often gentle wash", "Less creasing"),
+        ("Cotton flannel", "Brushed, soft", "Warm", "Slow to dry", "Cold nights"),
+    ]),
+    "faq": [
+        ("Are linen sheets rough at first?", "They can feel firm when new. Many people find they soften with washing."),
+        ("Do high thread count sheets last longer?", "Not on their own. Yarn quality, weave and washing habits matter more."),
+        ("What sheets suit cold sleepers?", "Flannel is the warm choice, and sateen is a middle ground."),
+        ("What size sheets do I need in Australia?", "Common mattress sizes are single 92 by 188 cm, double 138 by 188 cm, queen 153 by 203 cm and king 183 by 203 cm. Measure your mattress and its depth, as brands differ."),
+    ],
+    "related": ["6-reasons-bamboo-sheets-feel-so-soft", "7-ways-to-sleep-cooler-on-hot-nights", "6-ways-to-make-a-cozy-winter-bed"],
+}
+EXTRA["7-neutral-bedding-ideas-for-a-calm-bedroom"] = {
+    "sections": [
+        ("How do you make neutral bedding look layered?", [
+            "Change the texture more than the colour. Put a smooth cotton cover next to a waffle throw, a linen cushion and something knitted. Three or four textures are plenty; after that the bed starts to look busy.",
+            "The version that fails is one flat beige on everything, from wall to sheet. Nothing has an edge, so the bed disappears. Step one layer darker, such as a taupe throw on cream."]),
+        ("What colours count as neutral for bedding?", [
+            "White, ivory, cream, oat, stone, beige, taupe, greige and soft grey all work. Keep them mostly warm or mostly cool. Warm white suits beige and taupe, while bright white suits grey."]),
+        ("How do you stop white bedding looking stark?", [
+            "Add wood, a warm throw and softer lamp light. ENERGY STAR describes warm light as about 2700 to 3000 kelvin, and bulbs show this number on the packet. A lower number looks warmer."]),
+    ],
+    "table": (("Your room's light", "Neutrals to try", "Texture to add"), [
+        ("Cool or shaded", "Ivory, oat, warm beige", "Chunky knit or waffle"),
+        ("Bright and sunny", "Stone, greige, soft grey", "Washed linen"),
+        ("Mostly lamps at night", "Cream, taupe", "Velvet cushion"),
+    ]),
+    "faq": [
+        ("Is grey bedding dated?", "That depends on your room and taste. If grey feels cold, add cream and wood before replacing it."),
+        ("Can you mix warm and cool neutrals?", "Yes, if one leads. Repeat the smaller shade at least twice so it looks chosen."),
+        ("What wall colour suits neutral bedding?", "A shade lighter or darker than the bedding gives it an outline. Test a patch and look at it morning and night."),
+        ("Is white bedding hard to keep clean?", "It shows marks, so it needs regular washing. Follow the care label."),
+    ],
+    "related": ["6-bedding-colours-that-make-a-bedroom-feel-calm", "7-bedroom-rules-for-a-calm-room", "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom"],
+}
+EXTRA["6-pillow-arrangements-for-a-styled-bed"] = {
+    "sections": [
+        ("How many pillows do you need to style a bed?", [
+            "Fewer than the photos suggest. Sleeping pillows plus one long cushion is enough for a neat look. Add large square pillows behind for a fuller hotel style. The table gives a starting point for each size."]),
+        ("What size pillows and cushions should you use?", [
+            "The Australian size guides from KAS and Linen House list a European pillowcase at 65 x 65 cm, and Linen House lists a standard one at 48 x 73 cm. A long lumbar cushion of roughly 30 x 60 cm sits well in front. Other countries use different sizes, so measure what you own."]),
+        ("What order do pillows go in?", [
+            "Largest at the back against the headboard, then sleeping pillows, then one or two smaller cushions in front."]),
+        ("How do you get the two minute version?", [
+            "Stand the sleeping pillows up and place one long cushion in front. That's it. Cushions have to come off every night, so give them a basket or bench instead of the floor."]),
+    ],
+    "table": (("Bed", "At the back", "In the middle", "In front"), [
+        ("Single", "1 European (optional)", "1 standard", "1 small cushion"),
+        ("Double", "2 European (optional)", "2 standard", "1 long cushion"),
+        ("Queen", "2 European", "2 standard", "1 long cushion"),
+        ("King", "3 European", "2 king or standard", "1 long cushion"),
+    ]),
+    "faq": [
+        ("Are too many pillows impractical?", "Yes, if moving them annoys you. Cut back until making the bed is easy."),
+        ("Should pillow shams match the duvet?", "No. A related shade or a different texture looks relaxed."),
+        ("How do you store extra cushions at night?", "A blanket basket, a bench at the foot of the bed or a chair all work."),
+        ("How do you keep pillows looking plump?", "Fluff them each morning and use an insert slightly larger than the cover."),
+    ],
+    "related": ["6-ways-to-make-a-cozy-winter-bed", "7-ways-to-make-your-bed-look-like-a-hotel-bed", "5-bedroom-mistakes-that-ruin-your-sleep-space"],
+}
+EXTRA["7-guest-bedroom-ideas-that-feel-like-a-hotel"] = {
+    "sections": [
+        ("What do guests need in a spare bedroom?", [
+            "Start with what they'd otherwise have to ask for: clean bedding, a towel, water, a way to charge a phone, a light they can reach from bed and somewhere to put a bag. Flowers and notes are lovely, but they come after these."]),
+        ("How do you make a guest bed comfortable?", [
+            "Wash the bedding, offer two pillows of different firmness if you have them and leave a spare blanket in sight. Sleep in the room once yourself. You'll notice the sagging pillow or the street light quickly."]),
+        ("What should go on a guest bedside table?", [
+            "A lamp, a glass or carafe of water, a charger and space left empty for their glasses and phone. Add the Wi-Fi details on a small card."]),
+        ("How do you make a small guest room feel bigger?", [
+            "Use hooks instead of a large wardrobe, one bedside table and a folding luggage rack. Clear one shelf or drawer. Where you can, keep about 60 cm to walk beside the bed."]),
+    ],
+    "table": (("Area", "Must have", "Nice to have"), [
+        ("Bed", "Clean sheets, two pillows, spare blanket", "A second pillow type"),
+        ("Light", "A lamp within reach", "A night light on the way to the bathroom"),
+        ("Storage", "Hooks and a place for a bag", "Luggage rack, empty drawer"),
+        ("Bathroom", "A bath towel and hand towel each", "Spare toothbrush and soap"),
+        ("Extras", "Water and a charger", "Flowers, a short welcome note"),
+    ]),
+    "faq": [
+        ("Should guests get new pillows?", "Not necessarily. Clean pillows that still spring back are fine. Replace flat or stained ones."),
+        ("How many towels per guest?", "One bath towel and one hand towel is a sensible start for a short stay."),
+        ("What if the guest room is also an office?", "Clear the desk, box up work papers and switch off blinking devices before they arrive."),
+        ("How often should spare bedding be washed?", "After each guest, and again before a visit if it has been stored a while."),
+    ],
+    "related": ["7-ways-to-make-a-small-bathroom-feel-like-a-hotel", "6-bedding-colours-that-make-a-bedroom-feel-calm", "7-linen-bedding-ideas-for-a-luxury-hotel-bedroom"],
+}

@@ -1290,3 +1290,8 @@ Claude will wait for your answer before the next step on sign-in settings.
 
 # 2026-12-19 Claude: sleep cooler and bamboo sheets
 - Both rewritten with a table each. Sources: Sleep Foundation, CHOICE, US FTC. Note for pins: most bamboo fabric is rayon, so avoid eco or skin claims about it.
+
+---
+
+# 2026-12-19 Claude: four more bedroom guides
+- Sheet fabrics, neutral bedding, pillow arrangements and guest bedroom rewritten with a table each. That finishes the bedding briefs (5 to 11).
