@@ -1,3 +1,265 @@
+# 2026-12-19 topic hub FAQs remaining 14, needs_owner for Claude
+
+Owner choice: topic hub FAQs first, trust pages after. Trust pages not started.
+
+Verified live 19 Dec 2026: sitemap 338 pages, topic hubs 19 total. Core 5 hubs bathroom-ideas, bedroom-ideas, fashion-style, living-room-ideas, skincare-routine each show FAQPage with 6 questions, 6 question headings, visible text matching schema 6 of 6, invalid JSON-LD 0 across all 19 topic pages.
+Remaining 14 hubs show FAQPage 0 and question headings 0. Exact copy below: 4 questions per hub, answers 40 to 70 words, Australian spelling, no health promises, no invented prices.
+
+needs_owner: Claude add the 14 slug keys below to FAQ dict in pipeline/topics.py, exact wording. Existing write() renders Common questions and FAQPage from the same dict. Do not edit built HTML by hand. Rebuild and verify live.
+Acceptance: topics FAQ schema 19 of 19, question headings 19 of 19, each remaining hub 4 visible questions, invalid JSON-LD 0, visible matches schema word for word, core 5 unchanged at 6 each. Dedicated agent reruns crawl and rescores on live evidence only.
+
+## bedding-ideas
+URL: https://elegantlifeguides.com/topics/bedding-ideas.html
+
+### What bedding colours suit a small bedroom?
+Soft white, warm cream and pale grey usually keep a small bedroom feeling open, especially when curtains and walls stay in the same family. You don't need everything matching. Add one deeper colour through a throw or cushion, then stop. Too many strong colours on the bed can make the room feel busy from the doorway.
+
+
+### How do I choose the right fitted sheet size?
+Measure the mattress length, width and depth before you order, then check those three numbers against the sheet label. Depth is the one people forget. A sheet that is too shallow pops off at the corners, while extra fabric bunches under your back. Australian queen and king sizes also differ from overseas sizes, so don't guess.
+
+
+### What bedding feels coolest in an Australian summer?
+Cotton percale and linen usually feel cooler than sateen because the weave lets more air through. Keep the doona light or swap it for a cotton coverlet on hot nights. A fan moving air across the bed helps too. If you wake up sweating, remove one layer before blaming the sheet fabric alone.
+
+
+### How many layers does a bed need to look finished?
+Most beds look finished with sheets, one doona or quilt, and a throw folded across the foot. Pillows matter as much as layers. Two sleeping pillows plus one or two cushions is plenty for a queen bed. If you have to move a pile onto the floor every night, the styling has gone too far.
+
+## christmas-decor-ideas
+URL: https://elegantlifeguides.com/topics/christmas-decor-ideas.html
+
+### When should Christmas decorations go up in Australia?
+Many Australian homes put the tree up in late November or on 1 December, but there is no fixed rule. If you host early parties, decorate before the first one. In a small home, waiting until mid December keeps the room usable for longer. Take photos of last year's layout so setup is faster this time.
+
+
+### How can I decorate for Christmas on a budget?
+Start with what you own and change the colour story using ribbon, paper stars and greenery from the garden where it's safe to cut. One tree, warm lights and a table runner can carry a whole room. Skip matching sets for every surface. Spend on lights you will reuse, not on ornaments that break in storage.
+
+
+### What Christmas decor works in a rental?
+Choose pieces that stand, lean or hang from removable hooks rated for the weight, and check your lease before using anything sticky on paint. A slim tree, battery lights and a wreath on a door hanger give the full effect without holes. Keep cords off walkways, especially where kids and pets run through.
+
+
+### How do I make outdoor Christmas lights look tidy?
+Measure the fence or eave line first, then buy or join lights to that length so spare cable doesn't sag in loops. Keep one warm white tone across the front of the house. It looks calmer than mixed colours. Use outdoor rated lights and connections, and turn them off when you go to bed.
+
+## diy-home-decor-ideas
+URL: https://elegantlifeguides.com/topics/diy-home-decor-ideas.html
+
+### What DIY home decor can a beginner finish in a weekend?
+Painted picture frames, a fabric covered pinboard, labelled storage boxes and a simple cushion cover are realistic weekend jobs. Pick one and finish it properly, including drying time. A half painted chair in the corner helps nobody. Measure twice, buy a little extra material, and keep the receipt until the project is done.
+
+
+### How can I update old furniture without spending much?
+Clean it first, tighten loose screws, then test paint or stain on a hidden patch. Changing handles can make a plain drawer unit look deliberate for very little money. Don't sand old painted furniture without checking what the paint might contain. If the piece wobbles after tightening, fix the structure before decorating it.
+
+
+### What recycled materials work well for home decor?
+Glass jars make good vases and storage, timber offcuts can become shelves or picture ledges, and old linen can be cut into cushion covers or table runners. Wash and dry everything properly first. Skip anything mouldy, sharp or smelling of chemicals. Recycled should still look clean enough to sit beside new pieces.
+
+
+### How do I stop DIY projects looking messy?
+Limit each project to two colours and one finish, such as matte paint with natural timber. Sand edges, tape straight lines and let coats dry fully between layers. Most messy results come from rushing the last step. Put the finished piece in the room for a week before deciding it needs more decoration.
+
+## hair-care-tips
+URL: https://elegantlifeguides.com/topics/hair-care-tips.html
+
+### How often should I wash my hair?
+It depends on your scalp, hair type and how much product or sweat builds up. Many people do well washing every two to three days, while very fine or oily hair may need it more often. If your scalp feels itchy or flaky between washes, shorten the gap. Dry ends alone don't mean you need more shampoo.
+
+
+### What is a simple hair care routine for beginners?
+Start with a shampoo for your scalp type, conditioner through the lengths, and a heat protectant if you use hot tools. That's enough for most people. Add a mask or leave in product only if your hair still feels dry after a few weeks. Changing everything at once makes results hard to judge.
+
+
+### How can I reduce hair breakage?
+Be gentle when hair is wet, because it stretches and snaps more easily then. Use a wide tooth comb, avoid tight styles every day, and keep heat tools on a lower setting where you can. Regular trims remove split ends before they travel up the strand. It may help support length retention, but it won't repair damage already done.
+
+
+### What should I do if my scalp is itchy or flaky?
+First check whether a new product, heavy styling build up or washing too rarely is the trigger, and simplify for two weeks. Avoid scratching and very hot water. If there is pain, sores, heavy shedding or no improvement, see a pharmacist, doctor or dermatologist. Persistent scalp problems need personal advice, not another random shampoo.
+
+## handbag-outfit-ideas
+URL: https://elegantlifeguides.com/topics/handbag-outfit-ideas.html
+
+### What handbag colour goes with most outfits?
+Black, tan, cream and deep brown cover most wardrobes, and the right choice depends on your shoes and coats. Tan softens navy and white. Black suits sharper office outfits. If you wear lots of colour, a quiet bag stops the outfit fighting itself. Check the bag against your most worn coat before buying.
+
+
+### How do I choose a handbag for work?
+Load it with your real workday items first: laptop, charger, water bottle, lunch and a small umbrella. The strap should sit comfortably for your full commute, not just a lap of the shop. A zip top helps on trains and buses. If the empty bag already feels heavy, you'll leave it at home.
+
+
+### What bag works for a wedding or evening event?
+A small clutch or short strap bag in satin, metallic leather or a deep colour usually suits formal outfits. Check it fits your phone, cards, keys and lipstick before the day. Crossbody straps can look too casual with a long dress. Keep jewellery quieter when the bag has shine or heavy hardware.
+
+
+### How can I style a large tote without looking overwhelmed?
+Keep the outfit lines simple and let the tote be the big piece. A fitted coat, straight trousers or a neat dress balance the volume better than oversized layers. Carry it on the shoulder or in the hand, not swinging low. If the tote is soft, use a pouch inside so it keeps some shape.
+
+## healthy-food-for-glowing-skin
+URL: https://elegantlifeguides.com/topics/healthy-food-for-glowing-skin.html
+
+### What foods may help support healthy looking skin?
+A varied diet with oily fish, eggs, nuts, seeds, fruit, vegetables and enough protein may help support normal skin health as part of overall nutrition. No single food gives a glow by itself. Sleep, sunscreen and not smoking matter just as much. Treat food as one part of the routine, not a treatment.
+
+
+### Does drinking more water clear skin?
+Drinking enough water supports normal body function, and being dehydrated can leave skin looking dull or tight. Past the point where you're properly hydrated, extra water doesn't flush out spots or replace skincare. Use thirst, urine colour and hot weather as guides. If you have a medical condition affecting fluid intake, follow your doctor's advice.
+
+
+### Are collagen powders worth it for skin?
+Evidence for collagen powders is mixed, and results vary between people and products. Getting enough protein from meals is the base step, since your body needs amino acids to make its own collagen. If you try a powder, check the ingredients, dose and cost per serve. Don't expect it to replace sunscreen or sleep.
+
+
+### What foods should I limit if my skin breaks out?
+Some people notice more breakouts with lots of sugary drinks, refined snacks or large amounts of dairy, but the pattern is personal. Change one thing for several weeks and watch your skin, rather than cutting whole food groups at once. If breakouts are painful, scarring or persistent, see a doctor or dermatologist for proper advice.
+
+## home-decor-ideas
+URL: https://elegantlifeguides.com/topics/home-decor-ideas.html
+
+### Where should I start decorating a new home?
+Start with the room you use most, usually the living room or bedroom, and fix light, seating and storage before buying ornaments. Live in the space for a few weeks if you can. You'll learn where bags land and which corner stays dark. That saves money on pieces that look good online but annoy you daily.
+
+
+### How do I choose a colour palette for my home?
+Pick one main colour, one supporting colour and a metal or timber finish you repeat from room to room. Test paint and fabric samples in morning and evening light. Australian sun can make pale colours look washed out at midday. Keep strong colour in cushions, art or a throw until you're sure you love it.
+
+
+### What home decor mistakes make a room feel smaller?
+Pushing every piece against the wall, using a rug that's too small, blocking windows with tall furniture and relying on one ceiling light all shrink a room visually. Leave a clear walking path and let some floor show. A mirror opposite a window can help, but only if it reflects something worth seeing.
+
+
+### How can renters decorate without losing their bond?
+Use freestanding storage, leaning mirrors, rugs, lamps and removable hooks rated for the weight, and check the lease before hanging anything. Photograph walls and floors when you move in. Keep original fittings in a labelled box if you swap handles or curtains. Anything needing drilling, paint or plumbing needs written approval first.
+
+## hunting-clothing-guide
+URL: https://elegantlifeguides.com/topics/hunting-clothing-guide.html
+
+### What layers do I need for hunting in cold weather?
+Start with a moisture wicking base layer, add an insulating mid layer such as fleece or wool, then a windproof and waterproof outer layer. Avoid cotton next to skin because it stays cold when wet. Carry a spare dry layer in your pack. Weather in Australian ranges can turn quickly, so plan for the coldest hour.
+
+
+### How do I choose hunting boots that fit properly?
+Try boots on with the socks you'll wear, late in the day when feet are slightly swollen. Your toes shouldn't hit the front on a downhill slope, and your heel shouldn't lift with each step. Walk around for at least ten minutes. Waterproofing matters in wet scrub, but breathability matters on long warm walks.
+
+
+### What clothing colours work for Australian bush?
+Muted greens, browns and greys blend with most Australian bush, while blaze orange may be required or sensible for safety depending on where and how you hunt. Always check current local rules before you go. Avoid shiny fabrics and noisy shells. Comfort and visibility to other people matter more than a perfect camouflage pattern.
+
+
+### How should I dress for hunting in hot weather?
+Choose light, breathable long sleeves and trousers to cover skin from sun, scrub and insects, plus a wide brim hat and sunscreen on exposed areas. Carry more water than you think you'll need and plan shade breaks. Light colours feel cooler but show dirt fast. Never trade sun protection for a slightly cooler shirt.
+
+## interior-design-course-guide
+URL: https://elegantlifeguides.com/topics/interior-design-course-guide.html
+
+### How do I choose an online interior design course?
+Compare the syllabus, tutor feedback, project work and total cost, not just the sales page. Look for measured drawing, colour, lighting, materials and a portfolio project you can show. Check how long you keep access and whether assessments are marked by a person. A certificate alone doesn't prove you can plan a real room.
+
+
+### Are online interior design courses worth it for beginners?
+They can be worth it if you want structure, feedback and a portfolio for your own home or a career change. They won't make you qualified to do regulated building or electrical work. Before paying, finish one free lesson or short course. If you won't do the homework unpaid, a bigger course won't fix that.
+
+
+### What should an interior design course cover?
+A solid course covers space planning, scale drawings, colour theory, lighting, furniture, materials, budgeting and presenting ideas to a client. Software training helps, but it shouldn't replace design basics. Look for assignments using real room measurements. If every project is a mood board with no dimensions, the course is probably too light.
+
+
+### Can I get work after an online interior design course?
+Some graduates find styling, retail, e-design or assistant work, especially with a strong portfolio and local contacts. Employers usually ask what you can produce, not only where you studied. Build sample projects, learn one drawing tool well and be honest about your level. Check local rules before offering services that touch building work.
+
+## jewellery-ideas
+URL: https://elegantlifeguides.com/topics/jewellery-ideas.html
+
+### What jewellery should a beginner own first?
+A simple pair of stud or small hoop earrings, one fine chain necklace and a watch or bracelet you wear daily cover most outfits. Choose metal colour based on what you already wear, not a rule about skin tone alone. Buy fewer, better pieces if your skin reacts to cheap metals. Comfort decides what gets worn.
+
+
+### How do I layer necklaces without tangling?
+Use chains of clearly different lengths, with at least a few centimetres between pendants, and mix one fine chain with one slightly heavier piece. Put the heaviest necklace on last. Store them hanging separately, not in a pile. If they still twist, a necklace spacer clasp keeps strands apart during the day.
+
+
+### What jewellery suits a formal outfit?
+Let the neckline lead. Strapless and V neck dresses suit a pendant or choker, while high necklines often look better with statement earrings and bare neck. Match metal to bag hardware and shoes where you can. One focal piece is enough. Wearing every good item at once usually looks like you couldn't choose.
+
+
+### How should I store jewellery so it doesn't tarnish or tangle?
+Keep pieces dry, separate and out of bathroom steam. A lined box with compartments, small pouches or hanging hooks stops chains knotting and stones scratching each other. Wipe perfume and sunscreen off before storing. Silver will still tarnish over time, so expect an occasional polish rather than treating it as damage.
+
+## kitchen-decor-ideas
+URL: https://elegantlifeguides.com/topics/kitchen-decor-ideas.html
+
+### How can I decorate a kitchen without renovating?
+Clear the benches first, then change handles, add a washable runner, hang one piece of art away from steam and group daily items on a tray. Matching storage jars help only if you use what's inside. A small plant near the sink adds life, but keep herbs where they actually get light.
+
+
+### What colours work well in a small kitchen?
+Light cabinets with one warmer timber or brass accent keep a small kitchen feeling open without looking cold. Very dark colours can work if the room gets strong natural light. Test samples beside your bench and floor, not alone. Grease and steam show on matte paint, so choose finishes you can wipe clean.
+
+
+### How do I style open kitchen shelves?
+Put everyday plates and glasses where you can reach them, then add one or two taller pieces for height. Leave gaps. Shelves packed edge to edge look like storage, not styling. Keep heavy items low and anything greasy away from the cooktop. If you hate dusting, closed cabinets are the honest answer.
+
+
+### What should stay on the kitchen bench?
+Only what you use daily: kettle, toaster if it earns its spot, a knife block or magnetic strip, and one tray for oils near the cooktop. Everything else goes in a cupboard or drawer. Clear bench space makes cooking easier and cleaning faster. If an appliance hasn't been used this month, store it elsewhere.
+
+## makeup-ideas
+URL: https://elegantlifeguides.com/topics/makeup-ideas.html
+
+### What makeup does a beginner actually need?
+Start with tinted moisturiser or foundation that matches your neck, concealer, mascara, blush, brow product and one lip colour you will wear. Add powder only if shine bothers you. Practise one look until it takes ten minutes. Buying a full kit before you know your shades usually wastes money and drawer space.
+
+
+### How do I stop foundation looking cakey?
+Use less product, apply it in thin layers and blend edges well, especially around the nose and jaw. Moisturise first and let it settle before makeup. Powder only where you get shiny. If foundation clings to dry patches, the skin prep or shade is wrong, and adding more product makes it worse.
+
+
+### What makeup suits a job interview?
+Keep it neat and familiar: even skin, soft blush, mascara, groomed brows and a lip colour close to your natural shade. Avoid trying a new product that morning. Check your face in daylight and under indoor light. The goal is looking rested and professional, not looking like a different person.
+
+
+### How long does makeup last before it expires?
+Check the open jar symbol on the pack for months after opening, and stop using anything that smells off, separates or irritates your skin. Mascara and liquid eyeliner should be replaced sooner than powders because they sit near the eyes. Write the opening month on a small label if you own many products.
+
+## nail-art-ideas
+URL: https://elegantlifeguides.com/topics/nail-art-ideas.html
+
+### What nail art is easiest for beginners?
+One accent nail, simple dots with a toothpick, half moon tips using tape and a single stripe are all beginner friendly. Work on short nails first because mistakes show less. Let each coat dry properly. Rushing the top coat is where most home nail art smudges, so give it a full ten minutes.
+
+
+### How do I make nail polish last longer?
+Clean nails with remover first to remove oils, use a base coat, apply two thin colour coats and seal the free edge with top coat. Thin coats dry harder than one thick coat. Wear gloves for washing up and cleaning. It may help support a longer wear time, but no polish survives daily harsh chemicals untouched.
+
+
+### What nail colours suit every season?
+Soft pink, milky white, red, deep burgundy and taupe work across the year and with most wardrobes. Change the finish instead of the colour: glossy for events, matte or sheer for everyday. In Australian summer, pale shades show chips less than dark polish. Keep one colour you can apply neatly in a hurry.
+
+
+### How can I care for nails between manicures?
+Moisturise hands and cuticles daily, file in one direction and avoid using nails as tools to open cans or scrape labels. Don't cut cuticles aggressively, because they protect the nail base. If nails split, peel or change colour persistently, get medical advice. Polish can hide a problem that needs checking.
+
+## travel-packing-tips
+URL: https://elegantlifeguides.com/topics/travel-packing-tips.html
+
+### How do I pack carry on only for a week?
+Choose outfits that mix: two bottoms, four tops, one layer for cold rooms and shoes you can walk in all day. Wear the bulkiest items on the plane. Roll soft clothes, use packing cubes by outfit and leave room for toiletries in a clear bag. Check your airline cabin weight limit before you zip up.
+
+
+### What should always go in my carry on bag?
+Passport or ID, medication, phone charger, a change of clothes, valuables and anything you need in the first night if checked luggage is delayed. Keep liquids within airline rules and easy to reach at security. A small snack and empty water bottle help on long days. Never pack essential medication in checked baggage.
+
+
+### How do I pack for Australian summer and cold air conditioning?
+Pack breathable layers you can add in airports, offices and trains: a light knit or overshirt over summer tops works well. Choose fabrics that don't crease badly in a bag. Sunscreen, a hat and swimwear take little room and get used daily. One warmer layer also covers a cool change at your destination.
+
+
+### How can I stop clothes creasing in a suitcase?
+Fold along seams, roll knitwear, and put structured pieces such as blazers on top or wear them to travel. Fill shoe cavities with socks so they hold shape. Unpack and hang clothes as soon as you arrive, ideally in a steamy bathroom. A small travel steamer helps only if you will actually use it.
+
 # 2026-12-19 all phases SEO GEO AEO run, needs_owner for Claude
 
 Owner order: run all phases, score 100 or report. Honest score stays 64 of 100. No live fix, editorial link, ranking gain or AI citation proved today, so no new points claimed.
