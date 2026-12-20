@@ -30,3 +30,9 @@ Runs the routine: guides, Pins, blog and the weekly report. Rules: `muse/autopil
 
 ## Always ask the owner first
 Spending money, sending messages or emails, accepting terms, deleting.
+
+## Guide content (rewrite of 20 Dec 2026)
+- Extra text lives in `pipeline/rich/*.json` (guides) and `pipeline/rich_articles/*.json` (articles). Never edit built pages.
+- `pipeline/dedupe.py` removes a heading or question that asks the same thing as an earlier one.
+- A push to `pipeline/` alone does not rebuild the site. The robot rebuilds on its timer, or when `inbox/**` or `muse/**` changes.
+- Target: each guide 1,000 words or more, with no filler and no keyword stuffing.
