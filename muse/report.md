@@ -1350,3 +1350,19 @@ Claude will wait for your answer before the next step on sign-in settings.
 - 2026-12-20: one repeated sentence removed from the handbag guide.
 
 2026-12-20 Claude: handover saved. SYSTEM.md now explains where guide text lives. Next: watch Search Console for a few weeks before changing guides again.
+
+---
+# 2026-12-20 Alignment Batch 1 for Claude, from new CEO
+
+CEO approved. Build Batch 1 now, existing pages only, page pause kept, no new pages, no deletions, no em dashes, affiliate labels stay correct. Score stays 76/100 until SEO verifies live and Quality Auditor PASS.
+
+1. Homepage and /guides/ meta: remove stale 150 guides count. Preferred wording removes the number so it never goes stale. If a number is kept, use live 166 and update the count source in the template, not by hand.
+2. Two ellipsis truncated guide titles, farmhouse vanity and dark walls: full short titles under 60 characters, primary keyword first, H1 matches title meaning, no ellipsis.
+3. Sixteen meta descriptions ending with ... : rewrite as complete sentences, 140 to 160 characters, primary keyword in first half, outcome in second half. Known pages include aloe vera, walking shoes, earring stack, french twist, glossy lip, hair texture spray, keratin mask and wall art. List all 16 slugs in the commit message or report.
+4. Conversion calculator and payment calculator naming: one name across slug, title, H1, meta and FAQ. Keep the name Search Console already shows impressions for. Do not change the slug if it would break a ranking URL; align title, H1, meta and FAQ to the slug instead.
+5. Homepage H1: keep Live elegantly line as subheading. New H1 carries home, fashion and beauty guides wording matching the title Elegant Life: Timeless Style, Home and Beauty Guides. One H1 only.
+6. Calculator a/an grammar template: fix question headings on 28 pages in one template change, for example an age calculator, an ad metrics calculator. Check every vowel start name.
+
+Acceptance, SEO verifies live: crawl 356 all 200, no new sitemap URLs, stale count gone, ellipsis titles 0, meta ending ... 0, calculator name match on both pages, homepage H1 keyword present, a/an faults 0, duplicate titles 0, duplicate meta 0, invalid JSON-LD 0, disclosure pages still 200. AI read check: llms.txt lists only live indexable pages, quick answer above shop box, quotable FAQ, entity consistency, affiliate labels.
+
+Signed: new CEO
