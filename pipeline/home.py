@@ -74,8 +74,8 @@ def body(guides, qa):
     by = {g["slug"]: g for g in guides}
     lead = by.get(DOORS[0][3]) or guides[0]
     src = _photo(lead)
-    hero = (f'<section class="lede"><div><p class="k">Home, fashion and beauty guides</p>'
-            f'<h1>Live elegantly, one simple step at a time</h1>'
+    hero = (f'<section class="lede"><div>'
+            f'<h1>Home, fashion and beauty guides</h1><p class="k">Live elegantly, one simple step at a time</p>'
             f'<p>Elegant Life is a Sydney guides publication founded by Muhammad Aamir Rao. '
             f'Pick a room, an outfit or a routine and follow the short guide.</p>'
             f'<div class="acts"><a class="btn" href="guides/">Browse all guides</a><a class="btn ghost" href="calculators/">Free calculators</a></div></div>'
@@ -112,7 +112,7 @@ def body(guides, qa):
 
 
 def write(guides, site, extra_head, qa):
-    desc = f"Free step-by-step guides for timeless fashion, an elegant home and simple beauty. {len(guides)} guides, each with one rule to remember."
+    desc = f"Free step-by-step guides for timeless fashion, an elegant home and simple beauty. Each guide has one rule to remember."
     doc = G.page(TITLE, desc, f"{site}/", CSS + body(guides, qa), [], image=f"{site}/assets/og.jpg")
     doc = doc.replace('property="og:type" content="article"', 'property="og:type" content="website"', 1)
     doc = doc.replace("</head>", '<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n' + extra_head + "</head>", 1)

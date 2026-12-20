@@ -2,7 +2,7 @@
 
 The copy is in data/muse_pages.json. MORE adds practical detail to the shortest guides.
 """
-import glob, html, json, os
+import glob, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, "data", "muse_pages.json"), encoding="utf-8"))
@@ -90,6 +90,37 @@ PICS = {
 }
 
 
+# Hand-written search descriptions, 140 to 160 characters, so none is cut off mid-sentence.
+DESC = {
+    "aloe-vera-gel-skincare-routine": "Aloe vera gel skincare routine: apply a pea-sized amount after cleansing, let it dry, then seal with cream for a fresh, hydrated feel. Patch test first.",
+    "comfortable-walking-shoes-for-dresses": "Comfortable walking shoes for dresses: choose real cushioning, a sole that grips and a simple shape, so you can walk all day and the outfit still works.",
+    "earring-stack-ideas-whole-ear": "Earring stack ideas for the whole ear: put the largest hoop first, add smaller pieces and leave a gap, so the gold or silver stack looks styled, not busy.",
+    "french-twist-hairstyle-tutorial": "French twist hairstyle tutorial: gather, roll upward and pin into the base, for a polished summer style that stays in place and keeps hair off your neck.",
+    "glossy-lip-looks-for-fresh-summer-shine": "Glossy lip looks start with smooth lips and a clean edge. Prepare them first, then add gloss, for fresh summer shine that does not slide around by lunch.",
+    "how-to-use-hair-texture-spray-for-men": "How to use hair texture spray for men: mist dry hair from 20 to 30 cm away, then work it through with your fingers for lift and hold without any crunch.",
+    "keratin-hair-mask-at-home": "Keratin hair mask at home: shampoo, squeeze out water, apply to mid-lengths and ends, time it as the jar says and rinse well for a smooth, glossy finish.",
+    "living-room-wall-art-ideas-large-abstract-art": "Living room wall art ideas: choose large abstract art about two thirds as wide as the sofa and hang it near eye level, so the room looks calm and balanced.",
+    "low-ponytail-hairstyles-how-to": "Low ponytail hairstyles: part, smooth and tie at the nape, then wrap a small section over the tie for a sleek, calm look that works with summer dresses.",
+    "messy-bun-hairstyles-for-long-hair": "Messy bun hairstyles for long hair: gather high, twist, pin the ends and loosen a few pieces, for a secure, relaxed bun in about three minutes a day.",
+    "outfit-ideas-for-women-with-glasses": "Outfit ideas for women with glasses: start with the frame, then pair cat-eye, round or bold styles with simple pieces, so the whole look feels considered.",
+    "rattan-pendant-light-for-dining-room": "Rattan pendant light for a dining room: hang it 75 to 90 cm above the table and size it to the tabletop, for warm light and texture that feel in scale.",
+    "self-care-rituals-cooling-daily-reset": "Self care rituals for hot days: cool your face, walk in shade and drink water before your phone, so one small daily reset is easy to repeat all summer.",
+    "shimmer-eyeshadow-looks-for-golden-summer-evenings": "Shimmer eyeshadow looks, step by step: put shimmer on the lid and keep the rest quiet, for a golden summer evening look that is soft, bright and wearable.",
+    "sweat-proof-makeup-products-summer-routine": "Sweat proof makeup works best in thin layers: light moisturiser, primer where you shine, a set T-zone, so your makeup has a better chance in the heat.",
+    "tinted-brow-styling-gel-how-to-use": "Tinted brow styling gel: wipe the wand, brush brows up and then across, and use two light coats for soft colour and hold without stiff, heavy brows.",
+}
+
+
+def _whole(text, limit=160):
+    """As many whole sentences as fit."""
+    out = ""
+    for s in re.split(r"(?<=[.!?]) ", text):
+        if len(out) + len(s) + 1 > limit:
+            break
+        out = (out + " " + s).strip()
+    return out or text[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "."
+
+
 def write(guides, site, page, person):
     """Returns the guide file names written, so the builder does not remove them."""
     org = {"@type": "Organization", "name": "Elegant Life", "url": site + "/"}
@@ -98,7 +129,7 @@ def write(guides, site, page, person):
     names = set()
     for p in DATA["pages"]:
         url = f"{site}/guides/{p['slug']}.html"
-        desc = p["quick"] if len(p["quick"]) <= 160 else p["quick"][:157].rsplit(" ", 1)[0] + "..."
+        desc = DESC.get(p["slug"]) or _whole(p["quick"])
         text = ""
         for head, paras in p["sections"] + MORE.get(p["slug"], []):
             text += (f"<h2>{html.escape(head)}</h2>" if head else "") + "".join(f"<p>{html.escape(x)}</p>" for x in paras)

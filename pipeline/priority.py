@@ -5,6 +5,12 @@ META is {slug: (search title up to 60 characters, description 110 to 155 charact
 """
 
 META = {
+    "7-farmhouse-and-rattan-vanity-ideas-for-a-warm-elegant-bathroom": (
+        "Farmhouse and Rattan Vanity Ideas for a Warm Bathroom",
+        "Farmhouse and rattan vanity ideas for a warm, elegant bathroom: seven simple steps to mix timber, texture, light and storage without clutter."),
+    "dark-walls-cream-linen-warm-brass-light-one-elegant-home-in-three": (
+        "Dark Walls, Cream Linen and Brass: One Elegant Home",
+        "Dark walls with cream linen and warm brass light: how to pull three rooms into one elegant home, with simple steps you can try one room at a time."),
     "7-ways-to-make-your-makeup-last-all-day": (
         "How to Make Makeup Last All Day: 7 Simple Steps",
         "How to make makeup last all day: prep skin, prime, apply thin layers, set the shine zones and blot instead of piling on powder. Tips by skin type."),

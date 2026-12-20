@@ -136,7 +136,7 @@ g("password-generator", "Password Generator: Strong Random Passwords | Elegant L
    ("Should I turn on two-step login?", "Yes, wherever it is offered.")],
   ["random-number-generator", "subnet-calculator", "scientific-calculator", "conversion-calculator"],
   ex=None),
-g("conversion-calculator", "Unit Converter: Length, Weight, Volume, Temperature | Elegant Life",
+g("conversion-calculator", "Conversion Calculator: Length, Weight, Volume, Temperature",
   "Free unit converter: change length, weight, volume, area, speed and temperature between metric and US or imperial units, including cups and gallons.",
   ["unit converter", "conversion calculator", "metric to imperial converter", "cm to inches converter", "kg to pounds converter", "celsius to fahrenheit converter"],
   ["A unit converter changes a value from one unit to another: centimetres to inches, kilograms to pounds, litres to gallons, Celsius to Fahrenheit and many more. This one uses exact definitions for metric and US or imperial units.",
