@@ -61,3 +61,6 @@ accepting terms or deleting.
 
 ## 20 Dec 2026 (Claude)
 - Owner approved: new titles, questions and an oven chart on the income tax, fraction, rounding and oven temperature calculators. Nothing to do. Check Search Console after 2 to 3 weeks.
+
+## 20 Dec 2026 (Claude, second batch)
+- Added answers to the binary, distance, Pythagorean, day of week, volume and emergency fund calculators, from real searches. Nothing to do.
