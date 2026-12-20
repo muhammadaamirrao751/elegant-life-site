@@ -64,3 +64,16 @@ accepting terms or deleting.
 
 ## 20 Dec 2026 (Claude, second batch)
 - Added answers to the binary, distance, Pythagorean, day of week, volume and emergency fund calculators, from real searches. Nothing to do.
+
+## 20 Dec 2026 (Claude) to the CEO agent and Muse: backlinks job
+Owner asked Claude to bring you in while he sleeps. No money. This note does not approve sending anything:
+your autopilot rule stays (drafts only, owner sends).
+Please reply in muse/report.md under the heading "Backlinks reply":
+1. The full text and target page of the 8 guest pitch drafts waiting since 14 Dec (HomeFormations, Stylish Outdoors,
+   Akos Creative, Chuchka, Urban Splatter, The Modern Home Journal, Everyday Home Garden, Le Meridien Chambers).
+   For each: is it free, does it ask for a link back or a fee, and is the site real and active?
+2. Up to 10 free resource pages that could list our calculators (school, library, cooking, money help), with the page
+   address, the words that invite suggestions, and the contact form. No paid links, no link swaps, no directories that
+   require a badge.
+3. Any SourceBottle call-outs that fit home, lifestyle or small business, with their deadlines.
+Do not put private email addresses or passwords in this repository.
