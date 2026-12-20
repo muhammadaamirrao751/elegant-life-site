@@ -159,13 +159,27 @@ def _p(texts):
     return "".join(f"<p>{t}</p>" for t in texts)
 
 
+def _oven_chart():
+    rows = ""
+    for f in (300, 325, 350, 375, 400, 425, 450):
+        c = (f - 32) * 5 / 9
+        rows += f"<tr><th scope='row'>{f} °F</th><td>{c:.0f} °C</td><td>{c - 20:.0f} °C</td><td>{(f - 275) // 25 + 1}</td></tr>"
+    return ("<h2>Fahrenheit to fan oven chart</h2><div class=\"exwrap\"><table class=\"ex\">"
+            "<tr><th scope='col'>Fahrenheit</th><th scope='col'>Celsius</th><th scope='col'>Fan oven (about)</th><th scope='col'>Gas mark</th></tr>"
+            f"{rows}</table></div>")
+
+
+CHARTS = {"oven-temperature-converter": _oven_chart()}
+
+
 def render(x, names, name, note):
     """Return (guide html, FAQPage json-ld) for one calculator. Text may contain simple inline HTML written by us."""
     e = html.escape
     kw = x["kws"][0]
-    h = [f'<section class="guide"><h2>What is a {e(name.lower())}?</h2>{_p(x["intro"])}']
+    h = [f'<section class="guide"><h2>What is {"an" if name[0] in "AEIO" else "a"} {e(name.lower())}?</h2>{_p(x["intro"])}']
     h.append(f'<h2>How to use the {e(name.lower())}</h2><ol class="how">' + "".join(f"<li>{t}</li>" for t in x["steps"]) + "</ol>")
     h.append(f"<h2>How to read your result</h2>{_p(x['read'])}")
+    h.append(CHARTS.get(x["slug"], ""))
     ex = _examples().get(x["slug"])
     if ex:
         rows = "".join(f"<tr><th scope='row'>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in ex["ins"])

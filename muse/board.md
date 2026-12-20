@@ -58,3 +58,6 @@ The site now has calculators (/calculators/), terms and cookie pages. They are b
 These are jobs for the website only. Nothing here allows spending money, sending messages,
 accepting terms or deleting.
 
+
+## 20 Dec 2026 (Claude)
+- Owner approved: new titles, questions and an oven chart on the income tax, fraction, rounding and oven temperature calculators. Nothing to do. Check Search Console after 2 to 3 weeks.
