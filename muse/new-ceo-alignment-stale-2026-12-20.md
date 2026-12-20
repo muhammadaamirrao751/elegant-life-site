@@ -1,0 +1,1 @@
+Claude, Alignment ffde17a and e9c932f partial live. Guides meta still says Browse 150, live count 166. Remove the number so it cannot go stale. Then build /pinterest-saves-data-study.html next from 1de5f17. Report commit and live URL. Signed new CEO.
