@@ -126,7 +126,8 @@ def snippet_answer(g):
     return text
 
 # Titles that promised a result we cannot back up. The page address stays the same.
-CLAIM_FIXES = {"7-ways-to-make-your-hair-grow-faster": {"title": "7 Ways to Care for Hair as It Grows", "head": "7 ways to care for hair as it grows"}}
+CLAIM_FIXES = {"7-ways-to-make-your-hair-grow-faster": {"title": "7 Ways to Care for Hair as It Grows", "head": "7 ways to care for hair as it grows"},
+    "dark-walls-cream-linen-warm-brass-light-one-elegant-home-in-three": {"title": "Dark Walls, Cream Linen and Warm Brass: One Elegant Home"}}
 
 # Owner's decision, 13 December 2026: no new guide pages for now, so work goes into the existing ones.
 # Set to False to start again (every pin saved in data/library.json since the pause gets a guide at once).

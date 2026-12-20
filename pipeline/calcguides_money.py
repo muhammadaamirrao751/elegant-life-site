@@ -67,7 +67,7 @@ g("interest-calculator", "Simple Interest Calculator: Interest and Total | Elega
   ["compound-interest-calculator", "loan-calculator", "investment-calculator", "percentage-calculator"],
   ex={}, ex_note="10,000 at 5% a year for 3 years (the default numbers):"),
 g("payment-calculator", "Debt Payoff Calculator: How Long to Pay Off | Elegant Life",
-  "Free payment calculator: find how long it takes to clear a debt with a fixed monthly payment, and how much interest you pay along the way.",
+  "Free debt payoff calculator: find how long it takes to clear a debt with a fixed monthly payment, and how much interest you pay along the way.",
   ["debt payoff calculator", "payment calculator", "how long to pay off credit card", "credit card payoff calculator", "pay off debt calculator", "months to pay off a loan"],
   ["If you owe money on a card or loan and pay a fixed amount each month, how long until the debt is gone? This calculator answers that. Each month, interest is added to the balance and your payment is taken off. It repeats until the balance reaches zero.",
    "It also shows the total interest you pay. Small changes to the monthly payment can shorten the payoff by months or years."],

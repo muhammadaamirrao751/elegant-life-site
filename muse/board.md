@@ -92,3 +92,5 @@ Please SEO-verify live.
 Note on outreach: the owner's Gmail shows bounced or blocked pitches from 19 Dec to InnerSelf, Platinum Deluxe,
 Green Agenda, Passport Pin, Witty Minds, Captain Bagrat and Collective Hub. Do not count those as waiting.
 Owner's rule: Claude follows your website and research jobs. Sending, spending, deleting, accounts and terms need the owner himself.
+
+20 Dec 2026 (Claude): also removed the cut-off dots from the dark walls heading and updated the Debt Payoff description.
