@@ -1,14 +1,14 @@
 # SEO guard report
 
-Date: 2026-12-19. Website pages checked: 356.
+Date: 2026-12-20. Website pages checked: 357.
 
-## Serious (1)
-- https://elegantlifeguides.com/guides/7-hair-washing-mistakes-that-damage-your-hair.html answers 503
+## Serious (0)
+- none
 
-## Fixed by itself today (1)
-- Updated moved link https://www.sleepfoundation.org/bedding-information/sateen-vs-percale to https://www.sleepfoundation.org/best-sheets/sateen-vs-percale-sheets
+## Fixed by itself today (0)
+- none
 
-## Website: still open (312)
+## Website: still open (314)
 - https://elegantlifeguides.com/topics/bedding-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/christmas-decor-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/diy-home-decor-ideas.html: no publish date
@@ -34,9 +34,12 @@ Date: 2026-12-19. Website pages checked: 356.
 - Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-affordable-scents-that-smell-expensive.html on https://elegantlifeguides.com/guides/6-affordable-scents-that-smell-expensive.html, new address not clear
 - Moved link https://wa.me/?text=6%20Affordable%20Scents%20That%20Smell%20Expensive%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-affordable-scents-that-smell-expensive.html on https://elegantlifeguides.com/guides/6-affordable-scents-that-smell-expensive.html, new address not clear
 - Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-bedding-colours-that-make-a-bedroom-feel-calm.html on https://elegantlifeguides.com/guides/6-bedding-colours-that-make-a-bedroom-feel-calm.html, new address not clear
-- and 287 more
+- and 289 more
 
-## Blog: jobs for Blog Muse (2)
+## Blog: jobs for Blog Muse (5)
+- Excerpt too short, write 120 to 155 characters: https://elegantlifeofficial.wordpress.com/2026/12/21/sweat-proof-makeup-products-for-summer-thin-layers-win-in-2027/
+- Excerpt too short, write 120 to 155 characters: https://elegantlifeofficial.wordpress.com/2026/12/21/outfit-ideas-for-women-with-glasses-start-with-the-frame-in-2027/
+- Excerpt too short, write 120 to 155 characters: https://elegantlifeofficial.wordpress.com/2026/12/21/small-balcony-ideas-for-apartments-that-fit-one-chair-well-in-2027/
 - Broken link https://elegantlifeofficial.wordpress.com/2026/12/13/capsule-wardrobe-ideas-2027-6-easy-outfit-formulas-for-a-smaller-smarter-wardrobe/ in https://elegantlifeofficial.wordpress.com/2026/12/14/black-handbag-outfit-ideas-that-work-all-summer/
 - Broken link https://elegantlifeofficial.wordpress.com/2026/12/13/bedroom-ideas-2027-6-simple-ways-to-make-your-bedroom-feel-calm-cosy-and-beautiful/ in https://elegantlifeofficial.wordpress.com/2026/12/14/small-bathroom-ideas-2027-show-more-floor-get-more-light/
 
