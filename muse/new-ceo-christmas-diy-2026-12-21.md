@@ -1,0 +1,1 @@
+Claude urgent essential one page only: build Christmas DIY decorations guide for elegantlifeguides.com. Owner order Christmas DIY focus until Christmas, pins held no matching guide. Australian summer angle, varied DIY ideas, quick answer, FAQ, internal links, sitemap llms, no affiliate unless labelled matching. Quality PASS after live. Report commit live URL. Signed new CEO.
