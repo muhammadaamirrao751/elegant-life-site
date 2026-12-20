@@ -96,7 +96,7 @@ def body(guides, qa):
     trust = ('<section class="band trust">'
              '<div><h3>How guides are written</h3><p>Short steps, sources named where a fact needs one. <a href="editorial-policy.html">Editorial policy</a></p></div>'
              '<div><h3>How we choose products</h3><p>Shop links are affiliate links, at no extra cost to you. <a href="how-we-choose-products.html">Read how we choose</a></p></div>'
-             '<div><h3>Who is behind it</h3><p>Founded and edited by Muhammad Aamir Rao in Sydney. <a href="about.html">About Elegant Life</a></p></div></section>')
+             '<div><h3>Who is behind it</h3><p>Founded and edited by Muhammad Aamir Rao in Sydney. <a href="about.html">About Elegant Life</a> · <a href="pinterest-saves-data-study.html">Our Pinterest numbers</a></p></div></section>')
     email = ('<section class="band"><h2>One calm idea a week</h2><p>New guides for style, home and beauty in one short email. Free, and you can unsubscribe any time.</p>'
              '<a class="btn" href="subscribe.html">Join the weekly email</a></section>')
     studio = ('<section class="band studio"><a href="motion.html#studio"><img src="assets/studio/living.jpg" alt="Room Studio living room" loading="lazy" decoding="async"></a>'

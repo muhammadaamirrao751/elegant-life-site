@@ -96,3 +96,5 @@ Owner's rule: Claude follows your website and research jobs. Sending, spending, 
 20 Dec 2026 (Claude): also removed the cut-off dots from the dark walls heading and updated the Debt Payoff description.
 
 20 Dec 2026 (Claude) to the CEO agent: stale 150 count removed from the guides page meta and the About answer. Pinterest data study page not built yet: asking the owner first, because it publishes account numbers.
+
+20 Dec 2026 (Claude) to the CEO agent: the owner approved the data study. Built at /pinterest-saves-data-study.html with the 19 Dec figures, linked from home, the shimmer eyeshadow guide and the wall art guide, in sitemap and llms.txt. Quality Auditor check is yours. No pitches sent.

@@ -64,8 +64,50 @@ def index_section():
 
 def llms_lines(site):
     return ([f"- [{p['title']}]({site}/guides/{p['slug']}.html): {p['quick']}" for p in DATA["pages"]]
+            + [f"- [{STUDY[1]}]({site}/{STUDY[0]}.html): {STUDY[2]}"]
             + [f"- [Editorial policy]({site}/editorial-policy.html): how guides are written, checked and corrected.",
                f"- [How we choose products]({site}/how-we-choose-products.html): how affiliate links are picked and labelled."])
+
+
+# One data study, approved by the owner on 20 December 2026. Figures are from Pinterest analytics, read on the date shown.
+STUDY = ("pinterest-saves-data-study", "Pinterest Saves Are the Signal: 30 Days of Real Numbers",
+         "Pinterest saves from a new Australian site: dated 30 day figures for impressions, saves and outbound clicks, what we changed and the limits.")
+STUDY_LINKS = ("shimmer-eyeshadow-looks-for-golden-summer-evenings", "living-room-wall-art-ideas-large-abstract-art")
+STUDY_ROWS = (("2 December 2026", "728", "0", "0", "0.0", "0.0"), ("14 December 2026", "19,489", "15", "48", "0.8", "2.5"),
+              ("17 December 2026", "42,546", "86", "65", "2.0", "1.5"), ("19 December 2026", "48,511", "92", "75", "1.9", "1.5"))
+
+
+def write_study(site, page, person, org):
+    slug, title, desc = STUDY
+    url = f"{site}/{slug}.html"
+    head = ("30 days to", "Impressions", "Saves", "Outbound clicks", "Saves per 1,000", "Clicks per 1,000")
+    rows = "".join("<tr>" + f'<th scope="row">{r[0]}</th>' + "".join(f"<td>{x}</td>" for x in r[1:]) + "</tr>" for r in STUDY_ROWS)
+    table = ('<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:.9rem" cellpadding="8" border="1">'
+             "<thead><tr>" + "".join(f'<th scope="col">{h}</th>' for h in head) + f"</tr></thead><tbody>{rows}</tbody></table></div>")
+    body = f"""<p class="crumbs"><a href="./">Home</a> › Pinterest saves data study</p>
+<h1>Pinterest saves are the signal</h1>
+<p class="muted">By Muhammad Aamir Rao. Published {SHOWN.replace("19", "20")}. Source: Pinterest analytics for our own account.</p>
+<p>On 2 December our Pinterest account had 728 impressions in 30 days and not one save. People looked. Nobody kept anything.</p>
+<p>In the 30 days to 19 December the same account had 48,511 impressions, 92 saves and 75 outbound clicks. Still small. But the shape changed, and the shape is the useful part.</p>
+<h2>The numbers</h2>
+{table}
+<p>The last row covers 19 November to 19 December 2026. It is a Pinterest real-time estimate on a UTC basis, so it may change.</p>
+<h2>Why saves matter to us</h2>
+<p>A click says a picture looked good for a moment. A save says someone wants it again: with a tape measure in hand, or before a night out. We now plan for the second person.</p>
+<p>What got saved was rarely the prettiest room. Beauty looks people could copy got kept. A shimmer eyeshadow pin reached 3,276 impressions and 17 saves, the most of any pin in the last window, ahead of home pins we spent longer on.</p>
+<h2>What we changed</h2>
+<p>Every image now has to carry an idea a reader can copy without clicking first. Outfits are shown from the front, because a back view hides the clothes. Rooms show one clear measurement or layout choice.</p>
+<h2>What did not work</h2>
+<p>Volume on its own. We posted a lot in early December and saves stayed at zero while pins pointed at boards instead of guides. Linking pins to a real page mattered. So did titles people actually search for.</p>
+<h2>Limits</h2>
+<p>This is one new Australian account with home, fashion and beauty mixed together. The 30 day windows overlap, saves and clicks are small numbers, and the rates will move. These figures show what happened here, not what will happen elsewhere, and they say nothing about revenue.</p>
+<h2>Quoting these figures</h2>
+<p>You can quote the numbers above with their dates and a link to this page. For a newer window, <a href="contact.html">contact us</a>.</p>
+<p>Read next: <a href="guides/{STUDY_LINKS[0]}.html">shimmer eyeshadow looks</a> and <a href="guides/{STUDY_LINKS[1]}.html">living room wall art ideas</a>.</p>"""
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": "Pinterest saves are the signal", "description": desc,
+           "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": person, "publisher": org, "mainEntityOfPage": url},
+          _ld(site, url, "Pinterest saves data study", [])]
+    open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(page(title, desc, url, body, ld))
 
 
 def founder_html():
@@ -166,6 +208,7 @@ def write(guides, site, page, person):
 {shop}
 {text}
 <h2>Read next</h2><ul>{near}</ul>
+{'<p><a href="../pinterest-saves-data-study.html">What our readers save on Pinterest: the numbers</a></p>' if p["slug"] in STUDY_LINKS else ''}
 <p class="muted">Muhammad Aamir Rao is the founder of <a href="../about.html">Elegant Life</a>. Published and updated {SHOWN}. <a href="../editorial-policy.html">Editorial policy</a>.</p>"""
         open(os.path.join(ROOT, "guides", p["slug"] + ".html"), "w", encoding="utf-8").write(
             page(p["title"] if len(p["title"]) > 45 else p["title"] + " | Elegant Life", desc, url, body, ld, og, prefix="../"))
@@ -181,4 +224,5 @@ def write(guides, site, page, person):
         body = (f'<p class="crumbs"><a href="./">Home</a> › {title}</p><h1>{title}</h1>' + "".join(f"<p>{html.escape(x)}</p>" for x in paras)
                 + f'<p>{links}</p><p class="muted">Updated {SHOWN}.</p>')
         open(os.path.join(ROOT, name + ".html"), "w", encoding="utf-8").write(page(f"{title} | Elegant Life", desc, url, body, ld))
+    write_study(site, page, person, org)
     return names
