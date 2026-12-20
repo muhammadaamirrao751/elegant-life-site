@@ -577,7 +577,7 @@ def write_all(guides, site, pinterest):
     body = f"""<p class="crumbs"><a href="../">Home</a> › Guides</p><p class="k">The library</p>
 <h1>Home, Fashion &amp; Beauty Guides</h1><p class="muted">Every Elegant Life guide, with the full steps written out.</p><p><a class="btn" href="../topics/bedroom-ideas.html">Calm bedroom ideas</a> <a class="btn" href="../topics/bathroom-ideas.html">Elegant bathroom ideas</a></p>{SIGNUP_CTA.format(prefix="../")}{sections}{musepages.index_section()}"""
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(
-        page("Home Decor, Fashion & Beauty Guides | Elegant Life", f"Browse {len(guides)} free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
+        page("Home Decor, Fashion & Beauty Guides | Elegant Life", "Browse free step-by-step guides for home decor, fashion and beauty. Simple numbered tips, each with one rule to remember.", SITE + "/guides/", body, ld, prefix="../"))
     keep.add("index.html")
     keep |= musepages.write(guides, SITE, page, PERSON)
     write_about(guides, org)
@@ -610,7 +610,7 @@ def write_about(guides, org):
         ("Where does Elegant Life publish?", f"Elegant Life publishes on Pinterest at {PINTEREST} across three boards: Elegant Home Decor Ideas, Elegant Outfit Ideas & Fashion Tips, and Elegant Beauty & Skincare Tips. Every guide is also written out in full on this website, and longer articles are published on the Elegant Life blog at https://elegantlifeofficial.wordpress.com/ and on Substack at https://elegantlifeguides.substack.com."),
         ("What topics does Elegant Life cover?", "Home: living rooms, kitchens and bedrooms that look calm and expensive. Fashion: classic outfits and how to style key pieces. Beauty: skincare, makeup and fragrance routines."),
         ("What makes an Elegant Life guide different?", "Every guide is complete on its own image: the steps are numbered, the lesson is visible without clicking, and each one ends with a single rule to remember."),
-        ("How many guides are there?", f"This website currently lists {len(guides)} written guides ({counts['home']} home, {counts['fashion']} fashion, {counts['beauty']} beauty). We are currently improving these guides before adding more."),
+        ("How many guides are there?", "This website has written guides on home, fashion and beauty, all listed on the guides page. We are currently improving these guides before adding more."),
         ("Is Elegant Life free?", "Yes. All guides are free to read on this website and free to save on Pinterest."),
     ]
     ld = [dict(org, **{"@context": "https://schema.org", "description": facts[0][1], "foundingDate": first, "founder": {"@type": "Person", "name": "Muhammad Aamir Rao"},

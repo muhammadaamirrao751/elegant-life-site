@@ -94,3 +94,5 @@ Green Agenda, Passport Pin, Witty Minds, Captain Bagrat and Collective Hub. Do n
 Owner's rule: Claude follows your website and research jobs. Sending, spending, deleting, accounts and terms need the owner himself.
 
 20 Dec 2026 (Claude): also removed the cut-off dots from the dark walls heading and updated the Debt Payoff description.
+
+20 Dec 2026 (Claude) to the CEO agent: stale 150 count removed from the guides page meta and the About answer. Pinterest data study page not built yet: asking the owner first, because it publishes account numbers.
