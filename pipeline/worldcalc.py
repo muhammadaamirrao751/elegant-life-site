@@ -218,6 +218,8 @@ def guides(g):
            ("Why do calculators give different answers?", "They use different factors and include different activities, so totals for the same home can differ a lot."),
            ("Does it include solar panels?", "Enter only the electricity you import from the grid. Solar you use yourself is then already left out."),
            ("Does it include what I buy?", "No. Clothes, electronics, furniture and services are not included."),
+           ("How can I measure my carbon footprint without bills?", "Use typical figures to get a rough answer, then replace them with your bill totals when you find them. A year of real bills is far more useful than a guess."),
+           ("Is there a free carbon footprint calculator for students?", "Yes, this one is free with no sign up. Students can enter a household and see how each part changes the total."),
            ("Is my data saved?", "No. The sum runs in your browser.")],
           ["electricity-cost-calculator", "fuel-consumption-calculator", "fuel-cost-calculator", "ev-charging-cost-calculator"],
           ex={}, ex_note="A two person home in New South Wales with one petrol car:"),
@@ -395,3 +397,32 @@ CHARTS["days-until-christmas-calculator"] += (
     + _h("Countdown ideas for home",
          "Children often find a number easier than a calendar. Write today's days to go on a fridge note and change it each morning, or make a paper chain with one link for each day. An advent calendar usually starts on 1 December and ends on Christmas Eve.",
          "Spread the jobs across the weekends the calculator shows: one for gifts, one for cards and decorations and one for food planning. A short list each week is easier than one crowded week at the end of December."))
+
+
+CHARTS["age-calculator"] = (
+    _h("How to calculate your age from your date of birth",
+       "To work out an exact age by hand, count in three steps. First count the whole years from your birth date to your most recent birthday. Then count the whole months from that birthday. Last, count the days left over. The calculator above does the same thing and handles the different month lengths for you.",
+       "<strong>Example:</strong> someone born on 15 June 1995, checked on 12 December 2026, has had their 31st birthday on 15 June 2026. From then to 15 November 2026 is five whole months, and from 15 November to 12 December is 27 days. The exact age is 31 years, 5 months and 27 days.",
+       "A quick shortcut for the years only: subtract the birth year from the current year, then take away one if this year's birthday has not happened yet. In the example, 2026 minus 1995 is 31, and the birthday in June has passed, so the age stays 31.")
+    + _h("How old am I if I was born in this year?",
+         "This table shows the age a person turns during 2026 and during 2027. Before the birthday in that year, the person is one year younger than the figure shown.")
+    + _table("Age by year of birth", ("Born in", "Turns in 2026", "Turns in 2027"),
+             [(y, 2026 - y, 2027 - y) for y in (1950, 1960, 1965, 1970, 1975, 1980, 1985, 1990, 1995, 1998, 2000, 2002, 2005, 2008, 2010, 2012, 2015, 2018, 2020)])
+    + _h("Age in months, weeks, days and hours",
+         "Some forms and many parents count in smaller units. A baby's age is usually given in weeks for the first few months and then in months. Twelve months make one year, so a child of 2 years and 3 months is 27 months old. For weeks, divide the total days lived by seven. For hours, multiply total days by 24, which gives a close figure without the time of birth.",
+         "The total days line above is the easiest place to start. A year has about 365.25 days on average because of leap years, so dividing total days by 365.25 gives an approximate age in years with a decimal.")
+    + _h("Day milestones worth celebrating",
+         "Round numbers of days make a fun extra celebration. Use the date calculator to add one of these numbers to a date of birth and see when the milestone falls.")
+    + _table("Days lived and rough age", ("Days", "About"),
+             [("1,000", "2 years and 9 months"), ("5,000", "13 years and 8 months"), ("10,000", "27 years and 4 months"), ("15,000", "41 years"), ("20,000", "54 years and 9 months"), ("25,000", "68 years and 5 months"), ("30,000", "82 years")])
+    + _h("Leap day birthdays",
+         "A person born on 29 February has that exact date only once in four years. The leap year rule is that a year divisible by four is a leap year, except years ending in 00, which must also divide by 400. So 2000 and 2028 are leap years, while 2100 is not. In other years people choose to celebrate on 28 February or 1 March. Some laws and organisations set their own rule, so check the one that applies when it matters.")
+    + _h("When an exact age matters",
+         "School entry, sports age groups, job applications, insurance quotes, concession cards and retirement planning often depend on your age on a particular date, not your age today. Put that date in the age on box. For example, a sports club may group players by their age on 31 December, while a school may use a cut off date in the middle of the year.",
+         "Always read the organisation's own rule and keep your official documents. This calculator is a helper for counting, not proof of age.")
+    + _h("Comparing two ages",
+         "To find the age gap between two people, enter the older person's date of birth and put the younger person's date of birth in the age on box. The result is the exact gap in years, months and days. The gap never changes, although the ratio between the two ages does: a four year old is twice the age of a two year old, but at 40 and 38 they are almost the same.")
+    + _h("Privacy when you use an age calculator",
+         "A date of birth is personal information. This tool works out your age inside your own browser, so the date is not sent to us or stored. Close or reset the page to clear it. Be careful with websites that ask for your date of birth together with your name, address or identity numbers, and do not share those details just to find out an age.")
+    + _h("Different ways of counting age",
+         "Most countries, including Australia, count completed years: you are 0 at birth and turn 1 on your first birthday. Some East Asian traditions have counted a newborn as 1 and added a year at the new year. South Korea moved its official age to the international system in 2023. This calculator uses completed years."))

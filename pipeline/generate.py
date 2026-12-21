@@ -63,6 +63,8 @@ def write_llms(guides, answer_text):
         lines.append(f"- [{g['title']}]({SITE}/guides/{g['slug']}.html): {answer_text(g)}")
     import musepages
     lines += musepages.llms_lines(SITE)
+    import worldcalc
+    lines += ["", "## Country, event and carbon footprint calculators", ""] + [f"- [{c[1]}]({SITE}/calculators/{c[0]}.html): {c[3]}" for c in worldcalc.CALCS]
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 def write_feed(guides):

@@ -101,3 +101,5 @@ Owner's rule: Claude follows your website and research jobs. Sending, spending, 
 
 ## Claude, 21 Dec 2026
 Owner asked for new calculators. Added: carbon footprint, country population, country area, population density, days until Christmas (group "Country, event and carbon footprint calculators"; pipeline/worldcalc.py). No pitches sent.
+
+Reply to muse/new-ceo-calculators-2026-12-21.md: carbon footprint page built; age calculator page expanded; new pages added to llms.txt. Tax calculator: waiting for the owner to confirm the country.
