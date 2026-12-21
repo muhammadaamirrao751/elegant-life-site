@@ -14481,5 +14481,70 @@
    }
   ],
   "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShykF9zA1gpUx-2DLWts4BTItGj7rPpkW2TZQJsRsv1r0-cf",
+  "cat": "beauty",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShykF9zA1gpUx-2DLWts4BTItGj7rPpkW2TZQJsRsv1r0-cf/",
+  "image": "assets/pins/255e8ab0a14f/cover.webp",
+  "alt": "Polished, Snatched and Surprisingly Versatile \u2014 Save These Sleek\u2026 \u2014 guide cover",
+  "tag": "Elegant Beauty \u00b7 062",
+  "title": "Polished, Snatched and Surprisingly Versatile \u2014 Save These Sleek\u2026",
+  "raw": "Polished, snatched and surprisingly versatile \u2014 save these sleek ponytail looks for workdays, evenings out and everything between. Swipe for styling inspiration, then visit the guide for 7 ways to style a sleek ponytail.",
+  "meta_html": "Swipe for styling inspiration, then visit the guide for 7 ways to style a sleek ponytail.",
+  "plate": "assets/pins/255e8ab0a14f/plate.webp",
+  "items": [
+   [
+    283,
+    311,
+    395,
+    407
+   ],
+   [
+    455,
+    327,
+    576,
+    397
+   ]
+  ],
+  "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShxAuF4uNDg_3UAJyy6bXdGSwVM2NtMf9kC6GzEbhD4669bo",
+  "cat": "beauty",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShxAuF4uNDg_3UAJyy6bXdGSwVM2NtMf9kC6GzEbhD4669bo/",
+  "image": "assets/pins/e49471e9b808/cover.webp",
+  "alt": "Your Scent Fading By Lunchtime? \u2014 guide cover",
+  "tag": "Elegant Beauty \u00b7 063",
+  "title": "Your Scent Fading By Lunchtime?",
+  "raw": "Your scent fading by lunchtime? Save this for simple layering and application tips that help fragrance linger from morning to evening. Swipe through, then open the full guide for 7 ways to make perfume last all day.",
+  "meta_html": "Swipe through, then open the full guide for 7 ways to make perfume last all day.",
+  "plate": "assets/pins/e49471e9b808/plate.webp",
+  "items": [
+   {
+    "r": [
+     178,
+     244,
+     678,
+     1022
+    ],
+    "src": "assets/pins/e49471e9b808/cut0.webp",
+    "ox": 98,
+    "oy": 853,
+    "rot": -0.28,
+    "s": 1.27,
+    "delay": 0.0,
+    "k": 0.009,
+    "c": 0.12,
+    "sway": 0
+   },
+   [
+    145,
+    517,
+    207,
+    558
+   ]
+  ],
+  "source": "auto"
  }
 ]
