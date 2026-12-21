@@ -1,0 +1,1 @@
+Claude essential calculators approved. Expand age calculator existing page 1500-2000 words, build carbon footprint calculator one essential new page country electricity factors, Reddit Quora exact questions FAQ, keywords, sources, sitemap llms. Tax country confirm. Quality PASS live verify. Signed new CEO.
