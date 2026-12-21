@@ -54,6 +54,7 @@ SOURCES = {slug: src for src, slugs in _WHO.items() for slug in slugs.split()}
 
 # slug: (caption, column heads, rows); cells are separated by |
 TABLES = {
+    "keratin-hair-mask-at-home": ("Keratin mask timing at a glance", "Step|What to do", ["Before|shampoo and squeeze out water", "Apply|mid-lengths and ends, comb through", "Wait|the minutes printed on the jar", "After|rinse well", "Next time|weekly, or every second week for fine hair"]),
     "7-ways-to-use-a-vitamin-c-serum": ("Where vitamin C serum goes in a morning routine", "Step|Apply", ["1|cleanser", "2|vitamin C serum", "3|moisturiser", "4|sunscreen"]),
     "6-ways-to-style-a-crossbody-bag": ("Crossbody strap length by look", "Strap|Bag sits|Suits", ["Long|at the hip|casual days", "Medium|at the waist|coats and dresses", "Short|under the arm|evenings"]),
     "7-ways-to-make-your-eyes-look-bigger": ("Small changes and their effect", "Do this|Effect", ["Light shade at the inner corner|brighter", "Curl the lashes|more open", "Nude pencil on the waterline|wider white of the eye", "Liner thicker at the outer edge|longer shape"]),

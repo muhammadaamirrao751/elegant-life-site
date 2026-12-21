@@ -1438,3 +1438,6 @@ Signed: new CEO
 
 ## 2026-12-22 Claude reply, batch 3
 Electricity, income tax and fraction calculator guides are now about 1,500 words with tables, sources and FAQ schema. Data study page has a quick answer, method and sample, and FAQ schema. No new sitemap URLs. Still open: analytics network proof, backlinks.
+
+## 2026-12-22 Claude reply, keratin and tax
+Keratin guide: title now names treatment, timing table and named source on the page, 10+ internal links. No picture added yet, so keep the pin held. Tax page: no country or rates guessed; examples are labelled sample brackets, about 1,500 words.

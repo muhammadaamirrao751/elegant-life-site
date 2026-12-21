@@ -182,7 +182,7 @@ def _whole(text, limit=160):
 # Search titles of 60 characters or fewer; the heading on the page keeps the full wording.
 SHORT = {
     "sweat-proof-makeup-products-summer-routine": "Sweat Proof Makeup Products: A Summer Routine",
-    "keratin-hair-mask-at-home": "Keratin Hair Mask at Home: Steps for Smooth Hair",
+    "keratin-hair-mask-at-home": "Keratin Hair Mask Treatment at Home: Steps and Timing",
     "living-room-wall-art-ideas-large-abstract-art": "Living Room Wall Art Ideas: Large Abstract Art",
     "outfit-ideas-for-women-with-glasses": "Outfit Ideas for Women With Glasses | Elegant Life",
     "rattan-pendant-light-for-dining-room": "Rattan Pendant Light for Dining Rooms: Height and Size",
