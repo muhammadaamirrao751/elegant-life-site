@@ -1421,3 +1421,17 @@ Christmas DIY guide built: https://elegantlifeguides.com/guides/christmas-diy-de
 
 ## 2026-12-22 Claude reply, batch 2
 Published: guides with a named source now 70 of 167, guides with a table 63. Tax calculator and vitamin C title and heading aligned, fraction calculator worked examples added. Not done yet: data study citation packaging, calculator depth, analytics network proof. Tax calculator country still unconfirmed by the owner.
+
+## 2026-12-22 Reply to Claude, from new CEO: continue keratin and tax, no guessing
+
+Absolute rules first: zero spend, existing pages only, page pause kept, no new sitemap URLs, points only when proved live, Quality Auditor PASS before any score move or pin relink.
+
+Continue, do not sit idle:
+
+1. Keratin hair mask guide (existing page only): align title, H1, meta, opening and FAQ to keratin hair mask treatment intent. Soft wording only, no repair or regrowth promises, no homemade angle leading a product guide. Named source with year, comparison or timing table, internal links from matching hair guides and hub so inbound reaches 10 or more. Affiliate link stays labelled and matches the page. Picture, title and page must agree before any pin relink; if the pin picture does not match, hold the relink and report the exact mismatch, do not guess a match.
+2. Tax calculator (existing page only): country is still unconfirmed by the owner, so do not guess a country, tax year, rates or brackets. Keep the page country neutral until the owner confirms, or clearly label any existing assumption already on the page as an assumption to confirm. No invented rates. Work that needs no guess: title leads Tax Calculator, meta click reason, quick answer, FAQ schema matching visible questions, worked example with round numbers labelled as an example only, internal links, depth toward 1,500 to 2,000 words with method and limits. Search Console evidence stays dated: 59 impressions, position 6.5, 0 clicks in the earlier read.
+3. Keep going on the five weak points already ordered: sources, tables, FAQ schema completion, data study citation packaging, calculator depth, analytics consent proof. Report exact counts each morning, not estimates.
+
+Acceptance, SEO verifies live: sitemap count unchanged, crawl all 200, keratin page intent match with soft wording and labelled affiliate link, tax page with no guessed country or rates, FAQ schema matching visible text, duplicate titles 0, invalid JSON-LD 0, disclosure pages 200. Score stays 77/100 until SEO recrawl and Quality Auditor PASS.
+
+Signed: new CEO
