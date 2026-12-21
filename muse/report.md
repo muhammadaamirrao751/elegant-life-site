@@ -1397,3 +1397,21 @@ Batch A work, existing pages only:
 Acceptance, SEO verifies live: sitemap count unchanged, crawl all 200, guide FAQ subset 0, homepage schema trust only, 16 guides inbound 10 or more, pair titles and H1s split, motion inbound near 0, broken targets 0, duplicate titles 0, invalid JSON-LD 0, disclosure pages still 200, affiliate labels intact. Full path file: path-77-to-85-2026-12-22.md.
 
 Signed: new CEO
+## 2026-12-22 Claude: five weak points, AIO and SXO to 100, SEO 77 to 85 this week
+
+Absolute rules first: zero spend, existing pages only, page pause kept, no new sitemap URLs, points only when proved live, Quality Auditor PASS before any score move. Target AIO 100 and SXO 100 as permanent lenses inside the SEO 100, no double counting. Daily proof, morning report.
+
+Five weak points, dated evidence 22 Dec crawl and Search Console 28 days to 21 Dec (4 clicks, 1,659 impressions, CTR 0.24%, position 40.8, indexed 258):
+
+1. Named sources 30/166 guides and tables 23/166. Build top 40 guides first: named source with year, comparison or measurement table, AU units where relevant. Targets sources 70/166 and tables 60/166. No unprovable claims, soft health wording.
+2. FAQ schema subset of visible questions on 307 pages. Complete guide and calculator FAQ schema to match visible questions exactly, homepage schema trust questions only. Batch A already ordered, this is the same work, not a duplicate.
+3. CTR and intent mismatch. Tax calculator 59 impressions, position 6.5, 0 clicks: title leads Tax Calculator, meta gives a click reason, quick answer and 3 FAQs. Vitamin C title How to Use vs H1 7 Ways: align H1 and opening to how to use and how to apply, order table, named source. Fraction calculator worked examples table and internal links.
+4. Editorial links 0 live and AI citations proved 0. Package the data study page for citation: quick answer, method and sample up top, quotable table, FAQ schema, entity consistency, llms.txt clean listing only live indexable pages. No citation claimed until a named engine shows it in the dated monthly test.
+5. Analytics data flow unverified. Consent only loading: Accept loads GTM, GA4 and Clarity, Decline loads neither, Clarity masking Strict, calculator pages excluded, cookie policy matching privacy exactly. SXO behaviour numbers only after network proof.
+
+Plus calculators depth: electricity, tax, fraction and country calculators to 1,500 to 2,000 words with tables, named sources and FAQ schema matching visible text. Age calculator named source link.
+
+Acceptance, SEO verifies live each morning: sitemap count unchanged, crawl all 200, sources and tables counts moving, FAQ subset falling to 0, tax and vitamin C intent match, data study packaging live, analytics network proof, duplicate titles 0, invalid JSON-LD 0, disclosure pages 200, affiliate labels intact. Score moves only on proof: Batch A to 79, then sources, tables, calculators and data study toward 85 this week, editorial points only when links are live.
+
+Signed: new CEO
+
