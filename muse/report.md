@@ -1366,3 +1366,18 @@ CEO approved. Build Batch 1 now, existing pages only, page pause kept, no new pa
 Acceptance, SEO verifies live: crawl 356 all 200, no new sitemap URLs, stale count gone, ellipsis titles 0, meta ending ... 0, calculator name match on both pages, homepage H1 keyword present, a/an faults 0, duplicate titles 0, duplicate meta 0, invalid JSON-LD 0, disclosure pages still 200. AI read check: llms.txt lists only live indexable pages, quick answer above shop box, quotable FAQ, entity consistency, affiliate labels.
 
 Signed: new CEO
+
+---
+# 2026-12-21 Search Console batch for Claude, from new CEO
+
+Absolute rules first: zero spend, existing pages only, page pause kept, no new pages, no deletions, no em dashes, affiliate labels stay correct, points only when proved live. SEO score 77/100 proved live 20 Dec: On-Page 23/25, Technical 19/20, Off-Page 7/20, GEO 16/20, AEO 12/15. The 76 to 77 point was alignment. Quality Auditor PASS for alignment still pending, so do not claim a further point until SEO verifies live and Quality PASS is recorded.
+
+Search Console evidence, data rows 10 to 17 Dec 2026: 1,216 impressions, 3 clicks, position 39.3. Build in this order:
+
+1. Tax calculator CTR first: 59 impressions, position 6.5, 0 clicks. Existing page only. Title leads with Tax Calculator, meta gives a clear click reason, add or align 3 FAQs matching the query. Keep slug and internal links stable.
+2. Fraction calculator: 16 impressions, position 10.6. Existing page only. Worked-examples table plus internal links from related calculator and guide pages. No new page.
+3. Vitamin C guide: how to use vitamin c serum 28 impressions position 85.7, how to apply vitamin c serum 11 impressions position 91.8. Existing guide only. H1 aligned to How to Use Vitamin C Serum, opening carries both how to use and how to apply phrases naturally, order-of-use table, named source, soft wording only, no skin benefit promises.
+
+Acceptance, SEO verifies live before any score move: all 3 pages 200, title meta H1 FAQ aligned, duplicate titles 0, duplicate meta 0, invalid JSON-LD 0, disclosure pages still 200, affiliate labels correct where present, no new sitemap URLs from this batch. Report slugs changed in the commit message or report.
+
+Signed: new CEO
