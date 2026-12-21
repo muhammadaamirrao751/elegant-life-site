@@ -1,6 +1,7 @@
 Title: One Room, Three Fixes: The Art Above Your Sofa
 Subtitle: Most sofa walls do not need more art, they need the piece they have hung at the right size and height.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/one-room-three-fixes-the-art-above
 
 You sit down with a cup of tea, look up, and there it is. A perfectly decent picture, floating somewhere near the ceiling, with a long empty stretch of wall between it and the back of the sofa.
 
