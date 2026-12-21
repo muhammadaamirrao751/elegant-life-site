@@ -20,5 +20,8 @@ Date: 2026-12-21. PASS means the basic rules are met. A person must still read i
 
 ## PASS: 2026-12-19-entryway-reset-before-guests.md (1022 words, published)
 
-## PASS: 2026-12-20-wall-art-above-sofa.md (1250 words, draft)
+## PASS: 2026-12-20-wall-art-above-sofa.md (1250 words, published)
+
+## PASS: 2026-12-21-christmas-dining-seats.md (1092 words, draft)
+- Open this link by hand (answered 0): https://www.foodauthority.nsw.gov.au/consumer/food-extra-care/leftovers
 
