@@ -14980,5 +14980,43 @@
    }
   ],
   "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShwY2oQtPkp1hq_dJmoVr4cw26NSsVN0nIfJKfV4zIxN6Eio",
+  "cat": "fashion",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShwY2oQtPkp1hq_dJmoVr4cw26NSsVN0nIfJKfV4zIxN6Eio/",
+  "image": "assets/pins/6fb4d59b5ba8/cover.webp",
+  "alt": "Styling Mistakes That Age Your Outfit \u2014 guide cover",
+  "tag": "Elegant Fashion \u00b7 103",
+  "title": "Styling Mistakes That Age Your Outfit",
+  "raw": "Styling Mistakes That Age Your Outfit",
+  "meta_html": "Tap to open the full guide on Pinterest.",
+  "plate": "assets/pins/6fb4d59b5ba8/plate.webp",
+  "items": [
+   {
+    "r": [
+     177,
+     159,
+     510,
+     1129
+    ],
+    "src": "assets/pins/6fb4d59b5ba8/cut0.webp",
+    "ox": -98,
+    "oy": 670,
+    "rot": -0.61,
+    "s": 1.58,
+    "delay": 0.0,
+    "k": 0.009,
+    "c": 0.12,
+    "sway": 0
+   },
+   [
+    297,
+    96,
+    403,
+    163
+   ]
+  ],
+  "source": "auto"
  }
 ]
