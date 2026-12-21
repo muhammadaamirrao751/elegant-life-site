@@ -3,6 +3,7 @@
 The copy is in data/muse_pages.json. MORE adds practical detail to the shortest guides.
 """
 import glob, html, json, os, re
+import evidence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, "data", "muse_pages.json"), encoding="utf-8"))
@@ -292,7 +293,7 @@ def write(guides, site, page, person):
 <p class="tldr"><b>Quick answer:</b> {html.escape(p['quick'])}</p>
 {picture}
 {shop}
-{text}
+{text}{evidence.table_html(p['slug'])}{evidence.source_html_for(p['slug'])}
 <h2>Read next</h2><ul>{near}</ul>
 {'<p><a href="../pinterest-saves-data-study.html">What our readers save on Pinterest: the numbers</a></p>' if p["slug"] in STUDY_LINKS else ''}
 <p class="muted">Muhammad Aamir Rao is the founder of <a href="../about.html">Elegant Life</a>. Published and updated {SHOWN}. <a href="../editorial-policy.html">Editorial policy</a>.</p>"""

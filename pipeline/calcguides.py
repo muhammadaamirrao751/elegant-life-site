@@ -177,6 +177,18 @@ def _oven_chart():
 CHARTS = {"oven-temperature-converter": _oven_chart()}
 
 
+def _table(caption, head, rows):
+    return (f'<div style="overflow-x:auto"><table class="ex"><caption><b>{caption}</b></caption><tr>' + "".join(f'<th scope="col">{x}</th>' for x in head)
+            + "</tr>" + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in r) + "</tr>" for r in rows) + "</table></div>")
+
+
+CHARTS["fraction-calculator"] = "<h2>Fraction worked examples</h2>" + _table("Four operations, step by step", ("Question", "Working", "Answer"), [
+    ("1/2 + 1/3", "3/6 + 2/6", "5/6"), ("3/4 - 1/6", "9/12 - 2/12", "7/12"), ("2/3 x 3/5", "6/15, then divide both by 3", "2/5"),
+    ("3/4 &divide; 3/8", "3/4 x 8/3 = 24/12", "2"), ("5/8 + 7/8", "12/8, then divide both by 4", "1 1/2")]) + _table(
+    "Common fractions as decimals and percentages", ("Fraction", "Decimal", "Percentage"), [
+    ("1/2", "0.5", "50%"), ("1/3", "0.333", "33.3%"), ("1/4", "0.25", "25%"), ("1/5", "0.2", "20%"), ("1/8", "0.125", "12.5%"), ("2/3", "0.667", "66.7%"), ("3/4", "0.75", "75%")])
+
+
 def render(x, names, name, note):
     """Return (guide html, FAQPage json-ld) for one calculator. Text may contain simple inline HTML written by us."""
     e = html.escape

@@ -311,12 +311,16 @@ SOURCES = {
 }
 
 
+import evidence
+SOURCES.update({k: v for k, v in evidence.SOURCES.items() if k not in SOURCES})
+
+
 def source_html(slug):
     if slug not in SOURCES:
         return ""
     org, title, url, note = SOURCES[slug]
     return (f'<p class="rule"><b>What the experts say:</b> {html.escape(note)}<br><span class="muted">Source: '
-            f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(org)}: {html.escape(title)}</a></span></p>')
+            f'<a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(org)}: {html.escape(title)}</a> (read {evidence.CHECKED})</span></p>')
 
 PERSON = {"@type": "Person", "name": "Muhammad Aamir Rao", "url": "https://elegantlifeguides.com/about.html#author", "jobTitle": "Founder and editor, Elegant Life"}
 BOARDS = ["elegant-home-decor-ideas", "elegant-outfit-ideas-fashion-tips", "elegant-beauty-skincare-tips"]
@@ -547,6 +551,7 @@ def write_all(guides, site, pinterest):
 {next_links.get(g['slug'], '')}
 {also}
 <section>{extras.block(g["slug"], by_slug)}</section>
+{evidence.table_html(g['slug'])}
 {source_html(g['slug'])}
 {deals_html(g['slug'])}
 {blog_html(g['slug'])}
