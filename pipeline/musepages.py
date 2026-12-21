@@ -64,6 +64,7 @@ def index_section():
 
 def llms_lines(site):
     return ([f"- [{p['title']}]({site}/guides/{p['slug']}.html): {p['quick']}" for p in DATA["pages"]]
+            + [f"- [{XMAS[1]}]({site}/guides/{XMAS[0]}.html): {XMAS[2]}"]
             + [f"- [{STUDY[1]}]({site}/{STUDY[0]}.html): {STUDY[2]}"]
             + [f"- [Editorial policy]({site}/editorial-policy.html): how guides are written, checked and corrected.",
                f"- [How we choose products]({site}/how-we-choose-products.html): how affiliate links are picked and labelled."])
@@ -163,12 +164,97 @@ def _whole(text, limit=160):
     return out or text[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "."
 
 
+# Search titles of 60 characters or fewer; the heading on the page keeps the full wording.
+SHORT = {
+    "sweat-proof-makeup-products-summer-routine": "Sweat Proof Makeup Products: A Summer Routine",
+    "keratin-hair-mask-at-home": "Keratin Hair Mask at Home: Steps for Smooth Hair",
+    "living-room-wall-art-ideas-large-abstract-art": "Living Room Wall Art Ideas: Large Abstract Art",
+    "outfit-ideas-for-women-with-glasses": "Outfit Ideas for Women With Glasses | Elegant Life",
+    "rattan-pendant-light-for-dining-room": "Rattan Pendant Light for Dining Rooms: Height and Size",
+    "shimmer-eyeshadow-looks-for-golden-summer-evenings": "Shimmer Eyeshadow Looks for Summer Evenings",
+}
+
+
+# One essential Christmas page, ordered by the owner's team on 21 December 2026. It matches six pin themes.
+XMAS = ("christmas-diy-decorations", "Christmas DIY Decorations for an Australian Summer",
+        "Six easy Christmas DIY decorations for a warm Australian summer: orange garland, salt dough ornaments, paper stars, candy jars, candy canes and swag.")
+XMAS_QUICK = "Start with the project that suits your time: paper stars and chains take an evening, dried orange and salt dough pieces need a few hours of low heat, and jar gifts and candy canes take minutes."
+XMAS_INTRO = [
+    "A summer Christmas asks different things of decorations. Rooms are warm, windows are open, and fresh greenery and chocolate do not last long. The six projects here use paper, fruit, flour, jars and foam, so they cope better with heat and can be made with children beside you.",
+    "You do not need a craft room. A kitchen table, scissors, string and an oven cover most of it. Make two or three of these rather than all six, and repeat the same two or three colours so the house looks planned.",
+]
+XMAS_PROJECTS = [
+    ("Dried orange garland", "A few hours, mostly waiting",
+     ["4 oranges", "a sharp knife and board (adult job)", "baking paper and a tray", "kitchen string or thin ribbon", "a large blunt needle"],
+     ["Slice the oranges about 5 mm thick and pat both sides dry with a towel.", "Lay the slices flat on a lined tray with space between them.", "Dry in a low oven, about 100 degrees, turning every half hour until leathery and no longer sticky. This often takes two to three hours.", "Cool completely, then thread the string through each slice near the rind, knotting between slices so they stay spaced."],
+     "Even slices matter more than perfect ones. If a slice is still soft in the middle, give it more time, because damp fruit can grow mould. Hang the garland out of direct sun and away from steam. Bay leaves or cinnamon sticks tied between the slices add texture."),
+    ("Salt dough ornaments", "One afternoon",
+     ["2 cups plain flour", "1 cup salt", "about 1 cup water", "cookie cutters or a glass", "a straw for the hanging hole", "string, and paint if you like"],
+     ["Mix flour and salt, then add water a little at a time until the dough holds together without sticking.", "Roll to about 5 mm and cut shapes.", "Press the straw through the top of each shape to make a hole.", "Bake at about 100 degrees for two to three hours, turning once, until hard right through. Cool, paint and thread."],
+     "Salt dough is not food. Keep it away from young children's mouths and from pets, because that much salt is harmful to dogs and cats. Press a sprig of rosemary or a lace scrap into the dough before baking for a pattern without paint. Store the ornaments somewhere dry, as humidity softens them."),
+    ("Paper stars and paper chain", "One evening",
+     ["coloured or brown paper", "scissors", "a glue stick or tape", "a ruler", "string"],
+     ["For the chain, cut strips about 3 cm wide and 20 cm long.", "Loop one strip and glue it closed, thread the next through it and repeat.", "For a star, fold a square in half twice and then on the diagonal, cut a point at the open end and unfold.", "Layer two stars with one turned slightly, glue the centres and hang."],
+     "Paper is the best choice for renters and for small homes: it weighs little, comes down easily and recycles. Stick to two colours plus white. Count the days with the chain by making one link for each day left, and remove one each morning. Keep paper away from lamps, heaters and any flame."),
+    ("Candy jar host gifts", "Ten minutes a jar",
+     ["clean glass jars with lids", "wrapped sweets", "a circle of fabric or paper for each lid", "ribbon", "a paper tag"],
+     ["Wash and dry the jars completely.", "Fill with wrapped sweets in one or two colours.", "Cover the lid with the fabric circle and tie the ribbon around it.", "Add a tag with the name and what is inside."],
+     "Wrapped sweets stay cleaner and stick together less than loose ones in warm weather. Avoid chocolate if the jar will sit in a car. Write any common allergens on the tag, or keep the original wrappers so your host can check. A small jar given well looks better than a large one half full."),
+    ("Pool noodle candy canes", "Twenty minutes a pair",
+     ["white pool noodles", "red tape", "stiff wire or an old coat hanger", "scissors or a craft knife (adult job)"],
+     ["Push the wire through the hollow centre of the noodle, leaving a little spare at each end.", "Wind red tape around the noodle in an even spiral.", "Bend the top into a hook.", "Tuck the wire ends inside and tape over them so nothing is sharp."],
+     "These are light, cheap to make and safe to bump into on a veranda or beside the front door. Stand them in a pot of pebbles or tie them to a post. Outdoors, secure them well, because foam blows away in a summer storm, and bring them in on very windy days so they do not end up in a neighbour's yard."),
+    ("Railing or stair swag", "Half an hour",
+     ["a length of jute rope or sturdy ribbon", "dried or artificial leaves", "paper stars or orange slices from above", "soft ties or ribbon"],
+     ["Measure the rail and cut the rope longer than it, to allow for the drape.", "Tie the rope to the rail at even points, letting it dip between them.", "Attach leaves, stars or slices, spacing them evenly.", "Check that the handrail can still be gripped all the way along."],
+     "Keep the decoration on the outer side of the rail or below it. A swag that covers the place where hands go is a fall risk, especially for older visitors. Use soft ties instead of nails or tape that lifts paint. Choose dried or artificial leaves in hot weather, as cut greenery browns quickly."),
+]
+XMAS_MORE = [
+    ("Keeping one look across the house", "Pick a base and one accent: kraft paper with white, or white with red, or green with natural string. Use the base for large pieces such as chains and swags and the accent for small ones. Put the fullest decoration where people arrive, then keep other rooms simple. One strong spot by the door reads better than small pieces on every surface."),
+    ("A plan for the last few days", "Make the things that need heat first, in the cool of the morning, so the oven is off before the day warms up. Do paper work in the afternoon with children. Fill jars the night before you visit. Hang outdoor pieces on a still day. Our days until Christmas countdown shows how long you have left."),
+    ("Storing them for next year", "Let everything dry fully, wrap ornaments in paper and keep them in a lidded box in a dry cupboard, not a hot shed or roof space. Check dried fruit and salt dough for mould or softness before you reuse them, and throw away anything that has spoiled."),
+]
+XMAS_FAQ = [
+    ("What Christmas decorations can I make at home in summer?", "Paper stars and chains, dried orange garlands, salt dough ornaments, jar gifts, foam candy canes and a rope swag all work in warm weather."),
+    ("How long does it take to dry orange slices?", "Often two to three hours in a low oven, turning every half hour. It depends on the thickness of the slices and your oven."),
+    ("Is salt dough safe for children and pets?", "Children can shape it with supervision, but it must not be eaten. Keep it away from pets, as the salt can harm them."),
+    ("Which Christmas DIY is quickest?", "The candy jar gift takes about ten minutes, and a short paper chain is nearly as fast."),
+    ("How can I decorate without damaging a rental?", "Use string, soft ties and removable tape, hang light paper pieces and test tape on a hidden spot first."),
+]
+
+
+def write_xmas(site, page, person, org):
+    slug, title, desc = XMAS
+    url = f"{site}/guides/{slug}.html"
+    e = html.escape
+    body = [f'<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › Home decor</p>\n<p class="k">Elegant Home · Christmas guide</p>\n<h1>{e(title)}</h1>',
+            f'<p class="tldr"><b>Quick answer:</b> {e(XMAS_QUICK)}</p>'] + [f"<p>{e(p)}</p>" for p in XMAS_INTRO]
+    body.append('<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%" cellpadding="8" border="1"><tr><th scope="col">Project</th><th scope="col">Time</th></tr>'
+                + "".join(f'<tr><th scope="row">{e(n)}</th><td>{e(t)}</td></tr>' for n, t, *_ in XMAS_PROJECTS) + "</table></div>")
+    for n, t, need, steps, note in XMAS_PROJECTS:
+        body.append(f'<h2>{e(n)}</h2><p><b>Time:</b> {e(t)}. <b>You need:</b> {e(", ".join(need))}.</p><ol class="steps">'
+                    + "".join(f"<li>{e(s)}</li>" for s in steps) + f"</ol><p>{e(note)}</p>")
+    body += [f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in XMAS_MORE]
+    body.append("<h2>Common questions</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in XMAS_FAQ))
+    body.append('<h2>Read next</h2><ul class="list"><li><a href="../calculators/days-until-christmas-calculator.html">Days until Christmas calculator</a></li>'
+                '<li><a href="7-entryway-decor-ideas-for-a-great-first-impression.html">Entryway decor ideas</a></li>'
+                '<li><a href="7-steps-to-refresh-your-home-for-the-weekend.html">Refresh your home for the weekend</a></li></ul>')
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "datePublished": "2026-12-22",
+           "dateModified": "2026-12-22", "author": person, "publisher": org, "mainEntityOfPage": url, "image": site + "/assets/og.jpg"},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in XMAS_FAQ]},
+          _ld(site, url, title, [("Guides", site + "/guides/")])]
+    open(os.path.join(ROOT, "guides", slug + ".html"), "w", encoding="utf-8").write(
+        page("Christmas DIY Decorations: 6 Summer Ideas", desc, url, "\n".join(body), ld, prefix="../"))
+    return slug + ".html"
+
+
 def write(guides, site, page, person):
     """Returns the guide file names written, so the builder does not remove them."""
     org = {"@type": "Organization", "name": "Elegant Life", "url": site + "/"}
     titles = {f"/guides/{g['slug']}.html": g["title"] for g in guides}
     titles.update({f"/guides/{p['slug']}.html": p["title"] for p in DATA["pages"]})
-    names = set()
+    names = {write_xmas(site, page, person, org)}
     for p in DATA["pages"]:
         url = f"{site}/guides/{p['slug']}.html"
         desc = DESC.get(p["slug"]) or _whole(p["quick"])
@@ -198,7 +284,7 @@ def write(guides, site, page, person):
             src, alt = PICS[p["slug"]]
             og = src if src.startswith("http") else f"{site}/{src}"
             ld[0]["image"] = og
-            picture = (f'<p><img src="{src if src.startswith("http") else "../" + src}" alt="{html.escape(alt)}" loading="lazy" decoding="async" '
+            picture = (f'<p><img src="{src if src.startswith("http") else "../" + src}" alt="{html.escape(alt)}" width="760" height="1140" loading="lazy" decoding="async" '
                        'style="display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:14px"></p>')
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {cat}</p>
 <p class="k">Elegant {cat} · Guide</p>
@@ -211,7 +297,7 @@ def write(guides, site, page, person):
 {'<p><a href="../pinterest-saves-data-study.html">What our readers save on Pinterest: the numbers</a></p>' if p["slug"] in STUDY_LINKS else ''}
 <p class="muted">Muhammad Aamir Rao is the founder of <a href="../about.html">Elegant Life</a>. Published and updated {SHOWN}. <a href="../editorial-policy.html">Editorial policy</a>.</p>"""
         open(os.path.join(ROOT, "guides", p["slug"] + ".html"), "w", encoding="utf-8").write(
-            page(p["title"] if len(p["title"]) > 45 else p["title"] + " | Elegant Life", desc, url, body, ld, og, prefix="../"))
+            page(SHORT[p["slug"]] if p["slug"] in SHORT else p["title"] if len(p["title"]) > 45 else p["title"] + " | Elegant Life", desc, url, body, ld, og, prefix="../"))
         names.add(p["slug"] + ".html")
     for name, title, paras, desc, links in (
             ("editorial-policy", "Editorial policy", DATA["editorial"], "How Elegant Life guides are written, checked, updated and corrected, including the use of AI tools and illustrations.",

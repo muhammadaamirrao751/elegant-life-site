@@ -82,6 +82,12 @@ def fix_page(page, text):
     # Cloudflare hides email addresses behind a link that search crawlers see as broken.
     if "mailto:" in text and "<!--email_off-->" not in text:
         text = re.sub(r"(<body[^>]*>)", r"\1<!--email_off-->", text, count=1).replace("</body>", "<!--/email_off--></body>", 1)
+    if "application/ld+json" not in text:
+        title = re.search(r"<title>(.*?)</title>", text, re.S)
+        if title:
+            data = {"@context": "https://schema.org", "@type": "WebPage", "name": html.unescape(title.group(1)).strip(),
+                    "url": url_of(page), "publisher": {"@type": "Organization", "name": "Elegant Life", "url": SITE + "/"}}
+            text = text.replace("</head>", '<script type="application/ld+json">' + json.dumps(data) + "</script></head>", 1)
     if 'property="og:title"' not in text:
         title = re.search(r"<title>(.*?)</title>", text, re.S)
         desc = re.search(r'<meta name="description" content="([^"]*)"', text)

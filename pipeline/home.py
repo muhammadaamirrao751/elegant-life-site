@@ -99,7 +99,7 @@ def body(guides, qa):
              '<div><h3>Who is behind it</h3><p>Founded and edited by Muhammad Aamir Rao in Sydney. <a href="about.html">About Elegant Life</a> · <a href="pinterest-saves-data-study.html">Our Pinterest numbers</a></p></div></section>')
     email = ('<section class="band"><h2>One calm idea a week</h2><p>New guides for style, home and beauty in one short email. Free, and you can unsubscribe any time.</p>'
              '<a class="btn" href="subscribe.html">Join the weekly email</a></section>')
-    studio = ('<section class="band studio"><a href="motion.html#studio"><img src="assets/studio/living.jpg" alt="Room Studio living room" loading="lazy" decoding="async"></a>'
+    studio = ('<section class="band studio"><a href="motion.html#studio"><img src="assets/studio/living.jpg" alt="Room Studio living room" width="900" height="999" loading="lazy" decoding="async"></a>'
               '<div><h2>Room Studio</h2><p>See one room in daylight, warm bulbs, candlelight or neon. Repaint the walls and bedding, add decor, then save your look.</p>'
               '<a class="btn" href="motion.html#studio">Open the Room Studio</a></div></section>')
     calcs = f'<section><div class="dk">{BODYCHECK}</div><p><a href="calculators/">See all calculators</a></p></section>'

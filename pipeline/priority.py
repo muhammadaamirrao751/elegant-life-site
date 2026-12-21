@@ -189,3 +189,12 @@ EXTRA = {
 # Second batch lives in improved.py
 from improved import META as _M2
 META.update(_M2)
+
+# Two pairs of guides targeted the same search, so each now says what is different (22 December 2026).
+TITLES = {
+    "7-lipstick-shades-for-every-skin-tone": "7 Lipstick Shades by Skin Tone: Nude to Oxblood",
+    "7-steps-for-a-night-skincare-routine": "Double Cleanse Night Routine: 7 Steps",
+}
+for _slug, _title in TITLES.items():
+    if _slug in META:
+        META[_slug] = (_title, META[_slug][1])

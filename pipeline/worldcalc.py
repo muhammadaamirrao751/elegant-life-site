@@ -394,6 +394,7 @@ CHARTS["days-until-christmas-calculator"] += (
     _h("What day is Christmas in the next few years?",
        "Plan leave and travel early with this list of the weekday of Christmas Day, together with the date of Easter Sunday.")
     + _table("Christmas and Easter", ("Year", "Christmas Day falls on", "Easter Sunday"), _xmas_rows())
+    + _h("Decorate before the day", 'Making something this week? See our <a href="../guides/christmas-diy-decorations.html">Christmas DIY decorations for an Australian summer</a>.')
     + _h("Countdown ideas for home",
          "Children often find a number easier than a calendar. Write today's days to go on a fridge note and change it each morning, or make a paper chain with one link for each day. An advent calendar usually starts on 1 December and ends on Christmas Eve.",
          "Spread the jobs across the weekends the calculator shows: one for gifts, one for cards and decorations and one for food planning. A short list each week is easier than one crowded week at the end of December."))

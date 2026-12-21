@@ -59,7 +59,7 @@ def question(head):
     if m: return f"What are the {'' if NOT_BEST.search(m.group(1)) else 'best '}{m.group(1)}?"
     return h + "?"
 
-from priority import META
+from priority import META, TITLES
 from detail import DETAIL
 
 def meta_for(g):
@@ -487,15 +487,16 @@ def write_all(guides, site, pinterest):
     import readnext
     next_links = readnext.build(guides)
     for i, g in enumerate(guides):
+        if g["slug"] in TITLES: g["title"] = TITLES[g["slug"]]  # guides that competed for the same search
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
         upd = g.get("updated") or g["added"]
         upd_long = datetime.date.fromisoformat(upd).strftime("%-d %B %Y")
         meta_title, desc = META.get(g["slug"]) or meta_for(g)
-        # the next 6 in the same category (wrapping round), so every guide gets links from 6 others
+        # the next 9 in the same category (wrapping round), so every guide gets links from 9 others
         same = [r for r in guides if r["cat"] == g["cat"]]
         k = next(n for n, r in enumerate(same) if r is g)
-        related = [same[(k + n) % len(same)] for n in range(1, min(7, len(same)))] or [r for r in guides if r is not g][:6]
+        related = [same[(k + n) % len(same)] for n in range(1, min(10, len(same)))] or [r for r in guides if r is not g][:6]
         ld = [
             {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
              "image": img, "url": url, "datePublished": g["added"], "dateModified": upd, "author": PERSON, "publisher": org,
@@ -525,6 +526,11 @@ def write_all(guides, site, pinterest):
         # The steps are listed once, below; the top line never repeats them.
         quick = f'<p class="tldr"><b>Quick answer:</b> {rule}.</p>' if rule else ""
         rel = "".join(f'<a class="card" href="{r["slug"]}.html"><img src="../{r["image"]}" alt="{html.escape(r["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(r["title"])}</b><span>{CAT_LABEL.get(r["cat"], "")} guide</span></div></a>' for r in related)
+        # the newer single pages had few links: each guide points to one from its own category, in turn
+        newer = [p for p in musepages.DATA["pages"] if p["cat"] == g["cat"]] + ([{"slug": musepages.XMAS[0], "title": musepages.XMAS[1]}] if g["cat"] == "home" else [])
+        two = [newer[i % len(newer)] for i in (k, k + len(newer) // 2)] if len(newer) > 1 else newer
+        also = ('<p class="rule">Also useful: ' + " · ".join(f'<a href="{p["slug"]}.html">{html.escape(p["title"])}</a>' for p in two) + "</p>"
+                if newer else "")
         shot = article.photo(g["slug"])
         lazy = ' loading="lazy"' if shot else ""
         pin_img = (f'<div class="pic"><img src="../{g["image"]}" width="760" height="1140" '
@@ -539,6 +545,7 @@ def write_all(guides, site, pinterest):
 <!--split-->
 {pin_img + save if shot else ''}
 {next_links.get(g['slug'], '')}
+{also}
 <section>{extras.block(g["slug"], by_slug)}</section>
 {source_html(g['slug'])}
 {deals_html(g['slug'])}
