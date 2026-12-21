@@ -3381,7 +3381,7 @@
    ],
    [
     "From today",
-    "20 days ahead"
+    "11 days ahead"
    ]
   ]
  },
@@ -4992,6 +4992,256 @@
    [
     "Blind drop",
     "1,500 mm"
+   ]
+  ]
+ },
+ "carbon-footprint-calculator": {
+  "ins": [
+   [
+    "State or territory",
+    "New South Wales"
+   ],
+   [
+    "People in your home",
+    "2"
+   ],
+   [
+    "Electricity a year, whole home (kWh)",
+    "5000"
+   ],
+   [
+    "Gas a year, whole home (MJ)",
+    "15000"
+   ],
+   [
+    "Your petrol a week (litres)",
+    "30"
+   ],
+   [
+    "Your diesel a week (litres)",
+    "0"
+   ],
+   [
+    "Domestic flights a year (km)",
+    "1500"
+   ],
+   [
+    "Short international flights a year (km)",
+    "0"
+   ],
+   [
+    "Long flights a year (km)",
+    "0"
+   ],
+   [
+    "Food",
+    "Some meat"
+   ]
+  ],
+  "outs": [
+   [
+    "Your total a year",
+    "7.6 t CO2e"
+   ],
+   [
+    "Electricity",
+    "1.68 t CO2e"
+   ],
+   [
+    "Gas",
+    "0.38 t CO2e"
+   ],
+   [
+    "Car fuel",
+    "3.23 t CO2e"
+   ],
+   [
+    "Flights",
+    "0.34 t CO2e"
+   ],
+   [
+    "Food",
+    "1.97 t CO2e"
+   ],
+   [
+    "Biggest part",
+    "Car fuel"
+   ],
+   [
+    "Per month",
+    "633 kg CO2e"
+   ]
+  ]
+ },
+ "country-population-calculator": {
+  "ins": [
+   [
+    "Country",
+    "Australia"
+   ],
+   [
+    "Compare with (optional)",
+    "New Zealand"
+   ]
+  ],
+  "outs": [
+   [
+    "Country",
+    "Australia"
+   ],
+   [
+    "Population (2025)",
+    "27,611,026"
+   ],
+   [
+    "Population rank",
+    "55 of 217"
+   ],
+   [
+    "Share of world total",
+    "0.34%"
+   ],
+   [
+    "Area",
+    "7,741,220 km²"
+   ],
+   [
+    "People per km²",
+    "3.6"
+   ],
+   [
+    "Compared with",
+    "New Zealand: 5,324,700"
+   ],
+   [
+    "Times as many people",
+    "5.19"
+   ]
+  ]
+ },
+ "country-area-calculator": {
+  "ins": [
+   [
+    "Country",
+    "Australia"
+   ],
+   [
+    "Compare with (optional)",
+    "United Kingdom"
+   ]
+  ],
+  "outs": [
+   [
+    "Country",
+    "Australia"
+   ],
+   [
+    "Area in km²",
+    "7,741,220"
+   ],
+   [
+    "Area in square miles",
+    "2,988,902"
+   ],
+   [
+    "Area in hectares",
+    "774,122,000"
+   ],
+   [
+    "Area rank",
+    "6 of 216"
+   ],
+   [
+    "Compared with Australia",
+    "1 times"
+   ],
+   [
+    "People per km²",
+    "3.6"
+   ],
+   [
+    "Compared with",
+    "United Kingdom: 243,610 km²"
+   ],
+   [
+    "Times as large",
+    "31.78"
+   ]
+  ]
+ },
+ "population-density-calculator": {
+  "ins": [
+   [
+    "Number of people",
+    "12000"
+   ],
+   [
+    "Area",
+    "6"
+   ],
+   [
+    "Area unit",
+    "Square kilometres"
+   ]
+  ],
+  "outs": [
+   [
+    "People per km²",
+    "2,000"
+   ],
+   [
+    "People per square mile",
+    "5,179.98"
+   ],
+   [
+    "Square metres per person",
+    "500"
+   ],
+   [
+    "Area in km²",
+    "6"
+   ]
+  ]
+ },
+ "days-until-christmas-calculator": {
+  "ins": [
+   [
+    "Event",
+    "Christmas Day"
+   ],
+   [
+    "Count from (leave empty for today)",
+    "2026-12-01"
+   ]
+  ],
+  "outs": [
+   [
+    "Days to go",
+    "24"
+   ],
+   [
+    "Weeks",
+    "3 weeks 3 days"
+   ],
+   [
+    "Hours (about)",
+    "576"
+   ],
+   [
+    "Weekdays left",
+    "18"
+   ],
+   [
+    "Weekend days left",
+    "6"
+   ],
+   [
+    "Date",
+    "December 25, 2026"
+   ],
+   [
+    "Day of the week",
+    "Friday"
    ]
   ]
  }

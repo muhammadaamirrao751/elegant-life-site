@@ -134,6 +134,11 @@ def load():
     for mod in (calcguides_money, calcguides_health, calcguides_maths, calcguides_everyday, calcguides_batch1, calcguides_batch2, calcguides_batch3, calcguides_batch4):
         for x in mod.G:
             out[x["slug"]] = x
+    import worldcalc
+    for x in worldcalc.guides(g):
+        out[x["slug"]] = x
+    CHARTS.update(worldcalc.CHARTS)
+    SOURCES.update(worldcalc.SOURCES)
     import calcguides_seo
     for slug, extra in calcguides_seo.EXTRA.items():
         x = out[slug]

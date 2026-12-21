@@ -2084,6 +2084,82 @@
     "Blind width": "1,350 mm",
     "Blind drop": "1,650 mm"
    }
+  },
+  {
+   "slug": "carbon-footprint-calculator",
+   "in": {
+    "state": "nsw",
+    "people": 2,
+    "kwh": 5000,
+    "gas": 15000,
+    "petrol": 30,
+    "diesel": 0,
+    "dom": 1500,
+    "short": 0,
+    "long": 0,
+    "diet": "some"
+   },
+   "out": {
+    "Electricity": "1.68 t CO2e",
+    "Gas": "0.38 t CO2e",
+    "Car fuel": "3.23 t CO2e",
+    "Flights": "0.34 t CO2e",
+    "Food": "1.97 t CO2e"
+   }
+  },
+  {
+   "slug": "country-population-calculator",
+   "in": {
+    "c": "usa",
+    "c2": ""
+   },
+   "out": {
+    "Country": "United States",
+    "Population (2025)": "341,784,857"
+   }
+  },
+  {
+   "slug": "country-area-calculator",
+   "in": {
+    "c": "Australia",
+    "c2": ""
+   },
+   "out": {
+    "Area in km²": "7,741,220",
+    "Compared with Australia": "1 times"
+   }
+  },
+  {
+   "slug": "population-density-calculator",
+   "in": {
+    "pop": 12000,
+    "area": 6,
+    "unit": "km"
+   },
+   "out": {
+    "People per km²": "2,000"
+   }
+  },
+  {
+   "slug": "days-until-christmas-calculator",
+   "in": {
+    "event": "christmas",
+    "day": "2026-12-01"
+   },
+   "out": {
+    "Days to go": "24",
+    "Day of the week": "Friday"
+   }
+  },
+  {
+   "slug": "days-until-christmas-calculator",
+   "in": {
+    "event": "easter",
+    "day": "2027-01-01"
+   },
+   "out": {
+    "Days to go": "86"
+   }
   }
  ],
  "refused": [
@@ -2948,6 +3024,13 @@
    "slug": "blind-size-calculator",
    "in": {
     "gap": 2000
+   }
+  },
+  {
+   "slug": "country-population-calculator",
+   "in": {
+    "c": "Narnia",
+    "c2": ""
    }
   }
  ]

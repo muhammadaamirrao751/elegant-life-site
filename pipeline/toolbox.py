@@ -5,6 +5,7 @@ how it is worked out, fields, and the body of a JavaScript function that gets th
 values `v` and returns rows of [label, result] (first row is the headline).
 """
 import html, json, os
+import worldcalc
 
 import guides, calcguides
 
@@ -1010,7 +1011,8 @@ DIY = [
 
 GROUPS = [("money", "Money calculators", MONEY), ("health", "Health and fitness calculators", HEALTH),
           ("maths", "Maths calculators", MATHS), ("everyday", "Everyday calculators", EVERYDAY),
-          ("diy", "Home and DIY calculators", DIY)]
+          ("diy", "Home and DIY calculators", DIY),
+          ("world", "Country, event and carbon footprint calculators", worldcalc.CALCS)]
 
 HEALTH_NOTE = "This is a general estimate, not medical advice. Speak to a health professional about your own situation."
 # What each number box accepts. Every box is "0 or more" unless it is listed here.
