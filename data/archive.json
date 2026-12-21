@@ -14546,5 +14546,104 @@
    ]
   ],
   "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShwmYUxsD8k4NSwmNjcrg6bulxlKW9xD6FYacqavE3SNv46b",
+  "cat": "beauty",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShwmYUxsD8k4NSwmNjcrg6bulxlKW9xD6FYacqavE3SNv46b/",
+  "image": "assets/pins/d93f7830d5c7/cover.webp",
+  "alt": "Glowy Skin Starts with Getting the Order Right \u2014 guide cover",
+  "tag": "Elegant Beauty \u00b7 060",
+  "title": "Glowy Skin Starts with Getting the Order Right",
+  "raw": "Glowy skin starts with getting the order right. Save this morning-routine carousel for where vitamin C serum fits, what to pair it with and what to avoid. Then tap the guide for 7 ways to use a vitamin C serum.",
+  "meta_html": "Then tap the guide for 7 ways to use a vitamin C serum.",
+  "plate": "assets/pins/d93f7830d5c7/plate.webp",
+  "items": [
+   {
+    "r": [
+     113,
+     143,
+     706,
+     973
+    ],
+    "src": "assets/pins/d93f7830d5c7/cut0.webp",
+    "ox": 642,
+    "oy": -79,
+    "rot": 0.53,
+    "s": 1.26,
+    "delay": 0.0,
+    "k": 0.009,
+    "c": 0.12,
+    "sway": 0
+   },
+   {
+    "r": [
+     472,
+     1008,
+     651,
+     1102
+    ],
+    "src": "assets/pins/d93f7830d5c7/cut1.webp",
+    "ox": 513,
+    "oy": 524,
+    "rot": 0.51,
+    "s": 1.44,
+    "delay": 0.16,
+    "k": 0.0173,
+    "c": 0.12,
+    "sway": 0
+   }
+  ],
+  "source": "auto"
+ },
+ {
+  "id": "e1_AfqPShz0BCgf77MZeRSJzwrOm_WvckpQAceTLiKCDLA8v_ikh0SR",
+  "cat": "beauty",
+  "href": "https://www.pinterest.com/pin/e1_AfqPShz0BCgf77MZeRSJzwrOm_WvckpQAceTLiKCDLA8v_ikh0SR/",
+  "image": "assets/pins/12a1da13f21a/cover.webp",
+  "alt": "Bouncy Curls and Sunny-day Ease \u2014 Pin This Carousel for Summer Curly\u2026 \u2014 guide cover",
+  "tag": "Elegant Beauty \u00b7 061",
+  "title": "Bouncy Curls and Sunny-day Ease \u2014 Pin This Carousel for Summer Curly\u2026",
+  "raw": "Bouncy curls and sunny-day ease \u2014 pin this carousel for summer curly hair inspiration that keeps definition without the fuss. Swipe through the styles, then read the guide for 7 ways to style curly hair.",
+  "meta_html": "Swipe through the styles, then read the guide for 7 ways to style curly hair.",
+  "plate": "assets/pins/12a1da13f21a/plate.webp",
+  "items": [
+   {
+    "r": [
+     36,
+     287,
+     543,
+     1140
+    ],
+    "src": "assets/pins/12a1da13f21a/cut0.webp",
+    "ox": -549,
+    "oy": 496,
+    "rot": 0.4,
+    "s": 1.47,
+    "delay": 0.0,
+    "k": 0.009,
+    "c": 0.12,
+    "sway": 0
+   },
+   [
+    242,
+    47,
+    304,
+    102
+   ],
+   [
+    94,
+    253,
+    176,
+    306
+   ],
+   [
+    698,
+    887,
+    760,
+    925
+   ]
+  ],
+  "source": "auto"
  }
 ]
