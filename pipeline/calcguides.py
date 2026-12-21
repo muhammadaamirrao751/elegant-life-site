@@ -146,6 +146,11 @@ def load():
         x["kws"] = list(x["kws"]) + [k for k in extra["kws"] if k.lower() not in have]
         asked = {q.lower() for q, _ in x["faq"]}
         x["faq"] = list(x["faq"]) + [(q, a) for q, a in extra["faq"] if q.lower() not in asked]
+    import calclong
+    for slug, (_, faq) in calclong.MORE.items():
+        asked = {q.lower() for q, _a in out[slug]["faq"]}
+        out[slug]["faq"] = list(out[slug]["faq"]) + [(q, a) for q, a in faq if q.lower() not in asked]
+    SOURCES.update(calclong.SOURCES)
     for slug, x in out.items():
         x["sources"] = SOURCES.get(slug) or ([x["source"]] if x.get("source") else [])
         if slug in EXAMPLES_EXTRA and x["ex"] is None:
@@ -197,6 +202,8 @@ def render(x, names, name, note):
     h.append(f'<h2>How to use the {e(name.lower())}</h2><ol class="how">' + "".join(f"<li>{t}</li>" for t in x["steps"]) + "</ol>")
     h.append(f"<h2>How to read your result</h2>{_p(x['read'])}")
     h.append(CHARTS.get(x["slug"], ""))
+    import calclong
+    h.append(calclong.MORE.get(x["slug"], ("",))[0])
     ex = _examples().get(x["slug"])
     if ex:
         rows = "".join(f"<tr><th scope='row'>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in ex["ins"])

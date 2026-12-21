@@ -79,6 +79,14 @@ STUDY_ROWS = (("2 December 2026", "728", "0", "0", "0.0", "0.0"), ("14 December 
               ("17 December 2026", "42,546", "86", "65", "2.0", "1.5"), ("19 December 2026", "48,511", "92", "75", "1.9", "1.5"))
 
 
+STUDY_FAQ = [
+    ("How many Pinterest impressions and saves did the account get?", "In the 30 days to 19 December 2026 it had 48,511 impressions, 92 saves and 75 outbound clicks."),
+    ("Which pin was saved the most?", "A shimmer eyeshadow pin, with 3,276 impressions and 17 saves, the most of any pin in the last window."),
+    ("Where do the figures come from?", "Pinterest analytics for Elegant Life's own account. The last window is a real-time estimate on a UTC basis, so it may change."),
+    ("Do these numbers apply to other accounts?", "No. They show what happened on one new Australian account with home, fashion and beauty pins, not what will happen elsewhere."),
+]
+
+
 def write_study(site, page, person, org):
     slug, title, desc = STUDY
     url = f"{site}/{slug}.html"
@@ -89,6 +97,9 @@ def write_study(site, page, person, org):
     body = f"""<p class="crumbs"><a href="./">Home</a> › Pinterest saves data study</p>
 <h1>Pinterest saves are the signal</h1>
 <p class="muted">By Muhammad Aamir Rao. Published {SHOWN.replace("19", "20")}. Source: Pinterest analytics for our own account.</p>
+<p class="tldr"><b>Quick answer:</b> In the 30 days to 19 December 2026, our new Pinterest account had 48,511 impressions, 92 saves and 75 outbound clicks. On 2 December it had 728 impressions in 30 days and no saves.</p>
+<h2>Method and sample</h2>
+<p>Figures come from Pinterest analytics for one account, our own. Each row in the table is a 30 day window ending on the date shown. The windows overlap, so the rows must not be added together. Saves and clicks per 1,000 impressions let windows of different size be compared.</p>
 <p>On 2 December our Pinterest account had 728 impressions in 30 days and not one save. People looked. Nobody kept anything.</p>
 <p>In the 30 days to 19 December the same account had 48,511 impressions, 92 saves and 75 outbound clicks. Still small. But the shape changed, and the shape is the useful part.</p>
 <h2>The numbers</h2>
@@ -103,11 +114,14 @@ def write_study(site, page, person, org):
 <p>Volume on its own. We posted a lot in early December and saves stayed at zero while pins pointed at boards instead of guides. Linking pins to a real page mattered. So did titles people actually search for.</p>
 <h2>Limits</h2>
 <p>This is one new Australian account with home, fashion and beauty mixed together. The 30 day windows overlap, saves and clicks are small numbers, and the rates will move. These figures show what happened here, not what will happen elsewhere, and they say nothing about revenue.</p>
+<h2>Common questions</h2>{"".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in STUDY_FAQ)}
 <h2>Quoting these figures</h2>
 <p>You can quote the numbers above with their dates and a link to this page. For a newer window, <a href="contact.html">contact us</a>.</p>
 <p>Read next: <a href="guides/{STUDY_LINKS[0]}.html">shimmer eyeshadow looks</a> and <a href="guides/{STUDY_LINKS[1]}.html">living room wall art ideas</a>.</p>"""
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": "Pinterest saves are the signal", "description": desc,
-           "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": person, "publisher": org, "mainEntityOfPage": url},
+           "datePublished": "2026-12-20", "dateModified": "2026-12-22", "author": person, "publisher": org, "mainEntityOfPage": url},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+              {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in STUDY_FAQ]},
           _ld(site, url, "Pinterest saves data study", [])]
     open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(page(title, desc, url, body, ld))
 
