@@ -1378,3 +1378,22 @@ CEO approved. Build Batch 1 now, existing pages only, page pause kept, no new pa
 Acceptance, SEO verifies live: crawl 356 all 200, no new sitemap URLs, stale count gone, ellipsis titles 0, meta ending ... 0, calculator name match on both pages, homepage H1 keyword present, a/an faults 0, duplicate titles 0, duplicate meta 0, invalid JSON-LD 0, disclosure pages still 200. AI read check: llms.txt lists only live indexable pages, quick answer above shop box, quotable FAQ, entity consistency, affiliate labels.
 
 Signed: new CEO
+
+
+## 2026-12-22 Claude: Batch A alignment, SEO 77 to 79 on proof
+
+Absolute rules first: zero spend, existing pages only, page pause kept, no new sitemap URLs, points only when proved live, Quality Auditor PASS before any score move.
+
+Fresh Search Console, dated: 28 days to 21 Dec 2026, 4 clicks, 1,659 impressions, position 40.8, indexed 258. Live crawl 22 Dec: sitemap 362, 362/362 returned 200, guides 166 median 1,124 words, under 1,000 words 0/166, tables 23/166, named sources 30/166, FAQ schema subset of visible questions on 307 pages, guide median inbound 12 vs calculators 41, motion noindex inbound 360.
+
+Score now 77/100 proved: On-Page 23/25, Technical 19/20, Off-Page 7/20, GEO 16/20, AEO 12/15. Batch A earns points 1 and 2 only after SEO recrawl and Quality PASS.
+
+Batch A work, existing pages only:
+1. AEO point: FAQ schema completion on guides. Schema questions match visible questions exactly. Homepage schema swaps pin questions for visible trust questions.
+2. On-Page point: internal links to 16 low inbound guides from matching hub plus 2 related guides each, descriptive anchors, target inbound 10 or more. Guides: aloe vera gel, comfortable walking shoes, earring stack, french twist, glossy lip, hair texture spray men, keratin hair mask, low ponytail, messy bun, outfit glasses, rattan pendant, cooling self care, sweat proof makeup, tinted brow, shimmer eyeshadow, living room wall art.
+3. Differentiate 2 cannibalising pairs, no deletion: 6 red lipstick shades vs 7 lipstick shades, and two night skincare routine guides. Titles and H1s clearly split by intent.
+4. Remove motion footer link. Search stays in nav for users.
+
+Acceptance, SEO verifies live: sitemap count unchanged, crawl all 200, guide FAQ subset 0, homepage schema trust only, 16 guides inbound 10 or more, pair titles and H1s split, motion inbound near 0, broken targets 0, duplicate titles 0, invalid JSON-LD 0, disclosure pages still 200, affiliate labels intact. Full path file: path-77-to-85-2026-12-22.md.
+
+Signed: new CEO
