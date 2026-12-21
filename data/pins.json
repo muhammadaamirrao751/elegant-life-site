@@ -1,153 +1,182 @@
 {
  "featured": [
   {
-   "id": "e1_AfqPShwW-gXAaN5qLR1YISps0CwUQuR9x3YHn318qeKjkaucQ1s_",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwW-gXAaN5qLR1YISps0CwUQuR9x3YHn318qeKjkaucQ1s_/",
-   "image": "assets/pins/2840d909e303/cover.webp",
-   "alt": "Save This Guide to Fix the Skincare Mistakes That Can Age Your Skin\u2026 \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 067",
-   "title": "Save This Guide to Fix the Skincare Mistakes That Can Age Your Skin\u2026",
-   "raw": "Save this guide to fix the skincare mistakes that can age your skin faster, with practical changes for a healthier-looking, more radiant complexion.",
+   "id": "e1_AfqPShzmgkcJze4DMc1G6d0q_xY_1Tr7n5gymRtSMbgOh_dqC7fj",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzmgkcJze4DMc1G6d0q_xY_1Tr7n5gymRtSMbgOh_dqC7fj/",
+   "image": "assets/pins/f341b6e72657/cover.webp",
+   "alt": "Double Vanity Ideas For A Shared Bathroom \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 092",
+   "title": "Double Vanity Ideas For A Shared Bathroom",
+   "raw": "Double Vanity Ideas For A Shared Bathroom",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/2840d909e303/plate.webp",
+   "plate": "assets/pins/f341b6e72657/plate.webp",
    "items": [
     {
      "r": [
-      0,
-      218,
-      540,
-      1105
+      383,
+      149,
+      511,
+      523
      ],
-     "src": "assets/pins/2840d909e303/cut0.webp",
-     "ox": -520,
-     "oy": 198,
-     "rot": -0.4,
-     "s": 1.33,
+     "src": "assets/pins/f341b6e72657/cut0.webp",
+     "ox": 482,
+     "oy": -430,
+     "rot": 0.36,
+     "s": 1.52,
      "delay": 0.0,
-     "k": 0.009,
+     "k": 0.016,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      482,
-      588,
+      56,
+      235,
+      677,
+      1140
+     ],
+     "src": "assets/pins/f341b6e72657/cut1.webp",
+     "ox": -408,
+     "oy": 500,
+     "rot": -0.49,
+     "s": 1.4,
+     "delay": 0.16,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    }
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShxfeqvHEpOecoMkh1Xkq9eh4dMS-C627YYk1VUMpmQ1XDCN",
+   "cat": "fashion",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShxfeqvHEpOecoMkh1Xkq9eh4dMS-C627YYk1VUMpmQ1XDCN/",
+   "image": "assets/pins/9417162f3a65/cover.webp",
+   "alt": "Dark Academia Outfits Finished With The Right Bag \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 101",
+   "title": "Dark Academia Outfits Finished With The Right Bag",
+   "raw": "Dark Academia Outfits Finished With The Right Bag",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/9417162f3a65/plate.webp",
+   "items": [
+    {
+     "r": [
+      99,
+      119,
+      456,
+      1140
+     ],
+     "src": "assets/pins/9417162f3a65/cut0.webp",
+     "ox": -363,
+     "oy": 500,
+     "rot": 0.37,
+     "s": 1.42,
+     "delay": 0.0,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     525,
+     197,
+     605,
+     271
+    ],
+    [
+     639,
+     478,
+     760,
+     518
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShwkkdXQaiAbfQkjBqOaYNK8zV9kZsphPFpgkiwv-i4fAM4t",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwkkdXQaiAbfQkjBqOaYNK8zV9kZsphPFpgkiwv-i4fAM4t/",
+   "image": "assets/pins/40a9e070e6b2/cover.webp",
+   "alt": "Curbless Walk In Shower Looks With Frameless Glass \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 093",
+   "title": "Curbless Walk In Shower Looks With Frameless Glass",
+   "raw": "Curbless Walk In Shower Looks With Frameless Glass",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/40a9e070e6b2/plate.webp",
+   "items": [
+    {
+     "r": [
+      186,
+      273,
+      369,
+      870
+     ],
+     "src": "assets/pins/40a9e070e6b2/cut0.webp",
+     "ox": -672,
+     "oy": 171,
+     "rot": -0.03,
+     "s": 1.55,
+     "delay": 0.0,
+     "k": 0.0135,
+     "c": 0.12,
+     "sway": 0
+    }
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShwEsrX5CFuthWAvXTuki_M0Rb0fAEY5M293Wut5LzOYlzSt",
+   "cat": "fashion",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwEsrX5CFuthWAvXTuki_M0Rb0fAEY5M293Wut5LzOYlzSt/",
+   "image": "assets/pins/d196fca32460/cover.webp",
+   "alt": "Bow Bag Outfits For Cute Everyday Looks \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 102",
+   "title": "Bow Bag Outfits For Cute Everyday Looks",
+   "raw": "Bow Bag Outfits For Cute Everyday Looks",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/d196fca32460/plate.webp",
+   "items": [
+    [
+     299,
+     455,
+     358,
+     501
+    ],
+    [
+     87,
+     666,
+     166,
+     715
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShywJc02MtmW8DfnaZh_z7Qx9dte_q8wxAshQ7LO9d5N8cr1",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShywJc02MtmW8DfnaZh_z7Qx9dte_q8wxAshQ7LO9d5N8cr1/",
+   "image": "assets/pins/973211ead6d2/cover.webp",
+   "alt": "Bedding Colours That Make A Bedroom Feel Calm \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 094",
+   "title": "Bedding Colours That Make A Bedroom Feel Calm",
+   "raw": "Bedding Colours That Make A Bedroom Feel Calm",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/973211ead6d2/plate.webp",
+   "items": [
+    {
+     "r": [
+      0,
+      474,
       760,
       1140
      ],
-     "src": "assets/pins/2840d909e303/cut1.webp",
-     "ox": 406,
-     "oy": 539,
-     "rot": -0.13,
-     "s": 1.43,
-     "delay": 0.16,
-     "k": 0.0116,
-     "c": 0.12,
-     "sway": 0
-    },
-    [
-     520,
-     458,
-     573,
-     520
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShywjnJUGYkDsxyhmdAsNLeQPgAqSKIgn3BYpv53Nybh1nSP",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShywjnJUGYkDsxyhmdAsNLeQPgAqSKIgn3BYpv53Nybh1nSP/",
-   "image": "assets/pins/aea9462c95ad/cover.webp",
-   "alt": "Save This Guide to Spot the Fashion Myths That Can Make You Look\u2026 \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 100",
-   "title": "Save This Guide to Spot the Fashion Myths That Can Make You Look\u2026",
-   "raw": "Save this guide to spot the fashion myths that can make you look older, and learn the simple styling truths that help every outfit feel fresh and flattering.",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/aea9462c95ad/plate.webp",
-   "items": [
-    {
-     "r": [
-      399,
-      0,
-      514,
-      268
-     ],
-     "src": "assets/pins/aea9462c95ad/cut0.webp",
-     "ox": 213,
-     "oy": -659,
-     "rot": -0.13,
-     "s": 1.27,
-     "delay": 0.0,
-     "k": 0.0167,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      166,
-      68,
-      237,
-      656
-     ],
-     "src": "assets/pins/aea9462c95ad/cut1.webp",
-     "ox": -808,
-     "oy": -264,
-     "rot": 0.01,
-     "s": 1.38,
-     "delay": 0.16,
-     "k": 0.0163,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      222,
-      7,
-      334,
-      683
-     ],
-     "src": "assets/pins/aea9462c95ad/cut2.webp",
-     "ox": 95,
-     "oy": -679,
-     "rot": -0.24,
-     "s": 1.5,
-     "delay": 0.32,
-     "k": 0.0149,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      396,
-      651,
-      649,
-      986
-     ],
-     "src": "assets/pins/aea9462c95ad/cut3.webp",
-     "ox": 307,
-     "oy": 487,
-     "rot": -0.58,
+     "src": "assets/pins/973211ead6d2/cut0.webp",
+     "ox": -225,
+     "oy": 688,
+     "rot": 0.49,
      "s": 1.3,
-     "delay": 0.48,
-     "k": 0.0145,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      256,
-      68,
-      516,
-      1140
-     ],
-     "src": "assets/pins/aea9462c95ad/cut4.webp",
-     "ox": 64,
-     "oy": 645,
-     "rot": 0.58,
-     "s": 1.35,
-     "delay": 0.64,
+     "delay": 0.0,
      "k": 0.009,
      "c": 0.12,
      "sway": 0
@@ -156,182 +185,40 @@
    "source": "auto"
   },
   {
-   "id": "e1_AfqPShwBzhseHhVawrkWxdty4tit_7_ax5iz5SyNSp88Bp6S6xCb",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwBzhseHhVawrkWxdty4tit_7_ax5iz5SyNSp88Bp6S6xCb/",
-   "image": "assets/pins/65f469413f64/cover.webp",
-   "alt": "Save This Guide for a Relaxing Sunday Skincare Reset at Home, With\u2026 \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 066",
-   "title": "Save This Guide for a Relaxing Sunday Skincare Reset at Home, With\u2026",
-   "raw": "Save this guide for a relaxing Sunday skincare reset at home, with gentle steps to refresh your skin and start the new week feeling calm and glowing.",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/65f469413f64/plate.webp",
-   "items": [
-    {
-     "r": [
-      138,
-      460,
-      550,
-      815
-     ],
-     "src": "assets/pins/65f469413f64/cut0.webp",
-     "ox": -410,
-     "oy": 571,
-     "rot": -0.68,
-     "s": 1.59,
-     "delay": 0.0,
-     "k": 0.0119,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      0,
-      812,
-      387,
-      1062
-     ],
-     "src": "assets/pins/65f469413f64/cut1.webp",
-     "ox": -595,
-     "oy": 538,
-     "rot": -0.69,
-     "s": 1.36,
-     "delay": 0.16,
-     "k": 0.014,
-     "c": 0.12,
-     "sway": 0
-    },
-    [
-     666,
-     0,
-     760,
-     55
-    ],
-    [
-     347,
-     654,
-     412,
-     714
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShyh-b6n_5UVqIbTTABKP2DPD0ZtcGY_9TjskTjDlRIqoy3h",
+   "id": "e1_AfqPShwY2oQtPkp1hq_dJmoVr4cw26NSsVN0nIfJKfV4zIxN6Eio",
    "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShyh-b6n_5UVqIbTTABKP2DPD0ZtcGY_9TjskTjDlRIqoy3h/",
-   "image": "assets/pins/a1d8700e6228/cover.webp",
-   "alt": "Save This Guide to Build a Capsule Wardrobe for Summer 2026 With\u2026 \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 099",
-   "title": "Save This Guide to Build a Capsule Wardrobe for Summer 2026 With\u2026",
-   "raw": "Save this guide to build a capsule wardrobe for summer 2026 with versatile outfits you can mix, match, and rewear with ease all season long.",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwY2oQtPkp1hq_dJmoVr4cw26NSsVN0nIfJKfV4zIxN6Eio/",
+   "image": "assets/pins/6fb4d59b5ba8/cover.webp",
+   "alt": "Styling Mistakes That Age Your Outfit \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 103",
+   "title": "Styling Mistakes That Age Your Outfit",
+   "raw": "Styling Mistakes That Age Your Outfit",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/a1d8700e6228/plate.webp",
+   "plate": "assets/pins/6fb4d59b5ba8/plate.webp",
    "items": [
     {
      "r": [
-      265,
-      185,
-      526,
-      1122
+      177,
+      159,
+      510,
+      1129
      ],
-     "src": "assets/pins/a1d8700e6228/cut0.webp",
-     "ox": -24,
-     "oy": 636,
-     "rot": -0.73,
-     "s": 1.59,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShxAueAfDhusnRejuvMLfV_sL1IzTNBl8sAiBwU33IsLQ7K-",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShxAueAfDhusnRejuvMLfV_sL1IzTNBl8sAiBwU33IsLQ7K-/",
-   "image": "assets/pins/8c070f91e7cc/cover.webp",
-   "alt": "Planning a Weekend Reset? \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 091",
-   "title": "Planning a Weekend Reset?",
-   "raw": "Planning a weekend reset? Save this guide for simple home refresh ideas that make your space feel calmer, brighter, and more put together in just a few steps.",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/8c070f91e7cc/plate.webp",
-   "items": [
-    {
-     "r": [
-      0,
-      416,
-      673,
-      944
-     ],
-     "src": "assets/pins/8c070f91e7cc/cut0.webp",
-     "ox": -610,
-     "oy": 567,
-     "rot": 0.64,
+     "src": "assets/pins/6fb4d59b5ba8/cut0.webp",
+     "ox": -98,
+     "oy": 670,
+     "rot": -0.61,
      "s": 1.58,
      "delay": 0.0,
      "k": 0.009,
      "c": 0.12,
      "sway": 0
     },
-    {
-     "r": [
-      412,
-      805,
-      690,
-      1037
-     ],
-     "src": "assets/pins/8c070f91e7cc/cut1.webp",
-     "ox": 208,
-     "oy": 781,
-     "rot": -0.77,
-     "s": 1.58,
-     "delay": 0.16,
-     "k": 0.0153,
-     "c": 0.12,
-     "sway": 0
-    },
     [
-     371,
-     33,
-     435,
-     80
+     297,
+     96,
+     403,
+     163
     ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShyuu_JVpUmDb1kPm9o6dvFIflU5MjWZHsM4fsI43PRocBOW",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShyuu_JVpUmDb1kPm9o6dvFIflU5MjWZHsM4fsI43PRocBOW/",
-   "image": "assets/pins/dd6dda982be2/cover.webp",
-   "alt": "Save This Guide for Polished Evening Bag Outfit Ideas with a Clutch \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 098",
-   "title": "Save This Guide for Polished Evening Bag Outfit Ideas with a Clutch",
-   "raw": "Save this guide for polished evening bag outfit ideas with a clutch. See elegant ways to pair a small bag with a night-out look and finish the outfit with confidence.",
-   "meta_html": "See elegant ways to pair a small bag with a night-out look and finish the outfit with confidence.",
-   "plate": "assets/pins/dd6dda982be2/plate.webp",
-   "items": [
-    {
-     "r": [
-      234,
-      134,
-      512,
-      1119
-     ],
-     "src": "assets/pins/dd6dda982be2/cut0.webp",
-     "ox": 288,
-     "oy": 807,
-     "rot": 0.43,
-     "s": 1.33,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
    ],
    "source": "auto"
   }
