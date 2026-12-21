@@ -199,3 +199,11 @@
 - [Pinterest Saves Are the Signal: 30 Days of Real Numbers](https://elegantlifeguides.com/pinterest-saves-data-study.html): Pinterest saves from a new Australian site: dated 30 day figures for impressions, saves and outbound clicks, what we changed and the limits.
 - [Editorial policy](https://elegantlifeguides.com/editorial-policy.html): how guides are written, checked and corrected.
 - [How we choose products](https://elegantlifeguides.com/how-we-choose-products.html): how affiliate links are picked and labelled.
+
+## Country, event and carbon footprint calculators
+
+- [Carbon Footprint Calculator](https://elegantlifeguides.com/calculators/carbon-footprint-calculator.html): Estimate your yearly greenhouse gas emissions.
+- [Country Population Calculator](https://elegantlifeguides.com/calculators/country-population-calculator.html): Type a country and see how many people live there.
+- [Country Area Calculator](https://elegantlifeguides.com/calculators/country-area-calculator.html): Type a country and see how big it is.
+- [Population Density Calculator](https://elegantlifeguides.com/calculators/population-density-calculator.html): How crowded is a place?
+- [Days Until Christmas Calculator](https://elegantlifeguides.com/calculators/days-until-christmas-calculator.html): How many days until Christmas?
