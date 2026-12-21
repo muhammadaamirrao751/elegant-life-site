@@ -29,5 +29,25 @@
    "Backlink drafts waiting for owner yes, nothing sent: HomeFormations, Stylish Outdoors, Akos Creative, Chuchka, Urban Splatter, The Modern Home Journal, Everyday Home Garden, Le Meridien Chambers guest pitches",
    "Guide cream-blush-vs-powder-blush-which-one-wins answered 503 in 13 Dec SEO report; not an inbox job"
   ]
+ },
+ {
+  "date": "2026-12-21",
+  "google_clicks": 4,
+  "google_impressions": 1659,
+  "google_position": 40.8,
+  "google_indexed": 258,
+  "pinterest_impressions": 47478,
+  "pinterest_outbound_clicks": 69,
+  "improved": [
+   "Google 28 days: 4 clicks, 1659 impressions, position 40.8, indexed 258; top queries are tax and period calculators with no clicks",
+   "Pinterest 22 Nov-20 Dec: 47478 impressions, 69 outbound clicks, 94 saves; top board Elegant Beauty and Skincare Tips, top pin Shimmer Eyeshadow",
+   "No inbox file added: longer guides 150 of 150, inbox 13 accepted and none rejected, new guide pages stay paused"
+  ],
+  "needs_owner": [
+   "For Claude: tax calculator page seen at position 8.4 for how to calculate tax on annual leave payout australia, 42 impressions and no clicks; check it answers that exact question",
+   "For Claude: best mattresses, best credit cards and best travel credit cards guides sit near page 1 with no clicks; title and description check is pipeline work, not an inbox job",
+   "Google Analytics visitors not read, no readable property shown; Substack post views not read, stats gated by publisher agreement not accepted",
+   "Backlink drafts from 14 Dec are closed out: three sent 19 Dec, HomeFormations killed as paid, four dropped; nothing new sent in this run"
+  ]
  }
 ]
