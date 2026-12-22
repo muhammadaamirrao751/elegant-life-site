@@ -1,14 +1,16 @@
 # SEO guard report
 
-Date: 2026-12-20. Website pages checked: 357.
+Date: 2026-12-22. Website pages checked: 363.
 
 ## Serious (0)
 - none
 
-## Fixed by itself today (0)
-- none
+## Fixed by itself today (3)
+- Updated moved link https://ourworldindata.org/co2/country/australia to https://ourworldindata.org/profile/co2/australia
+- Updated moved link https://www.healthdirect.gov.au/sleep to https://www.healthdirect.gov.au/healthy-living/physical-wellbeing/sleep
+- Updated moved link https://www.healthdirect.gov.au/foot-care to https://www.healthdirect.gov.au/treatments-and-self-care/foot-care
 
-## Website: still open (314)
+## Website: still open (315)
 - https://elegantlifeguides.com/topics/bedding-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/christmas-decor-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/diy-home-decor-ideas.html: no publish date
@@ -23,6 +25,7 @@ Date: 2026-12-20. Website pages checked: 357.
 - https://elegantlifeguides.com/topics/makeup-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/nail-art-ideas.html: no publish date
 - https://elegantlifeguides.com/topics/travel-packing-tips.html: no publish date
+- Moved link https://doi.org/10.1038/s43016-023-00795-w on https://elegantlifeguides.com/calculators/carbon-footprint-calculator.html, new address not clear
 - Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-bedroom-mistakes-that-ruin-your-sleep-space.html on https://elegantlifeguides.com/guides/5-bedroom-mistakes-that-ruin-your-sleep-space.html, new address not clear
 - Moved link https://wa.me/?text=5%20Bedroom%20Mistakes%20That%20Ruin%20Your%20Sleep%20Space%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-bedroom-mistakes-that-ruin-your-sleep-space.html on https://elegantlifeguides.com/guides/5-bedroom-mistakes-that-ruin-your-sleep-space.html, new address not clear
 - Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-fashion-myths-that-make-you-look-older-and-the-truth.html on https://elegantlifeguides.com/guides/5-fashion-myths-that-make-you-look-older-and-the-truth.html, new address not clear
@@ -33,8 +36,7 @@ Date: 2026-12-20. Website pages checked: 357.
 - Moved link https://wa.me/?text=5%20Styling%20Mistakes%20That%20Age%20Your%20Outfit%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F5-styling-mistakes-that-age-your-outfit.html on https://elegantlifeguides.com/guides/5-styling-mistakes-that-age-your-outfit.html, new address not clear
 - Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-affordable-scents-that-smell-expensive.html on https://elegantlifeguides.com/guides/6-affordable-scents-that-smell-expensive.html, new address not clear
 - Moved link https://wa.me/?text=6%20Affordable%20Scents%20That%20Smell%20Expensive%20https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-affordable-scents-that-smell-expensive.html on https://elegantlifeguides.com/guides/6-affordable-scents-that-smell-expensive.html, new address not clear
-- Moved link https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Felegantlifeguides.com%2Fguides%2F6-bedding-colours-that-make-a-bedroom-feel-calm.html on https://elegantlifeguides.com/guides/6-bedding-colours-that-make-a-bedroom-feel-calm.html, new address not clear
-- and 289 more
+- and 290 more
 
 ## Blog: jobs for Blog Muse (5)
 - Excerpt too short, write 120 to 155 characters: https://elegantlifeofficial.wordpress.com/2026/12/21/sweat-proof-makeup-products-for-summer-thin-layers-win-in-2027/
