@@ -1,3 +1,9 @@
+## 2026-12-22
+- Read muse/autopilot.md, muse/board.md, muse/inbox-instructions.md, muse/seo-report.md (22 Dec), muse/seo-lessons.md, status.html and dashboard.html. Status (checked 21 Dec UTC) shows inbox 13 accepted, no rejected file named, longer guides 150 of 150, and guide pages 167. The SEO guard lists 0 thin home and fashion guides. The only home and fashion guides outside inbox/ and pipeline/extras.py are listed in GUIDES_IMPROVED.md and must not be rewritten, so no guide was left to write and no new inbox files were added today. New guide pages stay paused.
+- Pin link moves: the full list of 15 was finished on 15 Dec, so no moves were left to do today and Pinterest was not opened for this job.
+- For Blog Muse, from muse/seo-report.md (22 Dec): 5 blog jobs (3 short excerpts, 2 broken blog links). Blog posting stays with the posting chat, so nothing was changed for them here.
+- Still open from board.md: new picture for the guide 7-ways-to-make-your-hair-grow-faster. No new picture made yet; nothing replaced on Pinterest.
+
 ## 2026-12-21 Monday report
 - Changed: Google 28 days 4 clicks, 1659 impressions, position 40.8, indexed 258; Pinterest 22 Nov-20 Dec 47478 impressions and 69 outbound clicks, Beauty board and Shimmer Eyeshadow pin still lead.
 - Did: added the 2026-12-21 row to muse/metrics.json with only numbers read in Search Console and Pinterest Analytics; no inbox file, longer guides are 150 of 150, inbox 13 accepted with none rejected, and Analytics visitors and Substack views could not be read so they are left out.
