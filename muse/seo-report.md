@@ -5,10 +5,8 @@ Date: 2026-12-22. Website pages checked: 363.
 ## Serious (0)
 - none
 
-## Fixed by itself today (3)
-- Updated moved link https://ourworldindata.org/co2/country/australia to https://ourworldindata.org/profile/co2/australia
-- Updated moved link https://www.healthdirect.gov.au/sleep to https://www.healthdirect.gov.au/healthy-living/physical-wellbeing/sleep
-- Updated moved link https://www.healthdirect.gov.au/foot-care to https://www.healthdirect.gov.au/treatments-and-self-care/foot-care
+## Fixed by itself today (1)
+- Updated moved link https://www.cisa.gov/secure-our-world/use-strong-passwords to https://www.cisa.gov/audiences/individuals-and-families/use-strong-passwords
 
 ## Website: still open (315)
 - https://elegantlifeguides.com/topics/bedding-ideas.html: no publish date
