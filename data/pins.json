@@ -1,96 +1,30 @@
 {
  "featured": [
   {
-   "id": "e1_AfqPShwVoltjNdSxW2kzPOhCKnNehJE4zD5pUVRrZIYSOnvEtoQX",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwVoltjNdSxW2kzPOhCKnNehJE4zD5pUVRrZIYSOnvEtoQX/",
-   "image": "assets/pins/5173c39f27af/cover.webp",
-   "alt": "Easy Makeup Steps For Beginners \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 068",
-   "title": "Easy Makeup Steps For Beginners",
-   "raw": "Easy Makeup Steps For Beginners",
+   "id": "e1_AfqPShzlopWg6F1tEGRTyCDRji9uzTxUgVRP58DlWEuyv5GWGF7k",
+   "cat": "fashion",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzlopWg6F1tEGRTyCDRji9uzTxUgVRP58DlWEuyv5GWGF7k/",
+   "image": "assets/pins/af66edb2fa86/cover.webp",
+   "alt": "Outfit Mistakes That Make You Look Shorter \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 104",
+   "title": "Outfit Mistakes That Make You Look Shorter",
+   "raw": "Outfit Mistakes That Make You Look Shorter",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/5173c39f27af/plate.webp",
+   "plate": "assets/pins/af66edb2fa86/plate.webp",
    "items": [
     {
      "r": [
-      155,
-      206,
-      648,
-      868
+      184,
+      61,
+      524,
+      1122
      ],
-     "src": "assets/pins/5173c39f27af/cut0.webp",
-     "ox": 456,
-     "oy": -484,
-     "rot": -0.72,
-     "s": 1.52,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      191,
-      516,
-      754,
-      1140
-     ],
-     "src": "assets/pins/5173c39f27af/cut1.webp",
-     "ox": 175,
-     "oy": 837,
+     "src": "assets/pins/af66edb2fa86/cut0.webp",
+     "ox": -530,
+     "oy": 322,
      "rot": 0.27,
-     "s": 1.35,
-     "delay": 0.16,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShzmgkcJze4DMc1G6d0q_xY_1Tr7n5gymRtSMbgOh_dqC7fj",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShzmgkcJze4DMc1G6d0q_xY_1Tr7n5gymRtSMbgOh_dqC7fj/",
-   "image": "assets/pins/f341b6e72657/cover.webp",
-   "alt": "Double Vanity Ideas For A Shared Bathroom \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 092",
-   "title": "Double Vanity Ideas For A Shared Bathroom",
-   "raw": "Double Vanity Ideas For A Shared Bathroom",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/f341b6e72657/plate.webp",
-   "items": [
-    {
-     "r": [
-      383,
-      149,
-      511,
-      523
-     ],
-     "src": "assets/pins/f341b6e72657/cut0.webp",
-     "ox": 482,
-     "oy": -430,
-     "rot": 0.36,
      "s": 1.52,
      "delay": 0.0,
-     "k": 0.016,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      56,
-      235,
-      677,
-      1140
-     ],
-     "src": "assets/pins/f341b6e72657/cut1.webp",
-     "ox": -408,
-     "oy": 500,
-     "rot": -0.49,
-     "s": 1.4,
-     "delay": 0.16,
      "k": 0.009,
      "c": 0.12,
      "sway": 0
@@ -99,132 +33,231 @@
    "source": "auto"
   },
   {
-   "id": "e1_AfqPShxfeqvHEpOecoMkh1Xkq9eh4dMS-C627YYk1VUMpmQ1XDCN",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShxfeqvHEpOecoMkh1Xkq9eh4dMS-C627YYk1VUMpmQ1XDCN/",
-   "image": "assets/pins/9417162f3a65/cover.webp",
-   "alt": "Dark Academia Outfits Finished With The Right Bag \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 101",
-   "title": "Dark Academia Outfits Finished With The Right Bag",
-   "raw": "Dark Academia Outfits Finished With The Right Bag",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/9417162f3a65/plate.webp",
-   "items": [
-    {
-     "r": [
-      99,
-      119,
-      456,
-      1140
-     ],
-     "src": "assets/pins/9417162f3a65/cut0.webp",
-     "ox": -363,
-     "oy": 500,
-     "rot": 0.37,
-     "s": 1.42,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    },
-    [
-     525,
-     197,
-     605,
-     271
-    ],
-    [
-     639,
-     478,
-     760,
-     518
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShwkkdXQaiAbfQkjBqOaYNK8zV9kZsphPFpgkiwv-i4fAM4t",
+   "id": "e1_AfqPShySPipBHGsnRmyzgeTuxZsK_ykU2yGJ1d9jRkgrAVc4TME0",
    "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwkkdXQaiAbfQkjBqOaYNK8zV9kZsphPFpgkiwv-i4fAM4t/",
-   "image": "assets/pins/40a9e070e6b2/cover.webp",
-   "alt": "Curbless Walk In Shower Looks With Frameless Glass \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 093",
-   "title": "Curbless Walk In Shower Looks With Frameless Glass",
-   "raw": "Curbless Walk In Shower Looks With Frameless Glass",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShySPipBHGsnRmyzgeTuxZsK_ykU2yGJ1d9jRkgrAVc4TME0/",
+   "image": "assets/pins/9a0e3022a120/cover.webp",
+   "alt": "Neutral Bedding Ideas For A Calm Bedroom \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 095",
+   "title": "Neutral Bedding Ideas For A Calm Bedroom",
+   "raw": "Neutral Bedding Ideas For A Calm Bedroom",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/40a9e070e6b2/plate.webp",
-   "items": [
-    {
-     "r": [
-      186,
-      273,
-      369,
-      870
-     ],
-     "src": "assets/pins/40a9e070e6b2/cut0.webp",
-     "ox": -672,
-     "oy": 171,
-     "rot": -0.03,
-     "s": 1.55,
-     "delay": 0.0,
-     "k": 0.0135,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShwEsrX5CFuthWAvXTuki_M0Rb0fAEY5M293Wut5LzOYlzSt",
-   "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwEsrX5CFuthWAvXTuki_M0Rb0fAEY5M293Wut5LzOYlzSt/",
-   "image": "assets/pins/d196fca32460/cover.webp",
-   "alt": "Bow Bag Outfits For Cute Everyday Looks \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 102",
-   "title": "Bow Bag Outfits For Cute Everyday Looks",
-   "raw": "Bow Bag Outfits For Cute Everyday Looks",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/d196fca32460/plate.webp",
-   "items": [
-    [
-     299,
-     455,
-     358,
-     501
-    ],
-    [
-     87,
-     666,
-     166,
-     715
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShywJc02MtmW8DfnaZh_z7Qx9dte_q8wxAshQ7LO9d5N8cr1",
-   "cat": "home",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShywJc02MtmW8DfnaZh_z7Qx9dte_q8wxAshQ7LO9d5N8cr1/",
-   "image": "assets/pins/973211ead6d2/cover.webp",
-   "alt": "Bedding Colours That Make A Bedroom Feel Calm \u2014 guide cover",
-   "tag": "Elegant Home \u00b7 094",
-   "title": "Bedding Colours That Make A Bedroom Feel Calm",
-   "raw": "Bedding Colours That Make A Bedroom Feel Calm",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/973211ead6d2/plate.webp",
+   "plate": "assets/pins/9a0e3022a120/plate.webp",
    "items": [
     {
      "r": [
       0,
-      474,
+      370,
+      740,
+      1102
+     ],
+     "src": "assets/pins/9a0e3022a120/cut0.webp",
+     "ox": -299,
+     "oy": 572,
+     "rot": 0.44,
+     "s": 1.39,
+     "delay": 0.0,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    }
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShxsAMFlIL6k404k1Cta8oc1OGeyxdvZKGhSeE3KDBE5G5G5",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShxsAMFlIL6k404k1Cta8oc1OGeyxdvZKGhSeE3KDBE5G5G5/",
+   "image": "assets/pins/6941d75276b2/cover.webp",
+   "alt": "Living Room Upgrades From Cheap To Luxe \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 096",
+   "title": "Living Room Upgrades From Cheap To Luxe",
+   "raw": "Living Room Upgrades From Cheap To Luxe",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/6941d75276b2/plate.webp",
+   "items": [
+    {
+     "r": [
+      97,
+      378,
+      329,
+      568
+     ],
+     "src": "assets/pins/6941d75276b2/cut0.webp",
+     "ox": -639,
+     "oy": -65,
+     "rot": 0.25,
+     "s": 1.29,
+     "delay": 0.0,
+     "k": 0.0162,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      272,
+      348,
+      489,
+      785
+     ],
+     "src": "assets/pins/6941d75276b2/cut1.webp",
+     "ox": 130,
+     "oy": -561,
+     "rot": 0.74,
+     "s": 1.34,
+     "delay": 0.16,
+     "k": 0.0141,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      315,
+      432,
       760,
+      944
+     ],
+     "src": "assets/pins/6941d75276b2/cut2.webp",
+     "ox": 406,
+     "oy": 500,
+     "rot": 0.31,
+     "s": 1.34,
+     "delay": 0.32,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     418,
+     281,
+     486,
+     327
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShymDeMGdEPgsAjnotbMzKvvQVN2ZM33tHiYmh-fSzKuVsFW",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShymDeMGdEPgsAjnotbMzKvvQVN2ZM33tHiYmh-fSzKuVsFW/",
+   "image": "assets/pins/85c4acda8ed0/cover.webp",
+   "alt": "Living Room Mistakes That Make It Look Smaller \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 097",
+   "title": "Living Room Mistakes That Make It Look Smaller",
+   "raw": "Living Room Mistakes That Make It Look Smaller",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/85c4acda8ed0/plate.webp",
+   "items": [
+    {
+     "r": [
+      65,
+      454,
+      535,
+      988
+     ],
+     "src": "assets/pins/85c4acda8ed0/cut0.webp",
+     "ox": -383,
+     "oy": 360,
+     "rot": -0.23,
+     "s": 1.28,
+     "delay": 0.0,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    }
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShy534h_ol7g8CYRzokK-yOpUrbSKxIcJ3koHbFZ6wWG_hTi",
+   "cat": "beauty",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShy534h_ol7g8CYRzokK-yOpUrbSKxIcJ3koHbFZ6wWG_hTi/",
+   "image": "assets/pins/acbbd38bc77d/cover.webp",
+   "alt": "Lipstick Shades For Every Skin Tone \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 069",
+   "title": "Lipstick Shades For Every Skin Tone",
+   "raw": "Lipstick Shades For Every Skin Tone",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/acbbd38bc77d/plate.webp",
+   "items": [
+    {
+     "r": [
+      117,
+      1,
+      634,
+      668
+     ],
+     "src": "assets/pins/acbbd38bc77d/cut0.webp",
+     "ox": 195,
+     "oy": -793,
+     "rot": -0.15,
+     "s": 1.31,
+     "delay": 0.0,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      197,
+      791,
+      303,
+      988
+     ],
+     "src": "assets/pins/acbbd38bc77d/cut1.webp",
+     "ox": -360,
+     "oy": 584,
+     "rot": -0.36,
+     "s": 1.45,
+     "delay": 0.16,
+     "k": 0.0171,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      332,
+      823,
+      574,
       1140
      ],
-     "src": "assets/pins/973211ead6d2/cut0.webp",
-     "ox": -225,
-     "oy": 688,
-     "rot": 0.49,
-     "s": 1.3,
+     "src": "assets/pins/acbbd38bc77d/cut2.webp",
+     "ox": 18,
+     "oy": 698,
+     "rot": -0.31,
+     "s": 1.54,
+     "delay": 0.32,
+     "k": 0.0148,
+     "c": 0.12,
+     "sway": 0
+    }
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShws3dHsQRHQjqIc5-_qcggrVGBOMsMjuurzNWHkueNDgx0y",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShws3dHsQRHQjqIc5-_qcggrVGBOMsMjuurzNWHkueNDgx0y/",
+   "image": "assets/pins/ba1573e94a69/cover.webp",
+   "alt": "Linen Bedding Ideas For A Luxury Hotel Bedroom \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 098",
+   "title": "Linen Bedding Ideas For A Luxury Hotel Bedroom",
+   "raw": "Linen Bedding Ideas For A Luxury Hotel Bedroom",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/ba1573e94a69/plate.webp",
+   "items": [
+    {
+     "r": [
+      71,
+      506,
+      760,
+      1110
+     ],
+     "src": "assets/pins/ba1573e94a69/cut0.webp",
+     "ox": 322,
+     "oy": 455,
+     "rot": 0.03,
+     "s": 1.59,
      "delay": 0.0,
      "k": 0.009,
      "c": 0.12,
