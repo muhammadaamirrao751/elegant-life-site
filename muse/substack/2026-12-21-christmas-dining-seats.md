@@ -1,6 +1,7 @@
 Title: The Weekend Room Edit: Seats Before Christmas
 Subtitle: Four days out, the kindest thing you can do for Christmas lunch is count the chairs before you count the decorations.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/the-weekend-room-edit-seats-before
 
 The extra chair is always the one nobody tested. It comes in from the bedroom or the desk, someone sits down on Christmas Day, and within ten minutes they are quietly shifting their weight because the seat is too low, the back digs in, or a table leg has claimed the space where their knees were meant to go.
 
