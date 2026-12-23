@@ -1,6 +1,6 @@
 # Substack article check
 
-Date: 2026-12-21. PASS means the basic rules are met. A person must still read it before publishing.
+Date: 2026-12-23. PASS means the basic rules are met. A person must still read it before publishing.
 
 ## PASS: 2026-12-11-living-room-lighting.md (751 words, published)
 
@@ -22,6 +22,11 @@ Date: 2026-12-21. PASS means the basic rules are met. A person must still read i
 
 ## PASS: 2026-12-20-wall-art-above-sofa.md (1250 words, published)
 
-## PASS: 2026-12-21-christmas-dining-seats.md (1092 words, draft)
+## PASS: 2026-12-21-christmas-dining-seats.md (1092 words, published)
 - Open this link by hand (answered 0): https://www.foodauthority.nsw.gov.au/consumer/food-extra-care/leftovers
+
+## PASS: 2026-12-22-guest-bathroom-before-christmas.md (1111 words, draft)
+
+## PASS: 2026-12-23-capsule-wardrobe-australia-summer.md (1235 words, draft)
+- Open this link by hand (answered 0): https://www.dcceew.gov.au/environment/protection/waste/publications/national-waste-resource-recovery-reporting/resource-recovery-waste-material-analysis-2024
 
