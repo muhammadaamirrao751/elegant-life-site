@@ -1,48 +1,86 @@
 {
  "featured": [
   {
-   "id": "e1_AfqPShw6usiLHq45XN5mIFOXrYe2A5uhdjhvVgAA1G1g39CQ5m8S",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShw6usiLHq45XN5mIFOXrYe2A5uhdjhvVgAA1G1g39CQ5m8S/",
-   "image": "assets/pins/0da6fc7b4d43/cover.webp",
-   "alt": "Sleek ponytail hairstyle basics. ponytail ideas guide. \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 071",
-   "title": "Sleek ponytail hairstyle basics. ponytail ideas guide.",
-   "raw": "Sleek ponytail hairstyle basics. ponytail ideas guide.",
+   "id": "e1_AfqPShwoNOqCUnF2FFIx56d4d1A1Bl2dAHpvOO2A1tbBkhr151b5",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwoNOqCUnF2FFIx56d4d1A1Bl2dAHpvOO2A1tbBkhr151b5/",
+   "image": "assets/pins/2a195a37c568/cover.webp",
+   "alt": "Reading lamp ideas feels. reading nook ideas guide. \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 102",
+   "title": "Reading lamp ideas feels. reading nook ideas guide.",
+   "raw": "Reading lamp ideas feels. reading nook ideas guide.",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/0da6fc7b4d43/plate.webp",
+   "plate": "assets/pins/2a195a37c568/plate.webp",
    "items": [
     {
      "r": [
-      555,
-      655,
-      754,
-      986
+      479,
+      160,
+      608,
+      293
      ],
-     "src": "assets/pins/0da6fc7b4d43/cut0.webp",
-     "ox": 209,
-     "oy": 630,
-     "rot": -0.75,
-     "s": 1.56,
+     "src": "assets/pins/2a195a37c568/cut0.webp",
+     "ox": 428,
+     "oy": -515,
+     "rot": -0.36,
+     "s": 1.44,
      "delay": 0.0,
-     "k": 0.0153,
+     "k": 0.0173,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      220,
-      45,
-      573,
-      1140
+      60,
+      472,
+      709,
+      1129
      ],
-     "src": "assets/pins/0da6fc7b4d43/cut1.webp",
-     "ox": 452,
-     "oy": 651,
-     "rot": 0.68,
-     "s": 1.4,
+     "src": "assets/pins/2a195a37c568/cut1.webp",
+     "ox": -68,
+     "oy": 694,
+     "rot": 0.65,
+     "s": 1.34,
      "delay": 0.16,
      "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     628,
+     885,
+     697,
+     991
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShy8yf1v08d229lgRe0tD1dFbliZXCYisvzpTDJaYJiLV_is",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShy8yf1v08d229lgRe0tD1dFbliZXCYisvzpTDJaYJiLV_is/",
+   "image": "assets/pins/12b12a39caf0/cover.webp",
+   "alt": "Kitchen refresh ideas no budget. kitchen decor ideas guide. \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 103",
+   "title": "Kitchen refresh ideas no budget. kitchen decor ideas guide.",
+   "raw": "Kitchen refresh ideas no budget. kitchen decor ideas guide.",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/12b12a39caf0/plate.webp",
+   "items": [
+    {
+     "r": [
+      412,
+      623,
+      672,
+      838
+     ],
+     "src": "assets/pins/12b12a39caf0/cut0.webp",
+     "ox": 395,
+     "oy": 440,
+     "rot": -0.34,
+     "s": 1.5,
+     "delay": 0.0,
+     "k": 0.0157,
      "c": 0.12,
      "sway": 0
     }
@@ -50,115 +88,28 @@
    "source": "auto"
   },
   {
-   "id": "e1_AfqPShxU_xkoSkAxPXkXEGiPlfZ4rmXgKBHe_PE0zV2xUU5EMgaj",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShxU_xkoSkAxPXkXEGiPlfZ4rmXgKBHe_PE0zV2xUU5EMgaj/",
-   "image": "assets/pins/e759bc488711/cover.webp",
-   "alt": "Curly hair styling begin. curly hair routine guide. \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 072",
-   "title": "Curly hair styling begin. curly hair routine guide.",
-   "raw": "Curly hair styling begin. curly hair routine guide.",
+   "id": "e1_AfqPShzWWNQ08gY0Gl13hKQgieykQiOL1rFGzxjQ_qOMSp-jFRLl",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzWWNQ08gY0Gl13hKQgieykQiOL1rFGzxjQ_qOMSp-jFRLl/",
+   "image": "assets/pins/abcf5197a54a/cover.webp",
+   "alt": "Cream sofa styling simple. living room decor ideas guide. \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 104",
+   "title": "Cream sofa styling simple. living room decor ideas guide.",
+   "raw": "Cream sofa styling simple. living room decor ideas guide.",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/e759bc488711/plate.webp",
-   "items": [
-    [
-     0,
-     0,
-     253,
-     285
-    ],
-    [
-     253,
-     0,
-     506,
-     285
-    ],
-    [
-     506,
-     0,
-     760,
-     285
-    ],
-    [
-     0,
-     285,
-     253,
-     570
-    ],
-    [
-     253,
-     285,
-     506,
-     570
-    ],
-    [
-     506,
-     285,
-     760,
-     570
-    ],
-    [
-     0,
-     570,
-     253,
-     855
-    ],
-    [
-     253,
-     570,
-     506,
-     855
-    ],
-    [
-     506,
-     570,
-     760,
-     855
-    ],
-    [
-     0,
-     855,
-     253,
-     1140
-    ],
-    [
-     253,
-     855,
-     506,
-     1140
-    ],
-    [
-     506,
-     855,
-     760,
-     1140
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShzsdgJxEHhaZF36o1vaG6WtMXKb8kf2NpaOknwZUPLYA3Ua",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShzsdgJxEHhaZF36o1vaG6WtMXKb8kf2NpaOknwZUPLYA3Ua/",
-   "image": "assets/pins/35eda97aa904/cover.webp",
-   "alt": "Make perfume last longer three feels. perfume tips guide. \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 073",
-   "title": "Make perfume last longer three feels. perfume tips guide.",
-   "raw": "Make perfume last longer three feels. perfume tips guide.",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/35eda97aa904/plate.webp",
+   "plate": "assets/pins/abcf5197a54a/plate.webp",
    "items": [
     {
      "r": [
       0,
-      0,
-      641,
-      938
+      26,
+      522,
+      613
      ],
-     "src": "assets/pins/35eda97aa904/cut0.webp",
-     "ox": -324,
-     "oy": -620,
-     "rot": 0.62,
+     "src": "assets/pins/abcf5197a54a/cut0.webp",
+     "ox": -224,
+     "oy": -576,
+     "rot": -0.29,
      "s": 1.49,
      "delay": 0.0,
      "k": 0.009,
@@ -167,128 +118,35 @@
     },
     {
      "r": [
-      338,
-      716,
-      646,
-      1008
+      286,
+      525,
+      541,
+      1067
      ],
-     "src": "assets/pins/35eda97aa904/cut1.webp",
-     "ox": 594,
-     "oy": 500,
-     "rot": 0.55,
-     "s": 1.4,
+     "src": "assets/pins/abcf5197a54a/cut1.webp",
+     "ox": 444,
+     "oy": 495,
+     "rot": -0.37,
+     "s": 1.48,
      "delay": 0.16,
-     "k": 0.0143,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShwBB6wqJVfrCnpshUbYxMvtQgPc6OJYesD-vkD7RHPMq_io",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwBB6wqJVfrCnpshUbYxMvtQgPc6OJYesD-vkD7RHPMq_io/",
-   "image": "assets/pins/6c4eb783c693/cover.webp",
-   "alt": "Cream blush vs powder blush no budget. blush makeup ideas guide. \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 074",
-   "title": "Cream blush vs powder blush no budget. blush makeup ideas guide.",
-   "raw": "Cream blush vs powder blush no budget. blush makeup ideas guide.",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/6c4eb783c693/plate.webp",
-   "items": [
-    [
-     442,
-     829,
-     561,
-     874
-    ],
-    [
-     488,
-     991,
-     561,
-     1031
-    ]
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShwLOB7jfBUY6_y8rMsFQGkqq79rPtcZ43nd0VUuXEqxbDyP",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwLOB7jfBUY6_y8rMsFQGkqq79rPtcZ43nd0VUuXEqxbDyP/",
-   "image": "assets/pins/ec2717c7ceac/cover.webp",
-   "alt": "Aloe vera gel skincare simple. aloe vera routine guide. \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 075",
-   "title": "Aloe vera gel skincare simple. aloe vera routine guide.",
-   "raw": "Aloe vera gel skincare simple. aloe vera routine guide.",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/ec2717c7ceac/plate.webp",
-   "items": [
-    {
-     "r": [
-      268,
-      0,
-      488,
-      450
-     ],
-     "src": "assets/pins/ec2717c7ceac/cut0.webp",
-     "ox": -38,
-     "oy": -753,
-     "rot": 0.57,
-     "s": 1.58,
-     "delay": 0.0,
-     "k": 0.0139,
+     "k": 0.0123,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      3,
-      0,
-      760,
-      886
+      452,
+      924,
+      710,
+      1140
      ],
-     "src": "assets/pins/ec2717c7ceac/cut1.webp",
-     "ox": -344,
-     "oy": -663,
-     "rot": 0.22,
-     "s": 1.59,
-     "delay": 0.16,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      293,
-      758,
-      636,
-      1000
-     ],
-     "src": "assets/pins/ec2717c7ceac/cut2.webp",
-     "ox": 494,
-     "oy": 480,
-     "rot": 0.48,
-     "s": 1.26,
+     "src": "assets/pins/abcf5197a54a/cut2.webp",
+     "ox": 563,
+     "oy": 401,
+     "rot": -0.67,
+     "s": 1.37,
      "delay": 0.32,
-     "k": 0.0146,
-     "c": 0.12,
-     "sway": 0
-    },
-    {
-     "r": [
-      0,
-      433,
-      376,
-      1105
-     ],
-     "src": "assets/pins/ec2717c7ceac/cut3.webp",
-     "ox": -646,
-     "oy": 281,
-     "rot": -0.23,
-     "s": 1.25,
-     "delay": 0.48,
-     "k": 0.009,
+     "k": 0.0157,
      "c": 0.12,
      "sway": 0
     }
@@ -296,89 +154,157 @@
    "source": "auto"
   },
   {
-   "id": "e1_AfqPShy-jVbl1SJikAPLRHuSciAfcLdhVXnvePDyGd1aos-TZ6Rp",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShy-jVbl1SJikAPLRHuSciAfcLdhVXnvePDyGd1aos-TZ6Rp/",
-   "image": "assets/pins/fa1182d027d2/cover.webp",
-   "alt": "Sweat proof makeup clear start. summer makeup routine guide. \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 076",
-   "title": "Sweat proof makeup clear start. summer makeup routine guide.",
-   "raw": "Sweat proof makeup clear start. summer makeup routine guide.",
+   "id": "e1_AfqPShyFWzc66-Cs0sIoVZ8ptKYO90hhgvxvM_hqZX7mHzGm9TJu",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShyFWzc66-Cs0sIoVZ8ptKYO90hhgvxvM_hqZX7mHzGm9TJu/",
+   "image": "assets/pins/1be541fdc490/cover.webp",
+   "alt": "Small balcony ideas clear. balcony decor ideas guide. \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 105",
+   "title": "Small balcony ideas clear. balcony decor ideas guide.",
+   "raw": "Small balcony ideas clear. balcony decor ideas guide.",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/fa1182d027d2/plate.webp",
+   "plate": "assets/pins/1be541fdc490/plate.webp",
    "items": [
+    {
+     "r": [
+      43,
+      626,
+      177,
+      823
+     ],
+     "src": "assets/pins/1be541fdc490/cut0.webp",
+     "ox": -599,
+     "oy": 571,
+     "rot": 0.45,
+     "s": 1.28,
+     "delay": 0.0,
+     "k": 0.0169,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      152,
+      569,
+      610,
+      1075
+     ],
+     "src": "assets/pins/1be541fdc490/cut1.webp",
+     "ox": 129,
+     "oy": 732,
+     "rot": -0.52,
+     "s": 1.35,
+     "delay": 0.16,
+     "k": 0.009,
+     "c": 0.12,
+     "sway": 0
+    },
     [
-     0,
-     0,
-     253,
-     285
+     273,
+     338,
+     329,
+     385
     ],
     [
-     253,
-     0,
-     506,
-     285
-    ],
-    [
-     506,
-     0,
-     760,
-     285
-    ],
-    [
-     0,
-     285,
-     253,
-     570
-    ],
-    [
-     253,
-     285,
-     506,
-     570
-    ],
-    [
-     506,
-     285,
-     760,
-     570
-    ],
-    [
-     0,
-     570,
-     253,
-     855
-    ],
-    [
-     253,
-     570,
-     506,
-     855
-    ],
-    [
-     506,
-     570,
-     760,
-     855
-    ],
-    [
-     0,
-     855,
-     253,
-     1140
-    ],
-    [
-     253,
-     855,
-     506,
-     1140
-    ],
-    [
-     506,
-     855,
-     760,
-     1140
+     45,
+     720,
+     95,
+     791
     ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShw7yHACiat0DE5rQK2hKMFHHkBjb_I3bhVvGgwgKvlZLVHI",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShw7yHACiat0DE5rQK2hKMFHHkBjb_I3bhVvGgwgKvlZLVHI/",
+   "image": "assets/pins/bad2a68b9089/cover.webp",
+   "alt": "Bookshelf styling ideas basics. how to style a bookshelf guide. \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 106",
+   "title": "Bookshelf styling ideas basics. how to style a bookshelf guide.",
+   "raw": "Bookshelf styling ideas basics. how to style a bookshelf guide.",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/bad2a68b9089/plate.webp",
+   "items": [
+    {
+     "r": [
+      13,
+      760,
+      223,
+      1093
+     ],
+     "src": "assets/pins/bad2a68b9089/cut0.webp",
+     "ox": -174,
+     "oy": 755,
+     "rot": 0.08,
+     "s": 1.56,
+     "delay": 0.0,
+     "k": 0.0151,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     31,
+     37,
+     138,
+     137
+    ],
+    [
+     682,
+     106,
+     760,
+     190
+    ],
+    [
+     183,
+     245,
+     345,
+     282
+    ],
+    [
+     216,
+     465,
+     330,
+     551
+    ],
+    [
+     354,
+     746,
+     422,
+     834
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShzDrIKaZR8ON2IXVpTSo7TMd6ZOk_pinGxD2ZKsD6mV3gQB",
+   "cat": "home",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzDrIKaZR8ON2IXVpTSo7TMd6ZOk_pinGxD2ZKsD6mV3gQB/",
+   "image": "assets/pins/15f0e468d2e2/cover.webp",
+   "alt": "Sleep cooler hot nights begin. hot sleeper bedding guide. \u2014 guide cover",
+   "tag": "Elegant Home \u00b7 107",
+   "title": "Sleep cooler hot nights begin. hot sleeper bedding guide.",
+   "raw": "Sleep cooler hot nights begin. hot sleeper bedding guide.",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/15f0e468d2e2/plate.webp",
+   "items": [
+    {
+     "r": [
+      417,
+      273,
+      693,
+      528
+     ],
+     "src": "assets/pins/15f0e468d2e2/cut0.webp",
+     "ox": 543,
+     "oy": -240,
+     "rot": 0.79,
+     "s": 1.55,
+     "delay": 0.0,
+     "k": 0.0151,
+     "c": 0.12,
+     "sway": 0
+    }
    ],
    "source": "auto"
   }
