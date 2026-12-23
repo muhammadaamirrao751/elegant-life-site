@@ -1,12 +1,12 @@
 # SEO guard report
 
-Date: 2026-12-22. Website pages checked: 363.
+Date: 2026-12-23. Website pages checked: 363.
 
 ## Serious (0)
 - none
 
-## Fixed by itself today (1)
-- Updated moved link https://www.cisa.gov/secure-our-world/use-strong-passwords to https://www.cisa.gov/audiences/individuals-and-families/use-strong-passwords
+## Fixed by itself today (0)
+- none
 
 ## Website: still open (315)
 - https://elegantlifeguides.com/topics/bedding-ideas.html: no publish date
