@@ -92,7 +92,7 @@ def write_study(site, page, person, org):
     url = f"{site}/{slug}.html"
     head = ("30 days to", "Impressions", "Saves", "Outbound clicks", "Saves per 1,000", "Clicks per 1,000")
     rows = "".join("<tr>" + f'<th scope="row">{r[0]}</th>' + "".join(f"<td>{x}</td>" for x in r[1:]) + "</tr>" for r in STUDY_ROWS)
-    table = ('<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:.9rem" cellpadding="8" border="1">'
+    table = ('<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Table of the numbers"><table style="border-collapse:collapse;width:100%;font-size:.9rem" cellpadding="8" border="1">'
              "<thead><tr>" + "".join(f'<th scope="col">{h}</th>' for h in head) + f"</tr></thead><tbody>{rows}</tbody></table></div>")
     body = f"""<p class="crumbs"><a href="./">Home</a> › Pinterest saves data study</p>
 <h1>Pinterest saves are the signal</h1>

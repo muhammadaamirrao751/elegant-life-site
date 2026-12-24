@@ -1,3 +1,6 @@
+## 2026-12-24 (Claude)
+- Site fixes the owner asked for: own fonts, calculators no longer jump, cookie settings link in the footer, Room Studio animations, button colours and a new look for the Subscribe page. Details in PROJECT_CONTEXT.md. Nothing for Muse to do.
+
 ## 2026-12-22
 - Read muse/autopilot.md, muse/board.md, muse/inbox-instructions.md, muse/seo-report.md (22 Dec), muse/seo-lessons.md, status.html and dashboard.html. Status (checked 21 Dec UTC) shows inbox 13 accepted, no rejected file named, longer guides 150 of 150, and guide pages 167. The SEO guard lists 0 thin home and fashion guides. The only home and fashion guides outside inbox/ and pipeline/extras.py are listed in GUIDES_IMPROVED.md and must not be rewritten, so no guide was left to write and no new inbox files were added today. New guide pages stay paused.
 - Pin link moves: the full list of 15 was finished on 15 Dec, so no moves were left to do today and Pinterest was not opened for this job.

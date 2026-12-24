@@ -165,7 +165,13 @@ def collect(featured, archive, store_path):
     json.dump(store, open(store_path, "w"), indent=1, ensure_ascii=False)
     return sorted(store.values(), key=lambda g: g["added"], reverse=True)
 
+# Fonts are kept on this site and loaded first. "optional" means a late font never moves the page.
+FONTS = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin/>' for f in ("archivo-400", "archivo-600", "cormorant-600"))
+
 CSS = """
+@font-face{font-family:Archivo;font-weight:400;font-display:optional;src:url(/assets/fonts/archivo-400.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;font-display:optional;src:url(/assets/fonts/archivo-600.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:optional;src:url(/assets/fonts/cormorant-600.woff2) format("woff2")}
 :root{--bg:#faf7f0;--panel:#fff;--ink:#23211d;--muted:#605a50;--gold:#86661c;--gold-hi:#6b5014;--line:rgba(60,48,20,.16)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold-hi)}.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--gold);color:#fff;padding:12px 18px}.skip:focus{left:8px;top:8px}:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 .3rem;white-space:nowrap}.top span{display:flex;gap:.6rem}@media(max-width:560px){body .top{letter-spacing:.1em;font-size:.75rem;gap:.4rem}.top span{gap:0}.top a{padding:0 .2rem}.top{flex-wrap:wrap}}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
@@ -221,7 +227,7 @@ def page(title, desc, canonical, body, ld, image=None, prefix=""):
 <meta property="og:description" content="{html.escape(desc)}"/><meta property="og:url" content="{canonical}"/><meta property="og:image" content="{og_img}"/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="theme-color" content="#faf7f0"/>
 <link rel="icon" href="{prefix}assets/og.jpg"/><link rel="alternate" type="text/plain" title="llms.txt" href="{prefix}llms.txt"/><link rel="alternate" type="application/rss+xml" title="Elegant Life guides" href="/feed.xml"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"/>
+{FONTS}
 <style>{CSS}</style>
 {ld_html}
 </head><body><a class="skip" href="#main">Skip to content</a><div class="wrap">
@@ -594,6 +600,7 @@ def write_all(guides, site, pinterest):
     keep |= musepages.write(guides, SITE, page, PERSON)
     write_about(guides, org)
     write_contact()
+    write_subscribe()
     for f in os.listdir(out):
         if f.endswith(".html") and f not in keep: os.remove(os.path.join(out, f))
     return guides
@@ -610,6 +617,28 @@ def write_contact():
     ld = [{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Elegant Life", "url": url}]
     open(os.path.join(ROOT, "contact.html"), "w", encoding="utf-8").write(
         page("Contact Elegant Life", "How to contact Elegant Life about a guide, a correction or a partnership idea.", url, body, ld))
+
+
+def write_subscribe():
+    """Weekly email sign-up page. The form goes straight to Kit."""
+    url = SITE + "/subscribe.html"
+    title = "Join Elegant Life Weekly: Style, Home & Beauty Ideas"
+    body = """<style>.join{display:flex;flex-wrap:wrap;gap:.7rem;max-width:560px;margin:1.6rem 0 1rem}.join label{flex:1 1 100%;font-weight:600}
+.join input{flex:1 1 230px;min-width:0;min-height:3.1rem;padding:.7rem 1rem;border-radius:999px;border:1px solid #8a8374;background:#fff;color:var(--ink);font:inherit}
+.join button{min-height:3.1rem;padding:.7rem 1.6rem;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 1rem Archivo,sans-serif;cursor:pointer}.join button:hover{background:var(--gold-hi)}.narrow{max-width:640px}</style>
+<p class="crumbs"><a href="./">Home</a> › Weekly email</p><p class="k">Free weekly email</p>
+<h1>The Elegant Life Weekly</h1><div class="narrow">
+<p>One short email a week with our best new guides for timeless style, a calm home and easy beauty.</p>
+<ul><li>New step-by-step guides, picked for you</li><li>Handpicked shop links for the look</li><li>Free, and you can unsubscribe in one click</li></ul>
+<form class="join" action="https://app.kit.com/forms/10294914/subscriptions" method="post" toolname="subscribeEmail" tooldescription="Join the Elegant Life weekly email list">
+<label for="email">Your email address</label>
+<input type="email" id="email" name="email_address" placeholder="you@example.com" autocomplete="email" required toolparamdescription="Your email address for the weekly Elegant Life email"/>
+<button type="submit" aria-describedby="consent">Join free</button></form>
+<p class="muted" id="consent"><small>By joining you agree to receive a weekly email from Elegant Life. We will never sell your address. Some links in our emails are affiliate links, so we may earn a small commission if you buy through them, at no extra cost to you. <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></small></p></div>"""
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url,
+           "publisher": {"@type": "Organization", "name": "Elegant Life", "url": SITE + "/"}}]
+    open(os.path.join(ROOT, "subscribe.html"), "w", encoding="utf-8").write(
+        page(title, "One short email a week with the best new Elegant Life guides for timeless style, a calm home and easy beauty. Free. Unsubscribe any time.", url, body, ld))
 
 
 def write_about(guides, org):

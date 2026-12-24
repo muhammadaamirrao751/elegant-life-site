@@ -775,8 +775,9 @@ function motion(){
   G.utils.toArray('.fade').forEach(function(e){G.from(e,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}})});
   G.from('.st',{y:60,opacity:0,stagger:.15,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 80%'}});
   document.querySelectorAll('.count').forEach(function(el){var o={v:0},to=+el.dataset.to;G.to(o,{v:to,duration:2.2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'},onUpdate:function(){el.textContent=Math.round(o.v)}})});
-  var tr=document.getElementById('track'),dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};
-  G.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#reel',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true}});
+  /* The reel is swiped by hand. Pinning it made it cover Room Studio, because sections above change height as they are drawn. */
+  document.getElementById('track').classList.add('nojs-scroll');
+  if(window.ResizeObserver){var rt,bh=0;new ResizeObserver(function(){var h=document.body.scrollHeight;if(h===bh)return;bh=h;clearTimeout(rt);rt=setTimeout(function(){ST.refresh()},200)}).observe(document.body)}
   G.utils.toArray('.ri,.bd img').forEach(function(im){G.fromTo(im,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'expo.out',scrollTrigger:{trigger:im,start:'top 92%'}})});
   G.from('.rc',{y:80,opacity:0,stagger:.08,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:'#reel',start:'top 75%'}});
   var tl=G.timeline({scrollTrigger:{trigger:'#rule',start:'top 70%',end:'center 45%',scrub:1}});
@@ -786,9 +787,9 @@ function motion(){
 }
 setTimeout(function(){document.documentElement.classList.add('ready')},2500);
 if(reduce){document.getElementById('track').classList.add('nojs-scroll');return}
-var CDN='https://cdnjs.cloudflare.com/ajax/libs/';
-load(CDN+'gsap/3.12.5/gsap.min.js').then(function(){return load(CDN+'gsap/3.12.5/ScrollTrigger.min.js')}).then(motion).catch(function(){document.getElementById('track').classList.add('nojs-scroll')});
-function start3d(){(window.requestIdleCallback||setTimeout)(function(){Promise.all([load(CDN+'three.js/r128/three.min.js'),document.fonts?document.fonts.load("italic 500 300px 'Cormorant Garamond'").catch(function(){}):0]).then(stage).catch(function(){})})}
+var CDN='/assets/vendor/';
+load(CDN+'gsap-3.12.5.min.js').then(function(){return load(CDN+'ScrollTrigger-3.12.5.min.js')}).then(motion).catch(function(){document.getElementById('track').classList.add('nojs-scroll')});
+function start3d(){(window.requestIdleCallback||setTimeout)(function(){Promise.all([load(CDN+'three-r128.min.js'),document.fonts?document.fonts.load("italic 500 300px 'Cormorant Garamond'").catch(function(){}):0]).then(stage).catch(function(){})})}
 if(innerWidth>760&&!touch)addEventListener('load',start3d);
 else{var ev=['pointerdown','touchstart','scroll'],once=function(){ev.forEach(function(n){removeEventListener(n,once)});start3d()};ev.forEach(function(n){addEventListener(n,once,{passive:true})})}
 })();

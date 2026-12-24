@@ -72,13 +72,24 @@
   }
   if (saved === 'granted') clarity();
 
+  /* Declining after an earlier Accept: also remove the analytics cookies this site set. */
+  function forget() {
+    var parts = location.hostname.split('.'), names = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); });
+    names.forEach(function (n) {
+      if (!/^(_ga|_gid|_gat|_cl)/.test(n)) return;
+      var gone = n + '=; Max-Age=0; path=/';
+      document.cookie = gone;
+      for (var i = 0; i < parts.length - 1; i++) document.cookie = gone + '; domain=.' + parts.slice(i).join('.');
+    });
+  }
+
   function set(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     if (v === 'granted') google();
     if (started) gtag('consent', 'update', { analytics_storage: v });
     dataLayer.push({ event: 'consent_' + v });
     if (v === 'granted') clarity();
-    else if (window.clarity) window.clarity('consent', false);
+    else { if (window.clarity) window.clarity('consent', false); forget(); }
   }
   function banner() {
     if (saved || document.getElementById('el-cookie')) return;

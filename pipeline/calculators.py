@@ -65,7 +65,7 @@ ICONS = {"rug": '<rect x="4" y="6" width="16" height="12"/><path d="M7 6V3M12 6V
 
 STYLE = """<style>
 .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}.tabs button,.units button{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 .95rem Archivo,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true],.units button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#141005}
+.tabs button[aria-selected=true],.units button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
 .units{display:flex;gap:.5rem}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin-top:1rem}.panel[hidden]{display:none}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem}.fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;font-size:.85rem;color:var(--muted)}.fields label[hidden]{display:none}
 .fields input,.fields select{width:100%;min-height:46px;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:16px Archivo,sans-serif}

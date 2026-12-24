@@ -1215,6 +1215,18 @@ def _field(f, switched=False, slug=""):
     return f'<label{" class=wide" if kind == "area" else ""}>{html.escape(label)}{ctl}</label>'
 
 
+def _start(slug):
+    """The answer for the starting values, so the page keeps its shape while the script loads (see calcexamples.py)."""
+    global _START
+    if _START is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "calcstart.json")
+        _START = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    return "".join(f"<div><dt>{html.escape(k)}</dt><dd>{html.escape(v)}</dd></div>" for k, v in _START.get(slug, []))
+
+
+_START = None
+
+
 def write(site):
     import article
     out = os.path.join(ROOT, "calculators")
@@ -1236,7 +1248,7 @@ def write(site):
                     + (BMI_CTA if slug == "bmi-calculator" else
                        f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f, slug in SWITCHED, slug) for f in fields)}{keys}<div class="again"><button type="reset">Reset</button></div></form>'
                        '<noscript><p>Please turn on JavaScript to use this calculator.</p></noscript>'
-                       '<dl class="out" id="out" aria-live="polite"></dl>'
+                       f'<dl class="out" id="out" aria-live="polite">{_start(slug)}</dl>'
                        '<div class="savebar" id="savebar" role="group" aria-label="Save your result"><button type="button" data-save="txt">Save as text file</button>'
                        '<button type="button" data-save="png">Save as picture</button><button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
                        '<button type="button" data-save="copy">Copy result</button></div>') +

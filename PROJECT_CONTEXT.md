@@ -14,7 +14,9 @@ Default branch: `main`
 
 **Outreach:** pitch emails are saved as drafts only, none sent. The owner sends after a check.
 
-**Open:** analytics consent check (needs owner OK), tax calculator country (do not guess), keratin picture, new SEO score check, backlinks.
+**Done 24 December (evening, owner asked for the fixes):** whole-site check. Analytics consent check passed: nothing loads before Accept or after Decline. Fonts are now hosted in `assets/fonts/` (the waiting font fix), so pages no longer jump. Calculators print their starting answers: run `python calcexamples.py` in `pipeline/` after changing a calculator, and commit `calcstart.json`. Cookie settings link in every main footer; Decline removes this site's analytics cookies. Room Studio scripts are in `assets/vendor/` because the Cloudflare security rule blocks outside scripts; the reel is no longer pinned (it covered the studio). `subscribe.html` is now built by `write_subscribe` in `pipeline/guides.py`.
+
+**Open:** Microsoft Clarity is blocked by the Cloudflare security rule (owner must allow `https://*.clarity.ms` in `script-src`), tax calculator country (do not guess), keratin picture, new SEO score check, backlinks.
 
 ## Older: handover of 19 December 2026 (Claude)
 **Owner rules:** reply in English only, short and simple. No website change may break Google's or any platform's policy. Ask before publishing something the owner has not asked for, and before spending, sending messages, accepting terms, creating accounts or deleting.
@@ -50,7 +52,7 @@ Default branch: `main`
 - New guide pages paused: `NEW_GUIDES_PAUSED` in `pipeline/guides.py`. The rest of the robot still runs, including look pages (noindex).
 
 **Waiting on the owner:**
-- Font fix for page jumping on phones. NOT published. To redo: self-host Archivo 400/600 and Cormorant Garamond 600 in `assets/fonts/`, preload them with `font-display: optional` in place of the Google Fonts link in `pipeline/guides.py`. Local mobile test: layout shift about 0.12 before, 0 after.
+- Font fix for page jumping on phones. DONE 24 December. To redo: self-host Archivo 400/600 and Cormorant Garamond 600 in `assets/fonts/`, preload them with `font-display: optional` in place of the Google Fonts link in `pipeline/guides.py`. Local mobile test: layout shift about 0.12 before, 0 after.
 - Monitoring plan (proposed, not approved). Fazier listing link.
 
 **Next:**

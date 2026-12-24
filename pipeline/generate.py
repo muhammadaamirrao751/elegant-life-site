@@ -245,7 +245,7 @@ def build():
 
 def add_consent():
     """Put the consent banner + Google Tag Manager loader on every public page (idempotent)."""
-    tag = '<script src="/assets/consent.js?v=3" defer></script>'
+    tag = '<script src="/assets/consent.js?v=4" defer></script>'
     pv = ('<h2 id="privacy">Privacy and cookies</h2><p>This website uses Google Analytics (through Google Tag Manager) '
           'to count visits and Microsoft Clarity to see how pages are used. Both load only if you tap Accept on the cookie notice; '
           'if you tap Decline, neither loads. You can change your choice at any time: '
@@ -257,12 +257,17 @@ def add_consent():
             if not f.endswith(".html") or f.startswith("google"):
                 continue
             fp = os.path.join(dp, f); h = open(fp, encoding="utf-8").read(); o = h
-            h = re.sub(r"consent\.js\?v=\d+", "consent.js?v=3", h)
+            h = re.sub(r"consent\.js\?v=\d+", "consent.js?v=4", h)
             if "consent.js" not in h:
                 h = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + tag, h, count=1)
             if f == "about.html" and dp == ROOT and 'id="privacy"' not in h:
                 # Headings now carry ids (see htmlutil.heading_ids), so match the h2 by text, not by literal tag.
                 h = re.sub(r'(<h2[^>]*>Latest guides</h2>)', pv + r'\1', h, count=1)
+            if "cookie-settings" not in h:
+                # Every footer: a way to change the cookie choice. Without scripts it opens the cookie page.
+                h = re.sub(r'(<footer.*?<a [^>]*href="[^"]*cookies\.html"[^>]*>Cookies</a>)', lambda m: m.group(1) +
+                           ' · <a class="cookie-settings" style="color:inherit" href="/cookies.html#change-your-choice" '
+                           'onclick="if(window.elCookieSettings){elCookieSettings();return false}">Cookie settings</a>', h, count=1, flags=re.S)
             if h != o:
                 open(fp, "w", encoding="utf-8").write(h)
 

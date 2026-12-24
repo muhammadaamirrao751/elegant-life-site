@@ -10,7 +10,7 @@ This file is a triage index, not a replacement for `muse/board.md`. Owner-to-Mus
 - [x] 10 more guides improved; 34 listed in `GUIDES_IMPROVED.md` (13 Dec).
 - [x] New guide pages paused (13 Dec, owner asked).
 - [ ] Improve the other 116 guides in batches of 10, with ChatGPT suggestions checked by Claude.
-- [ ] Font fix for page jumping: waiting for the owner's approval.
+- [x] Font fix for page jumping (24 Dec).
 - [ ] Create a new matching image for the guide currently titled **7 Ways to Care for Hair as It Grows**. The existing Pinterest pin/image must not be replaced or deleted without owner approval. Source: `muse/board.md` (10 Dec note); `muse/report.md` (12 Dec report).
 - [x] Every guide has extra sections and questions (12 Dec). Muse's "thin guides" list needs a fresh count before it adds more.
 - [ ] Continue the Pinterest destination-link checks from the next item recorded in `muse/board.md`. The 12 Dec report says the first five listed IDs already pointed to their live site pages; next listed ID is `727963`. Follow the current board instructions and rate limits.

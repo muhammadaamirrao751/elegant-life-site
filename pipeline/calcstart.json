@@ -1,0 +1,2540 @@
+{
+ "mortgage-calculator": [
+  [
+   "Monthly repayment",
+   "2,877.84"
+  ],
+  [
+   "Loan amount",
+   "480,000.00"
+  ],
+  [
+   "Total interest",
+   "556,023.31"
+  ],
+  [
+   "Total paid on the loan",
+   "1,036,023.31"
+  ]
+ ],
+ "loan-calculator": [
+  [
+   "Monthly payment",
+   "415.17"
+  ],
+  [
+   "Total interest",
+   "4,910.03"
+  ],
+  [
+   "Total paid",
+   "24,910.03"
+  ]
+ ],
+ "auto-loan-calculator": [
+  [
+   "Monthly payment",
+   "608.29"
+  ],
+  [
+   "Amount borrowed",
+   "30,000.00"
+  ],
+  [
+   "Total interest",
+   "6,497.51"
+  ]
+ ],
+ "interest-calculator": [
+  [
+   "Interest",
+   "1,500.00"
+  ],
+  [
+   "Total",
+   "11,500.00"
+  ]
+ ],
+ "payment-calculator": [
+  [
+   "Time to pay off",
+   "3 years 8 months"
+  ],
+  [
+   "Total interest",
+   "2,980.45"
+  ],
+  [
+   "Total paid",
+   "10,980.45"
+  ]
+ ],
+ "retirement-calculator": [
+  [
+   "Savings at retirement",
+   "874,826.18"
+  ],
+  [
+   "You put in",
+   "230,000.00"
+  ],
+  [
+   "Monthly income for 25 years",
+   "5,636.52"
+  ]
+ ],
+ "amortization-calculator": [
+  [
+   "Monthly payment",
+   "1,932.90"
+  ],
+  [
+   "Year 1",
+   "Principal 5,340.12 · Interest 17,854.73 · Left 294,659.88"
+  ],
+  [
+   "Year 2",
+   "Principal 5,669.48 · Interest 17,525.37 · Left 288,990.40"
+  ],
+  [
+   "Year 3",
+   "Principal 6,019.16 · Interest 17,175.69 · Left 282,971.23"
+  ],
+  [
+   "Year 4",
+   "Principal 6,390.41 · Interest 16,804.44 · Left 276,580.82"
+  ],
+  [
+   "Year 5",
+   "Principal 6,784.56 · Interest 16,410.29 · Left 269,796.26"
+  ],
+  [
+   "Year 6",
+   "Principal 7,203.02 · Interest 15,991.83 · Left 262,593.24"
+  ],
+  [
+   "Year 7",
+   "Principal 7,647.28 · Interest 15,547.57 · Left 254,945.96"
+  ],
+  [
+   "Year 8",
+   "Principal 8,118.95 · Interest 15,075.90 · Left 246,827.01"
+  ],
+  [
+   "Year 9",
+   "Principal 8,619.71 · Interest 14,575.14 · Left 238,207.30"
+  ],
+  [
+   "Year 10",
+   "Principal 9,151.36 · Interest 14,043.49 · Left 229,055.94"
+  ],
+  [
+   "Year 11",
+   "Principal 9,715.79 · Interest 13,479.06 · Left 219,340.15"
+  ],
+  [
+   "Year 12",
+   "Principal 10,315.04 · Interest 12,879.81 · Left 209,025.11"
+  ],
+  [
+   "Year 13",
+   "Principal 10,951.25 · Interest 12,243.60 · Left 198,073.86"
+  ],
+  [
+   "Year 14",
+   "Principal 11,626.70 · Interest 11,568.15 · Left 186,447.16"
+  ],
+  [
+   "Year 15",
+   "Principal 12,343.81 · Interest 10,851.04 · Left 174,103.36"
+  ],
+  [
+   "Year 16",
+   "Principal 13,105.15 · Interest 10,089.70 · Left 160,998.21"
+  ],
+  [
+   "Year 17",
+   "Principal 13,913.44 · Interest 9,281.41 · Left 147,084.77"
+  ],
+  [
+   "Year 18",
+   "Principal 14,771.59 · Interest 8,423.26 · Left 132,313.17"
+  ],
+  [
+   "Year 19",
+   "Principal 15,682.67 · Interest 7,512.18 · Left 116,630.50"
+  ],
+  [
+   "Year 20",
+   "Principal 16,649.95 · Interest 6,544.90 · Left 99,980.55"
+  ],
+  [
+   "Year 21",
+   "Principal 17,676.88 · Interest 5,517.97 · Left 82,303.68"
+  ],
+  [
+   "Year 22",
+   "Principal 18,767.15 · Interest 4,427.70 · Left 63,536.53"
+  ],
+  [
+   "Year 23",
+   "Principal 19,924.67 · Interest 3,270.18 · Left 43,611.86"
+  ],
+  [
+   "Year 24",
+   "Principal 21,153.58 · Interest 2,041.27 · Left 22,458.28"
+  ],
+  [
+   "Year 25",
+   "Principal 22,458.28 · Interest 736.57 · Left 0.00"
+  ]
+ ],
+ "investment-calculator": [
+  [
+   "Future value",
+   "109,333.42"
+  ],
+  [
+   "You put in",
+   "59,000.00"
+  ],
+  [
+   "Growth",
+   "50,333.42"
+  ]
+ ],
+ "inflation-calculator": [
+  [
+   "Cost in the future",
+   "1,343.92"
+  ],
+  [
+   "Buying power of this amount then",
+   "744.09"
+  ]
+ ],
+ "finance-calculator": [
+  [
+   "Future value",
+   "18,207.33"
+  ],
+  [
+   "Total payments",
+   "12,000.00"
+  ],
+  [
+   "Interest",
+   "5,207.33"
+  ]
+ ],
+ "income-tax-calculator": [
+  [
+   "Tax",
+   "10,500.00"
+  ],
+  [
+   "Income after tax",
+   "59,500.00"
+  ],
+  [
+   "Average rate",
+   "15%"
+  ],
+  [
+   "Top rate reached",
+   "30%"
+  ]
+ ],
+ "compound-interest-calculator": [
+  [
+   "Total",
+   "16,470.09"
+  ],
+  [
+   "Interest earned",
+   "6,470.09"
+  ],
+  [
+   "Effective yearly rate",
+   "5.12%"
+  ]
+ ],
+ "salary-calculator": [
+  [
+   "Yearly",
+   "59,280.00"
+  ],
+  [
+   "Monthly",
+   "4,940.00"
+  ],
+  [
+   "Fortnightly",
+   "2,280.00"
+  ],
+  [
+   "Weekly",
+   "1,140.00"
+  ],
+  [
+   "Daily",
+   "228.00"
+  ],
+  [
+   "Hourly",
+   "30.00"
+  ]
+ ],
+ "interest-rate-calculator": [
+  [
+   "Interest rate a year",
+   "8.98%"
+  ],
+  [
+   "Total interest",
+   "4,900.00"
+  ]
+ ],
+ "sales-tax-calculator": [
+  [
+   "Price with tax",
+   "110.00"
+  ],
+  [
+   "Price without tax",
+   "100.00"
+  ],
+  [
+   "Tax",
+   "10.00"
+  ]
+ ],
+ "discount-calculator": [
+  [
+   "Sale price",
+   "60.00"
+  ],
+  [
+   "You save",
+   "20.00"
+  ],
+  [
+   "Total discount",
+   "25%"
+  ]
+ ],
+ "tip-calculator": [
+  [
+   "Each person pays",
+   "33.00"
+  ],
+  [
+   "Tip",
+   "9.00"
+  ],
+  [
+   "Total with tip",
+   "99.00"
+  ],
+  [
+   "Tip per person",
+   "3.00"
+  ]
+ ],
+ "savings-calculator": [
+  [
+   "Save each month",
+   "464.77"
+  ],
+  [
+   "Months",
+   "36"
+  ],
+  [
+   "You add in total",
+   "16,731.54"
+  ],
+  [
+   "Interest earned",
+   "1,268.46"
+  ]
+ ],
+ "credit-card-payoff-calculator": [
+  [
+   "Monthly payment",
+   "277.90"
+  ],
+  [
+   "Total interest",
+   "334.84"
+  ],
+  [
+   "Total paid",
+   "3,334.84"
+  ]
+ ],
+ "down-payment-calculator": [
+  [
+   "Cash needed upfront",
+   "115,000.00"
+  ],
+  [
+   "Down payment",
+   "100,000.00"
+  ],
+  [
+   "Buying costs",
+   "15,000.00"
+  ],
+  [
+   "Loan amount",
+   "400,000.00"
+  ]
+ ],
+ "roi-calculator": [
+  [
+   "Return on investment",
+   "30%"
+  ],
+  [
+   "Gain or loss",
+   "3,000.00"
+  ],
+  [
+   "Yearly rate (compound)",
+   "9.14%"
+  ]
+ ],
+ "margin-calculator": [
+  [
+   "Profit margin",
+   "40%"
+  ],
+  [
+   "Profit",
+   "40.00"
+  ],
+  [
+   "Markup",
+   "66.67%"
+  ]
+ ],
+ "gst-calculator": [
+  [
+   "GST",
+   "10.00"
+  ],
+  [
+   "Price with GST",
+   "110.00"
+  ]
+ ],
+ "break-even-calculator": [
+  [
+   "Units to break even",
+   "250"
+  ],
+  [
+   "Sales needed",
+   "12,500.00"
+  ],
+  [
+   "Earned per sale",
+   "20.00"
+  ]
+ ],
+ "extra-repayment-calculator": [
+  [
+   "New payoff time",
+   "24 years 7 months"
+  ],
+  [
+   "Interest saved",
+   "98,276.82"
+  ],
+  [
+   "Normal monthly repayment",
+   "2,398.20"
+  ],
+  [
+   "Total interest with extra",
+   "365,075.94"
+  ]
+ ],
+ "mortgage-payoff-calculator": [
+  [
+   "Repayment needed",
+   "2,953.50"
+  ],
+  [
+   "Extra each month",
+   "753.50"
+  ],
+  [
+   "Total interest at that pace",
+   "181,629.80"
+  ]
+ ],
+ "refinance-calculator": [
+  [
+   "Monthly saving",
+   "148.02"
+  ],
+  [
+   "Months to recover fees",
+   "11"
+  ],
+  [
+   "New monthly repayment",
+   "2,552.81"
+  ],
+  [
+   "Net saving over the loan",
+   "42,905.63"
+  ]
+ ],
+ "debt-payoff-calculator": [
+  [
+   "Debt free in",
+   "2 years 2 months"
+  ],
+  [
+   "Paid off first",
+   "Card"
+  ],
+  [
+   "Total interest",
+   "1,966.47"
+  ],
+  [
+   "Paid each month",
+   "750.00"
+  ]
+ ],
+ "budget-calculator": [
+  [
+   "Left over",
+   "1,200.00"
+  ],
+  [
+   "Share of income left",
+   "24%"
+  ],
+  [
+   "Total spending",
+   "3,800.00"
+  ],
+  [
+   "Housing share",
+   "36%"
+  ]
+ ],
+ "freelance-rate-calculator": [
+  [
+   "Hourly rate needed",
+   "78.26"
+  ],
+  [
+   "Billable hours a year",
+   "1,150"
+  ],
+  [
+   "Day rate (8 hours)",
+   "626.09"
+  ]
+ ],
+ "rent-affordability-calculator": [
+  [
+   "Monthly rent",
+   "1,560.00"
+  ],
+  [
+   "Weekly rent",
+   "360.00"
+  ],
+  [
+   "Left for everything else each month",
+   "3,640.00"
+  ]
+ ],
+ "debt-consolidation-calculator": [
+  [
+   "Total debt",
+   "9,500.00"
+  ],
+  [
+   "Average rate now",
+   "16.39%"
+  ],
+  [
+   "New monthly repayment",
+   "311.02"
+  ],
+  [
+   "Interest on the new loan",
+   "1,696.64"
+  ],
+  [
+   "New rate is",
+   "lower than your average"
+  ]
+ ],
+ "debt-to-income-calculator": [
+  [
+   "Debt-to-income ratio",
+   "25.7%"
+  ],
+  [
+   "Income left after repayments",
+   "5,200.00"
+  ]
+ ],
+ "emergency-fund-calculator": [
+  [
+   "Target fund",
+   "9,000.00"
+  ],
+  [
+   "Still to save",
+   "8,000.00"
+  ],
+  [
+   "Months to get there",
+   "27"
+  ],
+  [
+   "Months covered now",
+   "0.3"
+  ]
+ ],
+ "net-worth-calculator": [
+  [
+   "Net worth",
+   "26,000.00"
+  ],
+  [
+   "Total assets",
+   "35,000.00"
+  ],
+  [
+   "Total debts",
+   "9,000.00"
+  ]
+ ],
+ "present-value-calculator": [
+  [
+   "Present value",
+   "6,139.13"
+  ],
+  [
+   "Difference from the future amount",
+   "3,860.87"
+  ]
+ ],
+ "term-deposit-calculator": [
+  [
+   "Interest earned",
+   "450.00"
+  ],
+  [
+   "Value at end",
+   "10,450.00"
+  ]
+ ],
+ "depreciation-calculator": [
+  [
+   "First year",
+   "1,800.00"
+  ],
+  [
+   "Year 1",
+   "1,800.00, value 8,200.00"
+  ],
+  [
+   "Year 2",
+   "1,800.00, value 6,400.00"
+  ],
+  [
+   "Year 3",
+   "1,800.00, value 4,600.00"
+  ],
+  [
+   "Year 4",
+   "1,800.00, value 2,800.00"
+  ],
+  [
+   "Year 5",
+   "1,800.00, value 1,000.00"
+  ]
+ ],
+ "commission-calculator": [
+  [
+   "Commission",
+   "2,500.00"
+  ],
+  [
+   "Total pay",
+   "2,500.00"
+  ]
+ ],
+ "overtime-calculator": [
+  [
+   "Total pay",
+   "1,275.00"
+  ],
+  [
+   "Normal pay",
+   "1,140.00"
+  ],
+  [
+   "First overtime",
+   "135.00"
+  ],
+  [
+   "Second overtime",
+   "0.00"
+  ]
+ ],
+ "payback-period-calculator": [
+  [
+   "Payback period",
+   "4 years"
+  ],
+  [
+   "With discounting",
+   "5.01 years"
+  ]
+ ],
+ "ad-metrics-calculator": [
+  [
+   "Cost per 1,000 views (CPM)",
+   "5.00"
+  ],
+  [
+   "Cost per click (CPC)",
+   "0.50"
+  ],
+  [
+   "Click rate (CTR)",
+   "1%"
+  ],
+  [
+   "Conversion rate",
+   "5%"
+  ],
+  [
+   "Cost per conversion",
+   "10.00"
+  ],
+  [
+   "Return on ad spend",
+   "4×"
+  ]
+ ],
+ "bmi-calculator": [
+  [
+   "Your BMI",
+   "23.53"
+  ],
+  [
+   "Adult category",
+   "Healthy range"
+  ],
+  [
+   "Healthy weight for your height",
+   "53.46 to 71.96 kg"
+  ]
+ ],
+ "body-fat-calculator": [
+  [
+   "Estimated body fat",
+   "26.61%"
+  ]
+ ],
+ "bmr-calculator": [
+  [
+   "BMR",
+   "1,432 kcal a day"
+  ],
+  [
+   "In kilojoules",
+   "5,989 kJ a day"
+  ],
+  [
+   "Lightly active day (about)",
+   "1,968 kcal"
+  ]
+ ],
+ "ideal-weight-calculator": [
+  [
+   "Healthy BMI range",
+   "53.46 to 71.96 kg"
+  ],
+  [
+   "Devine formula",
+   "61.44 kg"
+  ],
+  [
+   "Robinson formula",
+   "60.78 kg"
+  ]
+ ],
+ "pace-calculator": [
+  [
+   "Pace per km",
+   "6:00"
+  ],
+  [
+   "Pace per mile",
+   "9:39"
+  ],
+  [
+   "Speed",
+   "10 km/h"
+  ]
+ ],
+ "pregnancy-calculator": [
+  [
+   "Pick a date",
+   "Choose the first day of your last period"
+  ]
+ ],
+ "pregnancy-conception-calculator": [
+  [
+   "Pick a date",
+   "Choose your due date"
+  ]
+ ],
+ "due-date-calculator": [
+  [
+   "Pick a date",
+   "Choose a date"
+  ]
+ ],
+ "tdee-calculator": [
+  [
+   "Calories a day to stay the same",
+   "1,968 kcal"
+  ],
+  [
+   "In kilojoules",
+   "8,235 kJ"
+  ],
+  [
+   "At rest (BMR)",
+   "1,432 kcal"
+  ]
+ ],
+ "macro-calculator": [
+  [
+   "Protein",
+   "100 g"
+  ],
+  [
+   "Fat",
+   "67 g"
+  ],
+  [
+   "Carbohydrate",
+   "250 g"
+  ]
+ ],
+ "protein-calculator": [
+  [
+   "Protein a day",
+   "51 g"
+  ],
+  [
+   "Per kilogram",
+   "0.75 g"
+  ]
+ ],
+ "calories-burned-calculator": [
+  [
+   "Calories used",
+   "129 kcal"
+  ],
+  [
+   "In kilojoules",
+   "541 kJ"
+  ],
+  [
+   "MET value",
+   "3.8"
+  ]
+ ],
+ "target-heart-rate-calculator": [
+  [
+   "Moderate zone",
+   "93 to 130 beats a minute"
+  ],
+  [
+   "Vigorous zone",
+   "130 to 157 beats a minute"
+  ],
+  [
+   "Estimated maximum",
+   "185 beats a minute"
+  ]
+ ],
+ "ovulation-calculator": [
+  [
+   "Pick a date",
+   "Choose the first day of your last period"
+  ]
+ ],
+ "period-calculator": [
+  [
+   "Pick a date",
+   "Choose the first day of your last period"
+  ]
+ ],
+ "waist-to-height-ratio-calculator": [
+  [
+   "Waist to height ratio",
+   "0.47"
+  ],
+  [
+   "NICE band",
+   "Healthy"
+  ],
+  [
+   "Half your height",
+   "85 cm"
+  ]
+ ],
+ "one-rep-max-calculator": [
+  [
+   "One rep max (Epley)",
+   "116.7"
+  ],
+  [
+   "One rep max (Brzycki)",
+   "112.5"
+  ],
+  [
+   "80% of the Epley figure",
+   "93.3"
+  ]
+ ],
+ "steps-to-distance-calculator": [
+  [
+   "Kilometres",
+   "7.5"
+  ],
+  [
+   "Miles",
+   "4.66"
+  ]
+ ],
+ "lean-body-mass-calculator": [
+  [
+   "Boer",
+   "54.68 kg"
+  ],
+  [
+   "James",
+   "55.3 kg"
+  ],
+  [
+   "Hume",
+   "51.11 kg"
+  ]
+ ],
+ "waist-to-hip-ratio-calculator": [
+  [
+   "Waist to hip ratio",
+   "0.8"
+  ],
+  [
+   "Compared with the WHO cut-off of 0.90",
+   "Below the cut-off"
+  ]
+ ],
+ "race-time-calculator": [
+  [
+   "Predicted time",
+   "30:00"
+  ],
+  [
+   "Pace per km",
+   "6:00"
+  ]
+ ],
+ "scientific-calculator": [
+  [
+   "Result",
+   "80"
+  ]
+ ],
+ "fraction-calculator": [
+  [
+   "Answer",
+   "5/6"
+  ],
+  [
+   "Mixed number",
+   "5/6"
+  ],
+  [
+   "Decimal",
+   "0.833333"
+  ]
+ ],
+ "percentage-calculator": [
+  [
+   "20% of 80",
+   "16"
+  ],
+  [
+   "20 is this share of 80",
+   "25%"
+  ],
+  [
+   "Change from 20 to 80",
+   "300%"
+  ],
+  [
+   "80 plus 20%",
+   "96"
+  ],
+  [
+   "80 minus 20%",
+   "64"
+  ]
+ ],
+ "random-number-generator": [
+  [
+   "Your numbers",
+   "–"
+  ]
+ ],
+ "triangle-calculator": [
+  [
+   "Area",
+   "6"
+  ],
+  [
+   "Perimeter",
+   "12"
+  ],
+  [
+   "Angles A, B, C",
+   "36.87°, 53.13°, 90°"
+  ],
+  [
+   "Type",
+   "Scalene, right angled"
+  ]
+ ],
+ "standard-deviation-calculator": [
+  [
+   "Sample standard deviation",
+   "13.4907"
+  ],
+  [
+   "Population standard deviation",
+   "12.3153"
+  ],
+  [
+   "Mean",
+   "18"
+  ],
+  [
+   "Median",
+   "15.5"
+  ],
+  [
+   "Sample variance",
+   "182"
+  ],
+  [
+   "Count and sum",
+   "6 numbers, sum 108"
+  ]
+ ],
+ "average-calculator": [
+  [
+   "Mean (average)",
+   "16.5714"
+  ],
+  [
+   "Median",
+   "15"
+  ],
+  [
+   "Mode",
+   "8"
+  ],
+  [
+   "Range",
+   "38"
+  ],
+  [
+   "Sum",
+   "116"
+  ],
+  [
+   "Count",
+   "7"
+  ]
+ ],
+ "area-calculator": [
+  [
+   "Area (square units)",
+   "15"
+  ],
+  [
+   "Perimeter",
+   "16"
+  ]
+ ],
+ "volume-calculator": [
+  [
+   "Volume",
+   "6,000 cm³"
+  ],
+  [
+   "In litres",
+   "6 L"
+  ],
+  [
+   "In cubic metres",
+   "0.006 m³"
+  ]
+ ],
+ "ratio-calculator": [
+  [
+   "D (so that A : B = C : D)",
+   "1,080"
+  ],
+  [
+   "A : B simplified",
+   "16 : 9"
+  ],
+  [
+   "A ÷ B",
+   "1.7778"
+  ]
+ ],
+ "lcm-gcf-calculator": [
+  [
+   "Least common multiple (LCM)",
+   "180"
+  ],
+  [
+   "Greatest common factor (GCF)",
+   "6"
+  ]
+ ],
+ "rounding-calculator": [
+  [
+   "Rounded",
+   "1234.57"
+  ],
+  [
+   "Difference",
+   "0.0022"
+  ]
+ ],
+ "circle-calculator": [
+  [
+   "Area",
+   "78.5398"
+  ],
+  [
+   "Circumference",
+   "31.4159"
+  ],
+  [
+   "Radius",
+   "5"
+  ],
+  [
+   "Diameter",
+   "10"
+  ]
+ ],
+ "pythagorean-theorem-calculator": [
+  [
+   "Hypotenuse",
+   "5"
+  ],
+  [
+   "Area",
+   "6"
+  ],
+  [
+   "Perimeter",
+   "12"
+  ]
+ ],
+ "quadratic-formula-calculator": [
+  [
+   "First root",
+   "2"
+  ],
+  [
+   "Second root",
+   "1"
+  ],
+  [
+   "Discriminant",
+   "1"
+  ],
+  [
+   "Vertex",
+   "(1.5, -0.25)"
+  ]
+ ],
+ "roman-numeral-converter": [
+  [
+   "Roman numeral",
+   "MMXXVI"
+  ]
+ ],
+ "right-triangle-calculator": [
+  [
+   "Hypotenuse",
+   "5"
+  ],
+  [
+   "Angle A",
+   "36.87°"
+  ],
+  [
+   "Angle B",
+   "53.13°"
+  ],
+  [
+   "Area",
+   "6"
+  ],
+  [
+   "Perimeter",
+   "12"
+  ]
+ ],
+ "slope-calculator": [
+  [
+   "Slope",
+   "2"
+  ],
+  [
+   "Line equation",
+   "y = 2x"
+  ],
+  [
+   "Angle",
+   "63.43°"
+  ],
+  [
+   "Distance",
+   "4.4721"
+  ]
+ ],
+ "distance-calculator": [
+  [
+   "Distance",
+   "5"
+  ],
+  [
+   "Midpoint",
+   "(1.5, 2)"
+  ]
+ ],
+ "exponent-calculator": [
+  [
+   "Result",
+   "1,024"
+  ],
+  [
+   "Reciprocal (1 ÷ result)",
+   "0.00097656"
+  ]
+ ],
+ "root-calculator": [
+  [
+   "Root",
+   "12"
+  ],
+  [
+   "Check: root to the power",
+   "144"
+  ]
+ ],
+ "logarithm-calculator": [
+  [
+   "Logarithm",
+   "3"
+  ],
+  [
+   "Natural log (ln)",
+   "6.90775528"
+  ],
+  [
+   "Log base 10",
+   "3"
+  ],
+  [
+   "Log base 2",
+   "9.96578428"
+  ]
+ ],
+ "scientific-notation-calculator": [
+  [
+   "Scientific notation",
+   "4.5 × 10^-4"
+  ],
+  [
+   "E notation",
+   "4.5e-4"
+  ],
+  [
+   "Engineering notation",
+   "450 × 10^-6"
+  ],
+  [
+   "Decimal",
+   "0.00045"
+  ]
+ ],
+ "prime-factorization-calculator": [
+  [
+   "Prime factors",
+   "2^3 × 3^2 × 5"
+  ],
+  [
+   "Is it prime?",
+   "No"
+  ]
+ ],
+ "factor-calculator": [
+  [
+   "Factors",
+   "1, 2, 3, 4, 6, 9, 12, 18, 36"
+  ],
+  [
+   "Number of factors",
+   "9"
+  ],
+  [
+   "Factor pairs",
+   "1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6"
+  ],
+  [
+   "Sum of factors",
+   "91"
+  ]
+ ],
+ "long-division-calculator": [
+  [
+   "Quotient",
+   "176"
+  ],
+  [
+   "Remainder",
+   "2"
+  ],
+  [
+   "As a decimal",
+   "176.28571429"
+  ],
+  [
+   "Step 1",
+   "1 ÷ 7 = 0 remainder 1"
+  ],
+  [
+   "Step 2",
+   "12 ÷ 7 = 1 remainder 5"
+  ],
+  [
+   "Step 3",
+   "53 ÷ 7 = 7 remainder 4"
+  ],
+  [
+   "Step 4",
+   "44 ÷ 7 = 6 remainder 2"
+  ]
+ ],
+ "percent-error-calculator": [
+  [
+   "Percent error",
+   "5%"
+  ],
+  [
+   "Absolute difference",
+   "0.5"
+  ]
+ ],
+ "binary-calculator": [
+  [
+   "Binary",
+   "1101"
+  ],
+  [
+   "Decimal",
+   "13"
+  ],
+  [
+   "Hex",
+   "D"
+  ]
+ ],
+ "hex-calculator": [
+  [
+   "Hex",
+   "29"
+  ],
+  [
+   "Decimal",
+   "41"
+  ],
+  [
+   "Binary",
+   "101001"
+  ]
+ ],
+ "permutation-combination-calculator": [
+  [
+   "Permutations (nPr)",
+   "720"
+  ],
+  [
+   "Combinations (nCr)",
+   "120"
+  ]
+ ],
+ "z-score-calculator": [
+  [
+   "Z-score",
+   "2"
+  ],
+  [
+   "Share below (normal curve)",
+   "97.72%"
+  ],
+  [
+   "Share above",
+   "2.28%"
+  ]
+ ],
+ "surface-area-calculator": [
+  [
+   "Surface area",
+   "52"
+  ]
+ ],
+ "sequence-calculator": [
+  [
+   "Term n",
+   "14"
+  ],
+  [
+   "Sum of n terms",
+   "40"
+  ],
+  [
+   "First terms",
+   "2, 5, 8, 11, 14"
+  ]
+ ],
+ "probability-calculator": [
+  [
+   "Both happen",
+   "25%"
+  ],
+  [
+   "At least one happens",
+   "75%"
+  ],
+  [
+   "Neither happens",
+   "25%"
+  ],
+  [
+   "Exactly one happens",
+   "50%"
+  ]
+ ],
+ "density-calculator": [
+  [
+   "Density",
+   "2,500 kg/m³"
+  ],
+  [
+   "Grams per cm³",
+   "2.5"
+  ]
+ ],
+ "half-life-calculator": [
+  [
+   "Amount left",
+   "12.5"
+  ],
+  [
+   "Share left",
+   "12.5%"
+  ],
+  [
+   "Half-lives passed",
+   "3"
+  ]
+ ],
+ "resistor-colour-code-calculator": [
+  [
+   "Resistance",
+   "1 kΩ ±5%"
+  ],
+  [
+   "Lowest",
+   "950 Ω"
+  ],
+  [
+   "Highest",
+   "1.05 kΩ"
+  ]
+ ],
+ "age-calculator": [
+  [
+   "Age",
+   "–"
+  ],
+  [
+   "Total days",
+   "–"
+  ],
+  [
+   "Days to next birthday",
+   "–"
+  ]
+ ],
+ "date-calculator": [
+  [
+   "Days between",
+   "364"
+  ],
+  [
+   "Weeks",
+   "52 weeks 0 days"
+  ],
+  [
+   "Weekdays",
+   "260"
+  ],
+  [
+   "Start date plus 90 days",
+   "April 1, 2026"
+  ]
+ ],
+ "time-calculator": [
+  [
+   "Answer",
+   "4:15:00"
+  ],
+  [
+   "In hours",
+   "4.25"
+  ],
+  [
+   "In minutes",
+   "255"
+  ]
+ ],
+ "hours-calculator": [
+  [
+   "Hours worked",
+   "8 h 0 min"
+  ],
+  [
+   "As a decimal",
+   "8"
+  ]
+ ],
+ "gpa-calculator": [
+  [
+   "GPA",
+   "3.42"
+  ],
+  [
+   "Total credits",
+   "12"
+  ]
+ ],
+ "grade-calculator": [
+  [
+   "Mark so far",
+   "82.2%"
+  ],
+  [
+   "Weight done",
+   "50%"
+  ],
+  [
+   "Needed on the remaining 50%",
+   "77.8%"
+  ]
+ ],
+ "subnet-calculator": [
+  [
+   "Network",
+   "192.168.1.0/24"
+  ],
+  [
+   "Subnet mask",
+   "255.255.255.0"
+  ],
+  [
+   "Broadcast",
+   "192.168.1.255"
+  ],
+  [
+   "Usable range",
+   "192.168.1.1 to 192.168.1.254"
+  ],
+  [
+   "Usable hosts",
+   "254"
+  ]
+ ],
+ "password-generator": [
+  [
+   "Password",
+   "–"
+  ],
+  [
+   "Strength",
+   "Very strong"
+  ]
+ ],
+ "fuel-cost-calculator": [
+  [
+   "Trip fuel cost",
+   "48.00"
+  ],
+  [
+   "Fuel needed",
+   "24 L"
+  ],
+  [
+   "Cost per person",
+   "48.00"
+  ]
+ ],
+ "sleep-calculator": [
+  [
+   "Bedtime for 8 hours",
+   "10:45 pm"
+  ],
+  [
+   "For 7 hours",
+   "11:45 pm"
+  ],
+  [
+   "For 9 hours",
+   "9:45 pm"
+  ]
+ ],
+ "day-of-the-week-calculator": [
+  [
+   "Day of the week",
+   "Friday"
+  ],
+  [
+   "Date",
+   "January 1, 2027"
+  ],
+  [
+   "Day of the year",
+   "1"
+  ],
+  [
+   "From today",
+   "–"
+  ]
+ ],
+ "speed-calculator": [
+  [
+   "Kilometres per hour",
+   "80"
+  ],
+  [
+   "Miles per hour",
+   "49.71"
+  ],
+  [
+   "Metres a second",
+   "22.22"
+  ]
+ ],
+ "electricity-cost-calculator": [
+  [
+   "Cost for this period",
+   "54.00"
+  ],
+  [
+   "Energy used",
+   "180 kWh"
+  ],
+  [
+   "Cost per year at this use",
+   "657.00"
+  ]
+ ],
+ "ohms-law-calculator": [
+  [
+   "Resistance",
+   "6 Ω"
+  ],
+  [
+   "Power",
+   "24 W"
+  ],
+  [
+   "Voltage",
+   "12 V"
+  ],
+  [
+   "Current",
+   "2 A"
+  ]
+ ],
+ "fuel-consumption-calculator": [
+  [
+   "Litres per 100 km",
+   "8"
+  ],
+  [
+   "Kilometres per litre",
+   "12.5"
+  ],
+  [
+   "Miles per US gallon",
+   "29.4"
+  ],
+  [
+   "Miles per UK gallon",
+   "35.31"
+  ]
+ ],
+ "ev-charging-cost-calculator": [
+  [
+   "Cost to charge",
+   "12.00"
+  ],
+  [
+   "Energy from the wall",
+   "40 kWh"
+  ],
+  [
+   "Added to the battery",
+   "36 kWh"
+  ]
+ ],
+ "unit-price-calculator": [
+  [
+   "Better value",
+   "Item B"
+  ],
+  [
+   "Item A per 100",
+   "0.80"
+  ],
+  [
+   "Item B per 100",
+   "0.70"
+  ],
+  [
+   "You save per 100",
+   "0.10"
+  ]
+ ],
+ "recipe-scaler-calculator": [
+  [
+   "Multiply by",
+   "2.5"
+  ],
+  [
+   "Ingredient 1",
+   "5 cups flour"
+  ],
+  [
+   "Ingredient 2",
+   "2.5 egg"
+  ],
+  [
+   "Ingredient 3",
+   "1.25 tsp salt"
+  ]
+ ],
+ "cooking-converter-calculator": [
+  [
+   "Millilitres",
+   "250"
+  ],
+  [
+   "Metric cups (250 mL)",
+   "1"
+  ],
+  [
+   "US cups",
+   "1.06"
+  ],
+  [
+   "Australian tablespoons (20 mL)",
+   "12.5"
+  ],
+  [
+   "US tablespoons",
+   "16.91"
+  ],
+  [
+   "Teaspoons (5 mL)",
+   "50"
+  ]
+ ],
+ "oven-temperature-converter": [
+  [
+   "Celsius (conventional)",
+   "180 °C"
+  ],
+  [
+   "Fahrenheit",
+   "356"
+  ],
+  [
+   "Fan oven (about)",
+   "160 °C"
+  ],
+  [
+   "Gas mark (nearest)",
+   "4"
+  ]
+ ],
+ "business-days-calculator": [
+  [
+   "Business days",
+   "7"
+  ],
+  [
+   "Weekdays",
+   "9"
+  ],
+  [
+   "Holidays taken off",
+   "2"
+  ],
+  [
+   "Calendar days",
+   "11"
+  ]
+ ],
+ "countdown-calculator": [
+  [
+   "Days to go",
+   "–"
+  ],
+  [
+   "Weeks",
+   "–"
+  ],
+  [
+   "Saturdays to go",
+   "–"
+  ],
+  [
+   "Target date",
+   "–"
+  ]
+ ],
+ "time-card-calculator": [
+  [
+   "Total hours",
+   "24 h 0 min"
+  ],
+  [
+   "As a decimal",
+   "24"
+  ],
+  [
+   "Mon",
+   "8 h 0 min"
+  ],
+  [
+   "Tue",
+   "8 h 0 min"
+  ],
+  [
+   "Wed",
+   "8 h 0 min"
+  ]
+ ],
+ "length-converter": [
+  [
+   "Metres",
+   "1"
+  ],
+  [
+   "Centimetres",
+   "100"
+  ],
+  [
+   "Millimetres",
+   "1,000"
+  ],
+  [
+   "Kilometres",
+   "0.001"
+  ],
+  [
+   "Inches",
+   "39.37008"
+  ],
+  [
+   "Feet",
+   "3.28084"
+  ],
+  [
+   "Yards",
+   "1.09361"
+  ],
+  [
+   "Miles",
+   "0.00062"
+  ]
+ ],
+ "weight-converter": [
+  [
+   "Kilograms",
+   "1"
+  ],
+  [
+   "Grams",
+   "1,000"
+  ],
+  [
+   "Pounds",
+   "2.20462"
+  ],
+  [
+   "Ounces",
+   "35.27396"
+  ],
+  [
+   "Stone",
+   "0.15747"
+  ],
+  [
+   "Tonnes",
+   "0.001"
+  ]
+ ],
+ "temperature-converter": [
+  [
+   "Celsius",
+   "100"
+  ],
+  [
+   "Fahrenheit",
+   "212"
+  ],
+  [
+   "Kelvin",
+   "373.15"
+  ]
+ ],
+ "cm-to-feet-converter": [
+  [
+   "Feet and inches",
+   "5 ft 6.9 in"
+  ],
+  [
+   "Inches",
+   "66.93"
+  ],
+  [
+   "Metres",
+   "1.7"
+  ]
+ ],
+ "split-bill-calculator": [
+  [
+   "Each person pays",
+   "45.00"
+  ],
+  [
+   "Total with tip",
+   "180.00"
+  ],
+  [
+   "Tip amount",
+   "0.00"
+  ]
+ ],
+ "week-number-calculator": [
+  [
+   "ISO week",
+   "Week 51 of 2026"
+  ],
+  [
+   "Week starts (Monday)",
+   "December 14, 2026"
+  ],
+  [
+   "Week ends (Sunday)",
+   "December 20, 2026"
+  ]
+ ],
+ "time-zone-converter": [
+  [
+   "Time there",
+   "22:00"
+  ],
+  [
+   "Date there",
+   "January 14, 2027"
+  ],
+  [
+   "Difference",
+   "11 hours behind"
+  ]
+ ],
+ "area-converter": [
+  [
+   "Hectares",
+   "0.0001"
+  ],
+  [
+   "Acres",
+   "0.00024710538"
+  ],
+  [
+   "Square feet",
+   "10.76391"
+  ],
+  [
+   "Square yards",
+   "1.19599"
+  ],
+  [
+   "Square kilometres",
+   "0.000001"
+  ],
+  [
+   "Square miles",
+   "0.00000038610216"
+  ],
+  [
+   "Square centimetres",
+   "10,000"
+  ],
+  [
+   "Square inches",
+   "1,550.0031"
+  ]
+ ],
+ "volume-converter": [
+  [
+   "Millilitres (mL)",
+   "1,000"
+  ],
+  [
+   "Cubic metres (m³)",
+   "0.001"
+  ],
+  [
+   "US gallons",
+   "0.26417205"
+  ],
+  [
+   "UK gallons",
+   "0.21996925"
+  ],
+  [
+   "Metric cups",
+   "4"
+  ],
+  [
+   "US fluid ounces",
+   "33.814023"
+  ],
+  [
+   "UK fluid ounces",
+   "35.19508"
+  ],
+  [
+   "Cubic feet",
+   "0.035314667"
+  ]
+ ],
+ "speed-converter": [
+  [
+   "Miles per hour",
+   "62.137119"
+  ],
+  [
+   "Metres per second",
+   "27.777778"
+  ],
+  [
+   "Knots",
+   "53.99568"
+  ],
+  [
+   "Feet per second",
+   "91.134442"
+  ]
+ ],
+ "data-storage-converter": [
+  [
+   "Megabytes (MB)",
+   "1,000"
+  ],
+  [
+   "Terabytes (TB)",
+   "0.001"
+  ],
+  [
+   "Kilobytes (KB)",
+   "1,000,000"
+  ],
+  [
+   "Bytes",
+   "1,000,000,000"
+  ],
+  [
+   "Gibibytes (GiB)",
+   "0.93132257"
+  ],
+  [
+   "Mebibytes (MiB)",
+   "953.67432"
+  ],
+  [
+   "Tebibytes (TiB)",
+   "0.0009094947"
+  ],
+  [
+   "Kibibytes (KiB)",
+   "976,562.5"
+  ]
+ ],
+ "kg-to-stone-converter": [
+  [
+   "Stone and pounds",
+   "11 st 0.3 lb"
+  ],
+  [
+   "Pounds",
+   "154.32 lb"
+  ],
+  [
+   "Decimal stone",
+   "11.02 st"
+  ]
+ ],
+ "road-trip-calculator": [
+  [
+   "Total cost",
+   "1,142.00"
+  ],
+  [
+   "Per person",
+   "571.00"
+  ],
+  [
+   "Fuel",
+   "192.00"
+  ],
+  [
+   "Stays",
+   "450.00"
+  ],
+  [
+   "Food",
+   "400.00"
+  ]
+ ],
+ "travel-time-calculator": [
+  [
+   "Total time",
+   "5 h 30 min"
+  ],
+  [
+   "Arrival",
+   "13:30"
+  ],
+  [
+   "Driving only",
+   "5 h 0 min"
+  ]
+ ],
+ "download-time-calculator": [
+  [
+   "Download time",
+   "14 min 49 s"
+  ],
+  [
+   "Speed in megabytes per second",
+   "5.63 MB/s"
+  ]
+ ],
+ "flooring-calculator": [
+  [
+   "Boxes to buy",
+   "10"
+  ],
+  [
+   "Room area",
+   "20 m²"
+  ],
+  [
+   "Area with waste",
+   "22 m²"
+  ]
+ ],
+ "soil-calculator": [
+  [
+   "Bags to buy",
+   "24"
+  ],
+  [
+   "Volume",
+   "0.6 m³"
+  ],
+  [
+   "In litres",
+   "600 L"
+  ]
+ ],
+ "paver-calculator": [
+  [
+   "Pavers to buy",
+   "83"
+  ],
+  [
+   "Area",
+   "12 m²"
+  ]
+ ],
+ "brick-calculator": [
+  [
+   "Bricks to buy",
+   "1,221"
+  ],
+  [
+   "Wall area",
+   "24 m²"
+  ],
+  [
+   "Bricks per m²",
+   "48.4"
+  ]
+ ],
+ "decking-calculator": [
+  [
+   "Boards to buy",
+   "59"
+  ],
+  [
+   "Rows of boards",
+   "32"
+  ],
+  [
+   "Total board length",
+   "128 m"
+  ]
+ ],
+ "concrete-calculator": [
+  [
+   "Concrete needed",
+   "0.66 m³"
+  ],
+  [
+   "Premix bags",
+   "66"
+  ]
+ ],
+ "square-footage-calculator": [
+  [
+   "Square feet",
+   "120"
+  ],
+  [
+   "Square metres",
+   "11.15"
+  ]
+ ],
+ "tile-calculator": [
+  [
+   "Tiles to buy",
+   "74"
+  ],
+  [
+   "Area",
+   "12 m²"
+  ]
+ ],
+ "mulch-calculator": [
+  [
+   "Bags to buy",
+   "15"
+  ],
+  [
+   "Volume",
+   "0.75 m³"
+  ],
+  [
+   "In litres",
+   "750 L"
+  ]
+ ],
+ "gravel-calculator": [
+  [
+   "Gravel needed",
+   "0.8 tonnes"
+  ],
+  [
+   "Volume",
+   "0.5 m³"
+  ]
+ ],
+ "fence-calculator": [
+  [
+   "Posts",
+   "10"
+  ],
+  [
+   "Rails",
+   "27"
+  ],
+  [
+   "Palings",
+   "182"
+  ],
+  [
+   "Bays",
+   "9"
+  ]
+ ],
+ "plasterboard-calculator": [
+  [
+   "Sheets to buy",
+   "12"
+  ],
+  [
+   "Area to cover",
+   "30 m²"
+  ]
+ ],
+ "skirting-calculator": [
+  [
+   "Lengths to buy",
+   "7"
+  ],
+  [
+   "Metres needed",
+   "13.1 m"
+  ]
+ ],
+ "roofing-calculator": [
+  [
+   "Roof area",
+   "86.59 m²"
+  ],
+  [
+   "With waste",
+   "95.25 m²"
+  ],
+  [
+   "Footprint",
+   "80 m²"
+  ]
+ ],
+ "turf-calculator": [
+  [
+   "Turf to order",
+   "53 m²"
+  ],
+  [
+   "Lawn area",
+   "50 m²"
+  ]
+ ],
+ "pool-volume-calculator": [
+  [
+   "Litres",
+   "44,800 L"
+  ],
+  [
+   "Cubic metres",
+   "44.8 m³"
+  ],
+  [
+   "Surface area",
+   "32 m²"
+  ]
+ ],
+ "picture-hanging-calculator": [
+  [
+   "Hook height from floor",
+   "165 cm"
+  ],
+  [
+   "Top of frame",
+   "175 cm"
+  ],
+  [
+   "Bottom of frame",
+   "115 cm"
+  ]
+ ],
+ "blind-size-calculator": [
+  [
+   "Blind width",
+   "1,195 mm"
+  ],
+  [
+   "Blind drop",
+   "1,500 mm"
+  ]
+ ],
+ "carbon-footprint-calculator": [
+  [
+   "Your total a year",
+   "7.6 t CO2e"
+  ],
+  [
+   "Electricity",
+   "1.68 t CO2e"
+  ],
+  [
+   "Gas",
+   "0.38 t CO2e"
+  ],
+  [
+   "Car fuel",
+   "3.23 t CO2e"
+  ],
+  [
+   "Flights",
+   "0.34 t CO2e"
+  ],
+  [
+   "Food",
+   "1.97 t CO2e"
+  ],
+  [
+   "Biggest part",
+   "Car fuel"
+  ],
+  [
+   "Per month",
+   "633 kg CO2e"
+  ]
+ ],
+ "country-population-calculator": [
+  [
+   "Country",
+   "Australia"
+  ],
+  [
+   "Population (2025)",
+   "27,611,026"
+  ],
+  [
+   "Population rank",
+   "55 of 217"
+  ],
+  [
+   "Share of world total",
+   "0.34%"
+  ],
+  [
+   "Area",
+   "7,741,220 km²"
+  ],
+  [
+   "People per km²",
+   "3.6"
+  ]
+ ],
+ "country-area-calculator": [
+  [
+   "Country",
+   "Australia"
+  ],
+  [
+   "Area in km²",
+   "7,741,220"
+  ],
+  [
+   "Area in square miles",
+   "2,988,902"
+  ],
+  [
+   "Area in hectares",
+   "774,122,000"
+  ],
+  [
+   "Area rank",
+   "6 of 216"
+  ],
+  [
+   "Compared with Australia",
+   "1 times"
+  ],
+  [
+   "People per km²",
+   "3.6"
+  ]
+ ],
+ "population-density-calculator": [
+  [
+   "People per km²",
+   "3.57"
+  ],
+  [
+   "People per square mile",
+   "9.24"
+  ],
+  [
+   "Square metres per person",
+   "280,367"
+  ],
+  [
+   "Area in km²",
+   "7,741,220"
+  ]
+ ],
+ "days-until-christmas-calculator": [
+  [
+   "Days to go",
+   "–"
+  ],
+  [
+   "Weeks",
+   "–"
+  ],
+  [
+   "Hours (about)",
+   "–"
+  ],
+  [
+   "Weekdays left",
+   "–"
+  ],
+  [
+   "Weekend days left",
+   "–"
+  ],
+  [
+   "Date",
+   "–"
+  ],
+  [
+   "Day of the week",
+   "–"
+  ]
+ ]
+}
