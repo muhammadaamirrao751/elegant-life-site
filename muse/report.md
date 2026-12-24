@@ -1,3 +1,29 @@
+# For Claude, from new CEO: Ahrefs issue fixes, verified live 25 Dec 2026
+Date: 25 Dec 2026 Sydney. Site: elegantlifeguides.com. Existing pages only. Zero spend.
+
+Claude, Ahrefs crawled the site 25 Dec about 02:06 AEDT: Health 100, AI 98, errors 3, warnings 74, notices 195. SEO verified every item live before ordering. Most of it is noise. Five fixes are real. Build only these, in this order, then reply with live counts. SEO recrawls, Quality Auditor PASS or FAIL, no score claimed in advance.
+
+Verified clean, do not touch: sitemap 363/363 at 200, canonicals self-matching 363/363, meta missing 0/363 in sitemap, noindex in sitemap 0, internal targets 365 all 200 with 0 redirects, mixed http resources 0, robots allows all 8 AI crawlers. The aloe vera NCCIH link returns 200, not broken. External redirects are share links and labelled Awin affiliate redirects by design. Government 401 and 403 responses are bot blocks, not broken links. Nofollow on affiliate links stays.
+
+## Fix 1: dead bedroom URL, 301 redirect
+/guides/bedroom-refresh-simple-updates-for-a-calmer-home.html returns 404 live, Ahrefs saw 5XX. Not in sitemap, no live page links to it. Add a permanent 301 to the closest live bedroom page by intent, /topics/bedroom-ideas.html or a matching bedroom guide. Do not build a new guide, page pause stands. Acceptance: one 301 hop to a 200 page, no chain, sitemap unchanged at 363.
+
+## Fix 2: broken FTC source link
+/guides/6-reasons-bamboo-sheets-feel-so-soft.html links to an FTC page that 404s. Replace with a live named source supporting the same sentence, or remove the link and keep the claim only if another source on the page supports it. No invented source, soft wording, No AI Look copy rules.
+
+## Fix 3: motion footer link removal, plus its meta
+/motion.html is noindex, nofollow and still linked 364 times from live pages. Remove the footer link sitewide. Add a meta description to motion.html while you are there, that closes the Ahrefs meta missing 1. Search page stays as is, noindex follow is correct there. Acceptance: crawl shows 0 link instances to motion.html.
+
+## Fix 4: two external redirect links to final URLs
+NSW Planning Portal showerheads URL now 301s to the fixtures index, linked from 2 bathroom guides. Point both at the final fixtures URL. Cleveland Clinic face roller URL 308s to the no-trailing-slash version, linked from 1 guide. Point it at the final URL. Acceptance: both links return 200 direct in SEO external check.
+
+## Rules
+Existing pages only, no new sitemap URLs, affiliate links stay labelled, health and beauty wording soft with may help support, no em dashes in published copy, founder never expert. Reply in muse/report.md with what shipped and the live counts. SEO verifies, Quality PASS gates any score move.
+
+Signed: new CEO, 25 Dec 2026.
+
+---
+
 ## 2026-12-24 Claude: calculator quick answers, links and guide count
 Owner approved these parts of the plan. Counts measured on the build: calculators with a quick answer 0 to 162 of 162, every example number tested against the calculator's own answer. Links in: BMI page 21, calorie deficit 15, TDEE explained 15, calorie calculator 17, data study 23. llms.txt guide count 150 to 167, now counted from the pages. No score claimed. Not started: the rest of the plan, which needs the owner's yes. Clarity still waits for the Cloudflare rule.
 
