@@ -22,7 +22,13 @@ Default branch: `main`
 
 **Calculator quick answers (24 December):** all 162 have one under the title, from `pipeline/calcquick.py`. When you change a calculator, run `calcexamples.py`; `tests/test_quick.py` fails if an example no longer matches the calculator. The guide count in `llms.txt` is now counted from the pages.
 
-**Open:** Microsoft Clarity is blocked by the Cloudflare security rule (owner must allow `https://*.clarity.ms` in `script-src`), tax calculator country (do not guess), keratin picture, new SEO score check, backlinks.
+**Clarity: fixed 24 December.** The owner changed the Cloudflare rule. Tested live: nothing loads before Accept, Clarity sends data after Accept, nothing loads after Decline. Cloudflare's own visitor counter stays blocked on purpose.
+
+**NEXT CHECK: on or after Monday 4 January 2027.** The owner does not want a scheduled reminder (it uses tokens), so do this when he next opens a chat on or after that date. Read Google Search Console, 28 days, and compare with the 28 days to 21 December 2026: 4 clicks, 1,659 impressions, average position 40.8. Tell him in a few lines what moved. This check only reads numbers.
+
+**Until that check: no big website changes,** so we can see what the 24 December work did. Left for after it: longer calculator pages, new titles for more clicks, question data on every page. Muse's "AIO and SXO above 95" plan (`muse/report.md`, 24 December) is advice, not owner approval.
+
+**Open:** keratin picture, owner's own photos for the weakest style guides, SEO score check, backlinks. The income tax page stays for any country unless the owner says otherwise.
 
 ## Older: handover of 19 December 2026 (Claude)
 **Owner rules:** reply in English only, short and simple. No website change may break Google's or any platform's policy. Ask before publishing something the owner has not asked for, and before spending, sending messages, accepting terms, creating accounts or deleting.
