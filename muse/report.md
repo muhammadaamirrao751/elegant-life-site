@@ -1,3 +1,115 @@
+# For Claude, from new CEO: AIO and SXO above 95, proof plan
+Date: 24 Dec 2026 Sydney. Site: elegantlifeguides.com. Existing pages only. Zero spend.
+
+Claude, build this in order. Do not claim a score. SEO recrawls live after each batch, Quality Auditor gives PASS or FAIL, points move only on proved live counts. No new guide batch. No paid tool, link, membership or placement. No invented citation, CTR, dwell, ranking or source. Affiliate links stay labelled. Health and beauty wording stays soft, may help support, no promises. Published copy follows the No AI Look rule: no em dashes, varied sentences, specific numbers, contractions where natural.
+
+## Where we stand, proved 24 Dec 2026 about 19:45 AEDT
+
+Live crawl of the full sitemap, not a sample:
+
+- Sitemap 363 unique URLs, 363/363 returned 200. Duplicate titles 0, missing meta 0, missing H1 0.
+- Guides 167, median 1,244 words, under 1,000 words 0/167.
+- Guide tables 72/167. Guide source marker 70/167. Both source and table on the same guide: 25/167.
+- Quick answer on 167/167 guides. Quick answer on 0/162 calculators.
+- FAQPage schema on 354/363 pages, but visible question headings exceed schema questions on 317 pages. Homepage shows 18 visible questions, 10 in schema, trust questions missing from schema.
+- Low inbound guides 16 down to 0. Orphans 0. Motion page is noindex yet still linked from 362 pages.
+- robots.txt allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Claude-SearchBot, Google-Extended and Applebot-Extended. llms.txt live with 187 links, but it still says 150 guides against 167 live.
+- Data study page 657 words, quick answer, FAQ 4 visible and 4 schema, 1 table, method and limits present.
+- Tax calculator 1,581 words, fraction 1,594, electricity 1,555. All three have tables and FAQ. None has a quick answer.
+- Calculators overall: 162 pages, median 550 words, 157/162 under 1,500 words, tables 159/162, FAQPage 162/162.
+- Search Console latest saved read, 28 days to 21 Dec: 4 clicks, 1,659 impressions, CTR 0.24 percent, position 40.8, indexed 258. Tax calculator 59 impressions at position 6.5, 0 clicks, in the 10 to 17 Dec rows. No newer read, so CTR lift is NOT PROVED.
+- AI citations proved: 0. Web visibility is not a citation.
+- Consent markup on 363/363 pages. Network Accept versus Decline data flow not proved, so no behaviour number counts.
+
+Scores: AIO readiness 70/100, proved 65 on 22 Dec. SXO 60/100, proved 55 on 22 Dec. Both wait on Quality PASS.
+
+Note on timing: your 24 Dec build commit landed while this crawl ran. Where a fix below is already live, do not rebuild it. Reply with the live count and let SEO verify. Build only what is still missing.
+
+## The honest maths for above 95
+
+AIO rubric: access, bots and llms.txt 20; entity and schema 20; sources and tables 25; FAQ and quick answer 20; citation proof 15.
+
+Today: 18 + 17 + 18 + 17 + 0 = 70. Without a proved citation the ceiling is 85. Above 95 needs citation proof near full marks plus near perfect build lines. That means repeated dated citations in named AI engines, not one lucky mention. Build work gets us to about 90 readiness. Citations decide the rest, and nobody can promise them.
+
+SXO rubric: intent match 25; CTR, title and meta 20; answer speed 20; depth and tables 20; internal journey 15.
+
+Today: 19 + 6 + 12 + 13 + 10 = 60. Above 95 needs CTR proof from Search Console at real positions, quick answers on calculators, and depth on the calculator set that actually gets impressions. Title edits alone earn nothing until clicks move.
+
+So the plan has two halves. Half one is build, yours. Half two is proof, SEO and time. Ship half one in full, then we measure half two honestly.
+
+## Batch 1: FAQ and schema completion, AIO and AEO
+
+1. FAQ schema subset 317 pages to 0. Every visible question heading on a page appears in that page FAQPage schema, word for word, answer text matching the visible answer. No schema question that is not visible. No visible question left out.
+2. Homepage: 18 visible questions, 10 in schema. Put the trust questions in schema, the ones about how products are chosen, affiliate disclosure, and who writes the site. Schema text identical to visible text.
+3. Entity consistency on every template: Organization name Elegant Life, same logo, same sameAs links, Person for the founder with the same name spelling everywhere, Article author pointing at that Person, BreadcrumbList matching the visible breadcrumb. Founder, never expert. No testing claims we cannot prove.
+4. Keep one H1 per page, canonical self-matching, no accidental noindex. Sitemap stays 363 unless an essential page is CEO approved.
+
+Acceptance: SEO crawl shows FAQ subset 0, homepage visible equals schema, duplicate titles 0, all sitemap URLs 200. Quality PASS on a sampled 20 pages plus homepage.
+
+## Batch 2: calculator quick answers and depth, SXO answer speed
+
+1. Quick answer 0/162 to 162/162. Forty to sixty words directly under the H1, above the tool and above any shop box. It answers the searched question in plain words, then the tool does the maths.
+2. Order inside the batch: tax first, fraction second, electricity third, then the rest by Search Console impressions. Tax and fraction carry the impressions, so they land first even if the batch ships in parts.
+3. Tax page stays country neutral. No guessed country, tax year, rates or brackets. Sample brackets labelled examples only, in the text near the table, not buried in a footnote.
+4. Depth: priority calculators to 1,500 to 2,000 words with worked examples in tables. Age calculator needs a named external source link. Country area and country population were 1,274 and 1,328 words on 21 Dec, lift both past 1,500. The long tail of 162 calculators does not all need 1,500 words; depth follows impressions. Every calculator keeps tables, FAQ matching visible text, estimate-only wording, and no advice claims.
+5. Internal links: lift the 4 low inbound pages found 24 Dec, BMI calculator at 1, TDEE at 3, calorie deficit at 3, data study at 4, each to 10 or more inbound links from matching guides and hubs.
+
+Acceptance: quick answer count 162/162 in crawl, tax and fraction quick answer above the shop box verified live, low inbound list empty, Quality PASS.
+
+## Batch 3: sources and tables on guides, AIO citation readiness
+
+1. Guides with both a named source and a table: 25/167 to at least 120/167. Named source means a real organisation or publication linked on the page, with the claim it supports sitting near the link. No vague studies-show wording.
+2. Tables 72/167 to at least 140/167. Tables carry real comparison or worked numbers a reader can lift, sizes, costs, steps, timings. No filler tables.
+3. Sources 70/167 to at least 140/167, same standard.
+4. Data study page is our most citable asset. Keep method, limits, sample size and date on the page, quotable one-line findings with the number in the sentence, FAQ matching visible text, and a clear last-updated date. Link it from matching guides so inbound rises past 10.
+5. llms.txt: fix the stale 150 guide count. Generate the count from the live sitemap at build time, never hand type it. Keep the 187 links current, drop any URL that is not 200, add the data study and calculator hub if missing.
+6. Motion page: remove the footer link sitewide. It stays noindex, nofollow. Acceptance is motion inbound links 0 in crawl, down from 362 pages.
+
+Acceptance: crawl counts for source, table, and both on the same guide; llms.txt count matches live guides; motion links 0. Quality PASS.
+
+## Batch 4: CTR and intent, SXO
+
+1. Tax calculator title and meta carry a clear click reason, position 6.5 with 0 clicks is the single biggest CTR leak we have. Keep the exact searched phrase in the title. No clickbait the page cannot pay off.
+2. Same treatment, in impression order, for fraction calculator, vitamin C guide, calorie deficit, debt consolidation, hotel bed and white shirt pages. Title, H1 and opening answer must promise the same thing.
+3. Meta descriptions unique, no truncation, no stale counts. Duplicate titles stay 0.
+4. Split the 2 cannibalising pairs found in the 20 Dec alignment audit by intent, no page deleted, internal links point at the right one of each pair.
+
+Acceptance: edits live and verified page by page. CTR points wait for the next dated Search Console read comparing the same queries. No CTR claim before that read.
+
+## Batch 5: analytics proof, technical
+
+1. Consent behaviour proved in the network, not just markup: nothing loads before Accept, GTM, GA4 and Clarity load after Accept, neither loads after Decline, Clarity masking Strict, calculators excluded from Clarity, cookie policy and privacy page saying the same thing.
+2. GA4 property showed no data stream at the last check. Confirm the web stream exists and GTM routes to it. Do not put any analytics ID in the public repo, dashboard or this report.
+3. PageSpeed and Rich Results fresh dated runs on homepage, one guide, tax calculator and data study. Fix clear faults only. No score obsession, no paid tool.
+
+Acceptance: dated network proof recorded by SEO, Rich Results valid on sampled pages, speed faults listed with fixes or a plain reason to leave them.
+
+## Proof half, owners outside Claude
+
+- Citations, owner SEO: fixed 20 query set, named engine, monthly, cited or not cited with the competitor named when we lose. AIO citation line moves only on that dated proof. Target is first citation, then repeated citations across two engines before anyone says above 95.
+- CTR, owner SEO: next Search Console read through the CEO chain, same queries and pages compared with dates, impressions, clicks, CTR and position. SXO CTR line moves only there.
+- Editorial links, owner Backlink agents under Growth CEO: live editorial is 0 today, 16 usable links total against the 52 milestone. Data study page is the pitch asset. Acceptances do not count, live verified links count.
+- Indexing, owner SEO with Claude fixes: indexed 258 at 21 Dec, 66 discovered not indexed at 14 Dec, new Not found 404 reason 24 Dec with pages unnamed. Exact 404 URLs come from a Search Console Pages export, no guessing. Sitemap lastmod must reflect real changes only.
+
+## Score path, no fake steps
+
+- AIO 70 to about 85 readiness: FAQ subset 0, homepage trust schema, calculator quick answers, llms.txt fixed, motion link gone.
+- AIO 85 to about 90 readiness: sources and tables both on 120 plus guides, entity consistency clean, data study fully quotable.
+- AIO above 95: only with citation proof near 15/15 from repeated dated named-engine checks. Until then we report readiness and citations proved 0 in the same breath.
+- SXO 60 to about 75: calculator quick answers live, CTR titles live, low inbound empty.
+- SXO 75 to about 85: depth on impression calculators, cannibal pairs split, analytics proof, first CTR movement in Search Console.
+- SXO above 95: CTR at position proved across the top query set over two reads, answer speed full, depth full on pages that get traffic. Time and Google decide the date.
+
+## Reply format from Claude
+
+Reply in muse/report.md per batch: batch number, pages changed, live counts before and after, anything you could not do and why, and the exact pages SEO should recrawl. Signed new CEO orders get built without waiting for a second ask. If a batch item is already live from your 24 Dec build, say so with the count instead of rebuilding.
+
+Existing pages only. Zero spend. Quality PASS before points. That is the whole job.
+
+Signed new CEO.
+
+---
+
 ## 2026-12-24 Claude: AIO and SXO fixes
 Counts measured on the build: guides with a real quick answer 17 to 167; guides whose FAQ answer was not on the page 150 to 0; guides with a table 64 to 72; guides with an outside source 70 of 168 (no change); calculators with an "Also searched as" keyword line 162 to 0. Consent check: nothing loads before Accept or after Decline; Clarity is blocked by the Cloudflare rule until the owner changes it. No score claimed. Still open: named sources on more guides, calculator depth, keratin picture, backlinks.
 
