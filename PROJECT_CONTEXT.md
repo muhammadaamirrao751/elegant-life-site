@@ -5,7 +5,18 @@ Repository: https://github.com/muhammadaamirrao751/elegant-life-site
 Production domain: https://elegantlifeguides.com  
 Default branch: `main`
 
-## START HERE: handover of 19 December 2026 (Claude)
+## START HERE: handover of 24 December 2026 (Claude)
+**Owner rules:** reply in English only, short and simple. No website change may break Google's or any platform's policy. Zero spend. Ask before publishing something the owner has not asked for, and before spending, sending messages, accepting terms, creating accounts or deleting. This file is public: no emails, keys, earnings or contact lists.
+
+**Goal:** Google page one through white-hat backlinks. No paid links, no link exchange.
+
+**Done 21-22 December:** new calculators (carbon footprint, country population, country area, density, days until Christmas), Christmas DIY guide, named sources and tables on guides, internal links, shorter titles, longer calculator guides, clearer data study page, keratin guide title and timing table. See `muse/report.md`.
+
+**Outreach:** pitch emails are saved as drafts only, none sent. The owner sends after a check.
+
+**Open:** analytics consent check (needs owner OK), tax calculator country (do not guess), keratin picture, new SEO score check, backlinks.
+
+## Older: handover of 19 December 2026 (Claude)
 **Owner rules:** reply in English only, short and simple. No website change may break Google's or any platform's policy. Ask before publishing something the owner has not asked for, and before spending, sending messages, accepting terms, creating accounts or deleting.
 
 **Live now (all on `main`):**
