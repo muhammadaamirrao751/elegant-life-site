@@ -20,6 +20,8 @@ Default branch: `main`
 
 **Weak guides, batch 1 (24 December):** new named sources and small tables in `pipeline/evidence.py`; every source page was read first. Style-only guides stay without a source, because no trusted page fits them. Do not add links just to raise the count.
 
+**Calculator quick answers (24 December):** all 162 have one under the title, from `pipeline/calcquick.py`. When you change a calculator, run `calcexamples.py`; `tests/test_quick.py` fails if an example no longer matches the calculator. The guide count in `llms.txt` is now counted from the pages.
+
 **Open:** Microsoft Clarity is blocked by the Cloudflare security rule (owner must allow `https://*.clarity.ms` in `script-src`), tax calculator country (do not guess), keratin picture, new SEO score check, backlinks.
 
 ## Older: handover of 19 December 2026 (Claude)

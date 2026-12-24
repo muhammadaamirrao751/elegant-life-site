@@ -1165,6 +1165,10 @@ def slugs():
     return [x[0] for _, _, items in GROUPS for x in items]
 
 
+ENERGY = ("bmi-calculator", "bmr-calculator", "tdee-calculator", "macro-calculator", "protein-calculator", "calories-burned-calculator", "body-fat-calculator",
+          "ideal-weight-calculator", "lean-body-mass-calculator", "steps-to-distance-calculator", "waist-to-height-ratio-calculator", "waist-to-hip-ratio-calculator")
+ENERGY_LINKS = ('<p class="rule">Read more: <a href="../wellness/what-is-a-calorie-deficit.html">what a calorie deficit is</a>, '
+                '<a href="../wellness/tdee-explained.html">TDEE explained</a> and our <a href="../wellness/calorie-calculator.html">calorie calculator</a>.</p>')
 HOME_BMI = "../#bodycheck"  # the animated BMI calculator on the home page is the main BMI tool
 
 
@@ -1229,6 +1233,7 @@ _START = None
 
 def write(site):
     import article
+    import calcquick
     out = os.path.join(ROOT, "calculators")
     os.makedirs(out, exist_ok=True)
     for key, group, items in GROUPS:
@@ -1239,12 +1244,13 @@ def write(site):
                 keys = '<div class="keys">' + "".join(f'<button type="button" data-k="{k}">{k}</button>' for k in SCI_KEYS) + "</div>"
             if slug in ("password-generator", "random-number-generator"):
                 keys = '<div class="again"><button type="button" data-k="again">Make a new one</button></div>'
-            others = "".join(f'<li><a href="{"../#bodycheck" if x[0] == "bmi-calculator" else x[0] + ".html"}">{html.escape(x[1])}</a></li>' for x in items if x[0] != slug)
+            others = "".join(f'<li><a href="{x[0]}.html">{html.escape(x[1])}</a></li>' for x in items if x[0] != slug)
             gd = GUIDES.get(slug)
             guide_html, faq_ld = calcguides.render(gd, NAMES, name, NOTE) if gd else ("", None)
             lead = html.escape(what) + (f" Free, private and instant." if gd else "")
             body = (STYLE + f'<p class="crumbs"><a href="../">Home</a> › <a href="./">Calculators</a> › {html.escape(name)}</p>'
                     f'<p class="k">{group}</p><h1>{html.escape(name)}</h1><p>{lead}</p>'
+                    + calcquick.block(slug, how)
                     + (BMI_CTA if slug == "bmi-calculator" else
                        f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f, slug in SWITCHED, slug) for f in fields)}{keys}<div class="again"><button type="reset">Reset</button></div></form>'
                        '<noscript><p>Please turn on JavaScript to use this calculator.</p></noscript>'
@@ -1253,7 +1259,7 @@ def write(site):
                        '<button type="button" data-save="png">Save as picture</button><button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
                        '<button type="button" data-save="copy">Copy result</button></div>') +
                     f'<h2>How does the {html.escape(calcguides.low_name(name))} work?</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
-                    f'{article.calc_guide(slug)}{guide_html}'
+                    f'{article.calc_guide(slug)}{ENERGY_LINKS if slug in ENERGY else ""}{guide_html}'
                     f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
                     + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=6"></script><script>tool(function(v){{{code}}})</script>'))
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,

@@ -256,6 +256,7 @@ def write(guides, site):
 <p class="tldr">{html.escape(DIRECT.get(t["slug"], t['intro']))}</p>
 <p class="muted">Muhammad Aamir Rao is the founder of Elegant Life, a Sydney home, fashion and beauty guides publication. Updated 19 December 2026.</p>
 {text}
+<p class="muted">From our own Pinterest account: <a href="../pinterest-saves-data-study.html">what people save, in real numbers</a>.</p>
 <p class="muted">More topics: {" · ".join(f'<a href="{o["slug"]}.html">{o["name"]}</a>' for o in TOPICS if o is not t)}</p>
 <h2>All {t['name'].lower().replace(' ideas', '')} guides</h2><div class="cards">{cards}</div>"""
         image = f"{site}/{have[0]['image']}" if have else None

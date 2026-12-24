@@ -43,6 +43,11 @@ def library_html(guides, question, answer_text, snippet_answer=None):
       </section>
 '''
 
+def guides_live():
+    """How many guide pages exist, counted from the files, so the number can never go stale."""
+    return len([f for f in os.listdir(os.path.join(ROOT, "guides")) if f.endswith(".html") and f != "index.html"])
+
+
 def write_llms(guides, answer_text):
     """llms.txt: a plain summary that AI assistants can read and quote."""
     lines = ["# Elegant Life", "",
@@ -58,7 +63,7 @@ def write_llms(guides, answer_text):
              "- What: free step-by-step guides for home decor, fashion and beauty",
              "- Format: 5-7 numbered tips plus one rule, written on each Pinterest image and written out in full on this site",
              "- Pinterest boards: Elegant Home Decor Ideas, Elegant Outfit Ideas & Fashion Tips, Elegant Beauty & Skincare Tips",
-             f"- Guides on this site: {len(guides)} (updated automatically)", "", "## Guides", ""]
+             f"- Guides on this site: {guides_live()} (counted from the live pages)", "", "## Guides", ""]
     for g in guides:
         lines.append(f"- [{g['title']}]({SITE}/guides/{g['slug']}.html): {answer_text(g)}")
     import musepages
@@ -104,7 +109,7 @@ def write_llms_full(guides, answer_text):
              "",
              f"- Website: {SITE}/",
              f"- Blog (full articles): {BLOG}",
-             f"- Guides on this site: {len(guides)}",
+             f"- Guides on this site: {guides_live()}. This file has the text of {len(guides)} of them.",
              "",
              "## Brand facts",
              "",

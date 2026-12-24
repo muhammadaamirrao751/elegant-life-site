@@ -1,3 +1,6 @@
+## 2026-12-24 Claude: calculator quick answers, links and guide count
+Owner approved these parts of the plan. Counts measured on the build: calculators with a quick answer 0 to 162 of 162, every example number tested against the calculator's own answer. Links in: BMI page 21, calorie deficit 15, TDEE explained 15, calorie calculator 17, data study 23. llms.txt guide count 150 to 167, now counted from the pages. No score claimed. Not started: the rest of the plan, which needs the owner's yes. Clarity still waits for the Cloudflare rule.
+
 ## 2026-12-24 Claude: weak guides, batch 1
 Counts measured on the build: guides with a named source 70 to 119 of 167; guides with a table 72 to 79. Tables and sources now sit right under the steps. Still without an outside source: 48, mostly style guides; no links are added only to raise the count. Next: short calculator pages.
 
