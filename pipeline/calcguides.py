@@ -194,12 +194,32 @@ CHARTS["fraction-calculator"] = "<h2>Fraction worked examples</h2>" + _table("Fo
     ("1/2", "0.5", "50%"), ("1/3", "0.333", "33.3%"), ("1/4", "0.25", "25%"), ("1/5", "0.2", "20%"), ("1/8", "0.125", "12.5%"), ("2/3", "0.667", "66.7%"), ("3/4", "0.75", "75%")])
 
 
+_CAPS = ("BMI", "BMR", "CM", "EV", "GPA", "GST", "LCM", "GCF", "ROI", "TDEE", "Pythagorean", "Roman", "Christmas", "Z-Score", "APR")
+
+
+def low_name(name):
+    """The calculator's name inside a sentence: lower case, except abbreviations and names."""
+    keep = {w.lower(): ("cm" if w == "CM" else "Z-score" if w == "Z-Score" else w) for w in _CAPS}
+    return " ".join(keep.get(w.lower(), w.lower()) for w in name.split())
+
+
+# Charts for the questions people already reach these pages with (Search Console, December 2026). All worked out here, not typed in.
+CHARTS["binary-calculator"] = "<h2>Binary numbers chart: 0 to 31</h2>" + _table("Decimal, binary and hex", ("Decimal", "Binary", "Hex", "Decimal", "Binary", "Hex"),
+    [(n, f"{n:b}", f"{n:X}", n + 16, f"{n + 16:b}", f"{n + 16:X}") for n in range(16)])
+CHARTS["hex-calculator"] = "<h2>Hex to decimal chart</h2>" + _table("Common hex values", ("Hex", "Decimal", "Binary"),
+    [(f"{n:X}", n, f"{n:b}") for n in (9, 10, 11, 12, 13, 14, 15, 16, 31, 32, 64, 100, 127, 128, 255, 256)])
+CHARTS["pythagorean-theorem-calculator"] = "<h2>Whole-number right triangles</h2>" + _table("Common Pythagorean triples (a&sup2; + b&sup2; = c&sup2;)", ("Side a", "Side b", "Longest side c", "Check"),
+    [(a, b, c, f"{a * a} + {b * b} = {c * c}") for a, b, c in ((3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17), (9, 12, 15), (9, 40, 41), (12, 16, 20), (20, 21, 29))])
+CHARTS["rounding-calculator"] = "<h2>Rounding to decimal places: examples</h2>" + _table("The same number, rounded three ways", ("Number", "0 places", "1 place (tenth)", "2 places (hundredth)"),
+    [(f"<span style='white-space:nowrap'>{r[0]}</span>",) + r[1:] for r in (("3.14159", "3", "3.1", "3.14"), ("2.71828", "3", "2.7", "2.72"), ("0.6667", "1", "0.7", "0.67"), ("12.345", "12", "12.3", "12.35"), ("99.995", "100", "100.0", "100.00"), ("7.0482", "7", "7.0", "7.05"))])
+
+
 def render(x, names, name, note):
     """Return (guide html, FAQPage json-ld) for one calculator. Text may contain simple inline HTML written by us."""
     e = html.escape
     kw = x["kws"][0]
-    h = [f'<section class="guide"><h2>What is {"an" if name[0] in "AEIO" else "a"} {e(name.lower())}?</h2>{_p(x["intro"])}']
-    h.append(f'<h2>How to use the {e(name.lower())}</h2><ol class="how">' + "".join(f"<li>{t}</li>" for t in x["steps"]) + "</ol>")
+    h = [f'<section class="guide"><h2>What is {"an" if name[0] in "AEIO" or name.startswith("LCM") else "a"} {e(low_name(name))}?</h2>{_p(x["intro"])}']
+    h.append(f'<h2>How to use the {e(low_name(name))}</h2><ol class="how">' + "".join(f"<li>{t}</li>" for t in x["steps"]) + "</ol>")
     h.append(f"<h2>How to read your result</h2>{_p(x['read'])}")
     h.append(CHARTS.get(x["slug"], ""))
     import calclong
@@ -218,7 +238,7 @@ def render(x, names, name, note):
     h.append(f'<h2>Related calculators</h2><ul class="list">{rel}{extra}</ul>')
     if x["sources"]:
         h.append('<h2>Further reading</h2><ul>' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in x["sources"]) + "</ul>")
-    h.append(f'<p class="muted">Also searched as: {e(", ".join(x["kws"][1:]))}. Last updated December 2026.</p></section>')
+    h.append(f'<p class="muted">Last updated December 2026.</p></section>')
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _strip(a)}} for q, a in x["faq"]]}
     return "".join(h), ld

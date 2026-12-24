@@ -1242,7 +1242,7 @@ def write(site):
             others = "".join(f'<li><a href="{"../#bodycheck" if x[0] == "bmi-calculator" else x[0] + ".html"}">{html.escape(x[1])}</a></li>' for x in items if x[0] != slug)
             gd = GUIDES.get(slug)
             guide_html, faq_ld = calcguides.render(gd, NAMES, name, NOTE) if gd else ("", None)
-            lead = html.escape(what) + (f" {html.escape(gd['kws'][0][0].upper() + gd['kws'][0][1:])}: free, private and instant." if gd else "")
+            lead = html.escape(what) + (f" Free, private and instant." if gd else "")
             body = (STYLE + f'<p class="crumbs"><a href="../">Home</a> › <a href="./">Calculators</a> › {html.escape(name)}</p>'
                     f'<p class="k">{group}</p><h1>{html.escape(name)}</h1><p>{lead}</p>'
                     + (BMI_CTA if slug == "bmi-calculator" else
@@ -1252,7 +1252,7 @@ def write(site):
                        '<div class="savebar" id="savebar" role="group" aria-label="Save your result"><button type="button" data-save="txt">Save as text file</button>'
                        '<button type="button" data-save="png">Save as picture</button><button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
                        '<button type="button" data-save="copy">Copy result</button></div>') +
-                    f'<h2>How it works</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
+                    f'<h2>How does the {html.escape(calcguides.low_name(name))} work?</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
                     f'{article.calc_guide(slug)}{guide_html}'
                     f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
                     + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=6"></script><script>tool(function(v){{{code}}})</script>'))

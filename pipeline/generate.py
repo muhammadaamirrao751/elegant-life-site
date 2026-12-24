@@ -201,7 +201,7 @@ def build():
     st = json.load(open(st_path)) if os.path.exists(st_path) else {}
     for k in ("total", "home", "fashion", "beauty"):
         out = out.replace(f"__PINS_{k.upper()}__", str(st.get(k, "")))
-    from guides import collect, write_all, question, answer_text, snippet_answer
+    from guides import collect, write_all, question, answer_text, snippet_answer, quick_answer
     arch_path = os.path.join(ROOT, "data/archive.json")
     archive = json.load(open(arch_path)) if os.path.exists(arch_path) else []
     lib_path = os.path.join(ROOT, "data/library.json")
@@ -209,11 +209,11 @@ def build():
     guides = write_all(collect(pins, archive + library, os.path.join(ROOT, "data/guides.json")), SITE, PINTEREST)
     out = out.replace("<!--LIBRARY-->", library_html(guides, question, answer_text, snippet_answer), 1)
     out = out.replace("<!--SEO-->", seo_block(pins, guides, question, answer_text), 1)
-    write_llms(guides, answer_text)
+    write_llms(guides, quick_answer)
     write_feed(guides)
     write_ai_files(guides, question, answer_text)
 
-    write_llms_full(guides, answer_text)
+    write_llms_full(guides, quick_answer)
     from v2 import build_v2
     head = re.search(r'<meta name="google-site-verification"[^>]*>', t)
     extra = (head.group(0) if head else "") + "\n" + seo_block(pins, guides, question, answer_text)

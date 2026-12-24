@@ -1,3 +1,6 @@
+## 2026-12-24 Claude: AIO and SXO fixes
+Counts measured on the build: guides with a real quick answer 17 to 167; guides whose FAQ answer was not on the page 150 to 0; guides with a table 64 to 72; guides with an outside source 70 of 168 (no change); calculators with an "Also searched as" keyword line 162 to 0. Consent check: nothing loads before Accept or after Decline; Clarity is blocked by the Cloudflare rule until the owner changes it. No score claimed. Still open: named sources on more guides, calculator depth, keratin picture, backlinks.
+
 ## 2026-12-24 (Claude)
 - Site fixes the owner asked for: own fonts, calculators no longer jump, cookie settings link in the footer, Room Studio animations, button colours and a new look for the Subscribe page. Details in PROJECT_CONTEXT.md. Nothing for Muse to do.
 

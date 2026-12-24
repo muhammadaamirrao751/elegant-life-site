@@ -85,7 +85,9 @@ def meta_for(g):
                         f"Learn how to {what} in {n} simple steps: {first(k)} and more."]
     else:
         what = re.sub(r"^\d+\s+", "", head)
-        names = [x.split(",")[0].strip() for x in g["steps"]]
+        # "Salmon, omega 3 ..." is shortened to "Salmon"; "Do use soft, warm lighting" is one phrase and stays whole
+        cut = sum("," in x for x in g["steps"]) > len(g["steps"]) / 2
+        names = [low(x.split(",")[0].strip() if cut else x) for x in g["steps"]]
         best = "" if NOT_BEST.search(what) else "best "
         for k in (4, 3, 2):
             options += [f"The {n} {best}{what}: {', '.join(names[:k])} and more, with who each suits. {rule}".strip(),
@@ -99,6 +101,50 @@ def answer_text(g):
     a = f"{s[:1].upper() + s[1:]}."
     if g["rule"]: a += f" The rule: {g['rule']}."
     return a
+
+
+_KEEP = {"French", "Belgian", "Egyptian", "Turkish", "Persian", "Moroccan", "Italian", "Japanese", "Scandinavian", "Retinol", "Christmas"}
+
+_NOT_QUOTED = {"6-reasons-bamboo-sheets-feel-so-soft": ("every wash", "wash after wash")}
+
+def _low(s):
+    """Lower the first letter, unless the first word is a name or an abbreviation."""
+    first = s.split()[0] if s.split() else ""
+    if first in _KEEP or first[1:].lower() != first[1:] or s.startswith(("Vitamin C", "Hyaluronic Acid")):
+        return s
+    return s[:1].lower() + s[1:]
+
+
+def quick_answer(g):
+    """The answer at the top of a guide: names the subject, gives the real steps, then the rule.
+
+    It must make sense on its own, because search engines and AI assistants quote it alone.
+    The same words go in the FAQ data, so the data always matches the page. Nothing is added
+    that the guide does not say."""
+    head = re.split(r"\s+[\u2014\u2013-]\s+", g["head"].rstrip("?."))[0]
+    rule = (g["rule"] or "").strip().rstrip(".")
+    rule = rule[:1].upper() + rule[1:] + "." if rule else ""
+    steps = [s.rstrip(".") for s in g["steps"]]
+    head = head.replace("christmas", "Christmas")
+    total = len(steps)
+    if g["slug"] in _NOT_QUOTED:   # claims we cannot back up are not put in the quoted answer
+        steps = [s for s in steps if not any(w in s for w in _NOT_QUOTED[g["slug"]])]
+    if re.search(r"\bvs\b", head, re.I):
+        points = ". ".join(s[:1].upper() + s[1:] for s in steps)
+        return f"{head}: {rule[:1].lower() + rule[1:]} {points}." if rule else f"{head}: {points}."
+    if sum(len(s.split()) for s in steps) > 55:   # long steps: keep the part before the first comma
+        steps = [s.split(",")[0] for s in steps]
+    shown, words = [], 0
+    for s in steps:
+        if shown and words + len(s.split()) > 58: break
+        shown.append(s); words += len(s.split())
+    listed = "; ".join(_low(s) for s in shown)
+    if len(shown) < total: listed += f"; and {total - len(shown)} more below"
+    m = re.match(r"\d+\s+(?:easy\s+|simple\s+)?(?:ways|steps)\s+to\s+(.+)", head, re.I)
+    if m: text = f"To {m.group(1)}: {listed}."
+    elif re.match(r"\d+\s", head): text = f"The {head[:1].lower() + head[1:]}: {listed}."
+    else: text = f"{head}: {listed}."
+    return f"{text} {rule}".strip()
 
 
 def snippet_answer(g):
@@ -507,18 +553,19 @@ def write_all(guides, site, pinterest):
         same = [r for r in guides if r["cat"] == g["cat"]]
         k = next(n for n, r in enumerate(same) if r is g)
         related = [same[(k + n) % len(same)] for n in range(1, min(10, len(same)))] or [r for r in guides if r is not g][:6]
+        d = DETAIL.get(g["slug"], {})
+        why = d.get("steps", [])
+        if len(why) != len(g["steps"]): why = []  # the pin changed: never pair text with the wrong step
         ld = [
             {"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": desc,
              "image": img, "url": url, "datePublished": g["added"], "dateModified": upd, "author": PERSON, "publisher": org,
              "mainEntityOfPage": url, "inLanguage": "en", "about": cat,
-             "step": [{"@type": "HowToStep", "position": n + 1, "name": s, "text": s} for n, s in enumerate(g["steps"])]},
+             "step": [{"@type": "HowToStep", "position": n + 1, "name": s, "text": f"{s}. {why[n]}" if why else s} for n, s in enumerate(g["steps"])]},
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "text": q, "dateCreated": g["added"],
-                 "acceptedAnswer": {"@type": "Answer", "text": answer_text(g)},
-                 "suggestedAnswer": {"@type": "Answer", "text": answer_text(g)}}]
+                 "acceptedAnswer": {"@type": "Answer", "text": quick_answer(g)}}]
                 + [{"@type": "Question", "name": a, "text": a, "dateCreated": g["added"],
-                    "acceptedAnswer": {"@type": "Answer", "text": b},
-                    "suggestedAnswer": {"@type": "Answer", "text": b}} for a, b in extras.faq(g["slug"])]},
+                    "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in extras.faq(g["slug"])]},
             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Elegant Life", "item": SITE + "/"},
                 {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "/guides/"},
@@ -526,15 +573,19 @@ def write_all(guides, site, pinterest):
         ]
         if g["slug"] in SOURCES:
             ld[0]["citation"] = SOURCES[g["slug"]][2]
-        d = DETAIL.get(g["slug"], {})
-        why = d.get("steps", [])
-        if len(why) != len(g["steps"]): why = []  # the pin changed: never pair text with the wrong step
         steps = "".join(f"<li><strong>{html.escape(s)}</strong><p>{html.escape(why[n])}</p></li>" if why else f"<li>{html.escape(s)}</li>"
                         for n, s in enumerate(g["steps"]))
         intro = "".join(f"<p>{html.escape(x)}</p>" for x in d.get("intro", []))
         rule = html.escape(g["rule"][:1].upper() + g["rule"][1:])
-        # The steps are listed once, below; the top line never repeats them.
-        quick = f'<p class="tldr"><b>Quick answer:</b> {rule}.</p>' if rule else ""
+        # A full answer, not a slogan: this is the part search engines and AI assistants quote.
+        quick = f'<p class="tldr"><b>Quick answer:</b> {html.escape(quick_answer(g))}</p>'
+        pairs = [s.split(": ", 1) for s in g["steps"] if ": " in s]
+        glance = ""
+        matchup = re.split(r"\s+[\u2014\u2013-]\s+", g["head"])[0]
+        if "-vs-" in g["slug"] and len(pairs) == len(g["steps"]) and not evidence.table_html(g["slug"]):
+            glance = ('<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Comparison table"><table style="border-collapse:collapse;width:100%;margin:0 0 1.2rem" cellpadding="8" border="1">'
+                      f'<caption><b>{html.escape(matchup)} at a glance</b></caption><tr><th scope="col">What matters</th><th scope="col">Verdict</th></tr>'
+                      + "".join(f'<tr><th scope="row">{html.escape(a)}</th><td>{html.escape(b[:1].upper() + b[1:])}</td></tr>' for a, b in pairs) + "</table></div>")
         rel = "".join(f'<a class="card" href="{r["slug"]}.html"><img src="../{r["image"]}" alt="{html.escape(r["title"])}" width="760" height="1140" loading="lazy"/><div><b>{html.escape(r["title"])}</b><span>{CAT_LABEL.get(r["cat"], "")} guide</span></div></a>' for r in related)
         # the newer single pages had few links: each guide points to one from its own category, in turn
         newer = [p for p in musepages.DATA["pages"] if p["cat"] == g["cat"]] + ([{"slug": musepages.XMAS[0], "title": musepages.XMAS[1]}] if g["cat"] == "home" else [])
@@ -551,7 +602,7 @@ def write_all(guides, site, pinterest):
 {intro}
 <!--toc-->
 {shop_html(g['slug'])}
-<h2>{html.escape(q)}</h2><ol class="steps">{steps}</ol>
+<h2>{html.escape(q)}</h2>{glance}<ol class="steps">{steps}</ol>
 <!--split-->
 {pin_img + save if shot else ''}
 {next_links.get(g['slug'], '')}
@@ -569,7 +620,8 @@ def write_all(guides, site, pinterest):
         main = main.replace("<!--toc-->", toc, 1)
         if not shot:
             top, rest = main.split("<!--split-->", 1)
-            main = f'<div class="grid">{pin_img}<div>{top}</div></div>{rest}'
+            # the answer goes above the tall picture, so nobody on a phone has to scroll to find it
+            main = f'{quick}<div class="grid">{pin_img}<div>{top.replace(quick, "", 1)}</div></div>{rest}'
         body = f"""<p class="crumbs"><a href="../">Home</a> › <a href="./">Guides</a> › {cat}</p>
 <div class="{'art' if shot else 'art-wide'}"><p class="k">Elegant {cat} · Guide</p>
 <h1>{html.escape(g['title'])}</h1>

@@ -12,9 +12,11 @@ Default branch: `main`
 
 **Done 21-22 December:** new calculators (carbon footprint, country population, country area, density, days until Christmas), Christmas DIY guide, named sources and tables on guides, internal links, shorter titles, longer calculator guides, clearer data study page, keratin guide title and timing table. See `muse/report.md`.
 
-**Outreach:** pitch emails are saved as drafts only, none sent. The owner sends after a check.
+**Outreach:** the CEO note of 24 December says approved pitches were sent; Claude has not checked this.
 
 **Done 24 December (evening, owner asked for the fixes):** whole-site check. Analytics consent check passed: nothing loads before Accept or after Decline. Fonts are now hosted in `assets/fonts/` (the waiting font fix), so pages no longer jump. Calculators print their starting answers: run `python calcexamples.py` in `pipeline/` after changing a calculator, and commit `calcstart.json`. Cookie settings link in every main footer; Decline removes this site's analytics cookies. Room Studio scripts are in `assets/vendor/` because the Cloudflare security rule blocks outside scripts; the reel is no longer pinned (it covered the studio). `subscribe.html` is now built by `write_subscribe` in `pipeline/guides.py`.
+
+**AIO and SXO fixes, 24 December (late, owner asked):** the "Quick answer" on 150+ guides was only a slogan; it now gives the real steps (`quick_answer` in `pipeline/guides.py`) and sits above the picture on phones. The FAQ data uses the same words as the page (150 guides did not match before). Eight comparison guides got an at-a-glance table. The "Also searched as" keyword lines are gone from calculators (keyword stuffing risk). Binary, hex, Pythagorean and rounding calculators got charts. The AIO 65 and SXO 55 scores are our helper's own estimates, not Google numbers. The income tax page: 85 of its 97 impressions (24 Nov to 21 Dec) came from Vietnam, so its 0 clicks are not proof of a page problem.
 
 **Open:** Microsoft Clarity is blocked by the Cloudflare security rule (owner must allow `https://*.clarity.ms` in `script-src`), tax calculator country (do not guess), keratin picture, new SEO score check, backlinks.
 
