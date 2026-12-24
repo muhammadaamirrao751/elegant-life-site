@@ -18,6 +18,8 @@ Default branch: `main`
 
 **AIO and SXO fixes, 24 December (late, owner asked):** the "Quick answer" on 150+ guides was only a slogan; it now gives the real steps (`quick_answer` in `pipeline/guides.py`) and sits above the picture on phones. The FAQ data uses the same words as the page (150 guides did not match before). Eight comparison guides got an at-a-glance table. The "Also searched as" keyword lines are gone from calculators (keyword stuffing risk). Binary, hex, Pythagorean and rounding calculators got charts. The AIO 65 and SXO 55 scores are our helper's own estimates, not Google numbers. The income tax page: 85 of its 97 impressions (24 Nov to 21 Dec) came from Vietnam, so its 0 clicks are not proof of a page problem.
 
+**Weak guides, batch 1 (24 December):** new named sources and small tables in `pipeline/evidence.py`; every source page was read first. Style-only guides stay without a source, because no trusted page fits them. Do not add links just to raise the count.
+
 **Open:** Microsoft Clarity is blocked by the Cloudflare security rule (owner must allow `https://*.clarity.ms` in `script-src`), tax calculator country (do not guess), keratin picture, new SEO score check, backlinks.
 
 ## Older: handover of 19 December 2026 (Claude)

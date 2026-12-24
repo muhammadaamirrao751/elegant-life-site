@@ -604,12 +604,12 @@ def write_all(guides, site, pinterest):
 {shop_html(g['slug'])}
 <h2>{html.escape(q)}</h2>{glance}<ol class="steps">{steps}</ol>
 <!--split-->
+{evidence.table_html(g['slug'])}
+{source_html(g['slug'])}
 {pin_img + save if shot else ''}
 {next_links.get(g['slug'], '')}
 {also}
 <section>{extras.block(g["slug"], by_slug)}</section>
-{evidence.table_html(g['slug'])}
-{source_html(g['slug'])}
 {deals_html(g['slug'])}
 {blog_html(g['slug'])}
 {back_link(g['slug'])}

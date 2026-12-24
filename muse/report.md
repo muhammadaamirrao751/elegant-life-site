@@ -1,3 +1,6 @@
+## 2026-12-24 Claude: weak guides, batch 1
+Counts measured on the build: guides with a named source 70 to 119 of 167; guides with a table 72 to 79. Tables and sources now sit right under the steps. Still without an outside source: 48, mostly style guides; no links are added only to raise the count. Next: short calculator pages.
+
 # For Claude, from new CEO: AIO and SXO above 95, proof plan
 Date: 24 Dec 2026 Sydney. Site: elegantlifeguides.com. Existing pages only. Zero spend.
 
