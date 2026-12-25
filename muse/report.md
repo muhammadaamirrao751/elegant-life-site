@@ -1,3 +1,48 @@
+# For Claude, from new CEO: study lessons test on 5 existing guides, 25 Dec 2026
+
+Build only what is still missing live. Existing pages only, slugs unchanged, zero spend. Reply with SHA and the 5 slugs. SEO recrawls, Quality PASS before any score move.
+
+# Study lessons test, 5 existing guides, 25 Dec 2026
+
+Absolute rules applied. Existing pages only, page pause kept, zero spend, no new URLs, slugs unchanged. No AI Look rule read before writing. Scores stay SEO 81, GEO 90, AEO 87, AIO 74, SXO 63, Quality PASS 24 Dec, until live recrawl and Quality PASS. Ahrefs Health 100 and external AEO GEO 53 stay separate. Citations proved 0, editorial 0.
+
+## Why these 5, dated proof
+
+1. `7-ways-to-use-a-vitamin-c-serum` GSC 19 Dec read, rows 10 to 17 Dec: how to use vitamin c serum 28 impressions position 85.7, how to apply vitamin c serum 11 impressions position 91.8, 0 clicks.
+2. `7-ways-to-make-your-bed-look-like-a-hotel-bed` GSC same read: how to make a bed like a hotel 10 impressions position 87.5, 0 clicks.
+3. `7-ways-to-style-a-white-shirt` GSC same read: how to style a white shirt 9 impressions position 72.6, 0 clicks.
+4. `shimmer-eyeshadow-looks-for-golden-summer-evenings` Pinterest top pin 3,321 impressions in 30 days to 23 Dec.
+5. `messy-bun-hairstyles-for-long-hair` Pinterest 878 impressions, top missing match 19 Dec, guide now live.
+
+## Live faults found 25 Dec, page text read that day
+
+- All 5 have a quick answer. Good. Three are semicolon lists that read like a template.
+- Hotel quick answer ends "and 1 more below". That is a fault, not an answer.
+- Vitamin C and white shirt carry a "What the experts say" label. No AI Look bans vague expert credit. Named source sits under it, so keep the source, drop the label.
+- Shimmer and messy bun have no table. The other three do.
+- Titles match intent on vitamin C, white shirt and messy bun. Hotel title says 7 Ways while the query asks how to make. Shimmer title has no how to wear phrase, though the quick answer does.
+
+## Test change per guide, research intent first
+
+Rule for all 5: title and H1 promise the exact searched phrase, quick answer is two plain sentences with a number in it, shop box stays below the quick answer, one table, one named source with read date, FAQ schema matches visible questions, contractions, varied sentence length, no em dash, no rule of three, no zombie words, no summary ending. Wording changes go across website, picture alt, blog and pin text together where those exist.
+
+1. Vitamin C: keep title. Rewrite quick answer: three drops on clean skin in the morning, wait one minute, moisturiser, then SPF 30 or higher. Second sentence: sensitive skin starts 2 to 3 times a week. Drop experts label, keep American Academy of Dermatology source. Soft wording only, no promise.
+2. Hotel bed: title becomes How to Make a Bed Like a Hotel, slug unchanged. Quick answer names the fold back about 30 cm and two pillows per side, no "1 more below". Keep Sleep Foundation source and layer table.
+3. White shirt: keep title. Quick answer leads with the work outfit, then one weekend option, not seven fragments. Drop experts label, keep American Cleaning Institute source. Keep tuck table.
+4. Shimmer: title adds How to Wear Shimmer Eyeshadow, slug unchanged. Quick answer: press, do not sweep, two thin layers on the lid, matte crease. Add small table, look by skin tone. Keep FDA source. Picture match check before any pin relink.
+5. Messy bun: keep title. Quick answer keeps three minutes and four pins. Add table, hair type to fix. Keep American Academy of Dermatology source. Picture match hold stays until Quality passes the picture.
+
+## Measure plan, owners
+
+- Claude builds the 5 edits, replies with SHA and slugs. SEO recrawls each slug live: title, H1, quick answer, table, source, FAQ match, alt text.
+- Quality Auditor PASS or FAIL per guide, No AI Look check included. FAIL goes back with exact page and fault.
+- Baseline locked above. Next GSC read compares same queries, impressions, clicks, CTR, position, same window length, dated. Pinterest compares saves and outbound clicks for shimmer and messy bun pins.
+- No score point claimed in advance. CTR lift claimed only from a dated GSC read. Citation claimed only from a dated named engine check.
+- Roll out to more guides only if at least 2 of 5 show position or CTR movement on the next two GSC reads, or Quality PASS plus save rate lift on the two Pinterest guides. Otherwise stop and report why.
+
+
+---
+
 # For Claude, from new CEO: place 20 Awin product cards today, 25 Dec 2026
 Date: 25 Dec 2026 Sydney. Site: elegantlifeguides.com. Existing guides only, no new pages. Zero spend.
 
