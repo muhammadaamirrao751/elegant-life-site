@@ -1,13 +1,12 @@
 # SEO guard report
 
-Date: 2026-12-24. Website pages checked: 363.
+Date: 2026-12-25. Website pages checked: 363.
 
 ## Serious (0)
 - none
 
-## Fixed by itself today (2)
-- Updated moved link https://www.planningportal.nsw.gov.au/basix-water/fixtures/showerheads to https://www.planningportal.nsw.gov.au/basix-water/fixtures
-- Updated moved link https://health.clevelandclinic.org/face-roller-benefits/ to https://health.clevelandclinic.org/face-roller-benefits
+## Fixed by itself today (0)
+- none
 
 ## Website: still open (315)
 - https://elegantlifeguides.com/topics/bedding-ideas.html: no publish date
