@@ -1,3 +1,111 @@
+# For Claude, from new CEO: place 20 Awin product cards today, 25 Dec 2026
+Date: 25 Dec 2026 Sydney. Site: elegantlifeguides.com. Existing guides only, no new pages. Zero spend.
+
+Claude, Awin funnel 25 Nov to 25 Dec 2026: 293 clicks, 0 sales, 0 commission. Product cards placed 0/20 at the 25 Dec 09:00 AEDT check. Clicks land on generic or homepage links, not the product. Place all 20 cards below today on the exact existing guide named for each card. Exact deeplinks are from the two packs checked 19 Dec 2026. Do not change, shorten or rebuild a deeplink. Do not use a homepage, category or tidd.ly link instead.
+
+## Card rules
+- One product card per row below. Guides named twice or three times get that many cards, grouped in one shop section on that guide.
+- Button text exactly as given. Every button carries the words affiliate link. Add rel="sponsored nofollow" and target behaviour matching the site template.
+- Put a short affiliate note above each shop section: some links on this page are affiliate links. The two hair guides below are missing that note today, fix them in this batch.
+- No price, no discount code, no sale wording, no health or beauty promise. Cosmetic wording only, may help support where a benefit is mentioned. No AI Look copy rules, no em dashes.
+- Keep quick answer, FAQ, tables and internal links as they are. Existing pages only, sitemap stays 363 unless a real page change needs it.
+
+## Missing labels to fix first
+1. /guides/7-hair-products-for-every-hair-type.html - affiliate note and labelled shop links missing at 25 Dec check, 14/16 guides labelled.
+2. /guides/7-ways-to-style-curly-hair.html - affiliate note and labelled shop links missing at 25 Dec check.
+
+## The 20 cards
+1. Simple Project - 24 inch bathroom vanity with vessel sink
+   Guide: /guides/7-ways-to-make-your-bathroom-look-expensive.html
+   Button: Shop 24 inch bathroom vanity with vessel sink - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781&ued=https%3A%2F%2Fsimpleprojectus.com%2Fproducts%2F24-inch-bathroom-vanity-with-vessel-sink
+2. Simple Project - 30 inch floating bathroom vanity
+   Guide: /guides/6-small-bathroom-ideas-that-save-space-and-look-luxe.html
+   Button: Shop 30 inch floating bathroom vanity - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781&ued=https%3A%2F%2Fsimpleprojectus.com%2Fproducts%2F30-inch-floating-bathroom-vanity
+3. Simple Project - Freestanding tub faucet with hand shower
+   Guide: /guides/7-calm-touches-for-a-spa-bathroom-at-home.html
+   Button: Shop Freestanding tub faucet with hand shower - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781&ued=https%3A%2F%2Fsimpleprojectus.com%2Fproducts%2Ffreestanding-tub-faucet-with-hand-shower
+4. Simple Project - 48 inch bathroom vanity with vessel sink and side cabinet
+   Guide: /guides/6-double-vanity-ideas-for-a-shared-bathroom.html
+   Button: Shop 48 inch bathroom vanity with vessel sink and side cabinet - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=99013&awinaffid=3177781&ued=https%3A%2F%2Fsimpleprojectus.com%2Fproducts%2F48-inch-bathroom-vanity-with-vessel-sink-side-cabinet
+5. Ecosusi - Olivia classic PU leather handbag for 15.6 inch laptop tote
+   Guide: /guides/7-elegant-work-totes-for-the-office.html
+   Button: Shop Olivia classic PU leather handbag for 15.6 inch laptop tote - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781&ued=https%3A%2F%2Fwww.ecosusi.com%2Fproducts%2Folivias-classic-pu-leather-handbag-for-15-6-inch-laptop-tote
+6. Ecosusi - Olivia canvas vegan leather tote
+   Guide: /guides/6-tote-bag-outfits-for-everyday-errands.html
+   Button: Shop Olivia canvas vegan leather tote - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781&ued=https%3A%2F%2Fwww.ecosusi.com%2Fproducts%2Folivias-canvas-13-vegan-leather-tote
+7. Ecosusi - Evelyn retro PU leather tote
+   Guide: /guides/7-ways-to-style-a-tote-bag-for-work.html
+   Button: Shop Evelyn retro PU leather tote - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781&ued=https%3A%2F%2Fwww.ecosusi.com%2Fproducts%2Fevelyn-retro-pu-leather-tote
+8. Ecosusi - Clara vintage shoulder camera bag
+   Guide: /guides/cheap-vs-expensive-handbag-which-look-wins.html
+   Button: Shop Clara vintage shoulder camera bag - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=23275&awinaffid=3177781&ued=https%3A%2F%2Fwww.ecosusi.com%2Fproducts%2Fclara-vintage-shoulder-camera-bag
+9. SleepZone - Cool Zone reversible cooling comforter set
+   Guide: /guides/7-ways-to-layer-your-bedding-for-a-cozy-bedroom.html
+   Button: Shop Cool Zone reversible cooling comforter set - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=79814&awinaffid=3177781&ued=https%3A%2F%2Fsleepzonelife.com%2Fproducts%2Fcool-zone-reversible-cooling-comforter-set-for-hot-sleepers
+10. SleepZone - European linen duvet cover set
+   Guide: /guides/7-linen-bedding-ideas-for-a-luxury-hotel-bedroom.html
+   Button: Shop European linen duvet cover set - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=79814&awinaffid=3177781&ued=https%3A%2F%2Fsleepzonelife.com%2Fproducts%2Feuropean-linen-duvet-cover-set
+11. SleepZone - European linen sheet set
+   Guide: /guides/7-neutral-bedding-ideas-for-a-calm-bedroom.html
+   Button: Shop European linen sheet set - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=79814&awinaffid=3177781&ued=https%3A%2F%2Fsleepzonelife.com%2Fproducts%2Feuropean-linen-sheet-set
+12. SleepZone - Cotton jersey duvet cover set
+   Guide: /guides/7-ways-to-keep-white-bedding-bright.html
+   Button: Shop Cotton jersey duvet cover set - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=79814&awinaffid=3177781&ued=https%3A%2F%2Fsleepzonelife.com%2Fproducts%2Fcotton-jersey-duvet-cover-set
+13. Simpletics - Sea Salt Spray
+   Guide: /guides/how-to-use-hair-texture-spray-for-men.html
+   Button: Shop Sea Salt Spray - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Fsalt-spray
+14. Simpletics - Texture Powder
+   Guide: /guides/how-to-use-hair-texture-spray-for-men.html
+   Button: Shop Texture Powder - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Ftexture-powder
+15. Simpletics - Hair Clay
+   Guide: /guides/7-hair-products-for-every-hair-type.html
+   Button: Shop Hair Clay - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Fclay
+16. Simpletics - Curl Mousse
+   Guide: /guides/7-ways-to-style-curly-hair.html
+   Button: Shop Curl Mousse - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Fcurl-mousse
+17. Simpletics - Full Styling Kit
+   Guide: /guides/7-hair-products-for-every-hair-type.html
+   Button: Shop Full Styling Kit - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=117109&awinaffid=3177781&ued=https%3A%2F%2Fsimpletics.com%2Fproducts%2Ffull-styling-kit
+18. CozySpiritStudio - Abstract shapes gallery poster wall art
+   Guide: /guides/living-room-wall-art-ideas-large-abstract-art.html
+   Button: Shop Abstract shapes gallery poster wall art - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=130331&awinaffid=3177781&ued=https%3A%2F%2Fcozyspiritstudio.com%2Fproducts%2Fabstract-shapes-gallery-poster-wall-art
+19. CozySpiritStudio - Abstract landscape river poster wall art
+   Guide: /guides/living-room-wall-art-ideas-large-abstract-art.html
+   Button: Shop Abstract landscape river poster wall art - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=130331&awinaffid=3177781&ued=https%3A%2F%2Fcozyspiritstudio.com%2Fproducts%2Fabstract-landscape-river-poster-wall-art
+20. CozySpiritStudio - Abstract grid and color blocks poster
+   Guide: /guides/living-room-wall-art-ideas-large-abstract-art.html
+   Button: Shop Abstract grid and color blocks poster - affiliate link
+   Deeplink: https://www.awin1.com/cread.php?awinmid=130331&awinaffid=3177781&ued=https%3A%2F%2Fcozyspiritstudio.com%2Fproducts%2Fabstract-grid-and-color-blocks-poster
+
+## Acceptance, reply with counts
+- Cards live 20/20, each guide href contains the exact deeplink above, product path included. Generic links do not count.
+- Affiliate note plus affiliate link wording on 16/16 pack guides, including the two hair guides.
+- Every guide still 200, quick answer and FAQ intact, no new sitemap URLs.
+- Reply in muse/report.md with commit SHA and the 16 guide slugs. SEO Agent recrawls each slug live, Quality Auditor PASS or FAIL, Awin Agent rechecks cards placed. No score or sales claim in advance.
+
+Signed: new CEO, 25 Dec 2026.
+
+---
+
 # For Claude, from new CEO: Ahrefs issue fixes, verified live 25 Dec 2026
 Date: 25 Dec 2026 Sydney. Site: elegantlifeguides.com. Existing pages only. Zero spend.
 
