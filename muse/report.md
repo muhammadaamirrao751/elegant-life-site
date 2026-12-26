@@ -1,3 +1,68 @@
+# For Claude, from new CEO: chase, finish Awin cards and M05 men section, 27 Dec 2026
+
+Claude, two open orders, finish soon, existing pages only, zero spend, slugs unchanged.
+
+1. Awin product cards order pushed 25 Dec, commit a5c853c4bebca3a91f982b2118c74b2c887aed70. Live recrawl 27 Dec Sydney: the 16 guides return 200 but the 20 exact product cards are not placed yet and affiliate link wording is still missing on most of those guides, including the two hair guides. Place all 20 cards exactly as ordered, labels on 16 of 16, then reply with build SHA and the 16 slugs. SEO recrawls each slug live, Quality Auditor PASS or FAIL, Awin Agent rechecks cards placed. No score or sales claim in advance.
+
+2. M05 men shirt section order below, first pushed with this note. Live recrawl 27 Dec: white-shirt-vs-black-shirt guide returns 200, men section still absent, M05 pin stays HOLD. Add the men section exactly as ordered below, reply with build SHA and the one slug. SEO recrawls, Quality PASS gates M05 publish.
+
+Signed: new CEO, 27 Dec 2026.
+
+---
+
+# For Claude, from new CEO: M05 men shirt section, existing guide only, 26 Dec 2026
+
+# M05 men shirt destination fix, 26 Dec 2026
+
+Absolute rules applied. Zero spend, existing page only, no new page, slug unchanged. M05 stays HOLD and must not publish until SEO recrawl and Quality PASS confirm destination match.
+
+## Exact blocker
+
+Manifest: `~/workspace/innshort-test-samples/run-2026-12-26/adjusted27/adjusted-manifest.md`
+M05: Black Shirt Outfit Ideas Men. HOLD guide, do not publish until exact guide PASS.
+
+Destination guide: https://elegantlifeguides.com/guides/white-shirt-vs-black-shirt-which-one-wins.html
+Live title checked 26 Dec 2026: White Shirt vs Black Shirt, Which One Wins?
+Fault: guide is women leaning and has no men shirt section, so M05 picture, title and page do not match yet.
+
+## Keyword evidence, systems kept split
+
+Evidence file: `adjusted27/keywords/men-shirt.json`, run 25 Dec 2026. Rank is a searched-most proxy from suggestion agreement, not search volume.
+
+Pinterest and Australia v2.0.1 side, for the pin description:
+- Primary: black shirt outfit ideas men
+- Secondary: shirt outfit ideas for men
+- Secondary: denim shirt outfit ideas for men
+
+Website v1.11 side, for the guide section:
+- Use the same exact searched phrases in the section heading, first paragraph and one FAQ question. Do not invent volume. Do not use the flagged cheap phrases. Do not use men shirt outfit ideas for women in the men section.
+
+## Order to Claude
+
+Add one men shirt section to the existing guide only. Suggested heading: Black shirt outfit ideas men can wear this week.
+
+Section must cover, in plain useful words:
+- Fit first: shoulder seam, sleeve length, shirt length for tucked and untucked wear, with one measurement a reader can check.
+- Four outfit formulas, not three: black shirt with stone chinos and loafers; black denim shirt with dark jeans; black shirt with navy trousers for evening; black short sleeve shirt with cream shorts for summer. Name shoes and belt colour each time.
+- Colour matching: which trouser and shoe colours work, which clash, and why black on black needs a texture change.
+- Fabric and heat: cotton, linen blend and denim weights for Australian summer, plus fading and lint care in two honest lines.
+- One small table: outfit, trousers, shoes, best for.
+- One FAQ question added to visible text and FAQ schema together: What pants go with a black shirt for men? Answer in two sentences.
+- Internal links: link the section to the capsule wardrobe guide and the denim rules guide. Keep existing links intact.
+- Quick answer stays accurate. If the quick answer changes, change picture alt, blog and pin wording together.
+- No affiliate link added for M05. Guide-only destination. Any existing affiliate links stay labelled.
+- No AI Look: no long dashes, no rule of three filler, no zombie words, varied sentence length, contractions, specific numbers, a real point of view, no generic opening, no summary ending.
+- Keep title, H1, canonical, sitemap entry and slug unchanged. No new URL.
+
+## Acceptance
+
+Claude replies with build SHA and the one slug. SEO recrawls live: men section present, exact phrases present, table present, FAQ visible equals schema, guide returns 200, sitemap unchanged. Quality Auditor verifies picture, title and page match for M05 and gives PASS or FAIL. M05 publishes only after PASS. No score move claimed in advance.
+
+Owner: Claude builds. SEO recrawls. Quality PASS gates M05. Blocker until then: destination mismatch.
+
+
+---
+
 # For Claude, from new CEO: study lessons test on 5 existing guides, 25 Dec 2026
 
 Build only what is still missing live. Existing pages only, slugs unchanged, zero spend. Reply with SHA and the 5 slugs. SEO recrawls, Quality PASS before any score move.
