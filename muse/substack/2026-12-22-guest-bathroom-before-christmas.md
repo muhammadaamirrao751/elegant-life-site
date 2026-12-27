@@ -1,12 +1,13 @@
 Title: One Room, Three Fixes: The Bathroom Guests Will Use
-Subtitle: Three days before Christmas, a dry hand towel and a spare roll in sight will do more than any scented candle.
-Status: draft
+Subtitle: On Christmas Eve, a dry hand towel and a spare roll in sight will do more than any scented candle.
+Status: published
+Link: https://elegantlifeguides.substack.com/p/one-room-three-fixes-the-bathroom
 
 The hand towel gives it away first. You wash your hands in someone else's bathroom, reach for the towel, and it's already damp from the last four people. Nobody says anything. Everybody notices.
 
-Christmas is three days away, and this is the room guests will use without asking you anything. In Australia it's summer, so the bathroom may also be the coolest place to splash water on your face between courses. In the US and the UK it's winter, windows stay shut, and steam from morning showers hangs around much longer. Different season, same small embarrassments: no spare toilet paper, nowhere to put a wet towel, and a counter so crowded there's no dry patch for a phone.
+Christmas is tomorrow, and this is the room guests will use without asking you anything. In Australia it's summer, so the bathroom may also be the coolest place to splash water on your face between courses. In the US and the UK it's winter, windows stay shut, and steam from morning showers hangs around much longer. Different season, same small embarrassments: no spare toilet paper, nowhere to put a wet towel, and a counter so crowded there's no dry patch for a phone.
 
-You don't need a renovation by Thursday. You need about forty minutes and a bit of honesty about what a stranger sees.
+You don't need a renovation by tomorrow. You need about forty minutes and a bit of honesty about what a stranger sees.
 
 ## Put the spare roll where eyes can find it
 
@@ -44,9 +45,9 @@ A candle can make a bathroom smell nice. It can't fix a damp one, and guests can
 
 The US Environmental Protection Agency puts it plainly: the key to mold control is moisture control. It advises running the bathroom fan or opening the window when showering, and keeping indoor humidity below 60 percent, ideally between 30 and 50 percent. It also says wet or damp materials dried within 24 to 48 hours will, in most cases, not grow mold. That's the unglamorous math behind a bathroom that smells fresh on day three of guests, not just on day one.
 
-In practice, that means the fan goes on before the shower, not after someone remembers. Leave the door open afterward if the house allows it. Squeegee the glass if you have one. Hang the bath mat over the edge of the tub or a rail so it dries instead of staying damp underfoot all week.
+In practice, that means the fan goes on before the shower, not after someone remembers. Leave the door open afterward if the house allows it. Squeegee the glass if you have one. Hang the bath mat over the edge of the tub or a rail so it does not stay damp underfoot all week.
 
-If the mirror is still fogged half an hour after a shower, your fan is struggling, blocked, or too small for the room. You can't fix that before Christmas, and I wouldn't try. Open the window a crack, run the fan longer, and put it on the January list. Knowing the limit beats pretending a reed diffuser solved it.
+If the mirror is still fogged half an hour after a shower, your fan is struggling, blocked, or too small for the room. You can't fix that before tomorrow, and I wouldn't try. Open the window a crack, run the fan longer, and put it on the January list. Knowing the limit beats pretending a reed diffuser solved it.
 
 One more small thing, because it costs nothing. Leave a night light or a low lamp on in the hallway if guests are staying over. Nobody wants to find a strange bathroom at 3 a.m. by phone torch, and nobody wants the full overhead light either.
 

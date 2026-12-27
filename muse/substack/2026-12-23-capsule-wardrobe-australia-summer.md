@@ -1,8 +1,9 @@
 Title: A Capsule Wardrobe for an Australian Summer, Built Slowly
 Subtitle: Christmas lunch, a hot train platform and air conditioning that means business can all happen in one Australian week, so the rail has to cope with all of it.
-Status: draft
+Status: published
+Link: https://elegantlifeguides.substack.com/p/a-capsule-wardrobe-for-an-australian
 
-Two days before Christmas, the wardrobe problem is rarely a lack of clothes. It is a linen shirt that needs ironing, a dress that only works with one pair of shoes, and a favorite top still damp on the line from yesterday.
+On Christmas morning, the wardrobe problem is rarely a lack of clothes. It is a linen shirt that needs ironing, a dress that only works with one pair of shoes, and a favorite top still damp on the line from yesterday.
 
 This is an Australian summer capsule, written while the US and UK are in winter. That matters. A small wardrobe here has to handle heat outside, cold air inside, strong sun at midday and the odd evening that turns cool enough for a light layer. Copying a winter list and swapping the boots for sandals does not work. I have seen that rail. It looks tidy and fails by Thursday.
 
