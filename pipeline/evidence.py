@@ -37,7 +37,7 @@ SCREEN = ("Australian Department of Home Affairs", "TravelSECURE", "https://www.
 NSW = "NSW Government"
 USING = (FDA, "Using cosmetics safely", _F + "resources-consumers-cosmetics/using-cosmetics-safely",
          "Read the whole label, wash your hands before you use a product, and do not share makeup.")
-ROLLER = ("Cleveland Clinic", "Face rolling: how to do it and its many benefits", "https://health.clevelandclinic.org/face-roller-benefits/",
+ROLLER = ("Cleveland Clinic", "Face rolling: how to do it and its many benefits", "https://health.clevelandclinic.org/face-roller-benefits",
           "Results from face rolling are temporary and usually fade within a few hours. Clean the roller after each use, and do not press hard on mature or fragile skin.")
 ALOE = ("US National Center for Complementary and Integrative Health", "Aloe vera: usefulness and safety", "https://www.nccih.nih.gov/health/aloe-vera",
         "Aloe gel on the skin is generally well tolerated, but burning, itching, rash and eczema have been reported now and then.")
@@ -57,7 +57,7 @@ ROAM = ("Australian Communications and Media Authority", "Using your mobile or s
         "Plan ahead, ask your phone company about travel packs, and download maps before you leave so you can use them offline.")
 CARE = (NSW, "Clothing and textiles", "https://www.nsw.gov.au/legal-and-justice/consumer-rights-and-protection/shopping/clothing-and-textiles",
         "Clothing and most textiles sold in Australia must have a care label covering washing, drying, ironing and dry cleaning. Check it before you clean the item.")
-SHOWER = (NSW, "BASIX: showerheads", "https://www.planningportal.nsw.gov.au/basix-water/fixtures/showerheads",
+SHOWER = (NSW, "BASIX: water fixtures", "https://www.planningportal.nsw.gov.au/basix-water/fixtures",
           "In new developments a showerhead may use no more than 9 litres a minute. A 3 star WELS rating means 7.5 to 9 litres a minute.")
 
 _WHO = {

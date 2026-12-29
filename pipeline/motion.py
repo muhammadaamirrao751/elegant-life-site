@@ -197,7 +197,7 @@ def build_motion(guides, pinterest, stats, out_name="motion.html", indexable=Fal
                 '<link rel="sitemap" type="application/xml" href="/sitemap.xml">\n' + extra_head)
         foot = '<a href="/about.html">About</a> · <a href="contact.html">Contact</a> · <a href="guides/">All guides</a> · <a href="topics/bedroom-ideas.html">Bedroom ideas</a> · <a href="topics/bathroom-ideas.html">Bathroom ideas</a> · <a href="topics/living-room-ideas.html">Living room ideas</a> · <a href="topics/skincare-routine.html">Skincare routine</a> · <a href="calculators/">Home calculators</a> · <a href="wellness/calorie-calculator.html">Calorie calculator</a> · <a href="subscribe.html">Join the weekly list</a>'
     else:
-        head = '<meta name="robots" content="noindex, nofollow">\n<title>Room Studio | Elegant Life</title>'
+        head = '<meta name="robots" content="noindex, nofollow">\n<meta name="description" content="See one room in daylight, warm bulbs, candlelight or neon. Repaint the walls, add decor and save your look in the free Elegant Life Room Studio.">\n<title>Room Studio | Elegant Life</title>'
         foot = '<a href="/">Home</a> · <a href="guides/">All guides</a> · <a href="calculators/">Calculators</a> · <a href="contact.html">Contact</a>'
     page = TEMPLATE.replace("__HEAD__", head, 1).replace("__ANSWERS__", answers, 1).replace("__FOOT__", foot, 1)
     for k, v in {"__SLIDES__": slides, "__CAPS__": caps, "__REEL__": reel, "__STEPS__": steps,

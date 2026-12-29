@@ -315,7 +315,7 @@ SOURCES = {
         "Cosmetic ingredients must be listed by their common names, generally in descending order of predominance."),
     "6-sheet-fabrics-to-know-for-better-sleep": ("Sleep Foundation", "Sateen vs percale", "https://www.sleepfoundation.org/bedding-information/sateen-vs-percale",
         "Percale has a one-over, one-under weave, a crisp smooth feel and is highly breathable. Sateen is silky-smooth and more prone to hold heat."),
-    "6-reasons-bamboo-sheets-feel-so-soft": ("US Federal Trade Commission", "How to avoid bamboozling your customers", "https://www.ftc.gov/business-guidance/resources/how-avoid-bamboozling-your-customers",
+    "6-reasons-bamboo-sheets-feel-so-soft": ("US Federal Trade Commission", "How to avoid bamboozling your customers", "https://www.ftc.gov/system/files/documents/plain-language/alt172-how-avoid-bamboozling-your-customers.pdf",
         "Most bamboo textiles are rayon, and rayon made from bamboo should be labelled as rayon, for example rayon made from bamboo."),
     "7-ways-to-make-your-bed-look-like-a-hotel-bed": ("Sleep Foundation", "Sateen vs percale", "https://www.sleepfoundation.org/bedding-information/sateen-vs-percale",
         "Percale has a one-over, one-under weave, a crisp smooth feel and is highly breathable. Sateen is silky-smooth and more prone to hold heat."),
