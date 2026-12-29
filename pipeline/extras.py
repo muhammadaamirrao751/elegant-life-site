@@ -369,6 +369,11 @@ _add("6-ways-to-style-ankle-boots", [
 ]))
 
 
+# Men's shirt section (owner approved 29 December 2026; order in muse/report.md, 26 December).
+import menshirt
+_add(menshirt.SLUG, [], menshirt.FAQ)
+EXTRA[menshirt.SLUG]["html"] = menshirt.section()
+
 from dedupe import apply as _dedupe
 _dedupe(EXTRA)  # researched answers added, repeated questions removed
 
@@ -382,6 +387,7 @@ def block(slug, by):
     if not x:
         return ""
     out = "".join(f"<h2>{html.escape(h)}</h2>" + "".join(f"<p>{html.escape(p)}</p>" for p in ps) for h, ps in x["sections"])
+    out += x.get("html", "")
     if "table" in x:
         head, rows = x["table"]
         out += ('<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:.92rem"><thead><tr>'

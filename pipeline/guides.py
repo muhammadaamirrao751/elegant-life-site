@@ -491,7 +491,9 @@ def deals_html(slug):
     items = [d for d in DEALS.get(slug, []) if not d[3] or d[3] >= today]
     if not items:
         return ""
-    lis = "".join(f'<li><a href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)}</a> with code <b>{html.escape(c)}</b>'
+    import cards
+    label = " - affiliate link" if slug in cards.CARDS else ""
+    lis = "".join(f'<li><a href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)}{label}</a> with code <b>{html.escape(c)}</b>'
                   + (f' <span class="muted">(ends {datetime.date.fromisoformat(e).strftime("%-d %b")})</span>' if e else "") + "</li>"
                   for t, c, u, e in items)
     return (f'<div class="shop" id="deals"><b>Current deals:</b><ul>{lis}</ul>'
@@ -507,17 +509,23 @@ SIGNUP_CTA = (
 def shop_html(slug):
     """Shop box shown at the top of a guide, with the disclosure next to the links."""
     items = SHOP.get(slug)
+    more = '<a href="#deals">See current deals ↓</a>' if deals_html(slug) else ""
+    import cards
+    if slug in cards.CARDS:
+        return f'<div class="shop" id="shop">{cards.box(slug, items or ())}{more}</div>'
     if not items:
         return ""
     links = "".join(f'<a class="btn" href="{html.escape(u)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(t)} →</a>' for t, u in items)
-    more = '<a href="#deals">See current deals ↓</a>' if deals_html(slug) else ""
     return (f'<div class="shop" id="shop"><b>Shop the look</b><div class="shop-links">{links}</div>'
             '<p class="muted"><small>Affiliate note: Elegant Life may earn a small commission if you buy through these links, at no extra cost to you.</small></p>'
             f'{more}</div>')
 
 
 def shop_again(slug):
-    """The same shop links once more, below a long guide."""
+    """The same shop links once more, below a long guide. Product cards show once, at the top."""
+    import cards
+    if slug in cards.CARDS:
+        return ""
     return shop_html(slug).replace(' id="shop"', "").replace('<a href="#deals">See current deals ↓</a>', "")
 
 

@@ -3,6 +3,7 @@
 The copy is in data/muse_pages.json. MORE adds practical detail to the shortest guides.
 """
 import glob, html, json, os, re
+import cards
 import evidence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -282,7 +283,7 @@ def write(guides, site, page, person):
             label, link = p["shop"]
             code = f"<p>{html.escape(p['code'])}</p>" if "code" in p else ""
             shop = (f'<div class="rule" id="shop"><p class="muted"><small>{DISCLOSURE}</small></p>'
-                    f'<p><a class="btn" href="{html.escape(link)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(label)} (affiliate link)</a></p>{code}</div>')
+                    f'<p><a class="btn" href="{html.escape(link)}" target="_blank" rel="sponsored nofollow noopener">{html.escape(label)} (affiliate link)</a></p>{code}{cards.cards(p["slug"])}</div>')
         near = "".join(f'<li><a href="..{u}">{html.escape(_title(u, titles))}</a></li>' for u in p["links"]
                        if os.path.exists("\\\\?\\" + os.path.join(ROOT, *u.strip("/").split("/")) if os.name == "nt" else os.path.join(ROOT, u.strip("/")))
                        or u in titles)
