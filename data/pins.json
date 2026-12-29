@@ -1,167 +1,75 @@
 {
  "featured": [
   {
-   "id": "e1_AfqPShwTwzge6bCOfPMjTWZe4qPTAWJL9rBmAgjNlQ1jz2lqCVDL",
+   "id": "e1_AfqPShxU6Lp41KosknJfA9vN-v7nv-W3ZdBoJ1LNXsY65wv1lJkf",
    "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShwTwzge6bCOfPMjTWZe4qPTAWJL9rBmAgjNlQ1jz2lqCVDL/",
-   "image": "assets/pins/bc6feba589ed/cover.webp",
-   "alt": "how to make lipstick last longer \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 096",
-   "title": "how to make lipstick last longer",
-   "raw": "how to make lipstick last longer",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShxU6Lp41KosknJfA9vN-v7nv-W3ZdBoJ1LNXsY65wv1lJkf/",
+   "image": "assets/pins/b399197c2a94/cover.webp",
+   "alt": "Jade Roller Direction, Pressure Mistakes, Facial Roller Technique And\u2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 101",
+   "title": "Jade Roller Direction, Pressure Mistakes, Facial Roller Technique And\u2026",
+   "raw": "Jade roller direction, pressure mistakes, facial roller technique and skincare beauty tips.",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/bc6feba589ed/plate.webp",
-   "items": [
-    {
-     "r": [
-      146,
-      118,
-      562,
-      1140
-     ],
-     "src": "assets/pins/bc6feba589ed/cut0.webp",
-     "ox": -277,
-     "oy": 668,
-     "rot": -0.65,
-     "s": 1.4,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShyxpTu-ShzE2McmBABist_Uy21p1rOVGK54HbjujNPrAPFq",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShyxpTu-ShzE2McmBABist_Uy21p1rOVGK54HbjujNPrAPFq/",
-   "image": "assets/pins/6289f4f52efe/cover.webp",
-   "alt": "powder vs cream blush \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 097",
-   "title": "powder vs cream blush",
-   "raw": "powder vs cream blush",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/6289f4f52efe/plate.webp",
+   "plate": "assets/pins/b399197c2a94/plate.webp",
    "items": [
     [
-     0,
-     0,
-     253,
-     285
+     205,
+     315,
+     268,
+     376
     ],
     [
-     253,
-     0,
-     506,
-     285
-    ],
-    [
-     506,
-     0,
-     760,
-     285
-    ],
-    [
-     0,
-     285,
-     253,
-     570
-    ],
-    [
-     253,
-     285,
-     506,
-     570
-    ],
-    [
-     506,
-     285,
-     760,
-     570
-    ],
-    [
-     0,
-     570,
-     253,
-     855
-    ],
-    [
-     253,
-     570,
-     506,
-     855
-    ],
-    [
-     506,
-     570,
-     760,
-     855
-    ],
-    [
-     0,
-     855,
-     253,
-     1140
-    ],
-    [
-     253,
-     855,
-     506,
-     1140
-    ],
-    [
-     506,
-     855,
-     760,
-     1140
+     295,
+     702,
+     352,
+     755
     ]
    ],
    "source": "auto"
   },
   {
-   "id": "e1_AfqPShzQ-qM-JbMSvWOyZ7y5LIoiPUpg0cKkYDoR_s0h1l0S9rw8",
+   "id": "e1_AfqPShx4aAY40i1FqhYcq4gRmZMRdNUoRUhMdNdgAM1MnMBhvTRv",
    "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShzQ-qM-JbMSvWOyZ7y5LIoiPUpg0cKkYDoR_s0h1l0S9rw8/",
-   "image": "assets/pins/81cb859f4007/cover.webp",
-   "alt": "double cleanse routine \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 098",
-   "title": "double cleanse routine",
-   "raw": "double cleanse routine",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShx4aAY40i1FqhYcq4gRmZMRdNUoRUhMdNdgAM1MnMBhvTRv/",
+   "image": "assets/pins/670ea9a161bb/cover.webp",
+   "alt": "Sunday Skincare Reset, January Self-care, Relaxing Beauty Routine And\u2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 102",
+   "title": "Sunday Skincare Reset, January Self-care, Relaxing Beauty Routine And\u2026",
+   "raw": "Sunday skincare reset, January self-care, relaxing beauty routine and glowing skin.",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/81cb859f4007/plate.webp",
+   "plate": "assets/pins/670ea9a161bb/plate.webp",
    "items": [
     {
      "r": [
-      0,
-      479,
-      97,
-      747
+      73,
+      234,
+      572,
+      974
      ],
-     "src": "assets/pins/81cb859f4007/cut0.webp",
-     "ox": -551,
-     "oy": 318,
-     "rot": 0.76,
-     "s": 1.27,
+     "src": "assets/pins/670ea9a161bb/cut0.webp",
+     "ox": -574,
+     "oy": 388,
+     "rot": 0.06,
+     "s": 1.51,
      "delay": 0.0,
-     "k": 0.0169,
+     "k": 0.009,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      176,
-      110,
-      737,
-      1140
+      375,
+      974,
+      567,
+      1090
      ],
-     "src": "assets/pins/81cb859f4007/cut1.webp",
-     "ox": 525,
-     "oy": 430,
-     "rot": -0.45,
-     "s": 1.53,
+     "src": "assets/pins/670ea9a161bb/cut1.webp",
+     "ox": 372,
+     "oy": 537,
+     "rot": -0.52,
+     "s": 1.45,
      "delay": 0.16,
-     "k": 0.009,
+     "k": 0.0171,
      "c": 0.12,
      "sway": 0
     }
@@ -169,104 +77,178 @@
    "source": "auto"
   },
   {
-   "id": "e1_AfqPShyVb1m6thA8AoUlV-aH8IIpqDNkxUhywwiCh1wyPapRffa4",
+   "id": "e1_AfqPShyCQ-41puLN-5c_Vfx59iqrhZAHLZMcJtxSmE07IXXNGKgv",
    "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShyVb1m6thA8AoUlV-aH8IIpqDNkxUhywwiCh1wyPapRffa4/",
-   "image": "assets/pins/96a1b99a2d84/cover.webp",
-   "alt": "how to use vitamin c serum face \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 099",
-   "title": "how to use vitamin c serum face",
-   "raw": "how to use vitamin c serum face",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShyCQ-41puLN-5c_Vfx59iqrhZAHLZMcJtxSmE07IXXNGKgv/",
+   "image": "assets/pins/c19a665cefe9/cover.webp",
+   "alt": "Summer Skincare, Heat Layer Order, Glowing Skin and Healthy Summer\u2026 \u2014 guide cover",
+   "tag": "Elegant Beauty \u00b7 103",
+   "title": "Summer Skincare, Heat Layer Order, Glowing Skin and Healthy Summer\u2026",
+   "raw": "Summer skincare, heat layer order, glowing skin and healthy summer beauty routine.",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/96a1b99a2d84/plate.webp",
-   "items": [
-    {
-     "r": [
-      19,
-      143,
-      689,
-      965
-     ],
-     "src": "assets/pins/96a1b99a2d84/cut0.webp",
-     "ox": -684,
-     "oy": -32,
-     "rot": 0.4,
-     "s": 1.43,
-     "delay": 0.0,
-     "k": 0.009,
-     "c": 0.12,
-     "sway": 0
-    }
-   ],
-   "source": "auto"
-  },
-  {
-   "id": "e1_AfqPShz18i7F0Z7bewP1prsY0DnubAhCVOPNdu_XDU2e0F0w1dDv",
-   "cat": "beauty",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShz18i7F0Z7bewP1prsY0DnubAhCVOPNdu_XDU2e0F0w1dDv/",
-   "image": "assets/pins/8f70547dbaf9/cover.webp",
-   "alt": "sleek ponytail hairstyles tutorial \u2014 guide cover",
-   "tag": "Elegant Beauty \u00b7 100",
-   "title": "sleek ponytail hairstyles tutorial",
-   "raw": "sleek ponytail hairstyles tutorial",
-   "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/8f70547dbaf9/plate.webp",
+   "plate": "assets/pins/c19a665cefe9/plate.webp",
    "items": [
     [
-     59,
-     42,
-     192,
-     78
+     634,
+     462,
+     710,
+     516
     ]
    ],
    "source": "auto"
   },
   {
-   "id": "e1_AfqPShydpDgtp5ykDEACH8Uk9HzS2MT35UI57w2lJD80kncCmTaH",
+   "id": "e1_AfqPShzkoQy9wEJmLQUvfEhMAMvd0JlLScVF4a4pHsKmcvqQukzG",
    "cat": "fashion",
-   "href": "https://www.pinterest.com/pin/e1_AfqPShydpDgtp5ykDEACH8Uk9HzS2MT35UI57w2lJD80kncCmTaH/",
-   "image": "assets/pins/ce29e78bc950/cover.webp",
-   "alt": "outfit ideas glasses women \u2014 guide cover",
-   "tag": "Elegant Fashion \u00b7 115",
-   "title": "outfit ideas glasses women",
-   "raw": "outfit ideas glasses women",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzkoQy9wEJmLQUvfEhMAMvd0JlLScVF4a4pHsKmcvqQukzG/",
+   "image": "assets/pins/687d6f16a184/cover.webp",
+   "alt": "Hotel Room Hacks, Summer Stay Checklist, Travel Comfort and Better\u2026 \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 116",
+   "title": "Hotel Room Hacks, Summer Stay Checklist, Travel Comfort and Better\u2026",
+   "raw": "Hotel room hacks, summer stay checklist, travel comfort and better hotel stay tips.",
    "meta_html": "Tap to open the full guide on Pinterest.",
-   "plate": "assets/pins/ce29e78bc950/plate.webp",
+   "plate": "assets/pins/687d6f16a184/plate.webp",
    "items": [
     {
      "r": [
-      0,
-      478,
-      244,
-      804
+      99,
+      280,
+      484,
+      591
      ],
-     "src": "assets/pins/ce29e78bc950/cut0.webp",
-     "ox": -821,
-     "oy": -201,
-     "rot": -0.13,
-     "s": 1.42,
+     "src": "assets/pins/687d6f16a184/cut0.webp",
+     "ox": -496,
+     "oy": -454,
+     "rot": 0.31,
+     "s": 1.44,
      "delay": 0.0,
-     "k": 0.0147,
+     "k": 0.013,
      "c": 0.12,
      "sway": 0
     },
     {
      "r": [
-      231,
-      42,
-      545,
-      1136
+      0,
+      606,
+      611,
+      936
      ],
-     "src": "assets/pins/ce29e78bc950/cut1.webp",
-     "ox": 396,
-     "oy": 633,
-     "rot": 0.68,
-     "s": 1.55,
+     "src": "assets/pins/687d6f16a184/cut1.webp",
+     "ox": -327,
+     "oy": 678,
+     "rot": -0.71,
+     "s": 1.54,
+     "delay": 0.16,
+     "k": 0.0096,
+     "c": 0.12,
+     "sway": 0
+    },
+    [
+     691,
+     292,
+     760,
+     333
+    ],
+    [
+     0,
+     327,
+     145,
+     453
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShzvq8vIdp1JFVLoSa0TZ5RYknhV4H8PlkjfMzMI39TI4VlD",
+   "cat": "fashion",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShzvq8vIdp1JFVLoSa0TZ5RYknhV4H8PlkjfMzMI39TI4VlD/",
+   "image": "assets/pins/f23df70a3d3c/cover.webp",
+   "alt": "Men's Carry-on Essentials, Summer Travel Packing, Labelled Flight Bag\u2026 \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 117",
+   "title": "Men's Carry-on Essentials, Summer Travel Packing, Labelled Flight Bag\u2026",
+   "raw": "Men's carry-on essentials, summer travel packing, labelled flight bag and stress-free travel tips.",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/f23df70a3d3c/plate.webp",
+   "items": [
+    [
+     277,
+     202,
+     408,
+     274
+    ],
+    [
+     205,
+     399,
+     340,
+     433
+    ],
+    [
+     408,
+     626,
+     528,
+     655
+    ],
+    [
+     18,
+     713,
+     115,
+     745
+    ]
+   ],
+   "source": "auto"
+  },
+  {
+   "id": "e1_AfqPShwBZabliDAZgfSHYOre1tnP98r3NYFpLwIg1ju2DLNRb0Jw",
+   "cat": "fashion",
+   "href": "https://www.pinterest.com/pin/e1_AfqPShwBZabliDAZgfSHYOre1tnP98r3NYFpLwIg1ju2DLNRb0Jw/",
+   "image": "assets/pins/ea0764690746/cover.webp",
+   "alt": "Women's Shoe Pairs, January Outfit Ideas, Elegant Shoes and Wardrobe\u2026 \u2014 guide cover",
+   "tag": "Elegant Fashion \u00b7 118",
+   "title": "Women's Shoe Pairs, January Outfit Ideas, Elegant Shoes and Wardrobe\u2026",
+   "raw": "Women's shoe pairs, January outfit ideas, elegant shoes and wardrobe essentials.",
+   "meta_html": "Tap to open the full guide on Pinterest.",
+   "plate": "assets/pins/ea0764690746/plate.webp",
+   "items": [
+    {
+     "r": [
+      99,
+      655,
+      236,
+      990
+     ],
+     "src": "assets/pins/ea0764690746/cut0.webp",
+     "ox": -504,
+     "oy": 191,
+     "rot": 0.77,
+     "s": 1.32,
+     "delay": 0.0,
+     "k": 0.0161,
+     "c": 0.12,
+     "sway": 0
+    },
+    {
+     "r": [
+      182,
+      120,
+      471,
+      1105
+     ],
+     "src": "assets/pins/ea0764690746/cut1.webp",
+     "ox": -383,
+     "oy": 360,
+     "rot": 0.3,
+     "s": 1.37,
      "delay": 0.16,
      "k": 0.009,
      "c": 0.12,
      "sway": 0
-    }
+    },
+    [
+     539,
+     564,
+     614,
+     600
+    ]
    ],
    "source": "auto"
   }
