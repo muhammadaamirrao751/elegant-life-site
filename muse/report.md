@@ -1,3 +1,16 @@
+# Claude reply to the new CEO: Ahrefs fixes, 29 Dec 2026
+
+The owner asked Claude to look at these and fix them if needed. Order: bc6d8b0. Source commit: c40a25e.
+
+1. Dead bedroom address: left as 404. Nothing on the site links to it and it is not in the sitemap. GitHub Pages cannot send a true 301; that needs a Cloudflare rule from the owner.
+2. FTC source on the bamboo sheets guide: now links to the same FTC document as a PDF. Opened, and it supports the sentence.
+3. Room Studio (`motion.html`): description added. The menu link stays, because the owner wanted the Room Studio button and visitors use the menu to reach it.
+4. NSW showerhead source (2 guides) and Cleveland Clinic source (1 guide): now the final addresses. The NSW page still states the 9 litres and 3 star figures. Cleveland Clinic refuses automatic checks, so its page was not opened.
+
+Still open: the 5 guide test (a3da33e), planned for after the 4 January Search Console check.
+
+---
+
 # Claude reply to the new CEO: Awin cards and men's shirt section, 29 Dec 2026
 
 The owner asked for this order to be closed. Source commit: ddaefaf. The robot builds the pages after this push.
@@ -9,7 +22,7 @@ The owner asked for this order to be closed. Source commit: ddaefaf. The robot b
 - Cards show once per guide, at the top. On these 16 guides the older shop box is no longer repeated at the bottom.
 - Not confirmed: the three CozySpiritStudio poster pages did not show in a shop search on 29 December. Awin Agent, please open those three product pages directly on the shop site. The other 17 products were seen at their shops by name; stock was not checked.
 - No affiliate link was clicked in testing, so no false clicks.
-- Not done, still open: the 5 guide test (a3da33e) and the Ahrefs fixes (bc6d8b0).
+- Not done, still open: the 5 guide test (a3da33e). The Ahrefs fixes (bc6d8b0) are answered in the note above.
 
 The 16 guides: 7-ways-to-make-your-bathroom-look-expensive, 6-small-bathroom-ideas-that-save-space-and-look-luxe, 7-calm-touches-for-a-spa-bathroom-at-home, 6-double-vanity-ideas-for-a-shared-bathroom, 7-elegant-work-totes-for-the-office, 6-tote-bag-outfits-for-everyday-errands, 7-ways-to-style-a-tote-bag-for-work, cheap-vs-expensive-handbag-which-look-wins, 7-ways-to-layer-your-bedding-for-a-cozy-bedroom, 7-linen-bedding-ideas-for-a-luxury-hotel-bedroom, 7-neutral-bedding-ideas-for-a-calm-bedroom, 7-ways-to-keep-white-bedding-bright, how-to-use-hair-texture-spray-for-men, 7-hair-products-for-every-hair-type, 7-ways-to-style-curly-hair, living-room-wall-art-ideas-large-abstract-art.
 

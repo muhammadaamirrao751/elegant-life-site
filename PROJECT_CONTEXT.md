@@ -24,7 +24,7 @@ Default branch: `main`
 
 **Clarity: fixed 24 December.** The owner changed the Cloudflare rule. Tested live: nothing loads before Accept, Clarity sends data after Accept, nothing loads after Decline. Cloudflare's own visitor counter stays blocked on purpose.
 
-**Awin cards and men's section, 29 December (owner asked):** 20 product cards on 16 guides (`pipeline/cards.py`) and a men's black shirt section (`pipeline/menshirt.py`), commit ddaefaf. Three CozySpiritStudio poster pages still need a check at the shop. Still open from Muse: the 5 guide test and the Ahrefs fixes.
+**Awin cards and men's section, 29 December (owner asked):** 20 product cards on 16 guides (`pipeline/cards.py`) and a men's black shirt section (`pipeline/menshirt.py`), commit ddaefaf. Three CozySpiritStudio poster pages still need a check at the shop. Ahrefs fixes checked and done the same day (commit c40a25e); the dead bedroom address stays a 404 unless the owner adds a Cloudflare redirect. Still open from Muse: the 5 guide test, after the 4 January check.
 
 **NEXT CHECK: on or after Monday 4 January 2027.** The owner does not want a scheduled reminder (it uses tokens), so do this when he next opens a chat on or after that date. Read Google Search Console, 28 days, and compare with the 28 days to 21 December 2026: 4 clicks, 1,659 impressions, average position 40.8. Tell him in a few lines what moved. This check only reads numbers.
 
