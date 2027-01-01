@@ -3,7 +3,7 @@
 It only touches search information (descriptions, hidden schema, sitemap, email protection), never visible text.
 Safe to run again and again.
 """
-import datetime, glob, html, json, os, re
+import datetime, glob, hashlib, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://elegantlifeguides.com"
@@ -119,23 +119,58 @@ def fix_page(page, text):
     return text
 
 
-def fix_sitemap(live):
-    """Every public page is listed once; hidden pages are not."""
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+STATE = os.path.join(ROOT, "data", "sitemap_state.json")
+
+
+def page_fingerprint(page):
+    """Hash of a page with its date stamps removed, so a new day alone does not count as a change."""
+    try:
+        text = open(os.path.join(ROOT, page), encoding="utf-8").read()
+    except OSError:
+        return ""
+    text = re.sub(r"\d{4}-\d{2}-\d{2}|\d{1,2} (?:%s) \d{4}|(?:%s) \d{1,2}, \d{4}" % (MONTHS, MONTHS), "", text)
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+
+
+def fix_sitemap(live, page_of):
+    """Every public page is listed once; hidden pages are not.
+
+    lastmod only moves when the page itself changed (build stamped every page with today before,
+    which makes the dates useless to search engines).
+    """
     path = os.path.join(ROOT, "sitemap.xml")
     xml = open(path, encoding="utf-8").read()
     have = {m.group(1): m.group(0) for m in re.finditer(r"[ \t]*<url>\s*<loc>([^<]+)</loc>.*?</url>\n?", xml, re.S)}
+    try:
+        state = json.load(open(STATE, encoding="utf-8"))
+    except (OSError, ValueError):
+        state = {}
     today = datetime.date.today().isoformat()
-    out = ""
+    new_state, out = {}, ""
     for url in live:
         block = have.get(url) or f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{today}</lastmod>\n  </url>\n"
+        fp = page_fingerprint(page_of[url])
+        old = state.get(url)
+        if old and old.get("hash") == fp:
+            date = old["date"]
+        elif old:
+            date = today
+        else:
+            found = re.search(r"<lastmod>([^<]+)</lastmod>", block)
+            date = found.group(1) if found else today
+        block = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{date}</lastmod>", block, count=1)
+        new_state[url] = {"hash": fp, "date": date}
         out += block if block.endswith("\n") else block + "\n"
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    json.dump(new_state, open(STATE, "w", encoding="utf-8"), indent=0, sort_keys=True)
     open(path, "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + out + "</urlset>\n")
 
 
 def run():
-    live, changed = [], 0
+    live, changed, page_of = [], 0, {}
     for page in pages():
         path = os.path.join(ROOT, page)
         text = open(path, encoding="utf-8").read()
@@ -145,7 +180,8 @@ def run():
             changed += 1
         if indexable(new) and page not in ("404.html", "status.html", "dashboard.html"):
             live.append(url_of(page))
-    fix_sitemap(sorted(live, key=lambda u: (u != SITE + "/", u)))
+            page_of[url_of(page)] = page
+    fix_sitemap(sorted(live, key=lambda u: (u != SITE + "/", u)), page_of)
     print(f"seofix: {changed} pages repaired, {len(live)} pages in sitemap")
 
 
