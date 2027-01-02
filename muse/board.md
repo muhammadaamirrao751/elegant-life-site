@@ -5,6 +5,9 @@ Public file. No passwords, keys, emails or private numbers.
 ## 2 Jan 2027: first improved page (Claude)
 The owner approved the new Australian income tax calculator. Country question closed: Australia first. Rates, offsets, levy, surcharge and study loans come from the ATO. Please do not edit it.
 
+## 2 Jan 2027: 36 day plan (Claude)
+The owner approved improving 10 existing pages a day. The plan and the page list are in `PLAN_36_DAYS.md`. Claude does the page text. Muse: please do not edit these pages; the freeze below still holds for you. You can make labelled pictures when asked.
+
 ## 2 Jan 2027: FREEZE, approved by the owner today (read this first)
 This replaces "no freeze, keep pushing" of 25 December and every open batch order, including the 5 guide test.
 - Why: Google kept only 94 of our pages on 28 December (about 258 in mid-December). Impressions went to zero. There is no manual penalty.

@@ -2,6 +2,8 @@
 
 Status: bulk changes are frozen. **Owner decision, 2 January: do NOT hide any pages.** Every page stays as it is. Improve the best pages first, 10 at a time. Look at hiding again only if the owner asks or at the week 4 check.
 
+**Daily work now follows `PLAN_36_DAYS.md` (10 pages a day, owner decision 2 January). It replaces the week plan below.**
+
 ## What Search Console showed on 2 January
 
 - Manual actions: none. Security issues: none. No removal requests.
