@@ -276,6 +276,140 @@
    }
   },
   {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 29000
+   },
+   "out": {
+    "Medicare levy": "98.90"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 45000,
+    "home": "two",
+    "sp": 18000,
+    "kids": 2
+   },
+   "out": {
+    "Medicare levy": "348.60"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 40000,
+    "home": "two",
+    "sp": 7000
+   },
+   "out": {
+    "Medicare levy": "0.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 110000,
+    "cover": false
+   },
+   "out": {
+    "Medicare levy surcharge": "1,100.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 105000,
+    "cover": false
+   },
+   "out": {
+    "Medicare levy": "2,100.00",
+    "Income after tax": "80,880.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 130000,
+    "home": "two",
+    "sp": 90000,
+    "kids": 2,
+    "cover": false
+   },
+   "out": {
+    "Medicare levy surcharge": "1,300.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 110000,
+    "set": "au26",
+    "cover": false
+   },
+   "out": {
+    "Medicare levy surcharge": "1,100.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 36034,
+    "senior": true
+   },
+   "out": {
+    "Income tax": "0.00",
+    "Medicare levy": "0.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 40000,
+    "senior": true
+   },
+   "out": {
+    "Seniors offset used": "1,734.25",
+    "Income tax": "960.75"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 137064,
+    "help": true
+   },
+   "out": {
+    "Study loan repayment": "10,276.99"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 39847,
+    "home": "two",
+    "sp": 20000,
+    "senior": true
+   },
+   "out": {
+    "Seniors offset used": "602.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 39847,
+    "home": "two",
+    "sp": 50000,
+    "senior": true
+   },
+   "out": {
+    "Low income tax offset used": "582.65",
+    "Income tax": "2,664.40"
+   }
+  },
+  {
    "slug": "compound-interest-calculator",
    "in": {
     "p": 1000,

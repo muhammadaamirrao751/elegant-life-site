@@ -358,8 +358,28 @@
     "Yes"
    ],
    [
-    "I have a HELP or other study loan (Australia)",
+    "I have a HELP or other study loan",
     "No"
+   ],
+   [
+    "I have private hospital cover all year",
+    "Yes"
+   ],
+   [
+    "I qualify for the seniors and pensioners tax offset",
+    "No"
+   ],
+   [
+    "Household",
+    "Single, no children"
+   ],
+   [
+    "Partner's taxable income (couples)",
+    "0"
+   ],
+   [
+    "Dependent children",
+    "0"
    ],
    [
     "Your own brackets: starts at, rate %",
