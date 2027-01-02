@@ -140,23 +140,273 @@
    "slug": "income-tax-calculator",
    "in": {
     "inc": 70000,
-    "br": "0 0\n20000 15\n50000 30"
+    "br": "0 0\n20000 15\n50000 30",
+    "set": "own"
    },
    "out": {
-    "Tax": "10,500.00",
     "Income after tax": "59,500.00",
-    "Average rate": "15%"
+    "Average rate": "15%",
+    "Income tax": "10,500.00"
    }
   },
   {
    "slug": "income-tax-calculator",
    "in": {
     "inc": 0,
-    "br": "0 0\n20000 15"
+    "br": "0 0\n20000 15",
+    "set": "own"
    },
    "out": {
-    "Tax": "0.00",
-    "Average rate": "0%"
+    "Average rate": "0%",
+    "Income tax": "0.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 135000,
+    "set": "au27"
+   },
+   "out": {
+    "Income tax": "31,020.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 190000,
+    "set": "au27"
+   },
+   "out": {
+    "Income tax": "51,370.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 135000,
+    "set": "au26"
+   },
+   "out": {
+    "Income tax": "31,288.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 190000,
+    "set": "au26"
+   },
+   "out": {
+    "Income tax": "51,638.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 45000
+   },
+   "out": {
+    "Income tax": "3,695.00",
+    "Low income tax offset used": "325.00",
+    "Medicare levy": "900.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 22866
+   },
+   "out": {
+    "Income tax": "0.00",
+    "Medicare levy": "0.00",
+    "Income after tax": "22,866.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 30000
+   },
+   "out": {
+    "Income tax": "1,070.00",
+    "Low income tax offset used": "700.00",
+    "Medicare levy": "198.90"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 70000
+   },
+   "out": {
+    "Income tax": "11,520.00",
+    "Medicare levy": "1,400.00",
+    "Income after tax": "57,080.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 86380,
+    "help": true
+   },
+   "out": {
+    "Study loan repayment": "2,527.80"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 150000,
+    "help": true
+   },
+   "out": {
+    "Study loan repayment": "12,476.11"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 200000,
+    "help": true
+   },
+   "out": {
+    "Study loan repayment": "20,000.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 29000
+   },
+   "out": {
+    "Medicare levy": "98.90"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 45000,
+    "home": "two",
+    "sp": 18000,
+    "kids": 2
+   },
+   "out": {
+    "Medicare levy": "348.60"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 40000,
+    "home": "two",
+    "sp": 7000
+   },
+   "out": {
+    "Medicare levy": "0.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 110000,
+    "cover": false
+   },
+   "out": {
+    "Medicare levy surcharge": "1,100.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 105000,
+    "cover": false
+   },
+   "out": {
+    "Medicare levy": "2,100.00",
+    "Income after tax": "80,880.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 130000,
+    "home": "two",
+    "sp": 90000,
+    "kids": 2,
+    "cover": false
+   },
+   "out": {
+    "Medicare levy surcharge": "1,300.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 110000,
+    "set": "au26",
+    "cover": false
+   },
+   "out": {
+    "Medicare levy surcharge": "1,100.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 36034,
+    "senior": true
+   },
+   "out": {
+    "Income tax": "0.00",
+    "Medicare levy": "0.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 40000,
+    "senior": true
+   },
+   "out": {
+    "Seniors offset used": "1,734.25",
+    "Income tax": "960.75"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 137064,
+    "help": true
+   },
+   "out": {
+    "Study loan repayment": "10,276.99"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 39847,
+    "home": "two",
+    "sp": 20000,
+    "senior": true
+   },
+   "out": {
+    "Seniors offset used": "602.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 39847,
+    "home": "two",
+    "sp": 50000,
+    "senior": true
+   },
+   "out": {
+    "Low income tax offset used": "582.65",
+    "Income tax": "2,664.40"
    }
   },
   {
@@ -2291,7 +2541,8 @@
   {
    "slug": "income-tax-calculator",
    "in": {
-    "br": "hello world"
+    "br": "hello world",
+    "set": "own"
    }
   },
   {

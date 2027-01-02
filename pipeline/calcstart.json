@@ -229,19 +229,27 @@
  ],
  "income-tax-calculator": [
   [
-   "Tax",
-   "10,500.00"
+   "Income after tax",
+   "57,080.00"
   ],
   [
-   "Income after tax",
-   "59,500.00"
+   "Income tax",
+   "11,520.00"
+  ],
+  [
+   "Medicare levy",
+   "1,400.00"
+  ],
+  [
+   "After tax, each fortnight",
+   "2,195.38"
   ],
   [
    "Average rate",
-   "15%"
+   "18.46%"
   ],
   [
-   "Top rate reached",
+   "Top tax rate reached",
    "30%"
   ]
  ],
