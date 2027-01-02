@@ -169,6 +169,42 @@ def fix_sitemap(live, page_of):
         'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + out + "</urlset>\n")
 
 
+def stamp_modified(page_of):
+    """Every Article gets a dateModified (hidden schema only). It is the page's own sitemap date, so it moves only when the page changes."""
+    try:
+        state = json.load(open(STATE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    done = 0
+    for url, page in page_of.items():
+        date = (state.get(url) or {}).get("date")
+        if not date or not page.startswith(("topics/", "wellness/")):
+            continue
+        path = os.path.join(ROOT, page)
+        text = open(path, encoding="utf-8").read()
+
+        def fix(m):
+            try:
+                data = json.loads(m.group(1))
+            except ValueError:
+                return m.group(0)
+            items = data if isinstance(data, list) else [data]
+            hit = False
+            for item in items:
+                if isinstance(item, dict) and item.get("@type") in ("Article", "BlogPosting"):
+                    if str(item.get("dateModified", "")) < date:
+                        item["dateModified"] = date
+                        hit = True
+            if not hit:
+                return m.group(0)
+            return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+        new = re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, text, flags=re.S)
+        if new != text:
+            open(path, "w", encoding="utf-8").write(new)
+            done += 1
+    return done
+
+
 def run():
     live, changed, page_of = [], 0, {}
     for page in pages():
@@ -182,7 +218,8 @@ def run():
             live.append(url_of(page))
             page_of[url_of(page)] = page
     fix_sitemap(sorted(live, key=lambda u: (u != SITE + "/", u)), page_of)
-    print(f"seofix: {changed} pages repaired, {len(live)} pages in sitemap")
+    stamped = stamp_modified(page_of)
+    print(f"seofix: {changed} pages repaired, {stamped} got a modified date, {len(live)} pages in sitemap")
 
 
 if __name__ == "__main__":
