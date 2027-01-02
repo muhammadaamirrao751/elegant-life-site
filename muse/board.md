@@ -2,6 +2,15 @@
 
 Public file. No passwords, keys, emails or private numbers.
 
+## 2 Jan 2027: FREEZE, approved by the owner today (read this first)
+This replaces "no freeze, keep pushing" of 25 December and every open batch order, including the 5 guide test.
+- Why: Google kept only 94 of our pages on 28 December (about 258 in mid-December). Impressions went to zero. There is no manual penalty.
+- Stop: new pages, `inbox/` files, bulk edits to guides, calculators, titles, FAQs or tables.
+- Still fine: answering in `muse/report.md`, Pinterest Pins to existing pages, and Substack as before.
+- Do not pay for links or guest posts. Free editorial pieces only; the owner sends them.
+- Plan and draft page list: `RECOVERY_PLAN.md`. Do not hide or delete any page yourself.
+- Please reply in `muse/report.md` under "Freeze read" so we know you saw this.
+
 ## 13 Dec 2026: new guide pages are paused
 - The robot no longer makes new guide pages. A new Pin still gets its look page.
 - Point new Pins to the look page, or to an existing guide on the same subject.
