@@ -16,6 +16,44 @@ Changing 10 pages a day is safe only if each page really gets better. Adding wor
 4. Never copy text. Read the source, write the finding in our own words and link it.
 5. Never invent a source, a number, a test or an experience.
 
+## How one page is built
+
+Checked on 2 January 2027 against Google's own guidance and against rival pages. Use this order for every page.
+
+**Guide page**
+
+1. **Search title and description:** the main words people type, in a natural sentence.
+2. **Heading, author name and real update date.**
+3. **Quick answer:** two to four sentences that solve the question on their own.
+4. **Main picture** (labelled if made with AI) and a short list of what is inside.
+5. **The steps or choices.** This is what most people came for.
+6. **What the research says:** questions as headings, finding in our own words, size and limits of the study, link beside the sentence.
+7. **One table of our own** that helps the reader decide.
+8. **Practical details:** sizes, care, common problems.
+9. **Common questions:** real questions from Search Console, short answers, no repeats.
+10. **References:** paper or organisation, year, link. Only sources we opened. Say so if only the summary was read.
+11. **Read next:** two or three closely related pages.
+
+**Calculator page**
+
+1. Title, then the quick answer with one example.
+2. **The calculator itself, near the top.** Nothing long goes above it.
+3. The answer with its working.
+4. How it works, in plain words.
+5. Table of common answers.
+6. Help with real situations (for example cash rounding, exam hurdles, fan ovens).
+7. Worked example, then common mistakes.
+8. Common questions.
+9. Sources: official body, university or standard.
+10. Related calculators.
+
+**Limits**
+
+- References support original work. They do not replace it. A page that only sums up other pages is not good enough.
+- There is no target word count. Remove a part if it does not help that page. Pages must not all read the same.
+- Health, money and safety pages need the strongest sources.
+- No rank is promised. Check the results table every 7 days.
+
 ## How to do one page
 
 1. **Read our page.** Mark each claim: proven, needs a source, or filler.
