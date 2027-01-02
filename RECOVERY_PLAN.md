@@ -1,6 +1,6 @@
 # Google recovery plan (2 January 2027)
 
-Status: bulk changes are frozen. The keep and hide list is a DRAFT. Nothing is hidden until the owner approves it.
+Status: bulk changes are frozen. **Owner decision, 2 January: do NOT hide any pages.** Every page stays as it is. Improve the best pages first, 10 at a time. Look at hiding again only if the owner asks or at the week 4 check.
 
 ## What Search Console showed on 2 January
 
@@ -14,14 +14,20 @@ Status: bulk changes are frozen. The keep and hide list is a DRAFT. Nothing is h
 
 Dates are our work dates. Google decides when pages come back, so no result is promised.
 
-- **Week 1 (from 3 January):** freeze. Owner approves the list. Hide the other pages from Google (noindex, still open to visitors). Sitemap shows only kept pages. Ask Google to recheck the top 10.
-- **Week 2:** improve pages 1 to 10 with the owner's own photos, real experience and checked facts.
+- **Week 1 (from 3 January):** freeze. Review and start improving pages 1 to 10. No pages hidden.
+- **Week 2:** finish pages 1 to 10 with the owner's own photos, real experience and checked facts. Ask Google to recheck them.
 - **Week 3:** improve pages 11 to 20. One free guest article.
-- **Week 4:** improve pages 21 to 30. Compare indexed pages and impressions with 2 January.
+- **Week 4:** improve pages 21 to 30. Compare indexed pages and impressions with 2 January, then decide again about the weak pages.
 - **Week 5:** improve pages 31 to 40. One free guest article.
-- **Week 6:** review. Bring back a hidden page only after it has been improved.
+- **Week 6:** review and choose the next pages.
 
-## Keep (40 pages)
+## First look at pages 1 to 10
+
+- Income tax calculator: starts with made-up brackets that belong to no country. Needs real, sourced brackets. Waiting for the owner to choose the country.
+- The other six calculators: test every result again before changing any text.
+- Hotel bed, airport outfits, white or black shirt: useful text, but no real photos or first-hand notes from the owner.
+
+## Improve first (40 pages, in order)
 
 | # | Page | Impressions, 4 to 30 Dec | Average position |
 |---|---|---|---|
@@ -70,7 +76,7 @@ Chosen for a good Google position with real impressions, and for fit with the si
 
 Also kept: 12 basic pages (home, guides list, calculators list, about, contact, legal and similar).
 
-## Hide from Google, do not delete (311 pages)
+## Leave as they are for now (311 pages, not hidden)
 
 - https://elegantlifeguides.com/calculators/ad-metrics-calculator.html
 - https://elegantlifeguides.com/calculators/age-calculator.html
