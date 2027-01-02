@@ -23,7 +23,7 @@ Dates are our work dates. Google decides when pages come back, so no result is p
 
 ## First look at pages 1 to 10
 
-- Income tax calculator: starts with made-up brackets that belong to no country. Needs real, sourced brackets. Waiting for the owner to choose the country.
+- Income tax calculator: DONE 2 January. Real Australian rates, offsets, Medicare levy, surcharge and study loans, with ATO links. Recheck every 1 July and when the ATO publishes the 2026-27 levy limits.
 - The other six calculators: test every result again before changing any text.
 - Hotel bed, airport outfits, white or black shirt: useful text, but no real photos or first-hand notes from the owner.
 
