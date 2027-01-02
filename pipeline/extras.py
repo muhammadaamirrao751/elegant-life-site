@@ -382,11 +382,15 @@ def faq(slug):
     return EXTRA.get(slug, {}).get("faq", [])
 
 
+import research
+research.guides(EXTRA)  # pages improved with sources read for them; wins over every older batch
+
+
 def block(slug, by):
     x = EXTRA.get(slug)
     if not x:
         return ""
-    out = "".join(f"<h2>{html.escape(h)}</h2>" + "".join(f"<p>{html.escape(p)}</p>" for p in ps) for h, ps in x["sections"])
+    out = x.get("top", "") + "".join(f"<h2>{html.escape(h)}</h2>" + "".join(f"<p>{html.escape(p)}</p>" for p in ps) for h, ps in x["sections"])
     out += x.get("html", "")
     if "table" in x:
         head, rows = x["table"]

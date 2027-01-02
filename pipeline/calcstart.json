@@ -987,6 +987,14 @@
   [
    "Decimal",
    "0.833333"
+  ],
+  [
+   "Percentage",
+   "83.3333%"
+  ],
+  [
+   "Working",
+   "3/6 + 2/6 = 5/6"
   ]
  ],
  "percentage-calculator": [
@@ -1175,6 +1183,14 @@
   [
    "Perimeter",
    "12"
+  ],
+  [
+   "Angles",
+   "90°, 36.87° and 53.13°"
+  ],
+  [
+   "Working",
+   "3² + 4² = 25, and its square root is 5"
   ]
  ],
  "quadratic-formula-calculator": [
@@ -1387,6 +1403,10 @@
   [
    "Hex",
    "D"
+  ],
+  [
+   "Padded to 8 bits",
+   "00001101"
   ]
  ],
  "hex-calculator": [
@@ -1581,6 +1601,18 @@
   [
    "Needed on the remaining 50%",
    "77.8%"
+  ],
+  [
+   "Can you still get there?",
+   "Yes"
+  ],
+  [
+   "Highest final mark possible",
+   "91.1%"
+  ],
+  [
+   "Final mark if you score 0 from here",
+   "41.1%"
   ]
  ],
  "subnet-calculator": [
@@ -1813,6 +1845,14 @@
   [
    "Fan oven (about)",
    "160 °C"
+  ],
+  [
+   "Fan dial, nearest 10",
+   "160 °C"
+  ],
+  [
+   "Convection in Fahrenheit (about)",
+   "331 °F"
   ],
   [
    "Gas mark (nearest)",

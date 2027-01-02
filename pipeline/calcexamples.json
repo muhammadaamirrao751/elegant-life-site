@@ -2084,6 +2084,10 @@
  "fraction-calculator": {
   "ins": [
    [
+    "First: whole number (0 if none)",
+    "0"
+   ],
+   [
     "First: top",
     "1"
    ],
@@ -2094,6 +2098,10 @@
    [
     "Do",
     "Add"
+   ],
+   [
+    "Second: whole number (0 if none)",
+    "0"
    ],
    [
     "Second: top",
@@ -2116,6 +2124,14 @@
    [
     "Decimal",
     "0.833333"
+   ],
+   [
+    "Percentage",
+    "83.3333%"
+   ],
+   [
+    "Working",
+    "3/6 + 2/6 = 5/6"
    ]
   ]
  },
@@ -2380,6 +2396,10 @@
    [
     "Places, figures or multiple",
     "2"
+   ],
+   [
+    "If it is exactly halfway",
+    "Round up (school rule)"
    ]
   ],
   "outs": [
@@ -2450,6 +2470,14 @@
    [
     "Perimeter",
     "12"
+   ],
+   [
+    "Angles",
+    "90°, 36.87° and 53.13°"
+   ],
+   [
+    "Working",
+    "3² + 4² = 25, and its square root is 5"
    ]
   ]
  },
@@ -2838,6 +2866,10 @@
    [
     "Hex",
     "D"
+   ],
+   [
+    "Padded to 8 bits",
+    "00001101"
    ]
   ]
  },
@@ -3256,7 +3288,7 @@
  "grade-calculator": {
   "ins": [
    [
-    "One task per line: score %, weight %",
+    "One task per line: score (78 or 15/20), weight %",
     "78 20 / 85 30"
    ],
    [
@@ -3276,6 +3308,18 @@
    [
     "Needed on the remaining 50%",
     "77.8%"
+   ],
+   [
+    "Can you still get there?",
+    "Yes"
+   ],
+   [
+    "Highest final mark possible",
+    "91.1%"
+   ],
+   [
+    "Final mark if you score 0 from here",
+    "41.1%"
    ]
   ]
  },
@@ -3716,7 +3760,7 @@
  "oven-temperature-converter": {
   "ins": [
    [
-    "Temperature",
+    "Temperature or gas mark",
     "180"
    ],
    [
@@ -3736,6 +3780,14 @@
    [
     "Fan oven (about)",
     "160 °C"
+   ],
+   [
+    "Fan dial, nearest 10",
+    "160 °C"
+   ],
+   [
+    "Convection in Fahrenheit (about)",
+    "331 °F"
    ],
    [
     "Gas mark (nearest)",

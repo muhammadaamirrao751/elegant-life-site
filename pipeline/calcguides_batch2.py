@@ -160,7 +160,7 @@ g("oven-temperature-converter", "Oven Temperature Converter: F to C, Fan Oven, G
   ["oven temperature converter", "180 c to f", "fan oven conversion", "gas mark to celsius", "fahrenheit to celsius oven", "oven conversion chart"],
   ["Recipes use different temperature scales, and fan ovens cook hotter than conventional ones.",
    "Enter one setting and see the rest."],
-  ["Enter the <strong>temperature</strong>.", "Say what it is: conventional, Fahrenheit or fan.", "Read the other settings."],
+  ["Enter the <strong>temperature</strong>.", "Say what it is: Celsius, Fahrenheit, fan forced, convection or a gas mark.", "Read the other settings."],
   ["The fan figure is a 20 degree rule of thumb. Ovens vary, so an oven thermometer is worth having.",
    "Gas marks are rounded to the nearest whole number."],
   ["Using a fan temperature in a conventional oven.", "Opening the door often.", "Trusting the dial without checking."],

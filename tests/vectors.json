@@ -872,7 +872,7 @@
     "spare": 0
    },
    "out": {
-    "Concrete needed": "0.6 m³",
+    "Concrete needed": "0.6 m\u00b3",
     "Premix bags": "60"
    }
   },
@@ -1095,7 +1095,7 @@
    },
    "out": {
     "Bags to buy": "24",
-    "Volume": "0.6 m³"
+    "Volume": "0.6 m\u00b3"
    }
   },
   {
@@ -1274,7 +1274,7 @@
     "y": 2
    },
    "out": {
-    "Resistance": "6 Ω",
+    "Resistance": "6 \u03a9",
     "Power": "24 W"
    }
   },
@@ -1491,7 +1491,7 @@
    },
    "out": {
     "Fahrenheit": "356",
-    "Fan oven (about)": "160 °C",
+    "Fan oven (about)": "160 \u00b0C",
     "Gas mark (nearest)": "4"
    }
   },
@@ -1628,7 +1628,7 @@
     "waste": 0
    },
    "out": {
-    "Roof area": "113.14 m²"
+    "Roof area": "113.14 m\u00b2"
    }
   },
   {
@@ -1640,7 +1640,7 @@
     "price": 12
    },
    "out": {
-    "Turf to order": "55 m²",
+    "Turf to order": "55 m\u00b2",
     "Cost": "660.00"
    }
   },
@@ -1665,8 +1665,8 @@
    },
    "out": {
     "Hypotenuse": "5",
-    "Angle A": "36.87°",
-    "Angle B": "53.13°"
+    "Angle A": "36.87\u00b0",
+    "Angle B": "53.13\u00b0"
    }
   },
   {
@@ -1745,7 +1745,7 @@
     "x": "0.00045"
    },
    "out": {
-    "Scientific notation": "4.5 × 10^-4",
+    "Scientific notation": "4.5 \u00d7 10^-4",
     "E notation": "4.5e-4"
    }
   },
@@ -1755,7 +1755,7 @@
     "x": 360
    },
    "out": {
-    "Prime factors": "2^3 × 3^2 × 5"
+    "Prime factors": "2^3 \u00d7 3^2 \u00d7 5"
    }
   },
   {
@@ -2074,7 +2074,7 @@
     "Cost per 1,000 views (CPM)": "5.00",
     "Cost per click (CPC)": "0.50",
     "Click rate (CTR)": "1%",
-    "Return on ad spend": "4×"
+    "Return on ad spend": "4\u00d7"
    }
   },
   {
@@ -2176,7 +2176,7 @@
     "from": "ha"
    },
    "out": {
-    "Square metres (m²)": "10,000"
+    "Square metres (m\u00b2)": "10,000"
    }
   },
   {
@@ -2269,8 +2269,8 @@
     "v": 0.004
    },
    "out": {
-    "Density": "2,500 kg/m³",
-    "Grams per cm³": "2.5"
+    "Density": "2,500 kg/m\u00b3",
+    "Grams per cm\u00b3": "2.5"
    }
   },
   {
@@ -2282,7 +2282,7 @@
     "tol": "5"
    },
    "out": {
-    "Resistance": "1 kΩ ±5%"
+    "Resistance": "1 k\u03a9 \u00b15%"
    }
   },
   {
@@ -2375,7 +2375,7 @@
     "c2": ""
    },
    "out": {
-    "Area in km²": "7,741,220",
+    "Area in km\u00b2": "7,741,220",
     "Compared with Australia": "1 times"
    }
   },
@@ -2387,7 +2387,7 @@
     "unit": "km"
    },
    "out": {
-    "People per km²": "2,000"
+    "People per km\u00b2": "2,000"
    }
   },
   {
@@ -2409,6 +2409,276 @@
    },
    "out": {
     "Days to go": "86"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 1.005,
+    "how": "dp",
+    "k": 2,
+    "tie": "up"
+   },
+   "out": {
+    "Rounded": "1.01"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 2.5,
+    "how": "dp",
+    "k": 0,
+    "tie": "even"
+   },
+   "out": {
+    "Rounded": "2"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 3.5,
+    "how": "dp",
+    "k": 0,
+    "tie": "even"
+   },
+   "out": {
+    "Rounded": "4"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 6.9749505,
+    "how": "sf",
+    "k": 7,
+    "tie": "even"
+   },
+   "out": {
+    "Rounded": "6.97495"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 6.9749515,
+    "how": "sf",
+    "k": 7,
+    "tie": "even"
+   },
+   "out": {
+    "Rounded": "6.974952"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 6.9749515,
+    "how": "sf",
+    "k": 3,
+    "tie": "up"
+   },
+   "out": {
+    "Rounded": "6.97"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 1e-07,
+    "how": "dp",
+    "k": 2,
+    "tie": "up"
+   },
+   "out": {
+    "Rounded": "0.00"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 12.33,
+    "how": "near",
+    "k": 0.05,
+    "tie": "up"
+   },
+   "out": {
+    "Rounded": "12.35"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 99.995,
+    "how": "dp",
+    "k": 2,
+    "tie": "up"
+   },
+   "out": {
+    "Rounded": "100.00"
+   }
+  },
+  {
+   "slug": "rounding-calculator",
+   "in": {
+    "x": 123456,
+    "how": "sf",
+    "k": 2,
+    "tie": "up"
+   },
+   "out": {
+    "Rounded": "120000"
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "w1": 1,
+    "a": 1,
+    "b": 2,
+    "op": "+",
+    "w2": 2,
+    "c": 3,
+    "d": 4
+   },
+   "out": {
+    "Answer": "17/4",
+    "Mixed number": "4 1/4"
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "w1": -1,
+    "a": 1,
+    "b": 2,
+    "op": "+",
+    "w2": 0,
+    "c": 1,
+    "d": 2
+   },
+   "out": {
+    "Answer": "-1"
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "w1": 0,
+    "a": 1,
+    "b": 2,
+    "op": "-",
+    "w2": 0,
+    "c": 1,
+    "d": 2
+   },
+   "out": {
+    "Answer": "0"
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "w1": 0,
+    "a": 3,
+    "b": 4,
+    "op": "/",
+    "w2": 0,
+    "c": -3,
+    "d": 8
+   },
+   "out": {
+    "Answer": "-2"
+   }
+  },
+  {
+   "slug": "grade-calculator",
+   "in": {
+    "x": "15/20 40",
+    "goal": 50
+   },
+   "out": {
+    "Mark so far": "75%",
+    "Needed on the remaining 60%": "33.33%",
+    "Highest final mark possible": "90%"
+   }
+  },
+  {
+   "slug": "grade-calculator",
+   "in": {
+    "x": "40 80",
+    "goal": 60
+   },
+   "out": {
+    "Can you still get there?": "No, not with the weight that is left"
+   }
+  },
+  {
+   "slug": "oven-temperature-converter",
+   "in": {
+    "x": 400,
+    "from": "f"
+   },
+   "out": {
+    "Fan oven (about)": "184 \u00b0C",
+    "Fan dial, nearest 10": "180 \u00b0C"
+   }
+  },
+  {
+   "slug": "oven-temperature-converter",
+   "in": {
+    "x": 4,
+    "from": "gas"
+   },
+   "out": {
+    "Fahrenheit": "350",
+    "Gas mark (nearest)": "4"
+   }
+  },
+  {
+   "slug": "oven-temperature-converter",
+   "in": {
+    "x": 325,
+    "from": "ff"
+   },
+   "out": {
+    "Fahrenheit": "350",
+    "Convection in Fahrenheit (about)": "325 \u00b0F"
+   }
+  },
+  {
+   "slug": "binary-calculator",
+   "in": {
+    "x": "11",
+    "op": "-",
+    "y": "1010"
+   },
+   "out": {
+    "Binary": "-111",
+    "Two's complement (8 bits)": "11111001"
+   }
+  },
+  {
+   "slug": "binary-calculator",
+   "in": {
+    "x": "11111111",
+    "op": "+",
+    "y": "1"
+   },
+   "out": {
+    "Padded to 16 bits": "0000000100000000"
+   }
+  },
+  {
+   "slug": "pythagorean-theorem-calculator",
+   "in": {
+    "find": "c",
+    "x": 3,
+    "y": 4
+   },
+   "out": {
+    "Angles": "90\u00b0, 36.87\u00b0 and 53.13\u00b0"
    }
   }
  ],
@@ -3282,6 +3552,16 @@
    "in": {
     "c": "Narnia",
     "c2": ""
+   }
+  },
+  {
+   "slug": "fraction-calculator",
+   "in": {
+    "a": 1,
+    "b": 2,
+    "op": "/",
+    "c": 0,
+    "d": 3
    }
   }
  ]

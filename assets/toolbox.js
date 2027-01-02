@@ -127,6 +127,13 @@ function baseMath(v, base, ok, name, help) {
   var rows = [[name, sign + m.toString(base).toUpperCase()], ['Decimal', r.toString()]];
   rows.push(base === 2 ? ['Hex', sign + m.toString(16).toUpperCase()] : ['Binary', sign + m.toString(2)]);
   if (v.op === '/') rows.push(['Remainder (decimal)', (a % b).toString()]);
+  if (base === 2) {
+    var one = BigInt(1), bits = 8;
+    while (bits < 256 && (r < zero ? m > (one << BigInt(bits - 1)) : m >= (one << BigInt(bits)))) bits *= 2;
+    var full = (r < zero ? (one << BigInt(bits)) - m : m).toString(2);
+    while (full.length < bits) full = '0' + full;
+    rows.push([r < zero ? "Two's complement (" + bits + ' bits)' : 'Padded to ' + bits + ' bits', full]);
+  }
   return rows;
 }
 

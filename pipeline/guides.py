@@ -59,6 +59,7 @@ def question(head):
     if m: return f"What are the {'' if NOT_BEST.search(m.group(1)) else 'best '}{m.group(1)}?"
     return h + "?"
 
+import research
 from priority import META, TITLES
 from detail import DETAIL
 
@@ -121,6 +122,8 @@ def quick_answer(g):
     It must make sense on its own, because search engines and AI assistants quote it alone.
     The same words go in the FAQ data, so the data always matches the page. Nothing is added
     that the guide does not say."""
+    if g["slug"] in research.GUIDES:
+        return research.GUIDES[g["slug"]]["quick"]
     head = re.split(r"\s+[\u2014\u2013-]\s+", g["head"].rstrip("?."))[0]
     rule = (g["rule"] or "").strip().rstrip(".")
     rule = rule[:1].upper() + rule[1:] + "." if rule else ""
@@ -571,9 +574,10 @@ def write_all(guides, site, pinterest):
         if g["slug"] in TITLES: g["title"] = TITLES[g["slug"]]  # guides that competed for the same search
         url = f"{SITE}/guides/{g['slug']}.html"; img = f"{SITE}/{g['image']}"
         q = question(g["head"]); cat = CAT_LABEL.get(g["cat"], g["cat"].title())
-        upd = g.get("updated") or g["added"]
+        better = research.GUIDES.get(g["slug"], {})
+        upd = max(g.get("updated") or g["added"], better.get("updated", ""))
         upd_long = datetime.date.fromisoformat(upd).strftime("%-d %B %Y")
-        meta_title, desc = META.get(g["slug"]) or meta_for(g)
+        meta_title, desc = better.get("meta") or META.get(g["slug"]) or meta_for(g)
         # the next 9 in the same category (wrapping round), so every guide gets links from 9 others
         same = [r for r in guides if r["cat"] == g["cat"]]
         k = next(n for n, r in enumerate(same) if r is g)

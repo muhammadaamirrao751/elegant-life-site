@@ -85,7 +85,7 @@ MORE["fraction-calculator"] = (
          "Divide the top and bottom by the largest number that goes into both. For 18/24 that number is 6, giving 3/4. If you cannot see it, divide by small numbers such as 2, 3 and 5 until nothing more works.")
     + _h("Mixed numbers and improper fractions",
          "An improper fraction has a top number at least as large as the bottom, such as 11/4. Divide 11 by 4: it goes 2 times with 3 left over, so 11/4 is 2 3/4. To go back, multiply the whole number by the bottom and add the top: 2 times 4 plus 3 is 11.",
-         "The calculator works with two fractions at a time. Change a mixed number to an improper fraction before you type it.")
+         "The calculator does this step for you when you fill in the whole number boxes.")
     + _h("Which fraction is bigger?",
          "Give both the same bottom number. To compare 5/8 and 2/3, use 24: 5/8 is 15/24 and 2/3 is 16/24, so 2/3 is slightly bigger. Turning both into decimals, 0.625 and 0.667, gives the same answer.")
     + "<h2>Fractions in the kitchen</h2>"

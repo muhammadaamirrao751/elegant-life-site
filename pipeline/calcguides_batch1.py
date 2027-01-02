@@ -90,7 +90,7 @@ g("pythagorean-theorem-calculator", "Pythagorean Theorem Calculator | Elegant Li
   ["pythagorean theorem calculator", "hypotenuse calculator", "right triangle side calculator", "find missing side of a right triangle", "a2 b2 c2 calculator", "diagonal of a rectangle"],
   ["The Pythagorean theorem links the three sides of a right triangle: the two shorter sides squared add up to the longest side squared.",
    "Builders use it to check a corner is square, and it gives the diagonal of a screen, a room or a rectangle."],
-  ["Choose whether to find the <strong>hypotenuse</strong> or a <strong>leg</strong>.", "Enter the two sides you know.", "Read the missing side, the area and the perimeter."],
+  ["Choose whether to find the <strong>hypotenuse</strong> or a <strong>leg</strong>.", "Enter the two sides you know.", "Read the missing side, the angles, the area and the perimeter."],
   ["The hypotenuse is opposite the right angle and is always the longest side. When finding a leg, enter the hypotenuse first.",
    "A 3, 4, 5 triangle is a quick way to set out a right angle on site."],
   ["Using it for a triangle with no right angle.", "Entering the hypotenuse as a leg.", "Mixing units between sides."],

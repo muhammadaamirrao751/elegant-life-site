@@ -32,7 +32,8 @@ Changing 10 pages a day is safe only if each page really gets better. Adding wor
 8. **Cut filler** and repeated sentences. Shorter is fine.
 9. **Pictures:** Muse or Flow pictures are allowed and must be labelled as AI illustrations. Use the owner's real photos when he has them.
 10. **Check:** numbers against the source, links open, calculator tests pass, page looks right on a phone.
-11. **Log it** in the table at the end.
+11. **Keywords:** use the words people really search inside normal sentences, headings and questions. Use the correct technical term once it is explained. Never repeat a phrase just to fit it in. Work on one page at a time.
+12. **Log it** in the table at the end.
 
 ## Checks along the way
 
@@ -624,3 +625,13 @@ Basic pages: home, guides list, calculators list, about, contact, editorial poli
 |---|---|---|---|---|
 | 2 Jan 2027 | Income tax calculator | Real Australian rates, offsets, levy, surcharge, study loans | Australian Taxation Office | Live |
 | 2 Jan 2027 | Hotel bed guide | One labelled picture | Owner's Pinterest | Live, full research still to do on day 1 |
+| 2 Jan 2027 | Hotel bed guide | What hotels use, fabric study table, crease and hot wash advice | Journal of Sleep Research review, National Asthma Council, Tom's Guide | Day 1 done |
+| 2 Jan 2027 | Airport outfits | Security clothing table, compression sock evidence | Home Affairs, Cochrane | Day 1 done |
+| 2 Jan 2027 | White shirt vs black shirt | Heat and sun findings, choice by situation | Building and Environment 2026, Nature 1980, Cancer Council | Day 1 done |
+| 2 Jan 2027 | Hair products | Guide by hair type, shampoo pH, dryer distance | Three dermatology papers on PubMed Central | Day 1 done |
+| 2 Jan 2027 | Rounding calculator | Round half to even, 5 cent cash rounding, exact halves fixed | NIST, WA Consumer Protection | Day 1 done |
+| 2 Jan 2027 | Binary calculator | Two's complement answers, by-hand methods | Cornell University | Day 1 done |
+| 2 Jan 2027 | Grade calculator | Marks like 15/20, best possible mark, exam score table, hurdles | Adelaide University, Melbourne Law School | Day 1 done |
+| 2 Jan 2027 | Oven converter | Gas mark and convection input, dial setting, safe food temperatures | Food Safety Information Council, Coles | Day 1 done |
+| 2 Jan 2027 | Fraction calculator | Mixed numbers, percentage, working shown | US Institute of Education Sciences | Day 1 done |
+| 2 Jan 2027 | Pythagorean calculator | Angles, working, 3-4-5 table, ladder example | SafeWork NSW | Day 1 done |
