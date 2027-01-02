@@ -16,41 +16,81 @@ Changing 10 pages a day is safe only if each page really gets better. Adding wor
 4. Never copy text. Read the source, write the finding in our own words and link it.
 5. Never invent a source, a number, a test or an experience.
 
+## Start here each day
+
+1. Read this plan, then take the next day's ten pages.
+2. Work on **one page at a time**: research, write, build, check, log.
+3. Follow "How one page is built" for the layout and "How to do one page" for the research.
+4. Use the checklist below before the page goes live.
+5. Write what changed in the log at the end.
+
+The code for finished pages is in `pipeline/research.py`: one entry per page for the text, `REFS` for references and `NEXT` for the three closest pages. Adding an entry gives a page the new layout.
+
+## Expert review, 2 January 2027
+
+What an outside reviewer would say after measuring the first ten pages on a phone.
+
+| Problem | Why it matters | Status |
+|---|---|---|
+| Nearly half of each guide was nine huge cards, many unrelated (bathrooms under a bed guide) | Long pages, wrong topic | Fixed on the 10: three close matches |
+| Steps began about three screens down, after a long contents list and a shop box | People came for the steps | Fixed: contents list folds, shop box moved below the guide |
+| The same advice appeared twice on one page | Wastes time, looks padded | Fixed on the 10 |
+| No reference list | Sources were easy to miss | Fixed on the 4 guides |
+| Calculators had no author, and a list of up to 38 links | Less trust, more scrolling | Fixed: author and date added, list folds |
+| A maths sum told people to "check with a professional" | Generic text | Fixed: says sums are tested, with a contact link |
+| Pictures are AI illustrations, with no first-hand photos or tests | The biggest gap against rivals | Open: needs the owner |
+| The hair picture shows five-star ratings that no one gave | Can mislead readers | Open: needs a new picture |
+| The site covers home, fashion, beauty and about 160 calculators | Hard to be known for one thing | Open: owner to choose the main topic |
+| The About page talks about Pinterest more than about who checks the pages | Weak trust page | Open: rewrite with the owner |
+| Other sites rarely link to us | Limits every page | Open: later, no paid links |
+
 ## How one page is built
 
-Checked on 2 January 2027 against Google's own guidance and against rival pages. Use this order for every page.
+Checked against Google's own guidance and five rival pages.
 
-**Guide page**
+**Guide page, in this order**
 
 1. **Search title and description:** the main words people type, in a natural sentence.
-2. **Heading, author name and real update date.**
+2. **Heading, author and real update date.**
 3. **Quick answer:** two to four sentences that solve the question on their own.
-4. **Main picture** (labelled if made with AI) and a short list of what is inside.
-5. **The steps or choices.** This is what most people came for.
-6. **What the research says:** questions as headings, finding in our own words, size and limits of the study, link beside the sentence.
-7. **One table of our own** that helps the reader decide.
-8. **Practical details:** sizes, care, common problems.
-9. **Common questions:** real questions from Search Console, short answers, no repeats.
-10. **References:** paper or organisation, year, link. Only sources we opened. Say so if only the summary was read.
-11. **Read next:** two or three closely related pages.
+4. **Main picture**, one short introduction, and a contents list that starts closed.
+5. **The steps or choices,** within about two phone screens of the top.
+6. **Second picture** if it helps, labelled when made with AI.
+7. **What the research says:** questions as headings, findings in our own words, size and limits of the study, link beside the sentence.
+8. **One table of our own** that helps the reader decide.
+9. **Practical details:** sizes, care, common problems.
+10. **Common questions:** real questions from Search Console, short answers, no repeats.
+11. **References:** who, year, title, journal, link. Say so when only the summary was read.
+12. **Shop box,** with the affiliate note.
+13. **Read next:** three closely related pages, never random ones.
 
-**Calculator page**
+**Calculator page, in this order**
 
-1. Title, then the quick answer with one example.
-2. **The calculator itself, near the top.** Nothing long goes above it.
-3. The answer with its working.
+1. Title, author and date, then the quick answer with one example.
+2. **The calculator,** on the first phone screen.
+3. The answer, with its working.
 4. How it works, in plain words.
 5. Table of common answers.
-6. Help with real situations (for example cash rounding, exam hurdles, fan ovens).
+6. Help with real situations (cash rounding, exam hurdles, fan ovens).
 7. Worked example, then common mistakes.
 8. Common questions.
 9. Sources: official body, university or standard.
-10. Related calculators.
+10. Related calculators. The full list starts closed.
+
+**Checklist before a page goes live**
+
+- Does it answer the search in the first screen?
+- Is there one thing here that rival pages do not have?
+- Is every important number linked to a source we opened?
+- Is anything said twice? Cut it.
+- Are the three next pages truly about the same topic?
+- Do the tests pass, and does it look right at phone width?
+- Is anything claimed that we did not do, test or read? Remove it.
 
 **Limits**
 
-- References support original work. They do not replace it. A page that only sums up other pages is not good enough.
-- There is no target word count. Remove a part if it does not help that page. Pages must not all read the same.
+- References support original work. They do not replace it.
+- There is no target word count. Pages must not all read the same.
 - Health, money and safety pages need the strongest sources.
 - No rank is promised. Check the results table every 7 days.
 
@@ -673,3 +713,4 @@ Basic pages: home, guides list, calculators list, about, contact, editorial poli
 | 2 Jan 2027 | Oven converter | Gas mark and convection input, dial setting, safe food temperatures | Food Safety Information Council, Coles | Day 1 done |
 | 2 Jan 2027 | Fraction calculator | Mixed numbers, percentage, working shown | US Institute of Education Sciences | Day 1 done |
 | 2 Jan 2027 | Pythagorean calculator | Angles, working, 3-4-5 table, ladder example | SafeWork NSW | Day 1 done |
+| 2 Jan 2027 | All ten day 1 pages | New layout after the expert review | See the review table | Layout done |

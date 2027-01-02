@@ -57,7 +57,7 @@ GUIDES = {
         ("What thread count do hotels use?", "Often far less than shops advertise. Westin treats about 250 as ideal. The weave and the cotton matter more than a very high number."),
         ("Why do hotels use white sheets?", "White shows that the bed is clean, can be washed hot with other whites, and makes the whole bed read as one smooth shape."),
         ("How often should bedding be washed?", "Once a week for sheets and pillowcases is the usual advice, and National Asthma Council Australia advises weekly washing above 60 °C if you have a dust mite allergy. Quilts and protectors need it less often, so check their care labels.")],
-    "drop": ["How do hotels make beds look so crisp?"],
+    "drop": ["How do hotels make beds look so crisp?", "How do you make the bed, step by step?", "How do you fold the corners?"],
 },
 "7-airport-outfits-that-look-effortless": {
     "updated": READ,
@@ -223,6 +223,7 @@ CALCS = {
             ("Does it give the angles?", "Yes. It shows the right angle and both of the other angles in degrees.")],
     "sources": [("SafeWork NSW: ladders", "https://www.safework.nsw.gov.au/hazards-a-z/ladders"), ("Wikipedia: Pythagorean theorem", "https://en.wikipedia.org/wiki/Pythagorean_theorem")]},
 "fraction-calculator": {
+    "drop": ["Mistakes that cause wrong answers", "Checking your answer"],
     "html": _h("Why can’t you just add the top and bottom numbers?",
         f"It is one of the most common fraction errors. Education researchers link it to not seeing a fraction as one number with a size ({_a('Teaching Fractions Toolkit, US Institute of Education Sciences', 'https://ies.ed.gov/ncee/rel/fractions-grade-6/pdf/Glossary.pdf')}). Check the size and the mistake shows itself: 1/2 + 1/3 cannot be 2/5, because 2/5 is 0.4 and you started with 0.5.",
         "So estimate first. Is each fraction near 0, a half or 1? 7/8 + 11/12 is close to 1 + 1, so the answer must be a little under 2. It is 43/24, or 1 19/24.")
@@ -232,6 +233,67 @@ CALCS = {
             ("Does it show the working?", "Yes. The Working line shows the shared bottom number and the answer before it is simplified.")],
     "sources": [("US Institute of Education Sciences: developing effective fractions instruction", "https://ies.ed.gov/ncee/wwc/PracticeGuide/15"), ("US Institute of Education Sciences: Teaching Fractions Toolkit glossary", "https://ies.ed.gov/ncee/rel/fractions-grade-6/pdf/Glossary.pdf")]},
 }
+
+
+# Every source behind a guide, in full: (who, year, title, where, link, note)
+REFS = {
+"7-ways-to-make-your-bed-look-like-a-hotel-bed": [
+    ("Li and others", "2024", "How do sleepwear and bedding fibre types affect sleep quality: a systematic review", "Journal of Sleep Research", _BED, ""),
+    ("National Asthma Council Australia", "", "Dust mites trigger my asthma and allergies", "", _NAC, ""),
+    ("Sleep Foundation", "", "Sateen vs percale", "", "https://www.sleepfoundation.org/bedding-information/sateen-vs-percale", ""),
+    ("Tom’s Guide", "", "How to make your mattress feel like a 5 star hotel bed", "", "https://www.tomsguide.com/wellness/mattresses/how-to-make-your-mattress-feel-like-a-5-star-hotel-bed", "")],
+"7-airport-outfits-that-look-effortless": [
+    ("Clarke and others", "2021", "Compression stockings for preventing deep vein thrombosis in airline passengers", "Cochrane Database of Systematic Reviews", _COCH, "We read Cochrane’s summary."),
+    ("Australian Department of Home Affairs", "", "TravelSECURE: traveller screening at airports", "", _TSEC, "")],
+"white-shirt-vs-black-shirt-which-one-wins": [
+    ("Ouyang and others", "2026", "From black to radiative cooling: how fabric radiative properties shape outdoor thermal comfort and heat strain under extreme conditions", "Building and Environment", _HEAT, "We read the summary, not the full paper."),
+    ("Shkolnik, Taylor, Finch and Borut", "1980", "Why do Bedouins wear black robes in hot deserts?", "Nature", _ROBE, "We read the summary, not the full paper."),
+    ("Cancer Council Australia", "", "Sun protective clothing", "", _SUN, ""),
+    ("American Cleaning Institute", "", "Laundry basics", "", "https://www.cleaninginstitute.org/cleaning-tips/clothes/laundry-basics", "")],
+"7-hair-products-for-every-hair-type": [
+    ("Gavazzoni Dias and others", "2014", "The shampoo pH can affect the hair: myth or reality?", "International Journal of Trichology", _PH, ""),
+    ("Gavazzoni Dias", "2019", "Pro and contra of cleansing conditioners", "Skin Appendage Disorders", _COWASH, ""),
+    ("Lee and others", "2011", "Hair shaft damage from heat and drying time of hair dryer", "Annals of Dermatology", _DRY, ""),
+    ("American Academy of Dermatology", "", "Tips for healthy hair", "", "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips", "")],
+}
+# Close matches only: these replace the nine general cards and the old "Read next" list on improved guides.
+NEXT = {
+"7-ways-to-make-your-bed-look-like-a-hotel-bed": ["7-steps-to-style-a-duvet-cover-like-a-luxury-hotel", "6-pillow-arrangements-for-a-styled-bed", "7-ways-to-keep-white-bedding-bright"],
+"7-airport-outfits-that-look-effortless": ["7-carry-on-essentials-for-stress-free-flights", "6-ways-to-pack-light-for-a-winter-trip", "6-ways-to-style-a-crossbody-bag"],
+"white-shirt-vs-black-shirt-which-one-wins": ["7-ways-to-style-a-white-shirt", "7-blazer-rules-for-a-polished-look", "7-denim-rules-for-great-jeans"],
+"7-hair-products-for-every-hair-type": ["7-hair-washing-mistakes-that-damage-your-hair", "7-hair-rules-for-healthy-hair", "7-ways-to-style-curly-hair"],
+}
+
+
+def refs_html(slug):
+    import html
+    e = html.escape
+    rows = ""
+    for who, year, title, where, url, note in REFS.get(slug, []):
+        rows += (f'<li>{e(who)}{f" ({year})" if year else ""}. <a href="{e(url)}" target="_blank" rel="noopener">{e(title)}</a>.'
+                 + (f" <i>{e(where)}</i>." if where else "") + (f' <span class="muted">{e(note)}</span>' if note else "") + "</li>")
+    return f'<h2>References</h2><ol class="refs">{rows}</ol>' if rows else ""
+
+
+def fold_contents(toc):
+    """The contents list starts closed, so the steps are not pushed down on a phone."""
+    return toc.replace("<b>In this guide</b><ul>", "<details><summary><b>In this guide</b></summary><ul>").replace("</ul></nav>", "</ul></details></nav>")
+
+
+def cards_html(slug, by):
+    import html
+    e = html.escape
+    return ('<h2>Read next</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;max-width:640px">'
+            + "".join(f'<a class="card" href="{s}.html"><img src="../{by[s]["image"]}" alt="" width="760" height="1140" loading="lazy" style="display:block;width:100%;height:auto"/><div style="padding:.5rem"><b style="font-size:.95rem;line-height:1.25">{e(by[s]["title"])}</b></div></a>' for s in NEXT[slug] if s in by) + "</div>")
+
+
+def trim(slug, text):
+    """Leave out a calculator section that only repeats another one."""
+    import re
+    for title in CALCS.get(slug, {}).get("drop", ()):
+        text, n = re.subn(rf"<h2>{re.escape(title)}</h2>.*?(?=<h2>|$)", "", text, count=1, flags=re.S)
+        assert n, title
+    return text
 
 
 def _merge(old, new):
@@ -244,7 +306,7 @@ def guides(extra):
     for slug, r in GUIDES.items():
         x = extra[slug]
         drop = set(r["drop"])
-        extra[slug] = dict(x, top=r["top"], sections=[s for s in x["sections"] if s[0] not in drop],
+        extra[slug] = dict(x, related=[], top=r["top"], sections=[s for s in x["sections"] if s[0] not in drop],
                            faq=_merge([f for f in x["faq"] if f[0] not in drop], r["faq"]))
 
 
@@ -253,3 +315,18 @@ def calcs(out):
         out[slug]["faq"] = _merge(out[slug]["faq"], r["faq"])
         out[slug]["sources"] = r["sources"]
         out[slug]["more"] = r["html"]
+
+
+def calc_byline(slug):
+    import article, datetime
+    return article.byline(datetime.date.fromisoformat(READ).strftime("%-d %B %Y")) if slug in CALCS else ""
+
+
+def calc_note(slug):
+    return ('The sums here are checked by automatic tests each time the calculator changes. Found a mistake? <a href="../contact.html">Tell us</a>.') if slug in CALCS else ""
+
+
+def fold_list(slug, head, items):
+    if slug not in CALCS:
+        return f'{head}<ul class="list">{items}</ul>'
+    return f'<details style="margin:1.5rem 0"><summary><b>{head[4:-5]}</b></summary><ul class="list">{items}</ul></details>'

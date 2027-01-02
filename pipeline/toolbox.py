@@ -7,7 +7,7 @@ values `v` and returns rows of [label, result] (first row is the headline).
 import html, json, os
 import worldcalc
 
-import guides, calcguides
+import guides, calcguides, research
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -1250,7 +1250,7 @@ def write(site):
             guide_html, faq_ld = calcguides.render(gd, NAMES, name, NOTE) if gd else ("", None)
             lead = html.escape(what) + (f" Free, private and instant." if gd else "")
             body = (STYLE + f'<p class="crumbs"><a href="../">Home</a> › <a href="./">Calculators</a> › {html.escape(name)}</p>'
-                    f'<p class="k">{group}</p><h1>{html.escape(name)}</h1><p>{lead}</p>'
+                    f'<p class="k">{group}</p><h1>{html.escape(name)}</h1>{research.calc_byline(slug)}<p>{lead}</p>'
                     + calcquick.block(slug, how)
                     + (BMI_CTA if slug == "bmi-calculator" else
                        f'<form class="tool" id="calc" onsubmit="return false">{"".join(_field(f, slug in SWITCHED, slug) for f in fields)}{keys}<div class="again"><button type="reset">Reset</button></div></form>'
@@ -1259,9 +1259,9 @@ def write(site):
                        '<div class="savebar" id="savebar" role="group" aria-label="Save your result"><button type="button" data-save="txt">Save as text file</button>'
                        '<button type="button" data-save="png">Save as picture</button><button type="button" data-save="csv">Download CSV</button><button type="button" data-save="print">Print or save as PDF</button>'
                        '<button type="button" data-save="copy">Copy result</button></div>') +
-                    f'<h2>How does the {html.escape(calcguides.low_name(name))} work?</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else NOTE}</p>'
+                    f'<h2>How does the {html.escape(calcguides.low_name(name))} work?</h2><p>{html.escape(how)}</p><p class="muted">{HEALTH_NOTE if key == "health" else research.calc_note(slug) or NOTE}</p>'
                     f'{article.calc_guide(slug)}{ENERGY_LINKS if slug in ENERGY else ""}{guide_html}'
-                    f'<h2>More {group.lower()}</h2><ul class="list">{others}</ul><p><a class="btn" href="./">All calculators</a></p>'
+                    f'{research.fold_list(slug, f"<h2>More {group.lower()}</h2>", others)}<p><a class="btn" href="./">All calculators</a></p>'
                     + ("" if slug == "bmi-calculator" else f'<script src="../assets/toolbox.js?v=6"></script><script>tool(function(v){{{code}}})</script>'))
             ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,
                    "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0"}},

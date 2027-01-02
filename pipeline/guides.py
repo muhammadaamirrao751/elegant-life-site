@@ -630,7 +630,7 @@ def write_all(guides, site, pinterest):
         main = f"""{quick}
 {intro}
 <!--toc-->
-{shop_html(g['slug'])}
+{'' if better else shop_html(g['slug'])}
 <h2>{html.escape(q)}</h2>{glance}<ol class="steps">{steps}</ol>
 <!--split-->
 {picture_html(g['slug'])}
@@ -638,8 +638,8 @@ def write_all(guides, site, pinterest):
 {source_html(g['slug'])}
 {pin_img + save if shot else ''}
 {next_links.get(g['slug'], '')}
-{also}
-<section>{extras.block(g["slug"], by_slug)}</section>
+{'' if better else also}
+<section>{extras.block(g["slug"], by_slug)}{research.refs_html(g['slug'])}</section>
 {deals_html(g['slug'])}
 {blog_html(g['slug'])}
 {back_link(g['slug'])}
@@ -647,6 +647,7 @@ def write_all(guides, site, pinterest):
 {article.share(url, g['title'], img)}
 <p class="muted">Edited by <a href="../about.html#author">Muhammad Aamir Rao</a>, founder of <a href="../about.html">Elegant Life</a>. Published {g['added']}.</p>"""
         main, toc = article.contents(main)
+        if better: toc = research.fold_contents(toc)
         main = main.replace("<!--toc-->", toc, 1)
         if not shot:
             top, rest = main.split("<!--split-->", 1)
@@ -658,9 +659,9 @@ def write_all(guides, site, pinterest):
 {article.byline(upd_long)}
 {lead}
 {main}
-{shop_again(g["slug"]) if g["slug"] in extras.EXTRA else ""}
+{shop_html(g['slug']) if better else shop_again(g["slug"]) if g["slug"] in extras.EXTRA else ""}
 {SIGNUP_CTA.format(prefix="../")}</div>
-<h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>"""
+{research.cards_html(g["slug"], by_slug) if better else f'<h2>More {cat.lower()} guides</h2><div class="cards">{rel}</div>'}"""
         open(os.path.join(out, g["slug"] + ".html"), "w", encoding="utf-8").write(
             page(meta_title, desc, url, body, ld, img, prefix="../"))
         keep.add(g["slug"] + ".html")

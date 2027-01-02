@@ -225,7 +225,8 @@ def render(x, names, name, note):
     h.append(f"<h2>How to read your result</h2>{_p(x['read'])}")
     h.append(CHARTS.get(x["slug"], ""))
     import calclong
-    h.append(calclong.MORE.get(x["slug"], ("",))[0])
+    import research
+    h.append(research.trim(x["slug"], calclong.MORE.get(x["slug"], ("",))[0]))
     h.insert(len(h) - 1, x.get("more", ""))
     ex = _examples().get(x["slug"])
     if ex:
@@ -240,7 +241,7 @@ def render(x, names, name, note):
     extra = "".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in x.get("links", []))
     h.append(f'<h2>Related calculators</h2><ul class="list">{rel}{extra}</ul>')
     if x["sources"]:
-        h.append('<h2>Further reading</h2><ul>' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in x["sources"]) + "</ul>")
+        h.append(f'<h2>{"Sources" if x.get("more") else "Further reading"}</h2><ul>' + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in x["sources"]) + "</ul>")
     h.append(f'<p class="muted">Last updated {"January 2027" if x.get("more") or x["slug"] == "income-tax-calculator" else "December 2026"}.</p></section>')
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _strip(a)}} for q, a in x["faq"]]}
