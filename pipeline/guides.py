@@ -367,6 +367,23 @@ import evidence
 SOURCES.update({k: v for k, v in evidence.SOURCES.items() if k not in SOURCES})
 
 
+# The owner's own Pinterest pictures shown inside a guide. They are made with AI tools, so the caption always says so.
+PICTURES = {
+    "7-ways-to-make-your-bed-look-like-a-hotel-bed": (
+        "assets/guides/hotel-bed-example.webp",
+        "White hotel style bed with four plump pillows, a folded cream throw across the foot and a bench at the end",
+        "The finished look: flat white layers, four pillows and one folded throw. Illustration made with AI tools, from our Pinterest."),
+}
+
+
+def picture_html(slug):
+    if slug not in PICTURES:
+        return ""
+    src, alt, note = PICTURES[slug]
+    return (f'<figure style="margin:1.5rem 0;max-width:420px"><img src="../{src}" width="760" height="1140" alt="{html.escape(alt)}" loading="lazy" style="width:100%;height:auto;border-radius:12px"/>'
+            f'<figcaption class="muted"><small>{html.escape(note)}</small></figcaption></figure>')
+
+
 def source_html(slug):
     if slug not in SOURCES:
         return ""
@@ -612,6 +629,7 @@ def write_all(guides, site, pinterest):
 {shop_html(g['slug'])}
 <h2>{html.escape(q)}</h2>{glance}<ol class="steps">{steps}</ol>
 <!--split-->
+{picture_html(g['slug'])}
 {evidence.table_html(g['slug'])}
 {source_html(g['slug'])}
 {pin_img + save if shot else ''}
