@@ -350,25 +350,41 @@
     "70000"
    ],
    [
-    "Brackets: starts at, rate %",
+    "Tax rates",
+    "Australia 2026-27 (resident)"
+   ],
+   [
+    "Add the 2% Medicare levy (Australia only)",
+    "Yes"
+   ],
+   [
+    "Your own brackets: starts at, rate %",
     "0 0 / 20000 15 / 50000 30 / 120000 40"
    ]
   ],
   "outs": [
    [
-    "Tax",
-    "10,500.00"
+    "Income after tax",
+    "57,080.00"
    ],
    [
-    "Income after tax",
-    "59,500.00"
+    "Income tax",
+    "11,520.00"
+   ],
+   [
+    "Medicare levy (2%)",
+    "1,400.00"
+   ],
+   [
+    "After tax, each fortnight",
+    "2,195.38"
    ],
    [
     "Average rate",
-    "15%"
+    "18.46%"
    ],
    [
-    "Top rate reached",
+    "Top tax rate reached",
     "30%"
    ]
   ]
@@ -3381,7 +3397,7 @@
    ],
    [
     "From today",
-    "11 days ahead"
+    "1 days ago"
    ]
   ]
  },

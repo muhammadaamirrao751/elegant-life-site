@@ -40,26 +40,21 @@ MORE["electricity-cost-calculator"] = (
      ("Why is my bill higher than the estimate?", "A bill also has a supply charge, and may have time-of-use prices. Appliances may run longer than you guessed, and hot water and heating are easy to miss.")])
 
 MORE["income-tax-calculator"] = (
-    _h("How tax brackets work",
-       "A bracket is a slice of income with its own rate. Each rate applies only to the money inside its slice. The United States Internal Revenue Service explains it the same way: when your income moves into a higher bracket, the higher rate applies only to the part in that bracket.")
-    + "<h2>Worked examples with sample brackets</h2>"
-    + "<p>The brackets below are made up to show the method. They are not the rates of any country: nothing on the first 20,000, 20% from 20,000 to 50,000, and 35% above 50,000.</p>"
-    + _t("Tax at five incomes, sample brackets", ("Income", "Tax", "Left after tax", "Average rate", "Top rate"), [
-        ("30,000", "2,000", "28,000", "6.7%", "20%"), ("50,000", "6,000", "44,000", "12.0%", "20%"), ("60,000", "9,500", "50,500", "15.8%", "35%"),
-        ("100,000", "23,500", "76,500", "23.5%", "35%"), ("150,000", "41,000", "109,000", "27.3%", "35%")])
-    + "<p>To try these in the calculator, enter the brackets as 0 with rate 0, 20000 with rate 20 and 50000 with rate 35.</p>"
-    + _h("The sum for 60,000, step by step",
-         "The first 20,000 is taxed at nothing. The next 30,000, from 20,000 to 50,000, is taxed at 20%, which is 6,000. The last 10,000, above 50,000, is taxed at 35%, which is 3,500. The total is 9,500. Divided by 60,000, the average rate is 15.8%, even though the top rate reached is 35%.")
-    + _h("What a pay rise does",
-         "With the sample brackets, going from 50,000 to 51,000 adds 350 in tax and leaves 650 more in your pocket. Only the new 1,000 is taxed at the higher rate. In some countries, benefits or offsets reduce as income rises, so check those separately: a bracket calculator does not include them.")
-    + _h("Taxable income is not the same as salary",
-         "Taxable income is usually your income after the deductions your tax office allows. Enter that figure, not your headline salary, when the two differ. A salary package may also include retirement contributions that are not paid to you as cash.")
-    + _h("Where to find current brackets",
-         "Use the official page for your country and check the tax year. Australians can use the Australian Taxation Office, people in the United States the Internal Revenue Service, and people in the United Kingdom the GOV.UK income tax page. Links are at the end of this guide. Brackets change, so copy them again each year.")
-    + _h("What this estimate leaves out",
-         "It does not include levies, state or local taxes, offsets, credits, student loan repayments or social security contributions unless you add them yourself. It is a planning estimate, not tax advice, and it does not replace your tax return or an accountant."),
-    [("How do I calculate tax by bracket?", "Work out the tax on each slice of income at that slice's rate, then add the slices together."),
-     ("What is take-home pay?", "It is what is left after tax and any other amounts taken from your pay.")])
+    "<h2>Australian resident tax rates used here</h2>"
+    + _t("Resident income tax rates, without the Medicare levy", ("Taxable income", "2026-27", "2025-26"), [
+        ("Up to $18,200", "Nil", "Nil"), ("$18,201 to $45,000", "15%", "16%"), ("$45,001 to $135,000", "30%", "30%"),
+        ("$135,001 to $190,000", "37%", "37%"), ("Over $190,000", "45%", "45%")])
+    + "<p>Source: Australian Taxation Office, linked below. Checked on 2 January 2027. These are for residents for tax purposes.</p>"
+    + "<h2>What is left at seven incomes, 2026-27</h2>"
+    + _t("Resident tax plus a flat 2% Medicare levy, before any offsets", ("Taxable income", "Income tax", "Medicare levy", "Left after tax", "Each fortnight", "Average rate"), [('$45,000', '$4,020', '$900', '$40,080', '$1,542', '10.9%'), ('$60,000', '$8,520', '$1,200', '$50,280', '$1,934', '16.2%'), ('$70,000', '$11,520', '$1,400', '$57,080', '$2,195', '18.5%'), ('$80,000', '$14,520', '$1,600', '$63,880', '$2,457', '20.2%'), ('$100,000', '$20,520', '$2,000', '$77,480', '$2,980', '22.5%'), ('$150,000', '$36,570', '$3,000', '$110,430', '$4,247', '26.4%'), ('$200,000', '$55,870', '$4,000', '$140,130', '$5,390', '29.9%')])
+    + _h("How the tax on $70,000 is worked out",
+         "The first $18,200 is tax free. The next $26,800, up to $45,000, is taxed at 15%, which is $4,020. The last $25,000 is taxed at 30%, which is $7,500. That makes $11,520. The 2% levy on $70,000 adds $1,400, so $57,080 is left.")
+    + _h("What a $1,000 pay rise is worth",
+         "At $70,000, an extra $1,000 adds $300 of income tax and $20 of levy, so you keep $680. At $150,000, the same rise adds $370 and $20, so you keep $610. A $1,000 deduction works the other way: it saves those same amounts.")
+    + _h("When the real figure is lower",
+         "People on low incomes may pay a reduced Medicare levy or none, and the low income tax offset can cut the tax as well. This calculator does not apply either one, so it can show too much tax on lower incomes."),
+    [("Does this include super?", "No. Employer super is normally paid on top of your salary and taxed separately."),
+     ("Can I use it for another country?", "Yes. Choose My own brackets and type the current rates from that country's tax office. The Medicare levy is then left out.")])
 
 MORE["fraction-calculator"] = (
     _h("How to add and subtract fractions",
@@ -87,7 +82,7 @@ MORE["fraction-calculator"] = (
 
 SOURCES = {
     "income-tax-calculator": [("Australian Taxation Office: tax rates for Australian residents", "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"),
-                              ("Internal Revenue Service: federal income tax rates and brackets", "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"),
+                              ("Internal Revenue Service: United States federal rates and brackets", "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"),
                               ("GOV.UK: income tax rates", "https://www.gov.uk/income-tax-rates")],
     "fraction-calculator": [("Wikipedia: fraction", "https://en.wikipedia.org/wiki/Fraction")],
 }
@@ -106,17 +101,6 @@ _more("electricity-cost-calculator",
          "Where products carry an energy label showing yearly kilowatt hours, use that number directly: multiply it by your price per kWh. Labels are tested under set conditions, so your own use may differ.")
     + _h("Reading your price off the bill",
          "Look for the usage charge, often shown in cents per kWh. Convert cents to your main currency before typing it: 30 cents is 0.30. Check whether tax is already included, and use the price you actually pay after any discount you reliably receive. Solar export credits are a different figure from the price you pay to buy power."))
-
-_more("income-tax-calculator",
-    _h("Average rate and marginal rate",
-       "The marginal rate is the rate on your next unit of income. The average rate is all your tax divided by all your income. In the sample brackets, someone on 60,000 has a marginal rate of 35% and an average rate of 15.8%. Use the marginal rate to judge extra work, a bonus or a deduction. Use the average rate to see what share of your income goes in tax.")
-    + _h("What a deduction is worth",
-         "A deduction lowers taxable income, not the tax itself. With the sample brackets, a 1,000 deduction for someone on 60,000 saves 350, because that 1,000 would have been taxed at 35%. The same deduction for someone on 30,000 saves 200. A tax credit or offset is different: it comes off the tax directly.")
-    + _h("Planning from take-home pay",
-         "Divide the amount left after tax by 12 for a monthly figure, or by 26 for fortnightly pay. For 60,000 with the sample brackets, 50,500 a year is about 4,208 a month or 1,942 a fortnight. Your real payslip may differ, because employers withhold using their own tables and other items may be taken out.",
-         "If you are paid for irregular hours, estimate a low year and a high year and run both. Budget from the low figure and treat the rest as savings.")
-    + _h("A short checklist before you rely on the number",
-         "Confirm the tax year. Confirm that the brackets are for residents or non-residents as applies to you. Type the income where each bracket starts, not where it ends. Check whether your country has a tax-free amount and enter it as a bracket with rate 0."))
 
 _more("fraction-calculator",
     _h("A word problem, worked through",

@@ -140,23 +140,113 @@
    "slug": "income-tax-calculator",
    "in": {
     "inc": 70000,
-    "br": "0 0\n20000 15\n50000 30"
+    "br": "0 0\n20000 15\n50000 30",
+    "set": "own"
    },
    "out": {
-    "Tax": "10,500.00",
     "Income after tax": "59,500.00",
-    "Average rate": "15%"
+    "Average rate": "15%",
+    "Income tax": "10,500.00"
    }
   },
   {
    "slug": "income-tax-calculator",
    "in": {
     "inc": 0,
-    "br": "0 0\n20000 15"
+    "br": "0 0\n20000 15",
+    "set": "own"
    },
    "out": {
-    "Tax": "0.00",
-    "Average rate": "0%"
+    "Average rate": "0%",
+    "Income tax": "0.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 45000,
+    "set": "au27",
+    "med": false
+   },
+   "out": {
+    "Income tax": "4,020.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 135000,
+    "set": "au27",
+    "med": false
+   },
+   "out": {
+    "Income tax": "31,020.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 190000,
+    "set": "au27",
+    "med": false
+   },
+   "out": {
+    "Income tax": "51,370.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 45000,
+    "set": "au26",
+    "med": false
+   },
+   "out": {
+    "Income tax": "4,288.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 135000,
+    "set": "au26",
+    "med": false
+   },
+   "out": {
+    "Income tax": "31,288.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 190000,
+    "set": "au26",
+    "med": false
+   },
+   "out": {
+    "Income tax": "51,638.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 18200,
+    "set": "au27",
+    "med": false
+   },
+   "out": {
+    "Income tax": "0.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 70000
+   },
+   "out": {
+    "Income tax": "11,520.00",
+    "Medicare levy (2%)": "1,400.00",
+    "Income after tax": "57,080.00"
    }
   },
   {
@@ -2291,7 +2381,8 @@
   {
    "slug": "income-tax-calculator",
    "in": {
-    "br": "hello world"
+    "br": "hello world",
+    "set": "own"
    }
   },
   {
