@@ -90,7 +90,8 @@ Checked against Google's own guidance and five rival pages.
 **Limits**
 
 - References support original work. They do not replace it.
-- There is no target word count. Pages must not all read the same.
+- **Length (owner approved, 2 January 2027):** guides about 1,500 to 2,000 words, calculators about 800 to 1,200. No padding. Google sets no word count, so a page may be shorter or longer when its topic needs it.
+- Count only the page text, not menus, shop boxes or "Read next". Pages must not all read the same.
 - Health, money and safety pages need the strongest sources.
 - No rank is promised. Check the results table every 7 days.
 
