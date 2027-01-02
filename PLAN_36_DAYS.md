@@ -18,7 +18,7 @@ Changing 10 pages a day is safe only if each page really gets better. Adding wor
 
 ## Start here each day
 
-1. Read this plan, then take the next day's ten pages.
+1. Open `START_HERE.md` and `PAGE_CHECKLIST.md`. Take the first ten pages without a tick. Saved sources are in `RESEARCH_BANK.md`.
 2. Work on **one page at a time**: research, write, build, check, log.
 3. Follow "How one page is built" for the layout and "How to do one page" for the research.
 4. Use the checklist below before the page goes live.

@@ -8,5 +8,6 @@ Public file. No passwords, keys or private numbers here.
 - This rule applies to every message, including short updates between tasks.
 
 ## Start here
+- Read `START_HERE.md` first. It says which pages are done and what is next.
 - Read `PROJECT_CONTEXT.md` and `SYSTEM.md` before working.
 - Ask the owner before publishing, spending, sending, accepting terms or deleting.
