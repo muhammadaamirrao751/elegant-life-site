@@ -44,15 +44,25 @@ MORE["income-tax-calculator"] = (
     + _t("Resident income tax rates, without the Medicare levy", ("Taxable income", "2026-27", "2025-26"), [
         ("Up to $18,200", "Nil", "Nil"), ("$18,201 to $45,000", "15%", "16%"), ("$45,001 to $135,000", "30%", "30%"),
         ("$135,001 to $190,000", "37%", "37%"), ("Over $190,000", "45%", "45%")])
-    + "<p>Source: Australian Taxation Office, linked below. Checked on 2 January 2027. These are for residents for tax purposes.</p>"
-    + "<h2>What is left at seven incomes, 2026-27</h2>"
-    + _t("Resident tax plus a flat 2% Medicare levy, before any offsets", ("Taxable income", "Income tax", "Medicare levy", "Left after tax", "Each fortnight", "Average rate"), [('$45,000', '$4,020', '$900', '$40,080', '$1,542', '10.9%'), ('$60,000', '$8,520', '$1,200', '$50,280', '$1,934', '16.2%'), ('$70,000', '$11,520', '$1,400', '$57,080', '$2,195', '18.5%'), ('$80,000', '$14,520', '$1,600', '$63,880', '$2,457', '20.2%'), ('$100,000', '$20,520', '$2,000', '$77,480', '$2,980', '22.5%'), ('$150,000', '$36,570', '$3,000', '$110,430', '$4,247', '26.4%'), ('$200,000', '$55,870', '$4,000', '$140,130', '$5,390', '29.9%')])
+    + "<p>Source: Australian Taxation Office, linked below. Checked on 2 January 2027. The offset and levy are separate. These are for residents for tax purposes.</p>"
+    + "<h2>What is left at eight incomes, 2026-27</h2>"
+    + _t("Single resident, no study loan", ("Taxable income", "Low income offset", "Income tax after offset", "Medicare levy", "Left after tax", "Each fortnight"), [('$25,000', '$700', '$320', '$0', '$24,680', '$949'), ('$30,000', '$700', '$1,070', '$199', '$28,731', '$1,105'), ('$45,000', '$325', '$3,695', '$900', '$40,405', '$1,554'), ('$60,000', '$100', '$8,420', '$1,200', '$50,380', '$1,938'), ('$70,000', '$0', '$11,520', '$1,400', '$57,080', '$2,195'), ('$100,000', '$0', '$20,520', '$2,000', '$77,480', '$2,980'), ('$150,000', '$0', '$36,570', '$3,000', '$110,430', '$4,247'), ('$200,000', '$0', '$55,870', '$4,000', '$140,130', '$5,390')])
+    + _h("How the low income tax offset works",
+         "The offset is taken straight off your income tax. It is $700 up to $37,500 of taxable income. From there it falls by 5 cents for each extra dollar until $45,000, where it is $325, and then by 1.5 cents for each dollar until it reaches nothing at $66,667. It can bring income tax down to zero, but it is not paid out as cash and does not reduce the Medicare levy.",
+         "You do not apply for it. The ATO works it out after you lodge your return, so it may not show in your regular pay.")
+    + _h("The Medicare levy on low incomes",
+         "The levy is usually 2% of taxable income. A single person pays nothing up to $28,011, then 10 cents for each dollar above that until the full 2% applies at about $35,013. These are the 2025-26 thresholds. We use them for 2026-27 as well, because the new figures had not been published when this page was checked on 2 January 2027.")
+    + "<h2>Study loan repayments</h2>"
+    + _t("Compulsory HELP and other study loan repayments", ("2026-27 repayment income", "Repayment", "2025-26 repayment income"), [
+        ("Up to $69,528", "Nil", "Up to $67,000"), ("$69,529 to $129,717", "15c for each dollar over the first limit", "$67,001 to $125,000"),
+        ("$129,718 to $186,050", "$9,028 (2025-26: $8,700) plus 17c for each dollar over the second limit", "$125,001 to $179,285"), ("$186,051 and over", "10% of all repayment income", "$179,286 and over")])
+    + "<p>Repayment income can be higher than taxable income, for example if you have salary sacrifice super or a net investment loss. The calculator uses the income you type.</p>"
     + _h("How the tax on $70,000 is worked out",
-         "The first $18,200 is tax free. The next $26,800, up to $45,000, is taxed at 15%, which is $4,020. The last $25,000 is taxed at 30%, which is $7,500. That makes $11,520. The 2% levy on $70,000 adds $1,400, so $57,080 is left.")
+         "The first $18,200 is tax free. The next $26,800, up to $45,000, is taxed at 15%, which is $4,020. The last $25,000 is taxed at 30%, which is $7,500. That makes $11,520. There is no low income offset at this income. The 2% levy adds $1,400, so $57,080 is left.")
     + _h("What a $1,000 pay rise is worth",
          "At $70,000, an extra $1,000 adds $300 of income tax and $20 of levy, so you keep $680. At $150,000, the same rise adds $370 and $20, so you keep $610. A $1,000 deduction works the other way: it saves those same amounts.")
-    + _h("When the real figure is lower",
-         "People on low incomes may pay a reduced Medicare levy or none, and the low income tax offset can cut the tax as well. This calculator does not apply either one, so it can show too much tax on lower incomes."),
+    + _h("What is still not included",
+         "The seniors and pensioners tax offset, family thresholds for the Medicare levy, the Medicare levy surcharge, the private health insurance rebate and other offsets depend on details this page does not ask for. If one of them applies to you, your real figure will differ."),
     [("Does this include super?", "No. Employer super is normally paid on top of your salary and taxed separately."),
      ("Can I use it for another country?", "Yes. Choose My own brackets and type the current rates from that country's tax office. The Medicare levy is then left out.")])
 
@@ -82,6 +92,9 @@ MORE["fraction-calculator"] = (
 
 SOURCES = {
     "income-tax-calculator": [("Australian Taxation Office: tax rates for Australian residents", "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"),
+                              ("Australian Taxation Office: low income tax offset", "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/tax-offsets-a-m/low-income-tax-offset"),
+                              ("Australian Taxation Office: Medicare levy reduction for low-income earners", "https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners"),
+                              ("Australian Taxation Office: study and training loan repayment thresholds", "https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-rates-and-repayment-thresholds"),
                               ("Internal Revenue Service: United States federal rates and brackets", "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"),
                               ("GOV.UK: income tax rates", "https://www.gov.uk/income-tax-rates")],
     "fraction-calculator": [("Wikipedia: fraction", "https://en.wikipedia.org/wiki/Fraction")],

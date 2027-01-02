@@ -164,20 +164,8 @@
   {
    "slug": "income-tax-calculator",
    "in": {
-    "inc": 45000,
-    "set": "au27",
-    "med": false
-   },
-   "out": {
-    "Income tax": "4,020.00"
-   }
-  },
-  {
-   "slug": "income-tax-calculator",
-   "in": {
     "inc": 135000,
-    "set": "au27",
-    "med": false
+    "set": "au27"
    },
    "out": {
     "Income tax": "31,020.00"
@@ -187,8 +175,7 @@
    "slug": "income-tax-calculator",
    "in": {
     "inc": 190000,
-    "set": "au27",
-    "med": false
+    "set": "au27"
    },
    "out": {
     "Income tax": "51,370.00"
@@ -197,20 +184,8 @@
   {
    "slug": "income-tax-calculator",
    "in": {
-    "inc": 45000,
-    "set": "au26",
-    "med": false
-   },
-   "out": {
-    "Income tax": "4,288.00"
-   }
-  },
-  {
-   "slug": "income-tax-calculator",
-   "in": {
     "inc": 135000,
-    "set": "au26",
-    "med": false
+    "set": "au26"
    },
    "out": {
     "Income tax": "31,288.00"
@@ -220,8 +195,7 @@
    "slug": "income-tax-calculator",
    "in": {
     "inc": 190000,
-    "set": "au26",
-    "med": false
+    "set": "au26"
    },
    "out": {
     "Income tax": "51,638.00"
@@ -230,12 +204,34 @@
   {
    "slug": "income-tax-calculator",
    "in": {
-    "inc": 18200,
-    "set": "au27",
-    "med": false
+    "inc": 45000
    },
    "out": {
-    "Income tax": "0.00"
+    "Income tax": "3,695.00",
+    "Low income tax offset used": "325.00",
+    "Medicare levy": "900.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 22866
+   },
+   "out": {
+    "Income tax": "0.00",
+    "Medicare levy": "0.00",
+    "Income after tax": "22,866.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 30000
+   },
+   "out": {
+    "Income tax": "1,070.00",
+    "Low income tax offset used": "700.00",
+    "Medicare levy": "198.90"
    }
   },
   {
@@ -245,8 +241,38 @@
    },
    "out": {
     "Income tax": "11,520.00",
-    "Medicare levy (2%)": "1,400.00",
+    "Medicare levy": "1,400.00",
     "Income after tax": "57,080.00"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 86380,
+    "help": true
+   },
+   "out": {
+    "Study loan repayment": "2,527.80"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 150000,
+    "help": true
+   },
+   "out": {
+    "Study loan repayment": "12,476.11"
+   }
+  },
+  {
+   "slug": "income-tax-calculator",
+   "in": {
+    "inc": 200000,
+    "help": true
+   },
+   "out": {
+    "Study loan repayment": "20,000.00"
    }
   },
   {
